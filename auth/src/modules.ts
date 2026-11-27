@@ -206,7 +206,7 @@ export function modulesInitA2o() {
 
 // Called on any change of _modules_.json, as the inotify watch of the C version
 export function modulesWatch() {
-	watch(modulesPath, { persistent:true }).on("change", () => modulesInitA2o());
+	watch(modulesPath, { persistent:true }).on("change", () => { console.log("modulesWatch triggered"); modulesInitA2o(); } );
 }
 
 export function moduleSetupDone(moduleSt) {
