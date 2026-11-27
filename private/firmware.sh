@@ -219,11 +219,11 @@ unzip -q -d /tmp/1/ ${PP}/build/img/partition1.zip
 cp ${PP}/build/img/initramfs_2712 /tmp/1
 mount ${LOSETUP}p2 /tmp/2
 rm -rf /tmp/2/lost+found/
-mkdir -p /tmp/2/fs/upper/ /tmp/2/fs/lower/ /tmp/2/fs/overlay/ /tmp/2/fs/work/
+mkdir -p /tmp/2/fs/upper/ /tmp/2/fs/lower/ /tmp/2/fs/overlay/ /tmp/2/fs/work/ /tmp/2/fs/img/
 DATESTARTS=`date +%s`
 LIST=$(ls /tmp/_img/)
 for FILE in ${LIST}; do
-	dd if=/tmp/_img/${FILE} of=/tmp/2/fs/${FILE} bs=16M oflag=direct status=progress
+	dd if=/tmp/_img/${FILE} of=/tmp/2/fs/img/${FILE} bs=16M oflag=direct status=progress
 done
 sync
 sync
