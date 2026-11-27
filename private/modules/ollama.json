@@ -35,7 +35,6 @@
 		"enabled": true,
 		"localPort": 9514,
 		"permissions": [],
-		"reset": true,
 		"reverseProxy": [
 			{
 				"type": "http",
@@ -45,9 +44,6 @@
 		],
 		"services": [
 			"ollama"
-		],
-		"setup": true,
-		"setupDependencies": [],
-		"setupRoot": true
+		]
 	}
 }
