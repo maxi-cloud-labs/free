@@ -157,6 +157,12 @@
 		"The support website has useful information. Perhaps your question is already answered there:": "Le site web de support contient des informations utiles. Peut-être que votre question y est déjà répondue :",
 		"You can post in the forum/community website and start a new discussion there:": "Vous pouvez publier sur le site web du forum/communauté et commencer une nouvelle discussion :"
 	},
+	"launch": {
+		"The integration of this module is not yet finished. Check the next monthly release of mAxI.cloud.": "L'intégration de ce module n'est pas encore terminée. Consultez la prochaine mise à jour mensuelle de mAxI.cloud.",
+		"This module is not accessible in the web demo. Download and run": "Ce module n'est pas accessible dans la démo web. Téléchargez et exécutez",
+		"on your Raspberry Pi to experience the whole demo.": "sur votre Raspberry PI pour découvrir la démo dans son intégralité",
+		"title": "titre"
+	},
 	"login": {
 		"A magic link has been sent to": "Un lien magique a été envoyé à",
 		"Already have an account?": "Avez-vous déjà un compte ?",
@@ -273,7 +279,7 @@
 		"There are no stupid questions, just frequently asked ones.": "Il n'y a pas de questions stupides, que des questions posées fréquemment.",
 		"Users": "Utilisateurs",
 		"Yearly": "Annuel",
-		"Your own hardware": "",
+		"Your own hardware": "Votre propre matériel",
 		"mAxI Boost": "mAxI Aumento",
 		"mAxI Free": "mAxI Gratuit",
 		"mAxI Home": "mAxI Maison",
@@ -434,11 +440,5 @@
 		"USERNAME": "NOM D'UTILISATEUR",
 		"USER\nAPPROVED": "UTILISATEUR\nAUTORISÉ",
 		"Users": "Utilisateurs"
-	},
-	"wrapper": {
-		"The integration of this module is not yet finished. Check the next monthly release of mAxI.cloud.": "L'intégration de ce module n'est pas fini. Consultez la prochaine publication mensuelle de mAxI.cloud.",
-		"This module is not accessible in the web demo. Download and run": "Ce module n'est pas accessible dans la démo web. Téléchargez et exécutez",
-		"on your Raspberry Pi to experience the whole demo.": "sur votre Raspberry Pi pour accéder à l'ensemble de la démo.",
-		"title": "titre"
 	}
 }
