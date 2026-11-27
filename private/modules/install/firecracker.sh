@@ -215,9 +215,9 @@ cp linux-6.18.54/arch/arm64/boot/Image /usr/local/modules/firecracker
 cd /home/ai/build
 rm -rf initramfs
 mkdir -p initramfs/bin
- wget -nv --show-progress --progress=bar:force:noscroll http://ftp.us.debian.org/debian/pool/main/b/busybox/busybox-static_1.37.0-6+b9_armhf.deb
+ wget -nv --show-progress --progress=bar:force:noscroll http://ftp.us.debian.org/debian/pool/main/b/busybox/busybox-static_1.38.0-3+b2_arm64.deb
 rm -rf extracted
-dpkg-deb -x busybox-static_1.37.0-6+b9_armhf.deb extracted
+dpkg-deb -x busybox-static_1.38*.deb extracted
 cp ./extracted/usr/bin/busybox initramfs/bin/
 chmod +x initramfs/bin/busybox
 rm -rf extracted
