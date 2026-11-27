@@ -3,6 +3,10 @@ function store($p, $o) {
 	file_put_contents($p, str_replace("\\\\", "\\", str_replace("    ", "\t", json_encode($o, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE))) . "\n");
 }
 
+function storeWithSlash($p, $o) {
+	file_put_contents($p, str_replace("    ", "\t", json_encode($o, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) . "\n");
+}
+
 echo "/work/ai.maxi/client/src/assets/i18n/pages-en.json: Extracting strings\n";
 $dir = "/work/ai.maxi/client/src";
 $results = [];
@@ -43,10 +47,10 @@ foreach ($files as $file) {
 	}
 }
 ksort($results["app"]);
-store("/work/ai.maxi/app/i18n/app-en.json", $results);
+storeWithSlash("/work/ai.maxi/app/i18n/app-en.json", $results);
 echo "####################################\n";
 
-function checkLanguage_($lg, $dir) {
+function checkLanguage_($lg, $dir, $withSlash) {
 	foreach (glob("$dir/*-en.json") as $enFile) {
 		$lgFile = substr($enFile, 0, -8) . "-" . $lg . ".json";
 		echo $lgFile . ": Cleaning\n";
@@ -58,7 +62,10 @@ function checkLanguage_($lg, $dir) {
 					$enData[$enPageKey][$enStringKey] = $lgData[$enPageKey][$enStringKey];
 					unset($lgData[$enPageKey][$enStringKey]);
 				}
-		store($lgFile, $enData);
+		if ($withSlash)
+			storeWithSlash($lgFile, $enData);
+		else
+			store($lgFile, $enData);
 		foreach ($enData as $enPageKey => $enPageValue)
 			foreach ($enPageValue as $enStringKey => $enStringValue)
 				if ($enStringValue == "")
@@ -71,8 +78,8 @@ function checkLanguage_($lg, $dir) {
 }
 
 function checkLanguage($lg) {
-	checkLanguage_($lg, "/work/ai.maxi/client/src/assets/i18n/");
-	//checkLanguage_($lg, "/work/ai.maxi/app/i18n/");
+	checkLanguage_($lg, "/work/ai.maxi/client/src/assets/i18n/", false);
+	checkLanguage_($lg, "/work/ai.maxi/app/i18n/", true);
 }
 
 checkLanguage("de");
