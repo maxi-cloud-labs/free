@@ -19,7 +19,7 @@ do
 	esac
 done
 
-if [ `cat /dev/dongle_platform/model` = "Dongle Std" ]; then
+if [ "`cat /dev/dongle_platform/model`" = "Dongle Std" ]; then
 	modprobe -r dhd
 	modprobe dhd nvram_path=/etc/wifi/nvram.txt firmware_path=/etc/wifi/fw.bin
 	/usr/local/modules/_core_/init-std-bluetooth.sh &
