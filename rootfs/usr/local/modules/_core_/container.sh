@@ -208,8 +208,10 @@ if [ $ACTION = "wake" ] ; then
 	systemctl -q is-active "$UNIT" && exit
 	if [ -f "$DIR/firecracker.snapshot" ]; then
 		ACTION="resume"
+	elif [ ! -f "$DIR/vm.json" ]; then
+		# Never created (fresh setup): create it, which also starts it
+		ACTION="create"
 	else
-		[ -f "$DIR/vm.json" ] || { echo "Container $MODULE not created"; exit 1; }
 		tapUp
 		socketFree
 		systemd-run --collect --unit="$UNIT" $NSPROP /usr/local/modules/firecracker/firecracker --api-sock "$SOCKET" --config-file "$DIR/vm.json"
