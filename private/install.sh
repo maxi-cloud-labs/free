@@ -107,7 +107,7 @@ e2label /dev/nvme0n1p2 rootfs
 mkdir /disk
 adduser --comment Administrator --home /disk/admin --disabled-password admin
 usermod -a -G adm,dialout,cdrom,audio,video,plugdev,games,users,input,render,netdev,spi,i2c,gpio,bluetooth admin
-sed -i -e 's|# User privilege specification|# User privilege specification\nadmin ALL=(ALL:ALL) NOPASSWD: /sbin/shutdown -h now, /sbin/reboot, /usr/local/modules/_core_/reset.sh|' /etc/sudoers
+sed -i -e 's|# User privilege specification|# User privilege specification\nadmin ALL=(ALL:ALL) NOPASSWD: /sbin/shutdown -h now, /sbin/reboot, /usr/local/modules/_core_/reset.sh, /usr/local/modules/_core_/container.sh|' /etc/sudoers
 usermod -a -G adm,dialout,cdrom,audio,video,plugdev,games,users,input,render,netdev,spi,i2c,gpio,bluetooth ai
 usermod -a -G sudo ai
 mkdir -p /usr/local/modules/_core_
@@ -130,7 +130,7 @@ apt-get -y upgrade
 echo "################################"
 echo "Basic"
 echo "################################"
-apt-get -y install evtest qrencode dos2unix lrzsz libpam-oath oathtool cryptsetup-bin cmake lsof hdparm screen figlet toilet composer network-manager bind9 acl jq telnet netcat-openbsd pamtester expect rsyslog meson ninja-build
+apt-get -y install evtest qrencode dos2unix lrzsz libpam-oath oathtool cryptsetup-bin cmake lsof hdparm screen figlet toilet composer network-manager bind9 acl jq telnet netcat-openbsd socat pamtester expect rsyslog meson ninja-build
 apt-get -y install liboath-dev libinput-dev libboost-dev libboost-system-dev libboost-thread-dev libboost-filesystem-dev libcurl4-openssl-dev libssl-dev libbluetooth-dev libturbojpeg0-dev libldap-dev libsasl2-dev apache2-dev libpam0g-dev libnm-dev libjwt-dev libsystemd-dev libdb-dev libsqlite3-dev
 apt-get -y install libprotobuf32 libjpeg62-turbo-dev
 

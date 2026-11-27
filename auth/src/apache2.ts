@@ -88,6 +88,7 @@ function header(cloud): string {
 		"\tProxyPass /_app_/auth/ http://localhost:8091/auth/",
 		"\tAliasMatch /_app_/disabled.php /usr/local/modules/apache2/pages/disabled.php",
 		"\tAliasMatch /_app_/error.php /usr/local/modules/apache2/pages/error.php",
+		"\tAliasMatch /_app_/starting.php /usr/local/modules/apache2/pages/starting.php",
 		"\tAliasMatch /_app_/unauthorized.php /usr/local/modules/apache2/pages/unauthorized.php",
 		"\t<Directory /usr/local/modules/apache2/pages>",
 		"\t\tRequire all granted",
@@ -134,6 +135,10 @@ function macroModule(name: string, elModule, elModule2, grantLocal: boolean, elL
 		if (has(elModule2, "addConfigBegin"))
 			m += "\t" + elModule2.addConfigBegin + "\n";
 
+		// A stopped container answers 503 quickly (no 60 s connect, no 60 s retry delay), starting.php wakes it up
+		const containerized = has(elModule, "containerID");
+		if (containerized)
+			m += "\tErrorDocument 503 /_app_/starting.php?m=" + name + "\n";
 		let doDirectory = true;
 		if (has(elModule, "reverseProxy")) {
 			for (const elReverseProxy of children(elModule.reverseProxy)) {
@@ -141,9 +146,9 @@ function macroModule(name: string, elModule, elModule2, grantLocal: boolean, elL
 				const path_ = elReverseProxy?.path;
 				const path2_ = typeof elReverseProxy?.path2 === "string" ? elReverseProxy.path2 : path_;
 				const reversePort = num(elReverseProxy?.port);
-				const localhost = has(elModule, "containerized") ? "169.254.10." + num(elModule.containerID) : "localhost";
+				const localhost = containerized ? "172.31.255." + num(elModule.containerID) : "localhost";
 				if (type_ === "http") {
-					m += "\tProxyPass " + path_ + " http://" + localhost + ":" + reversePort + path2_ + "\n";
+					m += "\tProxyPass " + path_ + " http://" + localhost + ":" + reversePort + path2_ + (containerized ? " connectiontimeout=2 retry=0 disablereuse=On" : "") + "\n";
 					m += "\tProxyPassReverse " + path_ + " http://" + localhost + ":" + reversePort + path2_ + "\n";
 					if (path_ === "/")
 						doDirectory = false;

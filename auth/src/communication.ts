@@ -1,6 +1,6 @@
 import { appSend, broadcast, webSend } from "./websocket";
 import { adminPath, jsonRead } from "./common";
-import { modulesInitA2o, moduleSetupDone, modulesSetup1, modulesSetup2, touchClick, wifiAddActivate, wifiScan } from "./modules";
+import { modulesInitA2o, moduleSetupDone, moduleWake, modulesSetup1, modulesSetup2, touchClick, wifiAddActivate, wifiScan } from "./modules";
 
 //Variables
 // Handled by app on the PI5 board (screen, keys, state), ignored without app
@@ -44,6 +44,7 @@ export async function communicationReceive(data: string, orig: string) {
 	const action = el?.a;
 	if (typeof action !== "string")
 		return;
+	console.log("communicationReceive: " + action + " via " + orig + " (" + data.length + " B)");
 	if (action === "forward") {
 		if (orig === "app")
 			webSend(el.p);
@@ -75,6 +76,8 @@ export async function communicationReceive(data: string, orig: string) {
 			console.log("communication.ts: wifi not applied");
 	} else if (action === "alert")
 		console.log("communication.ts: alert type:" + el.type + " name:" + el.name);
+	else if (action === "wake")
+		moduleWake(el.module);
 	else if (action === "refresh-webserver") {
 		touchClick();
 		modulesInitA2o();

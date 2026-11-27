@@ -12,6 +12,7 @@ const PERFORMANCE = true;
 const MAIN_DOMAIN = "maxi.cloud";
 const SHORT_DOMAIN = "maxi.cloud";
 const RESET = "/usr/local/modules/_core_/reset.sh";
+const CONTAINER = "/usr/local/modules/_core_/container.sh";
 const authURL = "http://localhost:8091/auth/";
 const cloudPath = adminPath + "_config_/_cloud_.json";
 const modulesPath = adminPath + "_config_/_modules_.json";
@@ -21,6 +22,7 @@ const modulesDefaultPath = webPath + "assets/modulesdefault.json";
 let inSetup = false;
 let ipExternal = "";
 let modulesLock: Promise<void> = Promise.resolve();
+const modulesWaking = new Set<string>();
 
 //Functions
 // Serialize like the modulesMutex of the C version
@@ -217,6 +219,21 @@ export function moduleSetupDone(moduleSt) {
 			jsonWrite(modules, modulesPath);
 		}
 	});
+}
+
+// Start or resume the container of an enabled module, asked by /_app_/starting.php on every reload
+export async function moduleWake(name) {
+	if (typeof name !== "string" || !/^[0-9a-z_]+$/.test(name) || modulesWaking.has(name))
+		return;
+	const elModule = jsonRead(modulesDefaultPath)?.[name];
+	const elModule2 = jsonRead(modulesPath)?.[name];
+	const elEnabled = has(elModule2, "enabled") ? elModule2.enabled : elModule?.enabled;
+	if (!has(elModule, "containerID") || elEnabled !== true)
+		return;
+	// Two wakes at once would recreate the tap under the VM just started
+	modulesWaking.add(name);
+	await run("sudo", [CONTAINER, "-w", name]);
+	modulesWaking.delete(name);
 }
 
 async function setupOne(i: number, total: number, name: string, root: number, modules) {

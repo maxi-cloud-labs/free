@@ -223,7 +223,7 @@ cp ./extracted/usr/bin/busybox initramfs/bin/
 chmod +x initramfs/bin/busybox
 rm -rf extracted
 cd initramfs
-for cmd in sh mount mkdir base64 switch_root; do
+for cmd in sh mount mkdir base64 switch_root ip; do
 	ln -s /bin/busybox bin/$cmd
 done
 cat > init << 'EOF'
@@ -236,16 +236,29 @@ mount -t proc proc /proc
 mount -t sysfs sysfs /sys
 mkdir -p /mnt
 mount -t ext4 /dev/vda /mnt
-mkdir -p /mnt/lower1 /mnt/lower2 /mnt/upper /mnt/work /mnt/final
+mkdir -p /mnt/lower1 /mnt/upper /mnt/work /mnt/final
 mount -t squashfs -o ro /dev/vdb /mnt/lower1
-mount -t squashfs -o ro /dev/vdc /mnt/lower2
-mount -t overlay none /mnt/final -o lowerdir=/mnt/lower1:/mnt/lower2,upperdir=/mnt/upper,workdir=/mnt/work,index=on,metacopy=on
+LOWER=/mnt/lower1
+if [ -b /dev/vdc ]; then
+	mkdir -p /mnt/lower2
+	mount -t squashfs -o ro /dev/vdc /mnt/lower2
+	LOWER=$LOWER:/mnt/lower2
+fi
+mount -t overlay none /mnt/final -o lowerdir=$LOWER,upperdir=/mnt/upper,workdir=/mnt/work,index=on,metacopy=on
 mkdir -p /mnt/final/proc /mnt/final/sys /mnt/final/dev
 mkdir -p /mnt/final/etc
 ln -sf /proc/self/mounts /mnt/final/etc/mtab
-if [ "$#" -gt 0 ]; then
+# ip= gives eth0 a /32, so the kernel cannot reach the gateway 169.254.0.1 (host tap): route to it by hand
+ip route add 169.254.0.1/32 dev eth0 || true
+ip route add default via 169.254.0.1 || true
+if [ "$1" = "systemd" ]; then
+	exec switch_root /mnt/final /sbin/init
+elif [ "$#" -gt 0 ]; then
 	CONTAINER_RUN=$(printf '%s' "$1" | base64 -d)
-	exec switch_root /mnt/final /bin/sh -c "$CONTAINER_RUN"
+	# PID 1 of the VM: run the app in background (eval of "cmd &" execs it, so APP is the app itself, not a subshell)
+	# A connection to vsock port 1 (container.sh -p) sends SIGTERM to every process but PID 1
+	# Once the app has exited: sync the disk, then exit, the kernel panics and reboots, which ends Firecracker
+	exec switch_root /mnt/final /bin/sh -c 'eval "$1 &"; APP=$!; socat VSOCK-LISTEN:1 SYSTEM:"kill -TERM -1" & wait $APP; kill -KILL -1; sync' sh "$CONTAINER_RUN"
 else
 	exec switch_root /mnt/final /sbin/agetty --autologin root --noclear console linux
 fi
