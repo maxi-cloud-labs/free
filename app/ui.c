@@ -19,6 +19,16 @@
 #define COLOR_WHITE 0xffffff
 
 //Private variable
+/*
+L("Press the top right button to access the Login qrcode of the web app.")
+L("It's recommended to properly shutdown the device with a long press on the top right button.")
+L("A long press on the top left button will sleep the screen and the led. The dongle will still function.")
+L("New module are constantly added. Check on the app regularly.")
+L("You can recover a bricked dongle with the recovery tool (available on Windows, Linux and Mac).")
+L("Press both bottom buttons at the same time for 10 seconds to reset and delete all the dongle data.")
+L("Rotation is not supported on the web demo.")
+L("Congratulations! mAxI is now ready")
+*/
 static char *szTips[] = {
 "Press the top right button to access the Login qrcode of the web app.",
 "It's recommended to properly shutdown the device with a long press on the top right button.",
