@@ -25,4 +25,6 @@ if [ `cat /dev/dongle_platform/model` = "Dongle Std" ]; then
 	/usr/local/modules/_core_/init-std-bluetooth.sh &
 fi
 
+`dirname $0`/container.sh -i
+
 echo "Init done"
