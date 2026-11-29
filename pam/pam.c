@@ -11,11 +11,12 @@
 #include "macro.h"
 
 //Functions
+// userdata is a 1024-byte buffer: keep room for the terminating zero
 static size_t write_callback(char *ptr, size_t size, size_t nmemb, void *userdata) {
-	memcpy(userdata, ptr, MIN2(nmemb, 1024));
-	char *p = (char *)userdata;
-	p[MIN2(nmemb, 1024)] = '\0';
-	return nmemb;
+	size_t len = MIN2(size * nmemb, 1023);
+	memcpy(userdata, ptr, len);
+	((char *)userdata)[len] = '\0';
+	return size * nmemb;
 }
 
 static int downloadURLBuffer(char *url, char *buf, char *header, char *post) {
@@ -72,23 +73,58 @@ static int authentify(const char *password) {
 	char username[256];
 	snprintf(username, sizeof(username), "%s", cJSON_GetStringValue2(cloud, "info", "name"));
 	cJSON_Delete(cloud);
-	char buf[1024];
-	char post[512];
-	snprintf(post, sizeof(post), "{\"username\":\"%s\", \"password\":\"%s\"}", username, password);
+	// cJSON escapes quotes and backslashes in the password
+	cJSON *body = cJSON_CreateObject();
+	cJSON_AddStringToObject(body, "username", username);
+	cJSON_AddStringToObject(body, "password", password);
+	char *post = cJSON_PrintUnformatted(body);
+	cJSON_Delete(body);
+	if (!post)
+		return -1;
+	char buf[1024] = "";
 	int ret = downloadURLBuffer("http://localhost:8091/auth/sign-in/username", buf, "Content-Type: application/json", post);
+	free(post);
 	if (ret == 0) {
-			ret = -2;
-			cJSON *el = cJSON_Parse(buf);
-			cJSON *el2 = cJSON_GetObjectItem(el, "user");
-			if (el2) {
-					char *username2 = cJSON_GetStringValue_(el2, "username");
-					if (strcmp(username, username2) == 0)
-							ret = 0;
-			} else if (cJSON_IsTrue(cJSON_GetObjectItem(el, "twoFactorRedirect")))
+		ret = -2;
+		cJSON *el = cJSON_Parse(buf);
+		cJSON *el2 = cJSON_GetObjectItem(el, "user");
+		if (el2) {
+			char *username2 = cJSON_GetStringValue_(el2, "username");
+			if (username2 && strcmp(username, username2) == 0)
 				ret = 0;
-			cJSON_Delete(el);
+		} else if (cJSON_IsTrue(cJSON_GetObjectItem(el, "twoFactorRedirect")))
+			ret = 0;
+		cJSON_Delete(el);
 	}
 	//PRINTF("authentify %d\n", ret);
+	return ret;
+}
+
+// One-time token from Better Auth /auth/ssh/token, only valid for webssh2 (sshd from localhost)
+static int tokenCheck(pam_handle_t *pamh, const char *password) {
+	const char *service = NULL;
+	const char *rhost = NULL;
+	pam_get_item(pamh, PAM_SERVICE, (const void **)&service);
+	pam_get_item(pamh, PAM_RHOST, (const void **)&rhost);
+	if (!service || strcmp(service, "sshd") != 0)
+		return -1;
+	if (!rhost || (strcmp(rhost, "127.0.0.1") != 0 && strcmp(rhost, "::1") != 0))
+		return -1;
+	cJSON *body = cJSON_CreateObject();
+	cJSON_AddStringToObject(body, "token", password);
+	char *post = cJSON_PrintUnformatted(body);
+	cJSON_Delete(body);
+	if (!post)
+		return -1;
+	char buf[1024] = "";
+	int ret = downloadURLBuffer("http://localhost:8091/auth/ssh/verify", buf, "Content-Type: application/json", post);
+	free(post);
+	if (ret != 0)
+		return -1;
+	cJSON *el = cJSON_Parse(buf);
+	char *status = cJSON_GetStringValue_(el, "status");
+	ret = status && strcmp(status, "success") == 0 ? 0 : -1;
+	cJSON_Delete(el);
 	return ret;
 }
 
@@ -101,8 +137,11 @@ PAM_EXTERN int pam_sm_authenticate(pam_handle_t *pamh, int flags, int argc, cons
 	retval = pam_get_authtok(pamh, PAM_AUTHTOK, &password, NULL);
 	if (retval != PAM_SUCCESS)
 		return retval;
-	if (username && password && strcmp(username, "admin") == 0)
+	if (username && password && strcmp(username, "admin") == 0) {
+		if (strncmp(password, "_ssh_", 5) == 0)
+			return tokenCheck(pamh, password) == 0 ? PAM_SUCCESS : PAM_AUTH_ERR;
 		return authentify(password) == 0 ? PAM_SUCCESS : PAM_AUTH_ERR;
+	}
 	return PAM_AUTH_ERR;
 }
 

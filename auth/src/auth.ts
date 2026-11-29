@@ -32,6 +32,7 @@ const rootPath = "/var/log/";
 let usersNb = 0;
 let version = "";
 let watcher: FSWatcher | null = null;
+const sshTokens = new Map<string, number>();
 
 //Functions
 function isContainer() {
@@ -491,6 +492,35 @@ function extraEndpoints(): BetterAuthPlugin {
 				const key = await importJWK(jwks.keys[0], "ES256") as KeyObject;
 				const pem = await exportSPKI(key);
 				return new Response(pem, { status:200 });
+			}),
+
+			// One-time password for webssh2: /access gets it, sshd checks it through pam_app.so
+			sshToken: createAuthEndpoint("/ssh/token", {
+				method: "POST",
+				use: [sensitiveSessionMiddleware]
+			}, async(ctx) => {
+				const user = ctx.context.session?.user;
+				if (user?.role != "admin" || user?.["username"] != cloud.info.name)
+					return Response.json({ status:"error" }, { status:200 });
+				const now = Date.now();
+				for (const [token, exp] of sshTokens)
+					if (exp < now)
+						sshTokens.delete(token);
+				const token = "_ssh_" + randomBytes(32).toString("hex");
+				sshTokens.set(token, now + 60000);
+				return Response.json({ status:"success", token }, { status:200 });
+			}),
+
+			sshVerify: createAuthEndpoint("/ssh/verify", {
+				method: "POST"
+			}, async(ctx) => {
+				// Only pam_app.so calls it on localhost:8091; through Apache, X-Forwarded-For is always set
+				if (ctx.request?.headers?.get("x-forwarded-for"))
+					return Response.json({ status:"error" }, { status:200 });
+				const token = String(ctx.body?.token ?? "");
+				const exp = sshTokens.get(token);
+				sshTokens.delete(token);
+				return Response.json({ status:(exp !== undefined && exp > Date.now() ? "success" : "error") }, { status:200 });
 			})
 		}
 	}
