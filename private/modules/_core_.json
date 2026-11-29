@@ -4,7 +4,7 @@
 	"title": "Cloud App",
 	"category": "Server",
 	"version": "2025-11-11",
-	"installMethod": "clone",
+	"installMethod": "install",
 	"web": true,
 	"recommended": false,
 	"finished": true,
