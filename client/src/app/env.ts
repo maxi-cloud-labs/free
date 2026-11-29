@@ -569,9 +569,11 @@ async modulesDataPrepare() {
 			value["link"] = location.protocol + "//" + location.host + "/m/" + ll;
 			value["link2"] = "https://" + ll + "." + (this.session?.["cloud"]?.["info"]?.["name"] ?? "") + ".maxi.cloud";
 			value["link"] = value["link"].toLowerCase();
-			if (value["homepage"])
-				value["link"] += value["homepage"];
 			value["link2"] = value["link2"].toLowerCase();
+			if (value["homepage"]) {
+				value["link"] += value["homepage"];
+				value["link2"] += value["homepage"];
+			}
 		}
 		Object.entries(this.modulesMeta[key]).forEach(([key2, value2]) => {
 			value[key2] = value2;

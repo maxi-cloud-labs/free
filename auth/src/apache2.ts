@@ -47,7 +47,7 @@ function fillServer(tabN: number, name: string, elModule, elModule2, fqdn: strin
 function rewrite_(st: string, port: number): string {
 	const port_ = port > 0 ? ":" + port : "";
 	return "\tRewriteCond %{HTTP_HOST} ^(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})(:\\d+)?$\n" +
-		"\tRewriteRule ^/m/" + st + ".* %{REQUEST_SCHEME}://%1" + port_ + " [NC,L]\n";
+		"\tRewriteRule ^/m/" + st + "(/.*)? %{REQUEST_SCHEME}://%1" + port_ + "$1 [NC,L]\n";
 }
 
 function rewrite(name: string, elModule, elModule2, port: number): string {
@@ -210,7 +210,7 @@ export function buildApache2Conf(cloud, modulesDefault, modules, fqdn: string[],
 	for (const [name, elModule] of Object.entries<any>(modulesDefault ?? {}))
 		if (has(elModule, "web"))
 			m += rewrite(name, elModule, modules?.[name], num(elModule.localPort));
-	m += "\tRewriteCond %{HTTP_HOST} ^(app\\.|www\\.)?(.*)\n\tRewriteRule ^/m/([^/]+)(.*) %{REQUEST_SCHEME}://$1.%2$2 [NC,L]\n</Macro>\n\n\n";
+	m += "\tRewriteCond %{HTTP_HOST} ^(app\\.|www\\.)?(.*)\n\tRewriteRule ^/m/([^/]+)(.*)? %{REQUEST_SCHEME}://$1.%2$2 [NC,L]\n</Macro>\n\n\n";
 
 	// apache2 first, then the other modules in their order (nothing without apache2, as in the C version)
 	const names = has(modulesDefault, "apache2") ? ["apache2", ...Object.keys(modulesDefault).filter((n) => n !== "apache2")] : [];
