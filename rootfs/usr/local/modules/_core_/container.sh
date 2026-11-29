@@ -15,8 +15,8 @@ echo "l:	List the VMs and their state (running, suspended, stopped)"
 echo "p:	Power off properly: stop the app, sync the disk"
 echo "r:	Resume"
 echo "s:	Suspend"
-echo "S:	Suspend every running VM idle for more than seconds (where Apache2 runs: Pi5 or cloud VM)"
-echo "u:	Scenario B on the host: VM of the module as a sibling of the cloud VM, in its network namespace"
+echo "S n:	Suspend every running VM idle for more than seconds"
+echo "u c:	Use with cloudname"
 echo "w:	Wake: start or resume if not running"
 exit 0
 }
@@ -48,17 +48,34 @@ status() {
 	fi
 }
 
+# Addresses of a cloud: 10.<cloud ID / 256>.<cloud ID % 256>.x, .1 the cloud itself
+# .<containerID> (2 to 254) the VMs of its modules. The cloud ID comes from server.maxi.cloud (setup-create-cloud.json)
+cloudNet() {
+	if [ -n "$CLOUD" ]; then
+		read -r CLOUD_ID REST < "/var/virtualization/cloud/$CLOUD/haproxy"
+	else
+		CLOUD_ID=$(jq -r ".info.cloudID" /disk/admin/modules/_config_/_cloud_.json 2>/dev/null)
+	fi
+	case "$CLOUD_ID" in ""|*[!0-9]*) echo "No cloud ID"; exit 1;; esac
+	NET="10.$((CLOUD_ID / 256)).$((CLOUD_ID % 256))"
+}
+
 # Tap of the container, also needed after a reboot before resume or wake
+# Gateway of every VM: 169.254.0.1 on its tap
 tapUp() {
+	cloudNet
 	CONTAINER_ID=$(jq -r --arg m "$MODULE" '.[$m].containerID' "$MODULES")
 	case "$CONTAINER_ID" in ""|*[!0-9]*) echo "No containerID for $MODULE"; exit 1;; esac
-	TAP_DEV="fcx${CONTAINER_ID}"
-	VM_IP="172.31.255.$CONTAINER_ID"
-	$NSEXEC ip link del "$TAP_DEV" 2>/dev/null || true
-	$NSEXEC ip tuntap add dev "$TAP_DEV" mode tap
-	$NSEXEC ip addr add 169.254.0.1/32 dev "$TAP_DEV"
-	$NSEXEC ip link set dev "$TAP_DEV" up
-	$NSEXEC ip route replace "${VM_IP}/32" dev "$TAP_DEV"
+	[ "$CONTAINER_ID" -ge 2 ] && [ "$CONTAINER_ID" -le 254 ] || { echo "containerID of $MODULE not in 2-254"; exit 1; }
+	TAP_DEV="fc${CLOUD_ID}-${CONTAINER_ID}"
+	VM_IP="$NET.$CONTAINER_ID"
+	ip link del "$TAP_DEV" 2>/dev/null || true
+	ip tuntap add dev "$TAP_DEV" mode tap
+	ip addr add 169.254.0.1/32 dev "$TAP_DEV"
+	ip link set dev "$TAP_DEV" up
+	ip route replace "${VM_IP}/32" dev "$TAP_DEV"
+	# Cloud VM: the tap may only talk within its cloud (rules of the table inet maxi of run.sh -i)
+	[ -n "$CLOUD" ] && nft add element inet maxi vmnet "{ \"$TAP_DEV\" . $NET.0/24 }"
 }
 
 # Firecracker leaves its API socket behind when the VM stops (reboot, panic, crash): remove it unless a VM still answers
@@ -92,27 +109,28 @@ listModules() {
 }
 
 # Suspend every running VM idle for IDLE seconds: no request in the Apache2 log of the module and no open connection to it
-# Runs where Apache2 runs (Pi5 or cloud VM), the list and the suspends exit to the host in scenario B
+# Runs where Apache2 runs (Pi5 or cloud VM), the list and the suspends exit to the host
 if [ $ACTION = "autosuspend" ]; then
 	case "$IDLE" in ""|*[!0-9]*) echo "Bad seconds"; exit 1;; esac
 	if [ -d /var/virtualization/cloud ]; then
 		echo "No Apache2 here: run it on the Pi5 or in the cloud VM"
 		exit 1
 	fi
+	cloudNet
 	"$0" -l | while read -r M STATE; do
 		[ "$STATE" = "running" ] || continue
 		LOG="/var/log/apache2/module-$M.log"
 		[ -f "$LOG" ] && [ $(($(date +%s) - $(stat -c %Y "$LOG"))) -lt "$IDLE" ] && continue
 		ID=$(jq -r --arg m "$M" '.[$m].containerID' /usr/local/modules/_core_/web/assets/modulesdefault.json)
-		[ -n "$(ss -Htn state established dst "172.31.255.$ID")" ] && continue
+		[ -n "$(ss -Htn state established dst "$NET.$ID")" ] && continue
 		echo "Suspending idle $M"
 		"$0" -s "$M"
 	done
 	exit
 fi
 
-# Scenario B inside the cloud VM (marker set by run.sh): exit to the host over vsock, run.sh -a answers there
-if [ -z "$CLOUD" ] && grep -qw "maxi.scenario=B" /proc/cmdline; then
+# In server run: exit to the host over vsock, run.sh -a answers there
+if [ -z "$CLOUD" ] && grep -qw "server_run" /proc/cmdline; then
 	echo "$ACTION $MODULE" | socat -t 900 - VSOCK-CONNECT:2:5000 | while read -r LINE; do
 		case "$LINE" in
 			"#status "*) status "${LINE#"#status "}";;
@@ -129,7 +147,7 @@ if [ $ACTION = "init" ]; then
 table ip fcnat {
 	chain postrouting {
 	    type nat hook postrouting priority 100;
-	    ip saddr 172.31.255.0/24 oifname != "fcx*" masquerade
+	    ip saddr 10.0.0.0/8 oifname != "fc*" masquerade
 	}
 }
 EOF
@@ -142,7 +160,7 @@ if [ $ACTION = "list" ]; then
 	if [ -n "$CLOUD" ]; then
 		listModules "/var/virtualization/cloud/$CLOUD" "fc-$CLOUD-" ""
 	elif [ -d /var/virtualization/cloud ]; then
-		# Host of scenario B: every cloud VM and the VMs of its modules
+		# In server run: every cloud VM and the VMs of its modules
 		for C in /var/virtualization/cloud/*/; do
 			C=$(basename "$C")
 			echo "$C $(vmState "fc-$C" "/var/virtualization/cloud/$C")"
@@ -157,23 +175,19 @@ fi
 case "$MODULE" in ""|*[!a-z0-9_]*) echo "Bad module"; exit 1;; esac
 
 if [ -n "$CLOUD" ]; then
-	# Scenario B on the host: one folder, socket and unit per module of each cloud
-	[ -e "/run/netns/net_$CLOUD" ] || { echo "Cloud $CLOUD not running"; exit 1; }
+	# In server run: one folder, socket and unit per module of each cloud
+	[ -f "/var/virtualization/cloud/$CLOUD/haproxy" ] || { echo "Unknown cloud $CLOUD"; exit 1; }
 	DIR="/var/virtualization/cloud/$CLOUD/$MODULE"
 	IMG=/var/virtualization/img
 	MODULES=/var/virtualization/img/modulesdefault.json
 	SOCKET="$DIR/firecracker.socket"
 	UNIT="fc-$CLOUD-$MODULE"
-	NSEXEC="ip netns exec net_$CLOUD"
-	NSPROP="-p NetworkNamespacePath=/run/netns/net_$CLOUD"
 else
 	DIR="/disk/admin/modules/$MODULE"
 	IMG=/disk/fs/img
 	MODULES=/usr/local/modules/_core_/web/assets/modulesdefault.json
 	SOCKET=/disk/admin/modules/firecracker/firecracker.socket
 	UNIT="fc-$MODULE"
-	NSEXEC=""
-	NSPROP=""
 fi
 
 if [ $ACTION = "suspend" ] ; then
@@ -214,7 +228,7 @@ if [ $ACTION = "wake" ] ; then
 	else
 		tapUp
 		socketFree
-		systemd-run --collect --unit="$UNIT" $NSPROP /usr/local/modules/firecracker/firecracker --api-sock "$SOCKET" --config-file "$DIR/vm.json"
+		systemd-run --collect --unit="$UNIT" /usr/local/modules/firecracker/firecracker --api-sock "$SOCKET" --config-file "$DIR/vm.json"
 		status started
 		exit
 	fi
@@ -224,7 +238,7 @@ if [ $ACTION = "resume" ] ; then
 	systemctl stop "$UNIT" 2>/dev/null
 	tapUp
 	socketFree
-	systemd-run --collect --unit="$UNIT" $NSPROP /usr/local/modules/firecracker/firecracker --api-sock "$SOCKET"
+	systemd-run --collect --unit="$UNIT" /usr/local/modules/firecracker/firecracker --api-sock "$SOCKET"
 	# Wait until the API socket answers
 	i=0
 	while ! curl -s --unix-socket "$SOCKET" "http://localhost/" >/dev/null; do
@@ -294,6 +308,6 @@ cat << EOF > "$DIR/vm.json"
 EOF
 
 socketFree
-systemd-run --collect --unit="$UNIT" $NSPROP /usr/local/modules/firecracker/firecracker --api-sock "$SOCKET" --config-file "$DIR/vm.json"
+systemd-run --collect --unit="$UNIT" /usr/local/modules/firecracker/firecracker --api-sock "$SOCKET" --config-file "$DIR/vm.json"
 
 status finish

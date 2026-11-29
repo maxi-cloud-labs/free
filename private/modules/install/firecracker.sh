@@ -248,10 +248,35 @@ mount -t overlay none /mnt/final -o lowerdir=$LOWER,upperdir=/mnt/upper,workdir=
 mkdir -p /mnt/final/proc /mnt/final/sys /mnt/final/dev
 mkdir -p /mnt/final/etc
 ln -sf /proc/self/mounts /mnt/final/etc/mtab
-# ip= gives eth0 a /32, so the kernel cannot reach the gateway 169.254.0.1 (host tap): route to it by hand
+# The netmask 255.255.255.255 of ip= means "none" to the kernel, which guesses a classful one (/8 for 10.x.y.z):
+# the VM would then look for the other VMs (10.<cloud>.x) directly on eth0. Make it a real /32, everything through the gateway
+read -r CMDLINE < /proc/cmdline
+for ARG in $CMDLINE; do
+	case "$ARG" in ip=*) VM_IP=${ARG#ip=}; VM_IP=${VM_IP%%:*};; esac
+done
+if [ -n "$VM_IP" ]; then
+	ip addr flush dev eth0 || true
+	ip addr add "$VM_IP/32" dev eth0
+fi
+# The gateway 169.254.0.1 (host tap) is not on the /32: route to it by hand
 ip route add 169.254.0.1/32 dev eth0 || true
 ip route add default via 169.254.0.1 || true
 if [ "$1" = "systemd" ]; then
+	# Cloud VM: the storage disk plays the role of the rootfs partition of the Pi5, mounted on /disk
+	# The fstab of the image wants LABEL=rootfs and the zram of rpi-swap: neither exists here, systemd would go to emergency mode
+	printf 'proc /proc proc defaults 0 0\n' > /mnt/final/etc/fstab
+	mkdir -p /mnt/final/etc/systemd/system
+	ln -sf /dev/null /mnt/final/etc/systemd/system/dev-zram0.swap
+	ln -sf /dev/null /mnt/final/etc/systemd/system/systemd-zram-setup@zram0.service
+	# Same protocol as the module VMs: a connection of the host to vsock port 1 (run.sh -p) is a proper poweroff
+	# Only the host can reach the vsock of a VM
+	printf '[Socket]\nListenStream=vsock::1\nAccept=yes\n\n[Install]\nWantedBy=sockets.target\n' > /mnt/final/etc/systemd/system/vsock-poweroff.socket
+	printf '[Service]\nExecStart=/bin/systemctl --no-block poweroff\nStandardInput=socket\n' > /mnt/final/etc/systemd/system/vsock-poweroff@.service
+	mkdir -p /mnt/final/etc/systemd/system/sockets.target.wants
+	ln -sf ../vsock-poweroff.socket /mnt/final/etc/systemd/system/sockets.target.wants/vsock-poweroff.socket
+	[ -d /mnt/admin ] || cp -a /mnt/final/home/admin.default /mnt/admin
+	mkdir -p /mnt/final/disk
+	mount -o bind /mnt /mnt/final/disk
 	exec switch_root /mnt/final /sbin/init
 elif [ "$#" -gt 0 ]; then
 	CONTAINER_RUN=$(printf '%s' "$1" | base64 -d)

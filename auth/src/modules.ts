@@ -152,6 +152,9 @@ async function modulesWork(elCloud, modulesDefault, modules, fqdn: string[]) {
 	for (const [name, elModule] of Object.entries<any>(modulesDefault ?? {})) {
 		if (name === "apache2")
 			await modulesWorkApache2(elCloud, modulesDefault, modules, fqdn);
+		else if (name === "frp" && elCloud?.connectivity?.server)
+			// The cloud VM is reached directly: frp.service is enabled in the image, stop it
+			await serviceAction("frp.service", "StopUnit");
 		else if (name === "frp") {
 			mkdirSync(adminPath + "frp", { recursive:true, mode:0o775 });
 			try {
@@ -340,9 +343,14 @@ export async function modulesSetup1(elSetup1, doSetup2: boolean) {
 		const timezone = elCloud.hardware?.timezone;
 		if (typeof timezone === "string" && timezone.length > 0)
 			await run("sudo", [RESET, "-t", timezone]);
-		const wifi = elSetup1.connectivity?.wifi;
-		if (wifi?.ssid && wifi?.password)
-			wifiAddActivate(wifi.ssid, wifi.password, wifiCallback);
+		// Ccloud VM on a server: no Wi-Fi, no frp. Kept in _cloud_.json for the next boots
+		if (typeof elSetup1.connectivity?.server === "string" && elSetup1.connectivity.server != "")
+			elCloud.connectivity = { server:elSetup1.connectivity.server };
+		else {
+			const wifi = elSetup1.connectivity?.wifi;
+			if (wifi?.ssid && wifi?.password)
+				wifiAddActivate(wifi.ssid, wifi.password, wifiCallback);
+		}
 		if (has(elCloud, "info"))
 			elCloud.info.setup = "progress1";
 		jsonWrite(elCloud, cloudPath);
