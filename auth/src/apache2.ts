@@ -123,7 +123,7 @@ function header(cloud): string {
 	].join("\n");
 }
 
-function macroModule(name: string, elModule, elModule2, grantLocal: boolean, elLocalRanges, ipExternal: string): string {
+function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boolean, elLocalRanges, ipExternal: string): string {
 	const path = has(elModule, "path") ? elModule.path : "/usr/local/modules/" + name;
 	let m = "<Macro Macro_" + name + ">\n\tAppModuleName " + name + "\n\tUse Macro_Redirect " + name + "\n";
 	const elEnabled = has(elModule2, "enabled") ? elModule2.enabled : elModule.enabled;
@@ -146,7 +146,8 @@ function macroModule(name: string, elModule, elModule2, grantLocal: boolean, elL
 				const path_ = elReverseProxy?.path;
 				const path2_ = typeof elReverseProxy?.path2 === "string" ? elReverseProxy.path2 : path_;
 				const reversePort = num(elReverseProxy?.port);
-				const localhost = containerized ? "172.31.255." + num(elModule.containerID) : "localhost";
+				// 10.<cloud ID / 256>.<cloud ID % 256>.<containerID>: the VM of the module (container.sh)
+				const localhost = containerized ? "10." + Math.floor(num(cloudID) / 256) + "." + (num(cloudID) % 256) + "." + num(elModule.containerID) : "localhost";
 				if (type_ === "http") {
 					m += "\tProxyPass " + path_ + " http://" + localhost + ":" + reversePort + path2_ + (containerized ? " connectiontimeout=2 retry=0 disablereuse=On" : "") + "\n";
 					m += "\tProxyPassReverse " + path_ + " http://" + localhost + ":" + reversePort + path2_ + "\n";
@@ -218,7 +219,7 @@ export function buildApache2Conf(cloud, modulesDefault, modules, fqdn: string[],
 		if (!has(elModule, "web"))
 			continue;
 		const elModule2 = modules?.[name];
-		m += macroModule(name, elModule, elModule2, grantLocal, elLocalRanges, ipExternal);
+		m += macroModule(name, cloud.info.cloudID, elModule, elModule2, grantLocal, elLocalRanges, ipExternal);
 
 		const localPort = num(elModule.localPort);
 		p += "Listen " + localPort + "\n";
