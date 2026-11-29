@@ -37,6 +37,7 @@ ssids = null;
 production = false;
 modalWaitMsg = "";
 isCloud = false;
+cloudip = "";
 
 constructor(public global: Global, private router: Router, private httpClient: HttpClient, private cdr: ChangeDetectorRef, private fb: FormBuilder, public ble: BleService) {
 	global.refreshUI.subscribe(event => {
@@ -70,6 +71,8 @@ constructor(public global: Global, private router: Router, private httpClient: H
 	const params = new URLSearchParams(window.location.search);
 	if (params.has("cert") || params.has("certificate"))
 		this.production = true;
+	if (params.has("cloudip"))
+		this.cloudip = params.get("cloudip");
 }
 
 async ngOnInit() {
@@ -139,6 +142,8 @@ passwordStrengthPercentage(password) {
 }
 
 checkFormDomain = () => {
+	if (this.cloudip != "")
+		return null;
 	if (this.ble.connectedBLE != 2 && this.ble.connectedWS != 2 && this.formDomain?.controls?.terms1?.value)
 		this.errorSt = "You need to connect to your hardware";
 	return (this.ble.connectedBLE == 2 || this.ble.connectedWS == 2) ? null : { "notconnected": true };
@@ -254,7 +259,7 @@ async doPassword() {
 	if (ret["status"] !== "success")
 		this.errorSt = this.email2.value + " is already in use. <a href='https://app.maxi.cloud/delete' target='_blank' class='underline'>Delete</a> first if needed.";
 	else {
-		if (this.isCloud)
+		if (this.isCloud || this.cloudip != "")
 			this.doWiFi();
 		else
 			this.show_WiFi();
@@ -283,7 +288,7 @@ async doWiFi() {
 	this.progress = true;
 	this.errorSt = null;
 	let ret1 = { fullChain:"", privateKey:"" };
-	let ret2 = { ai:{ keys: { _server_:"" } }, frp:{}, postfix:{} };
+	let ret2 = { ai:{ keys: { _server_:"" } }, frp:{}, info:{ cloudID:0 }, postfix:{} };
 	this.modalWaitMsg = "Retrieval of the https certificate:\nThis can take up to 30 seconds.";
 	await this.modalWait.present();
 	try {
@@ -292,7 +297,7 @@ async doWiFi() {
 		this.modalWaitMsg = "The https certificate has been acquired.\nSending to hardware now...";
 	} catch(e) {}
 	try {
-		ret2 = await this.httpClient.post(this.global.SERVERURL + "/master/setup-create-cloud.json", "name=" + encodeURIComponent(this.name1.value) + "&shortname=" + encodeURIComponent(this.shortname1.value) + "&domain=" + encodeURIComponent(this.domain1.value) + "&email=" + encodeURIComponent(this.email2.value), { headers:{ "content-type":"application/x-www-form-urlencoded" } }).toPromise() as any;
+		ret2 = await this.httpClient.post(this.global.SERVERURL + "/master/setup-create-cloud.json", "name=" + encodeURIComponent(this.name1.value) + "&shortname=" + encodeURIComponent(this.shortname1.value) + "&domain=" + encodeURIComponent(this.domain1.value) + "&email=" + encodeURIComponent(this.email2.value) + (this.cloudip != "" ? "&cloudip=" + encodeURIComponent(this.cloudip) : ""), { headers:{ "content-type":"application/x-www-form-urlencoded" } }).toPromise() as any;
 		this.global.consolelog(2, "Master final", ret2);
 	} catch(e) {}
 	const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -329,6 +334,7 @@ async doWiFi() {
 				timezone
 			},
 			info: {
+				cloudID: ret2.info.cloudID,
 				domain: this.domain1.value,
 				language: navigator.language.startsWith("fr") ? "fr" : "en",
 				name: this.name1.value,
@@ -347,7 +353,7 @@ async doWiFi() {
 				updateRemoteIP: true
 			}
 		},
-		connectivity: {
+		connectivity: this.cloudip != "" ? { server:this.cloudip } : {
 			wifi: {
 				password: this.password3.value,
 				ssid: this.ssid3.value
@@ -359,7 +365,16 @@ async doWiFi() {
 		}
 	};
 	this.global.consolelog(2, "SETUP: Sending to hardware:", data);
-	if (this.ble.connectedWS == 2)
+	if (this.cloudip != "") {
+		// Answers once the cloud VM has booted and received setup1: can take minutes
+		this.modalWaitMsg = "Creation of your cloud:\nThis can take a few minutes.";
+		let ret3 = null;
+		try {
+			ret3 = await this.httpClient.post(this.global.SERVERURL + "/master/setup-add-cloud.json", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise() as any;
+		} catch(e) {}
+		await this.modalWait.dismiss();
+		await this.handleBleMessage({ a:"setup", success:ret3?.status === "success" ? 1 : 0 });
+	} else if (this.ble.connectedWS == 2)
 		appSend(data);
 	else if (this.ble.connectedBLE == 2)
 		await this.ble.writeData(data);
