@@ -1,9 +1,13 @@
-<html>
+<?php
+$module = $_GET["m"] ?? "";
+if (!preg_match("/^[0-9a-z_]+$/", $module))
+	$module = "";
+?><html>
 <body>
-The module "<?=$_GET["m"];?>" has been disabled. Contact the administrator.
+The app "<?=htmlspecialchars($module);?>" has been disabled. Contact the administrator.
 <?php
 if (isset($_GET["notSetup"]))
-        echo "<br><br>This module has not been setup. Visit the app with an administrator account and click on the module card. It will be automatically setup.";
+        echo "<br><br>This app has not been setup. Visit the portal with an administrator account and click on the app card. It will be automatically setup.";
 ?>
 </body>
 </html>

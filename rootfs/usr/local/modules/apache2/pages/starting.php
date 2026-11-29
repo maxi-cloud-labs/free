@@ -1,5 +1,4 @@
 <?php
-// ErrorDocument 503 of a containerized module: ask better-auth to start its container, then reload until it answers
 $module = $_GET["m"] ?? "";
 if (!preg_match("/^[0-9a-z_]+$/", $module))
 	$module = "";
@@ -15,6 +14,6 @@ header("Cache-Control: no-store");
 <meta http-equiv="refresh" content="3">
 </head>
 <body>
-The app "<?=htmlspecialchars($module);?>" is starting. This page reloads automatically.
+The app <?=htmlspecialchars($module);?> is starting. This page reloads automatically. Please wait...
 </body>
 </html>
