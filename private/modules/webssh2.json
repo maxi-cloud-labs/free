@@ -3,7 +3,7 @@
 	"name": "WebSSH2",
 	"title": "Web SSH Client",
 	"category": "Server",
-	"version": "v2.3.4",
+	"version": "6.0.1",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

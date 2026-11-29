@@ -15,6 +15,8 @@ RestartSec=5s
 User=admin
 ExecStart=/usr/local/bin/node dist/index.js
 WorkingDirectory=/usr/local/modules/webssh2
+Environment=WEBSSH2_LISTEN_IP=127.0.0.1
+Environment=WEBSSH2_SSH_HOST=localhost
 
 [Install]
 WantedBy=multi-user.target
