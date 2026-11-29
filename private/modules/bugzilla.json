@@ -3,7 +3,7 @@
 	"name": "Bugzilla",
 	"title": "Bug Tracking",
 	"category": "Developer",
-	"version": "5.3.3",
+	"version": "release-5.3.3",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

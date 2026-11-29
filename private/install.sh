@@ -207,6 +207,8 @@ make
 cp cc2538-prog /usr/local/bin/
 cd ../..
 
+MM=$PP/modules
+LIST=`find $MM -name "*.json" -printf "%f\n" | sort`
 if [ -f "/tmp/clone.tbz2" ]; then
 	echo "################################"
 	echo "Extraction instead of cloning"
@@ -221,118 +223,31 @@ else
 		echo "$1"
 		echo "################################"
 		cd $PATHB
-		git clone https://github.com/$2 $1
+		if [ -n "$MM" ]; then
+			MM=/home/ai/private/modules
+		fi
+		git clone https://github.com/`jq -r .github $MM/$1.json` $1
 		cd $1
-		git checkout $3
+		git checkout `jq -r .version $MM/$1.json`
 		rm -rf .git
 		cd ..
 	}
-
-	clone 2fauth Bubka/2FAuth v5.6.1
-	clone agencyagents msitarzewski/agency-agents 4feb0cd7
-	clone audiobookshelf advplyr/audiobookshelf v2.26.2
-	clone awesomeselfhosted	awesome-selfhosted/awesome-selfhosted-html becfdb62
-	clone automatisch automatisch/automatisch v0.15.0
-	clone beautifierweb beautifier/beautifier.io a1fa4975
-	clone bugzilla bugzilla/bugzilla release-5.3.3
-	clone changedetection dgtlmoon/changedetection.io 0.50.7
-	clone convertx C4illin/ConvertX v0.14.1
-	clone cssunminifier mrcoles/cssunminifier c5cad8ab
-	clone cyberchef gchq/CyberChef v10.19.4
-	clone dillinger joemccann/dillinger 637ef3e7
-	clone discourse discourse/discourse v3.4.6
-	clone docsify docsifyjs/docsify v4.13.1
-	clone docusaurus facebook/docusaurus v3.9.2
-	clone domainmod domainmod/domainmod v4.23.0
-	clone droppy droppyjs/droppy v1.3.1
-	clone erugo ErugoOSS/Erugo v0.2.0
-	clone ente ente-io/ente bbfb99f8
-	clone excalidraw excalidraw/excalidraw v0.18.0
-	clone fail2banui swissmakers/fail2ban-ui v1.4.5
-	clone fider getfider/fider v0.32.0
-	clone filegator filegator/filegator v7.13.0
-	clone flarum flarum/flarum v1.8.1
-	clone formbricks formbricks/formbricks 4.7.3
-	clone freshrss FreshRSS/FreshRSS 1.26.3
-	clone gitea go-gitea/gitea v1.24.3
-	clone grav getgrav/grav 1.7.48
-	clone hoodik hudikhq/hoodik v1.8.1
-	clone html5qrcode mebjas/html5-qrcode v2.3.8
-	clone immich immich-app/immich v1.135.3
-	clone iopaint Sanster/IOPaint iopaint-1.5.3
-	clone joomla joomla/joomla-cms 5.3.2
-	clone joplin laurent22/joplin server-v3.4.1
-	clone jstinker johncipponeri/jstinker master
-	clone k3s k3s-io/k3s v1.35.0+k3s1
-	clone karakeep karakeep-app/karakeep v0.26.0
-	clone librechat danny-avila/LibreChat v0.7.9
-	clone librephotos LibrePhotos/librephotos HEAD
-	clone limesurvey LimeSurvey/LimeSurvey 6.15.3+250708
-	clone lobechat lobehub/lobe-chat v1.143.0
-	clone mantisbugtracker mantisbt/mantisbt release-2.27.1
-	clone markdowneditor jbt/markdown-editor v2
-	clone mastodon https://github.com/tootsuite/mastodon.git v4.5.4
-	clone maybe maybe-finance/maybe v0.5.0
-	clone mermaid mermaid-js/mermaid mermaid@11.9.0
-	clone metube alexta69/metube HEAD
-	clone minio minio/minio RELEASE.2025-10-15T17-29-55Z
-	clone miniomc minio/mc RELEASE.2025-08-13T08-35-41Z
-	clone mkdocs mkdocs/mkdocs 1.6.1
-	clone newapi QuantumNous/new-api v0.11.0-alpha.9
-	clone osticket osTicket/osTicket v1.18.2
-	clone passbolt passbolt/passbolt_api v5.7.2
-	clone penpot penpot/penpot 2.13.3
-	clone photoprism photoprism/photoprism 250707-d28b3101e
-	clone photoview photoview/photoview v2.4.0
-	clone phpbb phpbb/phpbb release-3.3.15
-	clone phpsandbox Corveda/PHPSandbox v3.1
-	clone pihole pi-hole/pi-hole v6.3
-	clone pingvinshare stonith404/pingvin-share v1.13.0
-	clone piped TeamPiped/Piped 72c92b9
-	clone piped/pipedbackend TeamPiped/Piped-Backend e3c7bdbb
-	clone piped/pipedproxy TeamPiped/piped-proxy a973968
-	clone prettier prettier/prettier 3.7.4
-	clone privatebin PrivateBin/PrivateBin 2.0.3
-	clone projectsend projectsend/projectsend r1720
-	clone psitransfer psi-4ward/psitransfer v2.3.1
-	clone qrcodegenerator bizzycola/qrcode-generator HEAD
-	clone rpi_zram novaspirit/rpi_zram 00a382d7
-	clone scrcpy Genymobile/scrcpy v3.3.4
-	clone searxng searxng/searxng 74ec225a
-	clone shafi dealfonso/shafi e55e339f
-	clone sharry eikek/sharry v1.15.0
-	clone shields badges/shields server-2025-12-06
-	clone silverbullet silverbulletmd/silverbullet 2.3.0
-	clone sqliteweb coleifer/sqlite-web 0.6.6
-	clone stirlingpdf Stirling-Tools/Stirling-PDF v2.5.3
-	clone stremio Stremio/stremio-web v5.0.0-beta.29
-	clone studio outerbase/studio v0.10.2
-	clone sunrisecms cityssm/sunrise-cms v1.0.0-alpha.19
-	clone superset apache/superset 5.0.0
-	clone syncthing syncthing/syncthing v1.30.0
-	clone tabby TabbyML/tabby v0.31.2
-	clone tabby/crates/llama-cpp-server/llama.cpp ggerganov/llama.cpp 16cc3c606efe1640a165f666df0e0dc7cc2ad869
-	clone transform ritz078/transform e1294208
-	clone pinchflat kieraneglin/pinchflat v2025.9.26
-	clone tubesync meeb/tubesync v0.15.10
-	clone typesensedashboard bfritscher/typesense-dashboard v2.4.4
-	clone umtpresponder viveris/uMTP-Responder umtprd-1.6.8
-	clone uptime louislam/uptime-kuma 1.23.16
-	clone wgdashboard WGDashboard/WGDashboard v4.3.1
-	clone webtrees fisharebest/webtrees 2.1.25
-	clone yourls YOURLS/YOURLS 1.10.2
-	clone zola getzola/zola v0.21.0
+	for NAME in $LIST; do
+		METHOD=`jq -r .installMethod $MM/$NAME`
+		if [ "$METHOD" = "clone" ]; then
+			echo "clone ${NAME%.json}"
+		fi
+	done
 fi
 
 echo "################################"
 echo "Install via modules scripts"
 echo "################################"
-LIST=`find $PP/modules/ -name "*.json" -printf "%f\n" | sort`
-ESSENTIAL="_core_ betterauth firecracker frp kernel ollama umtpresponder websocat webssh2"
+ESSENTIAL="_core_ betterauth firecracker frp gvisor kernel ollama umtpresponder websocat webssh2"
 COUNT=0
 TOTAL=`echo "$LIST" | wc -l` 
 for NAME in $LIST; do
-	NAME="${NAME%?????}"
+	NAME="${NAME%.json}"
 	if [ $ONLYDEBMODULES = 0 -o "${ESSENTIAL#*"$NAME"}" != "$ESSENTIAL" -o "m`jq -r .installMethod $PP/modules/$NAME.json`" = "mapt" ]; then
 	COUNT=$((COUNT + 1))
 	echo "$COUNT/$TOTAL"

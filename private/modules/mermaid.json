@@ -3,7 +3,7 @@
 	"name": "Mermaid",
 	"title": "Diagram Visualization Tool",
 	"category": "Productivity",
-	"version": "11.9.0",
+	"version": "mermaid@11.9.0",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

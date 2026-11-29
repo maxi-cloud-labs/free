@@ -3,7 +3,7 @@
 	"name": "SilverBullet",
 	"title": "Knowledge Management",
 	"category": "Knowledge",
-	"version": "v2.5.2",
+	"version": "v2.3.0",
 	"installMethod": "wget",
 	"web": true,
 	"recommended": false,
