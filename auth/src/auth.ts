@@ -114,7 +114,7 @@ function getTrustedOrigins(): string[] {
 		origins.push(domain, "*." + domain);
 	const ip = cloud?.hardware?.internalIP;
 	if (ip)
-		origins.push("http://" + ip, "http://" + ip + ":9400");
+		origins.push("http://" + ip, "http://" + ip + ":*");
 	return origins;
 }
 
