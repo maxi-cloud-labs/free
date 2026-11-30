@@ -1,5 +1,10 @@
 #!/bin/sh
 
+MODULE=$(basename "$0" .sh)
+VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json")
+echo "Installing $MODULE $VERSION"
+DIR=/usr/local/modules/$MODULE
+
 cd /usr/local/modules/metube
 /home/ai/rootfs/usr/local/modules/_core_/pip.sh -f /usr/local/modules/metube/penv -s
 echo "PATH before any modif: $PATH"

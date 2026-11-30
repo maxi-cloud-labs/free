@@ -1,5 +1,10 @@
 #!/bin/sh
 
+MODULE=$(basename "$0" .sh)
+VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json")
+echo "Installing $MODULE $VERSION"
+DIR=/usr/local/modules/$MODULE
+
 cd /usr/local/modules/lobechat
 pnpm install
 pnpm install @clerk/shared @playwright/browser-chromium @scarf/scarf @tree-sitter-grammars/tree-sitter-yaml canvas core-js core-js-pure es5-ext esbuild protobufjs sharp tree-sitter tree-sitter-json unrs-resolver

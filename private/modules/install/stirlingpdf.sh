@@ -1,5 +1,10 @@
 #!/bin/sh
 
+MODULE=$(basename "$0" .sh)
+VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json")
+echo "Installing $MODULE $VERSION"
+DIR=/usr/local/modules/$MODULE
+
 apt-get install -y libleptonica-dev zlib1g-dev libreoffice-writer libreoffice-calc libreoffice-impress unpaper ocrmypdf
 apt-get install -y tesseract-ocr
 mv /usr/local/modules/stirlingpdf /home/ai/build

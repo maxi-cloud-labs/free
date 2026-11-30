@@ -1,5 +1,10 @@
 #!/bin/sh
 
+MODULE=$(basename "$0" .sh)
+VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json")
+echo "Installing $MODULE $VERSION"
+DIR=/usr/local/modules/$MODULE
+
 VERSION=`jq -r .version ../webssh2.json`
 DIR=/usr/local/modules/webssh2
 cd /home/ai/build

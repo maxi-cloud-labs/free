@@ -1,5 +1,10 @@
 #!/bin/sh
 
+MODULE=$(basename "$0" .sh)
+VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json")
+echo "Installing $MODULE $VERSION"
+DIR=/usr/local/modules/$MODULE
+
 apt-get install -y flex bison bc
 
 cd /home/ai/build
@@ -228,6 +233,11 @@ for cmd in sh mount mkdir base64 switch_root ip; do
 done
 cat > init << 'EOF'
 #!/bin/sh
+
+MODULE=$(basename "$0" .sh)
+VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json")
+echo "Installing $MODULE $VERSION"
+DIR=/usr/local/modules/$MODULE
 
 set -e
 mkdir -p /dev /proc /sys
