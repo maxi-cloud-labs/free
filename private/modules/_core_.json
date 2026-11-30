@@ -28,12 +28,10 @@
 	],
 	"default": {
 		"addLineInDirectory": "RewriteBase /\n\t\tRewriteRule ^index\\.html$ - [L]\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteCond %{REQUEST_FILENAME} !-d\n\t\tRewriteRule . /index.html [L]",
-		"alias": [
-			"app"
-		],
+		"alias": [],
 		"enabled": true,
 		"enabledUnalterable": true,
-		"localPort": 9400,
+		"localPort": 80,
 		"path": "/usr/local/modules/_core_/web",
 		"permissions": [
 			"user"

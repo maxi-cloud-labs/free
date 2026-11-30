@@ -31,7 +31,7 @@
 			"www"
 		],
 		"enabled": true,
-		"localPort": 80,
+		"localPort": 9400,
 		"localRanges": [
 			"10",
 			"172.16",

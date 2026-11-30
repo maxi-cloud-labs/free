@@ -12,7 +12,7 @@ cat > /disk/admin/modules/apache2/www/index.html <<EOF
 <html>
 <body>
 You can edit this home page in the folder: /disk/admin/modules/apache2/www<br><br>
-Go to the main <a href="/m/app">App</a> of the system
+Go to the <a href="/m/">portal</a> of the system
 </body>
 </html>
 EOF

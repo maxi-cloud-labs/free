@@ -36,7 +36,7 @@ function writeOption(option: string, b: boolean): string {
 }
 
 function fillServer(tabN: number, name: string, elModule, elModule2, fqdn: string[]): string {
-	let st = printArray(tabN, "ServerName ", "ServerAlias ", name === "apache2" ? "" : name, fqdn, "\n");
+	let st = printArray(tabN, "ServerName ", "ServerAlias ", name === "_core_" ? "" : name, fqdn, "\n");
 	for (const alias of children(elModule?.alias))
 		st += printArray(tabN, "ServerAlias ", "ServerAlias ", alias, fqdn, "\n");
 	for (const alias of children(elModule2?.alias))
@@ -188,13 +188,13 @@ function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boo
 		// Module shown in an iframe of the client site: replace the backend's "deny" framing headers
 		// X-Frame-Options can't allow another origin, so only CSP frame-ancestors is kept
 		if (elModule?.frameable === true) {
-			const ancestors = fqdn.flatMap((f) => ["https://" + f, "https://app." + f, "https://www." + f]).join(" ");
+			const ancestors = fqdn.flatMap((f) => ["https://" + f, "https://www." + f]).join(" ");
 			m += "\tHeader always unset X-Frame-Options\n\tHeader unset X-Frame-Options\n";
 			m += "\tHeader edit Content-Security-Policy-Report-Only \"frame-ancestors 'none'\" \"frame-ancestors " + ancestors + "\"\n";
 			m += "\tHeader edit Content-Security-Policy \"frame-ancestors 'none'\" \"frame-ancestors " + ancestors + "\"\n";
 			m += "\tHeader setifempty Content-Security-Policy \"frame-ancestors " + ancestors + "\"\n";
 		}
-		if (name === "apache2" || name === "_core_")
+		if (name === "_core_" || name === "apache2")
 			m += "\tUse Macro_Rewrite\n";
 		if (has(elModule, "autoLoginNoGzip")) {
 			for (const al of children(elModule.autoLoginNoGzip))
@@ -219,12 +219,11 @@ export function buildApache2Conf(cloud, modulesDefault, modules, fqdn: string[],
 	for (const [name, elModule] of Object.entries<any>(modulesDefault ?? {}))
 		if (has(elModule, "web"))
 			m += rewrite(name, elModule, modules?.[name], num(elModule.localPort));
-	m += "\tRewriteCond %{HTTP_HOST} ^(app\\.|www\\.)?(.*)\n\tRewriteRule ^/m/([^/]+)(.*)? %{REQUEST_SCHEME}://$1.%2$2 [NC,L]\n</Macro>\n\n\n";
+	// www. and apache2. are both names of the apache2 site: strip them to get the bare domain
+	m += "\tRewriteCond %{HTTP_HOST} ^(www\\.|apache2\\.)?(.*)\n\tRewriteRule ^/m/?$ %{REQUEST_SCHEME}://%2/ [L]\n";
+	m += "\tRewriteCond %{HTTP_HOST} ^(www\\.|apache2\\.)?(.*)\n\tRewriteRule ^/m/([^/]+)(.*)? %{REQUEST_SCHEME}://$1.%2$2 [NC,L]\n</Macro>\n\n\n";
 
-	// apache2 first, then the other modules in their order (nothing without apache2, as in the C version)
-	const names = has(modulesDefault, "apache2") ? ["apache2", ...Object.keys(modulesDefault).filter((n) => n !== "apache2")] : [];
-	for (const name of names) {
-		const elModule = modulesDefault[name];
+	for (const [name, elModule] of Object.entries<any>(modulesDefault ?? {})) {
 		if (!has(elModule, "web"))
 			continue;
 		const elModule2 = modules?.[name];

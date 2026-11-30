@@ -12,7 +12,7 @@ async function transporterInit() {
 	const { cloud } = await import("./auth");
 	if (cloud.info.name) {
 		APP_NAME = "mAxI.cloud " + cloud.info.name;
-		APP_URL = "https://app." + cloud.info.name + ".maxi.cloud";
+		APP_URL = "https://" + cloud.info.name + ".maxi.cloud";
 		APP_ADMIN = "admin@" + cloud.info.name + ".maxi.cloud";
 		transporter = nodemailer.createTransport({
 			host: "127.0.0.1",
