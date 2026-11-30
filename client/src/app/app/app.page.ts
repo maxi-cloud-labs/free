@@ -72,7 +72,7 @@ async openModuleClick(event, identifier:number|string) {
 	let id = identifier;
 	if (typeof identifier == "string")
 		id = this.global.modulesDataFindId(identifier);
-	if (!this.global.demo && (this.global.modulesData[id].web == false || this.global.modulesData[id].name == "webssh2")) {
+	if (!this.global.demo && (this.global.modulesData[id].web == false || this.global.modulesData[id].module == "webssh2")) {
 		event.preventDefault();
 		this.showIFrame = true;
 		window.scrollTo({ top: 0, behavior: "smooth" });

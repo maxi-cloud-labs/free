@@ -131,7 +131,7 @@ async helperSend(query: string) {
 		this.helperAnswer = "I found those apps.";
 	} finally {
 		this.helperBusy = false;
-		this.helperMessages = [...messages, { role:"assistant", content:JSON.stringify({ apps:this.helperResults.map(c => c.name), answer:this.helperAnswer }) }];
+		this.helperMessages = [...messages, { role:"assistant", content:JSON.stringify({ apps:this.helperResults.map(c => c.module), answer:this.helperAnswer }) }];
 		this.cdr.detectChanges();
 	}
 }
@@ -295,7 +295,7 @@ async helper2Send(query: string) {
 			this.helperMessages = [...messages, {
 				role:"assistant",
 				content:JSON.stringify({
-					apps:this.helperResults.map(c => c.name),
+					apps:this.helperResults.map(c => c.module),
 					answer:this.helperAnswer
 				})
 			}];
@@ -314,7 +314,7 @@ helperSearchFallback(q: string) {
 	return this.cards.map((c) => {
 		const fields: [string, number][] = [
 			[norm(this.LMT(c.title)), 4],
-			[norm(c.name), 4],
+			[norm(c.module), 4],
 			[norm((c.keywords ?? []).join(" ")), 3],
 			[norm(c.proprietary), 3],
 			[norm(c.category), 2],
@@ -431,9 +431,9 @@ transform(cards: any[], categories: string[], sortBy: string): any[] {
 	const categorySet = new Set(categories);
 	const filtered = cards.filter(card => categorySet.has(card.category));
 	if (sortBy === "azn")
-		return filtered.sort((a, b) => a.name.localeCompare(b.name));
+		return filtered.sort((a, b) => a.module.localeCompare(b.module));
 	if (sortBy === "zan")
-		return filtered.sort((a, b) => b.name.localeCompare(a.name));
+		return filtered.sort((a, b) => b.module.localeCompare(a.module));
 	if (sortBy === "azt")
 		return filtered.sort((a, b) => a.title.localeCompare(b.title));
 	if (sortBy === "zat")
