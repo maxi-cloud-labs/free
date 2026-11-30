@@ -35,6 +35,7 @@ $modulesTranslationTitle = array();
 $modulesTranslationDescription = array();
 $modulesMarkdown = array();
 $modulesKeywords = array();
+$modulesInstall = array();
 $modulesSetup = array();
 $modulesReset = array();
 $finishedStrange = array();
@@ -70,6 +71,8 @@ foreach ($files as $file) {
 		}
 		$modulesLocalPort[$module["default"]["localPort"]] = true;
 	}
+	if (file_exists($modulesPath . "/install/" . $name . ".sh"))
+		array_push($modulesInstall, $name);
 	if (isset($module["default"]["setup"]))
 		array_push($modulesSetup, $name);
 	if (isset($module["default"]["reset"]))
@@ -101,11 +104,8 @@ foreach ($files as $file) {
 	$modulesMarkdown[$count] = str_replace("0.0k", "", $modulesMarkdown[$count]);
 	$count++;
 }
-echo "\n\n";
-echo "Setup (" . count($modulesSetup) . "): " . implode(", ", $modulesSetup) . "\n\n";
-echo "Reset (" . count($modulesReset) . "): " . implode(", ", $modulesReset) . "\n\n";
-echo "IsItFinished? (" . count($finishedStrange) . "): " . implode(", ", $finishedStrange) . "\n\n";
-echo $count . " modules for " . $starsTotal . " ⭐\n";
+echo "\n\nInstall (" . count($modulesInstall) . "), Setup (" . count($modulesSetup) . "), Reset (" . count($modulesReset) . ")\n" . $count . " modules for " . $starsTotal . " ⭐\n";
+echo "###########################\n";
 store(__DIR__ . "/../client/src/assets/modulesmeta.json", $modulesMeta);
 storeC(__DIR__ . "/../client/src/assets/modulesmeta.json.br", $modulesMeta);
 store(__DIR__ . "/../client/src/assets/modulesdefault.json", $modulesDefault);
