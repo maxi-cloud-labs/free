@@ -1,0 +1,34 @@
+{
+	"module": "gvisor",
+	"name": "gVisor",
+	"title": "Container Sandbox",
+	"category": "Server",
+	"version": "20261123.2",
+	"installMethod": "wget",
+	"web": false,
+	"recommended": true,
+	"finished": true,
+	"database": "",
+	"github": "gvisor/gvisor",
+	"description": "A container sandbox runtime with an application kernel that isolates workloads from the host system.",
+	"hero": "a translucent glowing visor-shaped shield wrapped around a shipping container, intercepted syscall sparks deflecting off its surface. guarded, sleek, high-tech",
+	"keywords": [
+		"container",
+		"isolation",
+		"kernel",
+		"oci",
+		"runtime",
+		"sandboxing",
+		"security",
+		"syscall"
+	],
+	"proprietary": [
+		"Microsoft Hyper-V",
+		"VMware ESXi"
+	],
+	"default": {
+		"cmds": [
+			"/usr/local/modules/gvisor/runsc"
+		]
+	}
+}
