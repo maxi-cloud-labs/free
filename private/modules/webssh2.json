@@ -32,6 +32,7 @@
 			"ssh"
 		],
 		"enabled": true,
+		"frameable": true,
 		"homepage": "/access",
 		"localPort": 9595,
 		"permissions": [],
