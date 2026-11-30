@@ -7,6 +7,13 @@
 <script>
 // A one-time token from Better Auth replaces the password, sshd checks it through pam_app.so
 async function onStart() {
+	// /access/?ls%20-la pre-types "ls -la" in the terminal, see MAXI_CMD in /disk/admin/.bashrc
+	try {
+		const cmd = decodeURIComponent(location.search.slice(1));
+		const hex = Array.from(new TextEncoder().encode(cmd), b => b.toString(16).padStart(2, "0")).join("");
+		if (hex.length > 0 && hex.length <= 512)
+			document.getElementById("idForm").action = "/ssh?env=MAXI_CMD:" + hex;
+	} catch (error) {}
 	try {
 		const response = await fetch("/_app_/auth/ssh/token", { method: "POST", body: "{}", headers: { "Content-Type":"application/json" } });
 		const data = await response.json();

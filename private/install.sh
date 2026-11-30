@@ -282,6 +282,19 @@ chown mysql:mysql /disk/admin/modules/mysql
 ln -sf /disk/admin/modules/mysql /var/lib/mysql
 chown -R admin:admin /disk/admin/modules/metube
 adduser admin www-data
+cat >> /disk/admin/.bashrc <<'EOF'
+
+# webssh2 /access/?cmd: pre-type the command (hex in MAXI_CMD), never run it
+if [ -n "$MAXI_CMD" ] && [[ $- == *i* ]]; then
+	CMD=$(printf '%b' "$(printf '%s' "$MAXI_CMD" | tr -cd '0-9a-f' | sed 's/../\\x&/g')" | tr -d '\000-\037\177')
+	unset MAXI_CMD
+	CMD=${CMD//\\/\\\\}
+	CMD=${CMD//\"/\\\"}
+	bind "\"\e[0n\": \"$CMD\""
+	printf '\e[5n'
+	unset CMD
+fi
+EOF
 
 echo "################################"
 echo "Cleanup"
