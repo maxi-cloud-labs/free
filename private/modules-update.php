@@ -38,6 +38,7 @@ $modulesKeywords = array();
 $modulesInstall = array();
 $modulesSetup = array();
 $modulesReset = array();
+$modulesContainer = array();
 $finishedStrange = array();
 $count = 0;
 foreach ($files as $file) {
@@ -77,6 +78,8 @@ foreach ($files as $file) {
 		array_push($modulesSetup, $name);
 	if (isset($module["default"]["reset"]))
 		array_push($modulesReset, $name);
+	if (isset($module["default"]["containerID"]))
+		array_push($modulesContainer, $name);
 	if (!$bypassGithub && $module["github"] != "") {
 		$headers = array("Accept: application/json", "Authorization: Bearer " . $githubAPIKey, "X-GitHub-Api-Version: 2022-11-28", "User-Agent: X");
 		$ch = curl_init("https://api.github.com/repos/" . $module["github"]);
@@ -104,7 +107,7 @@ foreach ($files as $file) {
 	$modulesMarkdown[$count] = str_replace("0.0k", "", $modulesMarkdown[$count]);
 	$count++;
 }
-echo "\n\nInstall (" . count($modulesInstall) . "), Setup (" . count($modulesSetup) . "), Reset (" . count($modulesReset) . ")\n" . $count . " modules for " . $starsTotal . " ⭐\n";
+echo "\n\nSTATS: Install (" . count($modulesInstall) . "), Setup (" . count($modulesSetup) . "), Reset (" . count($modulesReset) . "), Container (" . count($modulesContainer) . "), Total (" . $count . ", " . $starsTotal . " ⭐)\n";
 echo "###########################\n";
 store(__DIR__ . "/../client/src/assets/modulesmeta.json", $modulesMeta);
 storeC(__DIR__ . "/../client/src/assets/modulesmeta.json.br", $modulesMeta);
