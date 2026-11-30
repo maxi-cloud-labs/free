@@ -2,6 +2,7 @@ import { Component, ViewChild, ElementRef, ChangeDetectorRef, ChangeDetectionStr
 import { Pipe, PipeTransform } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Global } from '../env';
 import { CategoriesBar, CategoriesOrg } from '../myinterface';
 import { BleService } from '../ble';
@@ -27,8 +28,9 @@ presentation: string = "cards";
 CategoriesBar = CategoriesBar;
 CategoriesOrg = CategoriesOrg;
 showIFrame = false;
+iframeUrl: SafeResourceUrl;
 
-constructor(public global: Global, private cdr: ChangeDetectorRef, private httpClient: HttpClient, private route: ActivatedRoute, public ble: BleService) {
+constructor(public global: Global, private cdr: ChangeDetectorRef, private httpClient: HttpClient, private route: ActivatedRoute, public ble: BleService, private sanitizer: DomSanitizer) {
 	this.route.queryParams.subscribe(params => this.queryInit(params));
 	global.refreshUI.subscribe(event => {
 		if (event === "onlybar")
@@ -74,6 +76,7 @@ async openModuleClick(event, identifier:number|string) {
 		id = this.global.modulesDataFindId(identifier);
 	if (!this.global.demo && (this.global.modulesData[id].web == false || this.global.modulesData[id].module == "webssh2")) {
 		event.preventDefault();
+		this.iframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl("/m/ssh/access" + (this.global.modulesData[id].web == false ? ("?" + this.global.modulesData[id].cmds[0]) : ""));
 		this.showIFrame = true;
 		window.scrollTo({ top: 0, behavior: "smooth" });
 		return;
