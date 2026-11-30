@@ -1,5 +1,5 @@
 {
-	"module": "2fauth",
+	"module": "twofauth",
 	"name": "2FAuth",
 	"title": "Two-Factor Authentication",
 	"category": "Utils",
