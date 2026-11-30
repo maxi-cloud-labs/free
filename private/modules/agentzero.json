@@ -52,7 +52,7 @@
 		},
 		"config": true,
 		"enabled": true,
-		"localPort": 9408,
+		"localPort": 9407,
 		"permissions": [
 			"user"
 		],

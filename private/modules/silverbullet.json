@@ -29,7 +29,7 @@
 	],
 	"default": {
 		"enabled": true,
-		"localPort": 9570,
+		"localPort": 9569,
 		"permissions": [],
 		"reset": true,
 		"reverseProxy": [

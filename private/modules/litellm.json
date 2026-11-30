@@ -53,7 +53,7 @@
 		"config": true,
 		"enabled": true,
 		"homepage": "/ui",
-		"localPort": 9487,
+		"localPort": 9486,
 		"permissions": [
 			"user"
 		],

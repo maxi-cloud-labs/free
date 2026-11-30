@@ -30,7 +30,7 @@
 	"default": {
 		"enabled": true,
 		"followSymLinks": true,
-		"localPort": 9406,
+		"localPort": 9405,
 		"permissions": []
 	}
 }

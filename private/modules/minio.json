@@ -53,7 +53,7 @@
 		},
 		"config": true,
 		"enabled": true,
-		"localPort": 9503,
+		"localPort": 9502,
 		"permissions": [
 			"user"
 		],

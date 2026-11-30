@@ -55,7 +55,7 @@
 		],
 		"config": true,
 		"enabled": true,
-		"localPort": 9586,
+		"localPort": 9585,
 		"permissions": [
 			"user"
 		],

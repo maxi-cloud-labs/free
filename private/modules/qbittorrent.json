@@ -54,7 +54,7 @@
 		],
 		"config": true,
 		"enabled": true,
-		"localPort": 9554,
+		"localPort": 9553,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
 		"reset": true,

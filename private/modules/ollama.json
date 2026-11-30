@@ -33,7 +33,7 @@
 		"containerID": 2,
 		"containerRun": "OLLAMA_HOST=0.0.0.0:11434 /usr/local/modules/ollama/ollama serve",
 		"enabled": true,
-		"localPort": 9514,
+		"localPort": 9513,
 		"permissions": [],
 		"reverseProxy": [
 			{

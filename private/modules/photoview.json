@@ -33,7 +33,7 @@
 			"photo"
 		],
 		"enabled": true,
-		"localPort": 9535,
+		"localPort": 9534,
 		"permissions": [
 			"user"
 		]

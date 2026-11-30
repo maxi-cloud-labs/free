@@ -32,7 +32,7 @@
 			"rss"
 		],
 		"enabled": true,
-		"localPort": 9454,
+		"localPort": 9453,
 		"path": "/usr/local/modules/freshrss/p",
 		"permissions": [
 			"user"

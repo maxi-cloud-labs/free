@@ -30,7 +30,7 @@
 	"default": {
 		"enabled": true,
 		"indexes": true,
-		"localPort": 9415,
+		"localPort": 9414,
 		"multiViews": true,
 		"permissions": [
 			"user"

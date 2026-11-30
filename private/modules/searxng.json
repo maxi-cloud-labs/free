@@ -32,7 +32,7 @@
 			"search"
 		],
 		"enabled": true,
-		"localPort": 9565,
+		"localPort": 9564,
 		"permissions": [
 			"user"
 		],

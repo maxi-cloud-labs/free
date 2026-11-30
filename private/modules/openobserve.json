@@ -55,7 +55,7 @@
 		],
 		"config": true,
 		"enabled": true,
-		"localPort": 9521,
+		"localPort": 9520,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
 		"reset": true,

@@ -30,7 +30,7 @@
 	"default": {
 		"addConfigBegin": "RequestHeader set Host localhost",
 		"enabled": true,
-		"localPort": 9580,
+		"localPort": 9579,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
 		"reset": true,

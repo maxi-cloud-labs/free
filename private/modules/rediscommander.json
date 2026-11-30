@@ -27,7 +27,7 @@
 	],
 	"default": {
 		"enabled": true,
-		"localPort": 9559,
+		"localPort": 9558,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
 		"reverseProxy": [

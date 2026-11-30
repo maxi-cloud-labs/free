@@ -59,7 +59,7 @@
 		"enabled": true,
 		"followSymLinks": true,
 		"indexes": true,
-		"localPort": 9401,
+		"localPort": 9586,
 		"multiViews": true,
 		"path": "/usr/local/modules/2fauth/public",
 		"permissions": [

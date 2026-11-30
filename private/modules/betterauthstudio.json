@@ -33,7 +33,7 @@
 			"identity"
 		],
 		"enabled": true,
-		"localPort": 9419,
+		"localPort": 9418,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
 		"reverseProxy": [

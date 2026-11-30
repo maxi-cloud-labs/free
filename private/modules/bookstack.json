@@ -29,7 +29,7 @@
 	],
 	"default": {
 		"enabled": true,
-		"localPort": 9420,
+		"localPort": 9419,
 		"permissions": [
 			"user"
 		]

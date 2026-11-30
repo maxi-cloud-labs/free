@@ -30,7 +30,7 @@
 	"default": {
 		"enabled": true,
 		"homepage": "/minio/health/ready",
-		"localPort": 9504,
+		"localPort": 9503,
 		"permissions": [
 			"user"
 		],

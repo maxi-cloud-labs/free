@@ -53,7 +53,7 @@
 		"config": true,
 		"enabled": true,
 		"followSymLinks": true,
-		"localPort": 9485,
+		"localPort": 9484,
 		"permissions": [
 			"user"
 		],
