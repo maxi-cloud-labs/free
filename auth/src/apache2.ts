@@ -123,7 +123,7 @@ function header(cloud): string {
 	].join("\n");
 }
 
-function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boolean, elLocalRanges, ipExternal: string): string {
+function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boolean, elLocalRanges, ipExternal: string, fqdn: string[]): string {
 	const path = has(elModule, "path") ? elModule.path : "/usr/local/modules/" + name;
 	let m = "<Macro Macro_" + name + ">\n\tAppModuleName " + name + "\n\tUse Macro_Redirect " + name + "\n";
 	const elEnabled = has(elModule2, "enabled") ? elModule2.enabled : elModule.enabled;
@@ -185,6 +185,15 @@ function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boo
 		if (has(elModule2, "addConfigEnd"))
 			m += "\t" + elModule2.addConfigEnd + "\n";
 
+		// Module shown in an iframe of the client site: replace the backend's "deny" framing headers
+		// X-Frame-Options can't allow another origin, so only CSP frame-ancestors is kept
+		if (elModule?.frameable === true) {
+			const ancestors = fqdn.flatMap((f) => ["https://" + f, "https://app." + f, "https://www." + f]).join(" ");
+			m += "\tHeader always unset X-Frame-Options\n\tHeader unset X-Frame-Options\n";
+			m += "\tHeader edit Content-Security-Policy-Report-Only \"frame-ancestors 'none'\" \"frame-ancestors " + ancestors + "\"\n";
+			m += "\tHeader edit Content-Security-Policy \"frame-ancestors 'none'\" \"frame-ancestors " + ancestors + "\"\n";
+			m += "\tHeader setifempty Content-Security-Policy \"frame-ancestors " + ancestors + "\"\n";
+		}
 		if (name === "apache2" || name === "_core_")
 			m += "\tUse Macro_Rewrite\n";
 		if (has(elModule, "autoLoginNoGzip")) {
@@ -219,7 +228,7 @@ export function buildApache2Conf(cloud, modulesDefault, modules, fqdn: string[],
 		if (!has(elModule, "web"))
 			continue;
 		const elModule2 = modules?.[name];
-		m += macroModule(name, cloud.info.cloudID, elModule, elModule2, grantLocal, elLocalRanges, ipExternal);
+		m += macroModule(name, cloud.info.cloudID, elModule, elModule2, grantLocal, elLocalRanges, ipExternal, fqdn);
 
 		const localPort = num(elModule.localPort);
 		p += "Listen " + localPort + "\n";

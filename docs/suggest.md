@@ -69,6 +69,7 @@ Each module is described by an exhaustive json config file. All the top-level pr
 		"config": "A boolean to indicate if the module has a user configuration.",
 		"enabled": "A boolean to indicate if the module web interface is enabled or not.",
 		"enabledUnalterable": "A boolean to indicate if the user cannot disable the module.",
+		"frameable": "A boolean if the app can be iframed.",
 		"followSymLinks": "A boolean to indicate if Apache2 FollowSymLinks directive should be added or removed.",
 		"homepage": "The path appended to the module URL when opening it, for instance '/login'.",
 		"indexes": "A boolean if Apache2 Indexes directive should be added or removed.",
