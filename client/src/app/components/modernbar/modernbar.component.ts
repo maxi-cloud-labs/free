@@ -218,6 +218,11 @@ filterCards(typing = false) {
 		this.searchTermE.nativeElement.focus();
 }
 
+searchEnter() {
+	if (this.filteredCards.length == 1)
+		this.router.navigate(["/app"], { queryParams: { name: this.filteredCards[0].module } });
+}
+
 tag(m) {
 	this.cards[this.global.modulesDataFindId(m)]["tag"] = !this.cards[this.global.modulesDataFindId(m)]["tag"];
 	this.global.settings.tags = this.cards.filter(card => card.tag === true).map(card => card.module);//.join("|");
