@@ -67,8 +67,8 @@ constructor(public plt: Platform, private toastr: ToastrService, private router:
 		if (params.get("dev") != null)
 			this.developerSet(true);
 	}
-	this.httpClient.get("assets/modulesmeta.json").toPromise().then(data => { this.modulesMeta = data; });
-	this.httpClient.get("assets/modulesdefault.json").toPromise().then(data => { this.modulesDefault = data; });
+	this.httpClient.get("/assets/modulesmeta.json").toPromise().then(data => { this.modulesMeta = data; });
+	this.httpClient.get("/assets/modulesdefault.json").toPromise().then(data => { this.modulesDefault = data; });
 	this.developer = this.developerGet();
 	appDeveloper = this.developer;
 	this.consolelog(0, "%c⛅ mAxI.cloud: my Data, my AI, my Sovereignty 🚀", "font-weight:bold; font-size:x-large;");

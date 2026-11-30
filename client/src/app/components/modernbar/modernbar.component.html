@@ -216,12 +216,12 @@
 				<div *ngFor="let supset of CategoriesOrgO" class="flex flex-col" [class]="categoriesTitle == supset.name ? 'bg-modernthird' : ''">
 					<a routerLink="/" [queryParams]="{ category:supset.name }" class="hover:bg-modernthird px-4 py-3">
 						<div class="flex items-center gap-2">
-							<div class="w-6 h-6" [class]="global.colorWord3(supset.name)" [style]="'mask:url(assets/images/category-' + supset.name.toLowerCase().replace(' ', '_') + '.png) center / contain no-repeat'"></div>
+							<div class="w-6 h-6" [class]="global.colorWord3(supset.name)" [style]="'mask:url(/assets/images/category-' + supset.name.toLowerCase().replace(' ', '_') + '.png) center / contain no-repeat'"></div>
 							<span class="text-lg font-bold" [class]="global.colorWord(supset.name, false)">{{LG(supset.name)}}</span>
 						</div>
 						<div class="flex flex-col gap-1 pl-7">
 							<div *ngFor="let category of supset.categories" class="flex items-center gap-2 text-sm cursor-pointer">
-								<div class="w-6 h-6" [class]="global.colorWord3(category)" [style]="'mask:url(assets/images/category-' + category.toLowerCase().replace(' ', '_') + '.png) center / contain no-repeat'"></div>
+								<div class="w-6 h-6" [class]="global.colorWord3(category)" [style]="'mask:url(/assets/images/category-' + category.toLowerCase().replace(' ', '_') + '.png) center / contain no-repeat'"></div>
 								<span class="text-lg font-bold" [class]="global.colorWord(category, false)">{{LG(category)}}</span>
 							</div>
 						</div>
