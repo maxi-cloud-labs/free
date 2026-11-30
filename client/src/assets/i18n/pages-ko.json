@@ -157,6 +157,12 @@
 		"The support website has useful information. Perhaps your question is already answered there:": "지원 사이트에 유용한 정보가 있습니다. 궁금한 점에 대한 답이 이미 있을 수도 있습니다:",
 		"You can post in the forum/community website and start a new discussion there:": "포럼(커뮤니티)에 글을 올려 새 토론을 시작할 수 있습니다:"
 	},
+	"launch": {
+		"The integration of this module is not yet finished. Check the next monthly release of mAxI.cloud.": "이 모듈의 통합은 아직 완료되지 않았습니다. mAxI.cloud의 다음 월간 릴리스를 확인하세요.",
+		"This module is not accessible in the web demo. Download and run": "이 모듈은 웹 데모에서 사용할 수 없습니다.",
+		"on your Raspberry Pi to experience the whole demo.": "을(를) 다운로드하여 Raspberry Pi에서 실행하면 전체 데모를 체험할 수 있습니다.",
+		"title": "제목"
+	},
 	"login": {
 		"A magic link has been sent to": "매직 링크를 보낸 주소:",
 		"Already have an account?": "이미 계정이 있으신가요?",
@@ -434,11 +440,5 @@
 		"USERNAME": "사용자 이름",
 		"USER\nAPPROVED": "사용자\n승인됨",
 		"Users": "사용자"
-	},
-	"wrapper": {
-		"The integration of this module is not yet finished. Check the next monthly release of mAxI.cloud.": "이 모듈의 통합이 아직 완료되지 않았습니다. mAxI.cloud의 다음 월간 릴리스를 확인하세요.",
-		"This module is not accessible in the web demo. Download and run": "이 모듈은 웹 데모에서 사용할 수 없습니다. 전체 데모를 체험하려면",
-		"on your Raspberry Pi to experience the whole demo.": "을(를) 다운로드하여 Raspberry Pi에서 실행하세요.",
-		"title": "제목"
 	}
 }

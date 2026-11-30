@@ -157,6 +157,12 @@
 		"The support website has useful information. Perhaps your question is already answered there:": "O site de suporte tem informações úteis. Talvez sua dúvida já esteja respondida lá:",
 		"You can post in the forum/community website and start a new discussion there:": "Você pode publicar no fórum da comunidade e iniciar uma nova discussão:"
 	},
+	"launch": {
+		"The integration of this module is not yet finished. Check the next monthly release of mAxI.cloud.": "A integração deste módulo ainda não foi concluída. Confira a próxima versão mensal do mAxI.cloud.",
+		"This module is not accessible in the web demo. Download and run": "Este módulo não está disponível na demo web. Baixe e execute",
+		"on your Raspberry Pi to experience the whole demo.": "no seu Raspberry Pi para conhecer a demo completa.",
+		"title": "Título"
+	},
 	"login": {
 		"A magic link has been sent to": "Enviamos um link mágico para",
 		"Already have an account?": "Já tem uma conta?",
@@ -434,11 +440,5 @@
 		"USERNAME": "USUÁRIO",
 		"USER\nAPPROVED": "USUÁRIO\nAPROVADO",
 		"Users": "Usuários"
-	},
-	"wrapper": {
-		"The integration of this module is not yet finished. Check the next monthly release of mAxI.cloud.": "A integração deste módulo ainda não foi concluída. Confira a próxima versão mensal do mAxI.cloud.",
-		"This module is not accessible in the web demo. Download and run": "Este módulo não está disponível na demo web. Baixe e execute",
-		"on your Raspberry Pi to experience the whole demo.": "no seu Raspberry Pi para conhecer a demo completa.",
-		"title": "título"
 	}
 }

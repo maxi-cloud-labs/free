@@ -157,6 +157,12 @@
 		"The support website has useful information. Perhaps your question is already answered there:": "支持网站上有很多实用信息，你的问题也许已经有了答案：",
 		"You can post in the forum/community website and start a new discussion there:": "你可以在论坛/社区发帖，发起新的讨论："
 	},
+	"launch": {
+		"The integration of this module is not yet finished. Check the next monthly release of mAxI.cloud.": "此模块的集成尚未完成。请关注 mAxI.cloud 的下一个月度版本。",
+		"This module is not accessible in the web demo. Download and run": "此模块在网页演示中不可用。请下载",
+		"on your Raspberry Pi to experience the whole demo.": "并在你的 Raspberry Pi 上运行，以体验完整演示。",
+		"title": "标题"
+	},
 	"login": {
 		"A magic link has been sent to": "魔法链接已发送至",
 		"Already have an account?": "已有账户？",
@@ -434,11 +440,5 @@
 		"USERNAME": "用户名",
 		"USER\nAPPROVED": "用户\n已批准",
 		"Users": "用户"
-	},
-	"wrapper": {
-		"The integration of this module is not yet finished. Check the next monthly release of mAxI.cloud.": "此模块的集成尚未完成。请关注 mAxI.cloud 的下一个月度版本。",
-		"This module is not accessible in the web demo. Download and run": "此模块在网页演示中不可用。请下载",
-		"on your Raspberry Pi to experience the whole demo.": "并在你的 Raspberry Pi 上运行，以体验完整演示。",
-		"title": "标题"
 	}
 }

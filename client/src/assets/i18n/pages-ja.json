@@ -157,6 +157,12 @@
 		"The support website has useful information. Perhaps your question is already answered there:": "サポートサイトには役立つ情報があります。質問の答えがすでに見つかるかもしれません:",
 		"You can post in the forum/community website and start a new discussion there:": "フォーラム (コミュニティ) に投稿して、新しいディスカッションを始めることができます:"
 	},
+	"launch": {
+		"The integration of this module is not yet finished. Check the next monthly release of mAxI.cloud.": "このモジュールの統合はまだ完了していません。mAxI.cloud の次回の月次リリースをご確認ください。",
+		"This module is not accessible in the web demo. Download and run": "このモジュールは Web デモではご利用いただけません。",
+		"on your Raspberry Pi to experience the whole demo.": "をダウンロードして Raspberry Pi で実行し、デモのすべてをお試しください。",
+		"title": "タイトル"
+	},
 	"login": {
 		"A magic link has been sent to": "マジックリンクの送信先:",
 		"Already have an account?": "アカウントをお持ちですか？",
@@ -434,11 +440,5 @@
 		"USERNAME": "ユーザー名",
 		"USER\nAPPROVED": "ユーザー\n承認済み",
 		"Users": "ユーザー"
-	},
-	"wrapper": {
-		"The integration of this module is not yet finished. Check the next monthly release of mAxI.cloud.": "このモジュールの統合はまだ完了していません。mAxI.cloud の次回の月次リリースをお待ちください。",
-		"This module is not accessible in the web demo. Download and run": "このモジュールは Web デモでは利用できません。デモ全体を体験するには、",
-		"on your Raspberry Pi to experience the whole demo.": "をダウンロードして Raspberry Pi で実行してください。",
-		"title": "タイトル"
 	}
 }
