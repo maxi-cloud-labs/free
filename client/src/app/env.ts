@@ -293,7 +293,29 @@ openHome() {
 		this.refreshUI.next("reset");
 }
 
-openModuleHref(identifier:number|string) {
+async openModuleClick(event, identifier:number|string) {
+	let id = identifier;
+	if (typeof identifier == "string")
+		id = this.modulesDataFindId(identifier);
+	if (this.modulesData[id].notReady != 0) {
+		event.preventDefault();
+		if (this.session.cloud.info.setup.startsWith("progress"))
+			this.presentToast("The setup of this module is under progress. It should be ready shortly...");
+		else if (this.session.cloud.info.setup == "done1") {
+			if (this.modulesData[id].notReady == 3)
+				this.presentToast("The module is being set up. Please wait...", "warning");
+			else if (await (this.presentQuestion("First-time setup", "Do you want to setup this module now?", "You will be notified when the module is ready."))) {
+				this.presentToast("The setup for the module '" + this.modulesData[id].name + "' has started. You will be notified of completion.", "info", {}, true);
+				this.modulesData[id].notReady = 3;
+				this.refreshUI.next("refresh");
+				const data = { module:this.modulesData[id].module };
+				this.httpClient.post("/_app_/auth/module/reset", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise().then(ret => { this.consolelog(2, "Auth module-reset: ", ret); });
+			}
+		}
+	}
+}
+
+openCModuleHref(identifier:number|string) {
 	let id = identifier;
 	if (typeof identifier == "string")
 		id = this.modulesDataFindId(identifier);
@@ -568,12 +590,12 @@ async modulesDataPrepare() {
 			const ll = value["alias"].length > 0 ? value["alias"][0] : key;
 			value["link"] = location.protocol + "//" + location.host + "/m/" + ll;
 			value["link2"] = "https://" + ll + "." + (this.session?.["cloud"]?.["info"]?.["name"] ?? "") + ".maxi.cloud";
-			value["link"] = value["link"].toLowerCase();
-			value["link2"] = value["link2"].toLowerCase();
 			if (value["homepage"]) {
 				value["link"] += value["homepage"];
 				value["link2"] += value["homepage"];
 			}
+			value["link"] = value["link"].toLowerCase();
+			value["link2"] = value["link2"].toLowerCase();
 		}
 		Object.entries(this.modulesMeta[key]).forEach(([key2, value2]) => {
 			value[key2] = value2;

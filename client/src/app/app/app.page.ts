@@ -26,6 +26,7 @@ category: string = "All";
 presentation: string = "cards";
 CategoriesBar = CategoriesBar;
 CategoriesOrg = CategoriesOrg;
+showIFrame = false;
 
 constructor(public global: Global, private cdr: ChangeDetectorRef, private httpClient: HttpClient, private route: ActivatedRoute, public ble: BleService) {
 	this.route.queryParams.subscribe(params => this.queryInit(params));
@@ -65,6 +66,19 @@ async ngOnInit() {
 
 floor(a) {
 	return Math.floor(a);
+}
+
+async openModuleClick(event, identifier:number|string) {
+	let id = identifier;
+	if (typeof identifier == "string")
+		id = this.global.modulesDataFindId(identifier);
+	if (!this.global.demo && (this.global.modulesData[id].web == false || this.global.modulesData[id].name == "webssh2")) {
+		event.preventDefault();
+		this.showIFrame = true;
+		window.scrollTo({ top: 0, behavior: "smooth" });
+		return;
+	}
+	this.global.openModuleClick(event, id);
 }
 
 async moduleRefresh() {}
