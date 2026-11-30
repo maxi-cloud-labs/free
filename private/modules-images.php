@@ -591,8 +591,8 @@ function generateBackground($seed) {
 	unlink("/tmp/background.jpg");
 }
 
-echo "Creating background images\n";
-echo generateBackground(0);
+//echo "Creating background images\n";
+//echo generateBackground(0);
 
 echo "\n";
 ?>
