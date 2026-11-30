@@ -307,7 +307,7 @@ openModuleHref(identifier:number|string) {
 		return location.protocol + "//" + location.host + "/m/" + subdomain + page_;
 }
 
-openModuleTarget(identifier:number|string) {
+openCModuleTarget(identifier:number|string) {
 	let id = identifier;
 	if (typeof identifier == "string")
 		id = this.modulesDataFindId(identifier);
@@ -317,7 +317,7 @@ openModuleTarget(identifier:number|string) {
 		return "_blank";		
 }
 
-async openModuleClick(event, identifier:number|string, t = null) {
+async openCModuleClick(event, identifier:number|string, t = null) {
 	let id = identifier;
 	if (typeof identifier == "string")
 		id = this.modulesDataFindId(identifier);

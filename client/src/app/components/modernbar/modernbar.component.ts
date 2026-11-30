@@ -18,11 +18,10 @@ showSidebar: boolean = false;
 @ViewChild("searchTermE") searchTermE: ElementRef;
 private documentClickListener: (() => void) | null = null;
 cards = this.global.modulesData;
-sidebarFilteredModules;
 category: string = "All";
 showUserMenu = false;
-filteredCards = [];
-filteredGithubStars;
+searchedCards = [];
+searchedGithubStars;
 CategoriesOrgO = Object.values(CategoriesOrg);
 showMenuCategories = false;
 searchTerm: string = "";
@@ -31,16 +30,15 @@ categoriesAppCount = 0;
 categoriesAppStars = 0;
 
 constructor(public global: Global, private cdr: ChangeDetectorRef, private route: ActivatedRoute, private router: Router) {
-	this.filterCards();
+	this.searchCards();
 	this.showMenuCategories = false;
-	this.sidebarFilterCards();
 	this.router.events.pipe(takeUntilDestroyed()).subscribe(event => {
 		if (event instanceof NavigationEnd) {
 			this.searchTerm = "";
 			this.showSidebar = false;
 			this.showMenuCategories = false;
 			this.showUserMenu = false;
-			this.filterCards();
+			this.searchCards();
 			this.cdr.markForCheck();
 		}
 	});
@@ -82,11 +80,6 @@ refresh() {
 	this.cdr.detectChanges();
 }
 
-sidebarFilterClick(type) {
-	if (this.global.sidebarFilterType == type)
-		this.global.sidebarFilterType = "";
-}
-
 validation(input, isFinalized, tokens, keywords) {
 	return tokens.every((token, index) => {
 		const isLastToken = index === tokens.length - 1;
@@ -96,23 +89,6 @@ validation(input, isFinalized, tokens, keywords) {
 				return kw === token || kw.split(" ").some(word => word === token);
 			return kw.split(" ").some(word => word.startsWith(token));
 		});
-	});
-}
-
-sidebarFilterCards() {
-	const input = this.global.sidebarSearchTerm.toLowerCase();
-	const retI = (!input.trim()) ? true : false;
-	const isFinalized = retI ? false : input.endsWith(" ");
-	const tokens = retI ? [] : [...input.toLowerCase().matchAll(/"([^"]+)"|(\S+)/g)].map(m => m[1] || m[2]);
-	this.sidebarFilteredModules = this.cards.filter(card => {
-		if (this.global.sidebarFilterType == "recommended")
-			return card.recommended && card.web;
-		else if (this.global.sidebarFilterType == "tag")
-			return this.global.settings.tags.includes(card.module);
-		else if (this.global.sidebarFilterType == "search")
-			return !retI && this.validation(input, isFinalized, tokens, card.hayStack);
-		else
-			return false;
 	});
 }
 
@@ -147,10 +123,10 @@ private lastCtrlFPressTimestamp: number = 0;
 	}
 }
 
-filterCards(typing = false) {
+searchCards(typing = false) {
 	const input = this.searchTerm.toLowerCase();
 	if (!input.trim()) {
-		this.filteredCards = this.cards.filter(card => {
+		this.searchedCards = this.cards.filter(card => {
 			if (this.global.showTerminal == false && card.web == false)
 				return false;
 			if (this.global.showDone == false && card.finished)
@@ -173,7 +149,7 @@ filterCards(typing = false) {
 		let retAtLeastOnceDone = false;
 		let retAtLeastOnceNotDone = false;
 		let retAtLeastOnceCategory = false;
-		this.filteredCards = this.cards.filter(card => {
+		this.searchedCards = this.cards.filter(card => {
 			const ret = this.validation(input, isFinalized, tokens, card.hayStack);
 			if (ret) {
 				if (this.global.showTerminal == false && card.web == false)
@@ -200,7 +176,7 @@ filterCards(typing = false) {
 			else
 				return ret && card.category.includes(this.category);
 		});
-		if (typing && this.filteredCards.length == 0 && (retAtLeastOnceTerminal || retAtLeastOnceDone || retAtLeastOnceNotDone || retAtLeastOnceCategory)) {
+		if (typing && this.searchedCards.length == 0 && (retAtLeastOnceTerminal || retAtLeastOnceDone || retAtLeastOnceNotDone || retAtLeastOnceCategory)) {
 			if (retAtLeastOnceTerminal)
 				this.global.showTerminal = true;
 			if (retAtLeastOnceDone)
@@ -209,18 +185,18 @@ filterCards(typing = false) {
 				this.global.showNotDone = true;
 			if (retAtLeastOnceCategory)
 				this.category = "All";
-			this.filterCards();
+			this.searchCards();
 			return;
 		}
 	}
-	this.filteredGithubStars = Object.values(this.filteredCards).reduce((sum, card) => { return sum + (card["githubStars"] ?? 0); }, 0);
+	this.searchedGithubStars = Object.values(this.searchedCards).reduce((sum, card) => { return sum + (card["githubStars"] ?? 0); }, 0);
 	if (this.searchTerm != "" && this.searchTermE)
 		this.searchTermE.nativeElement.focus();
 }
 
 searchEnter() {
-	if (this.filteredCards.length == 1)
-		this.router.navigate(["/app"], { queryParams: { name: this.filteredCards[0].module } });
+	if (this.searchedCards.length == 1)
+		this.router.navigate(["/app"], { queryParams: { name: this.searchedCards[0].module } });
 }
 
 tag(m) {
@@ -228,8 +204,7 @@ tag(m) {
 	this.global.settings.tags = this.cards.filter(card => card.tag === true).map(card => card.module);//.join("|");
 	this.global.settingsSave();
 	if (this.category == "Tag")
-		this.filterCards();
-	this.sidebarFilterCards();
-}
+		this.searchCards();
+	}
 
 }

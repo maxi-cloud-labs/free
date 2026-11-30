@@ -55,7 +55,7 @@
 					<input type="text" [(ngModel)]="global.sidebarSearchTerm" (input)="sidebarFilterCards()" placeholder="{{LG('Find modules...')}}" class="m-1 pl-2 py-1 w-40 border border--gray-300 text--gray-500 rounded-lg focus:outline-none focus:border-2 focus:border--blue-600 focus:border-transparent transition-colors">
 				</div>
 				<div class="overflow-y-auto max-h-50" [class]="global.sidebarFilterType != '' ? '' : 'hidden'">
-					<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text--gray-800 group" [href]="global.openModuleHref(data.module)" (click)="global.openModuleClick($event, data.module);" *ngFor="let data of sidebarFilteredModules; let dd = index;">
+					<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text--gray-800 group" [href]="global.openCModuleHref(data.module)" (click)="global.openCModuleClick($event, data.module);" *ngFor="let data of sidebarFilteredModules; let dd = index;">
 						<div class="w-5 h-5" [class]="global.colorWord3(data.category)" [style]="'mask:url(/assets/modulesicons/' + data.module + '.png) center / contain no-repeat'"></div>
 						<span>{{data['title']}}</span>
 					</a>
@@ -94,7 +94,7 @@
 					</div>
 					<span>{{LG("Hardware")}}</span>
 				</a>
-				<a [href]="global.openModuleHref('webssh2')" (click)="global.openModuleClick($event, 'webssh2');" title="" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text--gray-800 group cursor-pointer" *ngIf="global.session?.user?.username && global.session?.user?.username == global.session?.cloud?.info?.name">
+				<a [href]="global.openCModuleHref('webssh2')" (click)="global.openCModuleClick($event, 'webssh2');" title="" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text--gray-800 group cursor-pointer" *ngIf="global.session?.user?.username && global.session?.user?.username == global.session?.cloud?.info?.name">
 					<div class="w-5 h-5 flex items-center justify-center">
 						<ion-icon name="terminal-outline" class="w-5 h-5"></ion-icon>
 					</div>

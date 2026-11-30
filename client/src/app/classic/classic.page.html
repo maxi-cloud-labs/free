@@ -83,7 +83,7 @@
 					<div class="flex flex-col">
 						<div class="min-w-full flex items-center">
 							<p class="text-sm font-medium text--gray-800">
-								<a [href]="global.openModuleHref(card.module)" [target]="global.openModuleTarget(card.module)" (click)="global.openModuleClick($event, card.module, this);" title="">{{card.name}}</a>
+								<a [href]="global.openCModuleHref(card.module)" [target]="global.openCModuleTarget(card.module)" (click)="global.openCModuleClick($event, card.module, this);" title="">{{card.name}}</a>
 								<ion-icon size="small" (click)="toggleSortDirection('name')" [name]="sortDirection['name'] == 'asc' ? 'caret-up-outline' : 'caret-down-outline'" class="ml-2 cursor-pointer" *ngIf="cc == 0 && filteredCards.length > 1"></ion-icon>
 							</p>
 							<div class="flex-1"></div>
@@ -95,10 +95,10 @@
 							<ion-icon name="information-circle-outline" (click)="info(card.module)" class="w-6 h-6 cursor-pointer"></ion-icon>
 						</div>
 						<div class="min-w-full flex items-center mt-2 mb-2 overflow-hidden">
-							<div><a class="text-3xl font-bold text--gray-800" [class]="card.notReady != 0 ? 'bg-[repeating-linear-gradient(-45deg,var(--color--red-300)_0,var(--color--red-300)_1px,transparent_1px,transparent_15px)]' : !card.finished ? 'bg-[repeating-linear-gradient(-45deg,var(--color--gray-300)_0,var(--color--gray-300)_1px,transparent_1px,transparent_15px)]' : ''" [href]="global.openModuleHref(card.module)" [target]="global.openModuleTarget(card.module)" (click)="global.openModuleClick($event, card.module, this);" title="">{{LMT(card.title)}}</a> <ion-icon size="small" (click)="toggleSortDirection('title')" [name]="sortDirection['title'] == 'asc' ? 'caret-up-outline' : 'caret-down-outline'" class="ml-2 cursor-pointer" *ngIf="cc == 0 && filteredCards.length > 1"></ion-icon><br *ngIf="card.notReady != 0"><span *ngIf="card.notReady != 0" class="text-xs font-bold text--red-500">{{card.notReady == 2 ? L("Setup needed") : L("Reset in progress")}}</span></div>
+							<div><a class="text-3xl font-bold text--gray-800" [class]="card.notReady != 0 ? 'bg-[repeating-linear-gradient(-45deg,var(--color--red-300)_0,var(--color--red-300)_1px,transparent_1px,transparent_15px)]' : !card.finished ? 'bg-[repeating-linear-gradient(-45deg,var(--color--gray-300)_0,var(--color--gray-300)_1px,transparent_1px,transparent_15px)]' : ''" [href]="global.openCModuleHref(card.module)" [target]="global.openCModuleTarget(card.module)" (click)="global.openCModuleClick($event, card.module, this);" title="">{{LMT(card.title)}}</a> <ion-icon size="small" (click)="toggleSortDirection('title')" [name]="sortDirection['title'] == 'asc' ? 'caret-up-outline' : 'caret-down-outline'" class="ml-2 cursor-pointer" *ngIf="cc == 0 && filteredCards.length > 1"></ion-icon><br *ngIf="card.notReady != 0"><span *ngIf="card.notReady != 0" class="text-xs font-bold text--red-500">{{card.notReady == 2 ? L("Setup needed") : L("Reset in progress")}}</span></div>
 							<div class="flex-1"></div>
 							<div class="ml-3 flex flex-col items-end">
-								<a class="w-16 h-16 rounded-lg flex items-center justify-center" [href]="global.openModuleHref(card.module)" [target]="global.openModuleTarget(card.module)" (click)="global.openModuleClick($event, card.module, this);" title="">
+								<a class="w-16 h-16 rounded-lg flex items-center justify-center" [href]="global.openCModuleHref(card.module)" [target]="global.openCModuleTarget(card.module)" (click)="global.openCModuleClick($event, card.module, this);" title="">
 									<div class="w-14 h-14" [class]="global.colorWord3(card.category)" [style]="'mask:url(/assets/modulesicons/' + card.module + '.png) center / contain no-repeat'"></div>
 								</a>
 							</div>
@@ -148,9 +148,9 @@
 					<tbody class="divide-y divide--gray-200">
 						<tr class="hover:bg--gray-50" *ngFor="let card of filteredCards; let cc = index;" [class]="global.developer && card.status != 'done' ? 'bg-repeatline' : !card.enabled ? 'bg--red-50' : card.web != true ? 'bg--indigo-50' : ''">
 							<td class="px-6 py-4 whitespace-nowrap">
-								<a class="flex items-center text-sm font-medium" [href]="global.openModuleHref(card.module)" [target]="global.openModuleTarget(card.module)" (click)="global.openModuleClick($event, card.module, this);" title=""><ion-icon name="globe-outline" class="w-4 h-4 mr-1" *ngIf="showTerminal && card.web"></ion-icon>{{LMT(card.title)}}</a>
+								<a class="flex items-center text-sm font-medium" [href]="global.openCModuleHref(card.module)" [target]="global.openCModuleTarget(card.module)" (click)="global.openCModuleClick($event, card.module, this);" title=""><ion-icon name="globe-outline" class="w-4 h-4 mr-1" *ngIf="showTerminal && card.web"></ion-icon>{{LMT(card.title)}}</a>
 							</td>
-							<td class="px-6 py-4 whitespace-nowrap text-left text-sm"><a [href]="global.openModuleHref(card.module)" [target]="global.openModuleTarget(card.module)" (click)="global.openModuleClick($event, card.module, this);" title="">{{card.name}}</a></td>
+							<td class="px-6 py-4 whitespace-nowrap text-left text-sm"><a [href]="global.openCModuleHref(card.module)" [target]="global.openCModuleTarget(card.module)" (click)="global.openCModuleClick($event, card.module, this);" title="">{{card.name}}</a></td>
 							<td class="px-6 py-4 whitespace-nowrap text-left">
 								<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord(card.category)">{{LG(card.category)}}</span>
 							</td>
@@ -190,8 +190,8 @@
 			<br>
 			<div class="mx-5 mb-5"><table class="w-full">
 				<tr><td colspan="3" [class]="cards[cardIdCur].finished === false ? 'bg-[repeating-linear-gradient(-45deg,var(--color--gray-300)_0,var(--color--gray-300)_1px,transparent_1px,transparent_15px)]' : ''">
-					<a class="w-16 h-16 rounded-lg flex items-center justify-center float-left mr-3" [href]="global.openModuleHref(cards[cardIdCur].module)" [target]="global.openModuleTarget(cards[cardIdCur].module)" (click)="global.openModuleClick($event, cards[cardIdCur].module);" title=""><div class="w-14 h-14 cursor-pointer" [class]="global.colorWord3(cards[cardIdCur].category)" [style]="'mask:url(/assets/modulesicons/' + cards[cardIdCur].module + '.png) center / contain no-repeat'"></div></a>
-					<a [href]="global.openModuleHref(cards[cardIdCur].module)" [target]="global.openModuleTarget(cards[cardIdCur].module)" (click)="global.openModuleClick($event, cards[cardIdCur].module);" title=""><span class="text-3xl">{{LMT(cards[cardIdCur].title)}}</span><br>{{cards[cardIdCur].name}}</a>
+					<a class="w-16 h-16 rounded-lg flex items-center justify-center float-left mr-3" [href]="global.openCModuleHref(cards[cardIdCur].module)" [target]="global.openCModuleTarget(cards[cardIdCur].module)" (click)="global.openCModuleClick($event, cards[cardIdCur].module);" title=""><div class="w-14 h-14 cursor-pointer" [class]="global.colorWord3(cards[cardIdCur].category)" [style]="'mask:url(/assets/modulesicons/' + cards[cardIdCur].module + '.png) center / contain no-repeat'"></div></a>
+					<a [href]="global.openCModuleHref(cards[cardIdCur].module)" [target]="global.openCModuleTarget(cards[cardIdCur].module)" (click)="global.openCModuleClick($event, cards[cardIdCur].module);" title=""><span class="text-3xl">{{LMT(cards[cardIdCur].title)}}</span><br>{{cards[cardIdCur].name}}</a>
 				</td></tr>
 				<tr><td colspan="3" class="h-2"></td></tr>
 				<tr><td colspan="3"><span style="color:black;">{{LMD(cards[cardIdCur].description)}}</span></td></tr>
@@ -258,8 +258,8 @@
 			<br>
 			<div class="mx-5 mb-5"><table class="w-full">
 				<tr><td colspan="3">
-					<a class="w-16 h-16 rounded-lg flex items-center justify-center float-left mr-3" [href]="global.openModuleHref(cards[cardIdCur].module)" [target]="global.openModuleTarget(cards[cardIdCur].module)" (click)="global.openModuleClick($event, cards[cardIdCur].module);" title=""><div class="w-14 h-14 cursor-pointer" [class]="global.colorWord3(cards[cardIdCur].category)" [style]="'mask:url(/assets/modulesicons/' + cards[cardIdCur].module + '.png) center / contain no-repeat'"></div></a>
-					<a [href]="global.openModuleHref(cards[cardIdCur].module)" [target]="global.openModuleTarget(cards[cardIdCur].module)" (click)="global.openModuleClick($event, cards[cardIdCur].module);" title=""><span class="text-3xl">{{LMT(cards[cardIdCur].title)}}</span><br>{{cards[cardIdCur].name}}</a>
+					<a class="w-16 h-16 rounded-lg flex items-center justify-center float-left mr-3" [href]="global.openCModuleHref(cards[cardIdCur].module)" [target]="global.openCModuleTarget(cards[cardIdCur].module)" (click)="global.openCModuleClick($event, cards[cardIdCur].module);" title=""><div class="w-14 h-14 cursor-pointer" [class]="global.colorWord3(cards[cardIdCur].category)" [style]="'mask:url(/assets/modulesicons/' + cards[cardIdCur].module + '.png) center / contain no-repeat'"></div></a>
+					<a [href]="global.openCModuleHref(cards[cardIdCur].module)" [target]="global.openCModuleTarget(cards[cardIdCur].module)" (click)="global.openCModuleClick($event, cards[cardIdCur].module);" title=""><span class="text-3xl">{{LMT(cards[cardIdCur].title)}}</span><br>{{cards[cardIdCur].name}}</a>
 				</td></tr>
 				<tr><td colspan="3" class="h-2"></td></tr>
 				<tr><td colspan="3"><span style="color:black;">{{LMD(cards[cardIdCur].description)}}</span></td></tr>
