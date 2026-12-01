@@ -152,7 +152,7 @@ async function modulesWork(elCore, modulesDefault, modules, fqdn: string[]) {
 	for (const [name, elModule] of Object.entries<any>(modulesDefault ?? {})) {
 		if (name === "apache2")
 			await modulesWorkApache2(elCore, modulesDefault, modules, fqdn);
-		else if (name === "frp" && elCore?.connectivity?.server)
+		else if (name === "frp" && typeof elCore?.server === "string" && elCore.server != "")
 			// The cloud VM is reached directly: frp.service is enabled in the image, stop it
 			await serviceAction("frp.service", "StopUnit");
 		else if (name === "frp") {
