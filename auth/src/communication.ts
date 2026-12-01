@@ -45,7 +45,7 @@ export async function communicationReceive(data: string, orig: string) {
 	if (typeof action !== "string")
 		return;
 	if (action !== "pam" && action !== "wake")
-	console.log("communicationReceive: " + action + " via " + orig + " (" + data.length + " B)");
+		console.log("communicationReceive: " + action + " via " + orig + " (" + data.length + " B)");
 	if (action === "forward") {
 		if (orig === "app")
 			webSend(el.p);
@@ -69,7 +69,7 @@ export async function communicationReceive(data: string, orig: string) {
 	} else if (action === "cloud") {
 		// Only what the setup page needs: not the AI keys or frp token to any BLE or websocket client
 		const _core_ = jsonRead(adminPath + "_config_/_core_.json") ?? {};
-		broadcast({ a:"cloud", info:_core_.info, hardware:_core_.hardware });
+		broadcast({ a:"cloud", info:_core_.info });
 	} else if (action === "wifi-scan")
 		broadcast(await wifiScan());
 	else if (action === "wifi") {

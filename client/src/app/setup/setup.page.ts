@@ -36,7 +36,6 @@ errorSt = null;
 ssids = null;
 production = false;
 modalWaitMsg = "";
-isCloud = false;
 cloudip = "";
 
 constructor(public global: Global, private router: Router, private httpClient: HttpClient, private cdr: ChangeDetectorRef, private fb: FormBuilder, public ble: BleService) {
@@ -87,9 +86,7 @@ async handleBleMessage(data) {
 			} catch(e) {}
 			await this.global.presentAlert("Denial", "This hardware is already setup. You need to reset it.", "Press the two bottom buttons at the same time and follow the instructions on screen.");
 			this.router.navigate(["/find"]);
-		} else if (data?.hardware?.model === "Cloud")
-			this.isCloud = true;
-		else if (this.errorSt == "You need to connect to your hardware")
+		} else if (this.errorSt == "You need to connect to your hardware")
 			this.doDomain();
 	} else if (data.a === "setup") {
 		if (data.success === 1) {
@@ -259,7 +256,7 @@ async doPassword() {
 	if (ret["status"] !== "success")
 		this.errorSt = this.email2.value + " is already in use. <a href='https://maxi.cloud/delete' target='_blank' class='underline'>Delete</a> first if needed.";
 	else {
-		if (this.isCloud || this.cloudip != "")
+		if (this.cloudip != "")
 			this.doWiFi();
 		else
 			this.show_WiFi();
@@ -363,7 +360,7 @@ async doWiFi() {
 	this.global.consolelog(2, "SETUP: Sending to hardware:", data);
 	if (this.cloudip != "") {
 		// Answers once the cloud VM has booted and received setup1: can take minutes
-		this.modalWaitMsg = "Creation of your cloud:\nThis can take a few minutes.";
+		this.modalWaitMsg = "Creation of your cloud:\nThis can take up to a minute.";
 		let ret3 = null;
 		try {
 			ret3 = await this.httpClient.post(this.global.SERVERURL + "/master/setup-add-cloud.json", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise() as any;

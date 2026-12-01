@@ -20,7 +20,7 @@ function loadScript(src) {
 	});
 }
 
-async function appInit(path, log, slave, elCanvas, dataCloud = null) {
+async function appInit(path, log, slave, elCanvas, data = null) {
 	if (!initDone) {
 		await loadScript(path);
 		initDone = true;
@@ -30,8 +30,8 @@ async function appInit(path, log, slave, elCanvas, dataCloud = null) {
 		argCmdLine.push("-l", "fr");
 	if (slave)
 		argCmdLine.push("-s");
-	if (dataCloud)
-		argCmdLine.push("-a", JSON.stringify(dataCloud));
+	if (data)
+		argCmdLine.push("-a", JSON.stringify(data));
 	Module = {
 		print: function(text) { console_log(log ? 0 : 1, text); },
 		canvas: elCanvas,

@@ -589,7 +589,7 @@ async modulesDataPrepare() {
 		if (value["web"]) {
 			const ll = value["alias"].length > 0 ? value["alias"][0] : key;
 			value["link"] = location.protocol + "//" + location.host + "/m/" + ll;
-			value["link2"] = "https://" + ll + "." + (this.session?.["cloud"]?.["info"]?.["name"] ?? "") + ".maxi.cloud";
+			value["link2"] = "https://" + ll + "." + (this.session?.["_core_"]?.["info"]?.["name"] ?? "") + ".maxi.cloud";
 			if (value["homepage"]) {
 				value["link"] += value["homepage"];
 				value["link2"] += value["homepage"];
