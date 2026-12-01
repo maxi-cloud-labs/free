@@ -30,7 +30,7 @@ while [ $TIMEOUT -gt 0 ]; do
 done
 echo "Doing portainer user"
 
-CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_cloud_.json)
+CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 PASSWD=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 12 1)
 data="{\"Username\":\"${CLOUDNAME}\", \"Password\":\"${PASSWD}\"}"
 response=`curl -sS -X POST "${URL}/api/users/admin/init" -H "Content-Type: application/json" -d "$data"`

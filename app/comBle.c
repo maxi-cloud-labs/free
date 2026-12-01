@@ -108,7 +108,7 @@ static void *bleStart_t(void *arg) {
 	if (pf) {
 		char sz[1024];
 		char nn[128];
-		cJSON *cloud = jsonRead(ADMIN_PATH "_config_/_cloud_.json");
+		cJSON *cloud = jsonRead(ADMIN_PATH "_config_/_core_.json");
 		if (cloud && cJSON_HasObjectItem(cloud, "info") && cJSON_HasObjectItem(cJSON_GetObjectItem(cloud, "info"), "name"))
 			snprintf(nn, 27, "mAxI.%s", cJSON_GetStringValue2(cloud, "info", "name"));
 		else

@@ -6,7 +6,7 @@ if [ "$(id -u)" = "0" ]; then
 fi
 
 echo "#Reset searxng##################"
-#PRIMARY=$(jq -r ".info.primary" /disk/admin/modules/_config_/_cloud_.json)
+#PRIMARY=$(jq -r ".info.primary" /disk/admin/modules/_config_/_core_.json)
 SECRETKEY=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
 systemctl stop searxng.service
 rm -rf /disk/admin/modules/searxng

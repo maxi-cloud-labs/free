@@ -6,9 +6,9 @@ if [ "$(id -u)" = "0" ]; then
 fi
 
 echo "#Reset librechat##################"
-CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_cloud_.json)
+CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 EMAIL="admin@${CLOUDNAME}.maxi.cloud"
-AIKEY=$(jq -r ".ai.keys._server_" /disk/admin/modules/_config_/_cloud_.json)
+AIKEY=$(jq -r ".ai.keys._server_" /disk/admin/modules/_config_/_core_.json)
 DBPASSMO=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/," 12 1)
 MEILISEARCH_KEY=$(jq -r ".key" /disk/admin/modules/_config_/meilisearch.json)
 cd /disk/admin/modules

@@ -194,7 +194,7 @@ void backendInit(int daemon) {
 	pollfd[1].events = POLLIN;
 	pollfd[2].fd = eventFdUI;
 	pollfd[2].events = POLLIN;
-	pollfd[3].fd = diskNotifyStart(ADMIN_PATH "_config_/_cloud_.json");
+	pollfd[3].fd = diskNotifyStart(ADMIN_PATH "_config_/_core_.json");
 	pollfd[3].events = POLLIN;
 #endif
 }

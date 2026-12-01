@@ -20,7 +20,7 @@ while [ $TIMEOUT -gt 0 ]; do
 done
 echo "Doing ente user"
 
-CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_cloud_.json)
+CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 EMAIL="admin@${CLOUDNAME}.maxi.cloud"
 PASSWD=$1
 

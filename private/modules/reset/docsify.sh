@@ -6,7 +6,7 @@ if [ "$(id -u)" = "0" ]; then
 fi
 
 echo "#Reset docsify##################"
-CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_cloud_.json)
+CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 rm -rf /disk/admin/modules/docsify
 mkdir -p /disk/admin/modules/docsify
 

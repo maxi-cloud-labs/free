@@ -6,7 +6,7 @@ if [ "$(id -u)" != "0" ]; then
 fi
 
 echo "#Reset privatebin##################"
-CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_cloud_.json)
+CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 rm -rf /disk/admin/modules/privatebin
 mkdir -p /disk/admin/modules/privatebin/data
 cp /usr/local/modules/privatebin/cfg/conf.sample.php /disk/admin/modules/privatebin/conf.php

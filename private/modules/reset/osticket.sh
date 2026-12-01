@@ -7,7 +7,7 @@ fi
 
 echo "#Reset osticket##################"
 DATE=$(date +%s)
-CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_cloud_.json)
+CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 EMAIL="admin@${CLOUDNAME}.maxi.cloud"
 SALT=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
 DBPASSM=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 12 1)

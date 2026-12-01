@@ -59,7 +59,7 @@ void stateLoad_(char *sz) {
 		stateCloud = cJSON_Parse(sz);
 #ifndef WEB 
 	else
-		stateCloud = jsonRead(ADMIN_PATH "_config_/_cloud_.json");
+		stateCloud = jsonRead(ADMIN_PATH "_config_/_core_.json");
 #endif
 	if (stateCloud == NULL)
 		stateCloud = cJSON_CreateObject();

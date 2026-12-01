@@ -7,7 +7,7 @@ if [ "$(id -u)" != "0" ]; then
 fi
 
 echo "#Reset agentzero##################"
-CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_cloud_.json)
+CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 PASSWD=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 12 1)
 
 rm -rf /disk/admin/modules/agentzero

@@ -6,7 +6,7 @@ if [ "$(id -u)" = "0" ]; then
 fi
 
 echo "#Reset tabby##################"
-AIKEY=$(jq -r ".ai.keys._server_" /disk/admin/modules/_config_/_cloud_.json)
+AIKEY=$(jq -r ".ai.keys._server_" /disk/admin/modules/_config_/_core_.json)
 TIMEOUT=10
 echo "10 seconds to watch for llam.cpp..."
 while [ $TIMEOUT -gt 0 ]; do

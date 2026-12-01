@@ -7,7 +7,7 @@ fi
 
 echo "#Create user openwebui##################"
 PORT=8101
-AIKEY=$(jq -r ".ai.keys._server_" /disk/admin/modules/_config_/_cloud_.json)
+AIKEY=$(jq -r ".ai.keys._server_" /disk/admin/modules/_config_/_core_.json)
 URL="http://localhost:$PORT"
 TIMEOUT=40
 while [ $TIMEOUT -gt 0 ]; do
@@ -31,7 +31,7 @@ while [ $TIMEOUT -gt 0 ]; do
 done
 echo "Doing openwebui user"
 
-CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_cloud_.json)
+CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 EMAIL="admin@${CLOUDNAME}.maxi.cloud"
 PASSWD=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 12 1)
 

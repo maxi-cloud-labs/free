@@ -6,8 +6,8 @@ if [ "$(id -u)" = "0" ]; then
 fi
 
 echo "#Reset openclaw##################"
-PRIMARY=$(jq -r ".info.primary" /disk/admin/modules/_config_/_cloud_.json)
-AIKEY=$(jq -r ".ai.keys._server_" /disk/admin/modules/_config_/_cloud_.json)
+PRIMARY=$(jq -r ".info.primary" /disk/admin/modules/_config_/_core_.json)
+AIKEY=$(jq -r ".ai.keys._server_" /disk/admin/modules/_config_/_core_.json)
 TOKEN=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
 systemctl stop openclaw.service
 rm -rf /disk/admin/modules/openclaw

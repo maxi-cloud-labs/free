@@ -6,9 +6,9 @@ if [ "$(id -u)" = "0" ]; then
 fi
 
 echo "#Reset roundcube##################"
-CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_cloud_.json)
-SHORTNAME=$(jq -r ".info.shortname" /disk/admin/modules/_config_/_cloud_.json)
-DOMAIN=$(jq -r ".info.domain" /disk/admin/modules/_config_/_cloud_.json)
+CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
+SHORTNAME=$(jq -r ".info.shortname" /disk/admin/modules/_config_/_core_.json)
+DOMAIN=$(jq -r ".info.domain" /disk/admin/modules/_config_/_core_.json)
 EMAIL="admin@${CLOUDNAME}.maxi.cloud"
 PASSWD=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 12 1)
 PWD=`doveadm pw -s SHA512-CRYPT -p "${PASSWD}"`
@@ -26,7 +26,7 @@ ${CLOUDNAME}.maxi.cloud
 $SHORTNAME.maxi.cloud
 $DOMAIN
 EOF
-TOKEN=$(jq -r ".postfix.token" /disk/admin/modules/_config_/_cloud_.json)
+TOKEN=$(jq -r ".postfix.token" /disk/admin/modules/_config_/_core_.json)
 echo "[server.maxi.cloud]:466 ${EMAIL}:${TOKEN}" > /disk/admin/modules/mail/relay
 postmap /disk/admin/modules/mail/relay
 echo "${EMAIL}:$PWD" > /disk/admin/modules/mail/password-${CLOUDNAME}.maxi.cloud
