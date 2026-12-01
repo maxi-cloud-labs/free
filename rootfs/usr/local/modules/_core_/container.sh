@@ -7,7 +7,7 @@ fi
 
 # Engine of the VMs created from now on: firecracker (microVM with its own kernel) or gvisor (runsc, application kernel)
 # A VM keeps the engine it was created with (file engine in its folder)
-ENGINE=gvisor
+ENGINE=firecracker
 # Extra flags of runsc, for debugging, e.g. "--debug --debug-log=/var/log/runsc/" (one file per runsc process there)
 RUNSC_DEBUG=""
 # Cloud VM on gVisor: services of the board, or needing D-Bus (systemctl.py has none), masked there
@@ -104,6 +104,8 @@ tapUp() {
 	else
 		ip tuntap add dev "$TAP_DEV" mode tap
 	fi
+	# The same MAC at each creation: a resumed VM (snapshot, checkpoint) still has the one of its gateway in its ARP cache
+	ip link set dev "$TAP_DEV" address "$(printf '02:fc:%02x:%02x:%02x:01' $((CLOUD_ID / 256)) $((CLOUD_ID % 256)) "$CONTAINER_ID")"
 	sysctl -qw "net.ipv6.conf.$TAP_DEV.disable_ipv6=1"
 	ip addr add 169.254.0.1/32 dev "$TAP_DEV"
 	ip link set dev "$TAP_DEV" up
@@ -351,10 +353,11 @@ gvisor() {
 				"$RUNSC" --root /run/runsc $RUNSC_DEBUG --network=sandbox --overlay2=none --ignore-cgroups $OS_OPT $OPT --bundle "$DIR" "$CID"
 			[ "$1" = "boot" ] && return
 			# Once restored, the disk moves on: an old checkpoint loaded later would corrupt it
+			# The memory of the checkpoint is read back first: about 15 s for the 1.1 GB of a cloud VM at 80 MB/s
 			i=0
 			while [ "$("$RUNSC" --root /run/runsc state "$CID" 2>/dev/null | jq -r .status)" != "running" ]; do
 				i=$((i + 1))
-				[ $i -gt 100 ] && { echo "gVisor not restored"; exit 1; }
+				[ $i -gt 1200 ] && { echo "gVisor not restored after 120 s"; exit 1; }
 				sleep 0.1
 			done
 			rm -rf "$DIR/gvisor.checkpoint"
