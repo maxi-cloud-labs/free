@@ -63,7 +63,7 @@ static cJSON *jsonRead(char *path) {
 }
 
 static int authentify(const char *password) {
-	cJSON *cloud = jsonRead(ADMIN_PATH "_config_/_cloud_.json");
+	cJSON *cloud = jsonRead(ADMIN_PATH "_config_/_core_.json");
 	if (!cloud)
 		return -1;
 	if (!cJSON_HasObjectItem(cloud, "info")) {
