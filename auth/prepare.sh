@@ -80,10 +80,9 @@ else
 	"info": {
 		"domain": "example.com",
 		"language": "en",
-		"name": "leo",
-		"primary": "leo.maxi.cloud",
+		"name": "demo",
 		"setup": "done2",
-		"shortname": "jd"
+		"shortname": "mc"
 	},
 	"ipLocal": "",
 	"ipExtern": "",
