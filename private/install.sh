@@ -175,6 +175,15 @@ echo "################################"
 installModulesList "mysql postfix python node"
 
 echo "################################"
+echo "pcpp needed by _core_"
+echo "################################"
+cd /home/ai/build
+wget -nv https://files.pythonhosted.org/packages/41/07/876153f611f2c610bdb8f706a5ab560d888c938ea9ea65ed18c374a9014a/pcpp-1.30.tar.gz
+tar -xpf pcpp-1.30.tar.gz
+cd pcpp-1.30
+python3 setup.py install
+
+echo "################################"
 echo "installModules: Essential"
 echo "################################"
 installModulesList "_core_ betterauth firecracker frp gvisor kernel ollama umtpresponder websocat webssh2"
@@ -196,15 +205,6 @@ echo "################################"
 echo "Some npm Packages"
 echo "################################"
 npm -g install @vue/cli cordova-res serve
-
-echo "################################"
-echo "pcpp"
-echo "################################"
-cd /home/ai/build
-wget -nv https://files.pythonhosted.org/packages/41/07/876153f611f2c610bdb8f706a5ab560d888c938ea9ea65ed18c374a9014a/pcpp-1.30.tar.gz
-tar -xpf pcpp-1.30.tar.gz
-cd pcpp-1.30
-python3 setup.py install
 
 echo "################################"
 echo "postfixparser"
