@@ -3,7 +3,6 @@ import { ActivatedRoute } from '@angular/router';
 import { IonModal } from '@ionic/angular';
 import { JoyrideService } from 'ngx-joyride';
 import { HttpClient } from '@angular/common/http';
-import { SidebarComponent } from '../components/sidebar/sidebar.component';
 import { Global } from '../env';
 import { CategoriesBar } from '../myinterface';
 import { BleService } from '../ble';
@@ -21,43 +20,25 @@ LG(st) { return this.global.mytranslateG(st); }
 LK(st) { return this.global.mytranslateK(st); }
 LMT(st) { return this.global.mytranslateMT(st); }
 LMD(st) { return this.global.mytranslateMD(st); }
-@ViewChild(SidebarComponent) sidebarComponent;
 @ViewChild("modalModuleInfo") modalModuleInfo: IonModal;
 @ViewChild("modalModuleSettings") modalModuleSettings: IonModal;
-@ViewChild("searchTermE") searchTermE: ElementRef;
-@ViewChild("sidebar") sidebar: any;
 cardIdCur = 0;
 cardConfig;
 cards = this.global.modulesData;
 filteredCards;
 filteredGithubStars;
-searchTerm: string = "";
 sortProperty: string = "title";
 sortDirection = { title:"asc", name:"asc", category:"asc" };
 category: string = "All";
 presentation: string = "cards";
 showDetails: boolean = false;
 showTerminal: boolean = false;
-showDone: boolean = true;
-showNotDone: boolean = false;
 CategoriesBar = CategoriesBar;
 
 constructor(public global: Global, private cdr: ChangeDetectorRef, private httpClient: HttpClient, private joyrideService: JoyrideService, private route: ActivatedRoute, public ble: BleService) {
-	if (this.global.demo)
-		this.showNotDone = true;
 	global.refreshUI.subscribe(event => {
-		if (event === "onlySidebar")
-			this.sidebar.refresh();
-		else if (event === "refresh")
+		if (event === "refresh")
 			this.cdr.detectChanges();
-		else if (event === "reset") {
-			if (this.searchTerm != "" || this.category != "All") {
-				this.searchTerm = "";
-				this.category = "All";
-				this.filterCards();
-				this.cdr.detectChanges();
-			}
-		}
 		else if (event === "modules") {
 			this.filterCards();
 			this.cdr.detectChanges();
@@ -69,7 +50,6 @@ constructor(public global: Global, private cdr: ChangeDetectorRef, private httpC
 	const data2 = localStorage.getItem("sortDirectionClassic");
 	if (data2)
 		this.sortDirection = JSON.parse(data2);
-	global.sidebarFilterType = "";
 	this.filterCards();
 }
 
@@ -83,13 +63,6 @@ parseQuery() {
 			setTimeout(() => { this.parseQuery(); }, 1000);
 			return;
 		}
-		if (params["search"]) {
-			this.searchTerm = params?.["search"];
-			this.filterCards();
-			this.cdr.detectChanges();
-			if (params["settings"] === "true")
-				this.settings(params["search"]);
-		}
 	});
 }
 
@@ -102,12 +75,10 @@ private lastCtrlFPressTimestamp: number = 0;
 		if (timeDifference < 5000) {
 			this.lastCtrlFPressTimestamp = 0;
 			this.global.dismissToast();
-			this.searchTermE.nativeElement.blur();
 			return;
 		} else {
 			this.lastCtrlFPressTimestamp = currentTime;
 			event.preventDefault();
-			this.searchTermE.nativeElement.focus();
 			this.global.presentToast("Type Ctrl-F a second time for the browser search", "info", {} , true);
 		}
 	}
@@ -125,76 +96,21 @@ validation(input, isFinalized, tokens, keywords) {
 	});
 }
 
-filterCards(typing = false) {
-	const input = this.searchTerm.toLowerCase();
-	if (!input.trim()) {
-		this.filteredCards = this.cards.filter(card => {
-			if (this.showTerminal == false && card.web == false)
-				return false;
-			if (this.showDone == false && card.finished)
-				return false;
-			if (this.showNotDone == false && !card.finished)
-				return false;
-			if (this.category == "All")
-				return true;
-			else if (this.category == "Recommended")
-				return card.recommended;
-			else if (this.category == "Tag")
-				return this.global.settings.tags.includes(card.module);
-			else
-				return card.category.includes(this.category);
-		});
-	} else {
-		const isFinalized = input.endsWith(" ");
-		const tokens = [...input.toLowerCase().matchAll(/"([^"]+)"|(\S+)/g)].map(m => m[1] || m[2]);
-		let retAtLeastOnceTerminal = false;
-		let retAtLeastOnceDone = false;
-		let retAtLeastOnceNotDone = false;
-		let retAtLeastOnceCategory = false;
-		this.filteredCards = this.cards.filter(card => {
-			const ret = this.validation(input, isFinalized, tokens, card.hayStack);
-			if (ret) {
-				if (this.showTerminal == false && card.web == false)
-					retAtLeastOnceTerminal = true;
-				if (this.showDone == false && card.finished)
-					retAtLeastOnceDone = true;
-				if (this.showNotDone == false && !card.finished)
-					retAtLeastOnceNotDone = true;
-				if (this.category != "All")
-					retAtLeastOnceCategory = true;
-			}
-			if (this.showTerminal == false && card.web == false)
-				return false;
-			if (this.showDone == false && card.finished)
-				return false;
-			if (this.showNotDone == false && !card.finished)
-				return false;
-			if (this.category == "All")
-				return ret;
-			else if (this.category == "Recommended")
-				return ret && card.recommended;
-			else if (this.category == "Tag")
-				return ret && this.global.settings.tags.includes(card.module);
-			else
-				return ret && card.category.includes(this.category);
-		});
-		if (typing && this.filteredCards.length == 0 && (retAtLeastOnceTerminal || retAtLeastOnceDone || retAtLeastOnceNotDone || retAtLeastOnceCategory)) {
-			if (retAtLeastOnceTerminal)
-				this.showTerminal = true;
-			if (retAtLeastOnceDone)
-				this.showDone = true;
-			if (retAtLeastOnceNotDone)
-				this.showNotDone = true;
-			if (retAtLeastOnceCategory)
-				this.category = "All";
-			this.filterCards();
-			return;
-		}
-	}
+filterCards() {
+	this.filteredCards = this.cards.filter(card => {
+		if (this.showTerminal == false && card.web == false)
+			return false;
+		if (this.category == "All")
+			return true;
+		else if (this.category == "Recommended")
+			return card.recommended;
+		else if (this.category == "Tag")
+			return this.global.settings.tags.includes(card.module);
+		else
+			return card.category.includes(this.category);
+	});
 	this.filteredGithubStars = Object.values(this.filteredCards).reduce((sum, card) => { return sum + (card["githubStars"] ?? 0); }, 0);
 	this.sortCards();
-	if (this.searchTerm != "" && this.searchTermE)
-		this.searchTermE.nativeElement.focus();
 }
 
 filterCategory(c) {
@@ -225,7 +141,6 @@ tag(m) {
 	this.global.settingsSave();
 	if (this.category == "Tag")
 		this.filterCards();
-	this.sidebarComponent.sidebarFilterCards();
 }
 
 firstWords(st) {
