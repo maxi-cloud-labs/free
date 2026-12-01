@@ -140,12 +140,16 @@ installModule() {
 	for MM in $LIST; do
 		installModule $MM
 	done
-	if [ ! -f /home/ai/build/_modulesInstalled/$1 -a -f $PP/modules/install/$1.sh ]; then
+	if [ ! -f /home/ai/build/_modulesInstalled/$1 ]; then
 		echo "################################"
 		echo "Install: $1 ($INSTALL_COUNT / $INSTALL_TOTAL)"
 		echo "################################"
 		DATESTARTM=`date +%s`
-		PP=$PP $PP/modules/install/$1.sh
+		if [ -f $PP/modules/install/$1.sh ]; then
+			PP=$PP $PP/modules/install/$1.sh
+		else
+			echo "File $1.sh doesn't exist"
+		fi
 		touch /home/ai/build/_modulesInstalled/$1
 		DATEFINISHM=`date +%s`
 		DELTAM=$((DATEFINISHM - DATESTARTM))
@@ -184,15 +188,20 @@ cd pcpp-1.30
 python3 setup.py install
 
 echo "################################"
-echo "installModules: Essential"
-echo "################################"
-installModulesList "_core_ betterauth firecracker frp gvisor kernel ollama umtpresponder websocat webssh2"
-
-echo "################################"
 echo "installModules: apt"
 echo "################################"
 apt-get -y install libpam-fscrypt mosquitto procmail
-installModulesByType apt
+installModulesByType "apt"
+
+echo "################################"
+echo "installModules: Important"
+echo "################################"
+installModulesList "betterauth kernel umtpresponder"
+
+echo "################################"
+echo "installModules: install"
+echo "################################"
+installModulesByType "install"
 
 echo "################################"
 echo "devmem2"
