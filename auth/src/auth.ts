@@ -68,16 +68,16 @@ async function initCloud() {
 			cloud.hardware.mem = Math.round(totalmem() / (1024 ** 3));
 		} catch (e) {}
 	}
-	const internalIP = getInternalIP();
-	console.log("IP internal: " + internalIP);
-	if (cloud?.hardware && cloud.hardware.internalIP !== internalIP) {
-		cloud.hardware.internalIP = internalIP;
+	const ipLocal = getIPLocal();
+	console.log("IP local: " + ipLocal);
+	if (cloud?.hardware && cloud.hardware.ipLocal !== ipLocal) {
+		cloud.hardware.ipLocal = ipLocal;
 		needSave = true;
 	}
-	const externalIP = await getExternalIP();
-	console.log("IP external: " + externalIP);
-	if (cloud?.hardware && cloud.hardware.externalIP !== externalIP) {
-		cloud.hardware.externalIP = externalIP;
+	const ipExtern = await getIPExtern();
+	console.log("IP extern: " + ipExtern);
+	if (cloud?.hardware && cloud.hardware.ipExtern !== ipExtern) {
+		cloud.hardware.ipExtern = ipExtern;
 		needSave = true;
 	}
 	if (needSave) {
@@ -112,13 +112,13 @@ function getTrustedOrigins(): string[] {
 	const domain = cloud?.info?.domain;
 	if (typeof domain === "string" && domain.length > 0)
 		origins.push(domain, "*." + domain);
-	const ip = cloud?.hardware?.internalIP;
+	const ip = cloud?.hardware?.ipLocal;
 	if (ip)
 		origins.push("http://" + ip, "http://" + ip + ":*");
 	return origins;
 }
 
-export async function getExternalIP() {
+export async function getIPExtern() {
 	try {
 		let response = await fetch("https://maxi.cloud/master/ip.json");
 		if (!response.ok)
@@ -133,7 +133,7 @@ export async function getExternalIP() {
 	return "";
 }
 
-function getInternalIP() {
+function getIPLocal() {
 	const networkInterfaces_ = networkInterfaces();
 	for (const name of Object.keys(networkInterfaces_)) {
 		const addresses = networkInterfaces_[name];
@@ -264,8 +264,8 @@ function extraEndpoints(): BetterAuthPlugin {
 				method: "GET",
 				use: [sensitiveSessionMiddleware]
 			}, async(ctx) => {
-				cloud.hardware.internalIP = getInternalIP();
-				cloud.hardware.externalIP = await getExternalIP();
+				cloud.hardware.ipLocal = getIPLocal();
+				cloud.hardware.ipExtern = await getIPExtern();
 				return Response.json(cloud.hardware, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
 			}),
 

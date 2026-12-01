@@ -5,7 +5,7 @@ import { watch } from "chokidar";
 import { buildApache2Conf, buildApache2ConfBeforeSetup } from "./apache2";
 import { appSend, broadcast } from "./websocket";
 import { adminPath, frpPath, webPath, jsonRead, jsonWrite, has, num, children, printArray } from "./common";
-import { getExternalIP } from "./auth";
+import { getIPExtern } from "./auth";
 
 //Define
 const PERFORMANCE = true;
@@ -14,7 +14,7 @@ const SHORT_DOMAIN = "maxi.cloud";
 const RESET = "/usr/local/modules/_core_/reset.sh";
 const CONTAINER = "/usr/local/modules/_core_/container.sh";
 const authURL = "http://localhost:8091/auth/";
-const cloudPath = adminPath + "_config_/_cloud_.json";
+const corePath = adminPath + "_config_/_core_.json";
 const modulesPath = adminPath + "_config_/_modules_.json";
 const modulesDefaultPath = webPath + "assets/modulesdefault.json";
 
@@ -90,32 +90,32 @@ async function serviceStates(names: string[]): Promise<number[]> {
 	return lines.map((l) => l === "active" ? 1 : 0);
 }
 
-function fqdnInit(elCloud): string[] {
-	const elCloudAll = elCloud?.info;
-	const fqdn = [elCloudAll?.name + "." + MAIN_DOMAIN, elCloudAll?.shortname + "." + SHORT_DOMAIN];
-	const domain = elCloudAll?.domain;
+function fqdnInit(elCore): string[] {
+	const elCoreAll = elCore?.info;
+	const fqdn = [elCoreAll?.name + "." + MAIN_DOMAIN, elCoreAll?.shortname + "." + SHORT_DOMAIN];
+	const domain = elCoreAll?.domain;
 	if (typeof domain === "string" && domain.length > 0)
 		fqdn.push(domain);
 	return fqdn;
 }
 
-async function modulesWorkApache2(elCloud, modulesDefault, modules, fqdn: string[]) {
+async function modulesWorkApache2(elCore, modulesDefault, modules, fqdn: string[]) {
 	mkdirSync(adminPath + "apache2", { recursive:true, mode:0o775 });
 	if (modules?.apache2?.overwrite === true)
 		console.log("Apache2: No creation of main.conf");
 	else
-		buildApache2Conf(elCloud, modulesDefault, modules, fqdn, ipExternal);
+		buildApache2Conf(elCore, modulesDefault, modules, fqdn, ipExternal);
 	await serviceAction("apache2.service", "ReloadOrRestartUnit");
 }
 
-function frpConf(elCloud, elModule, elModule2, elModule3, fqdn: string[]): string {
+function frpConf(elCore, elModule, elModule2, elModule3, fqdn: string[]): string {
 	const port = num(elModule?.bindingPort);
 	let st = "serverAddr = \"server.maxi.cloud\"\n" +
 		"serverPort = " + port + "\n" +
 		"auth.method = \"token\"\n" +
 		"auth.tokenSource.type = \"file\"\n" +
 		"auth.tokenSource.file.path = \"" + frpPath + "token.txt\"\n" +
-		"user = \"" + elCloud?.info?.name + "\"\n" +
+		"user = \"" + elCore?.info?.name + "\"\n" +
 		"metadatas.token = \"" + elModule3?.token + "\"\n" +
 		"webServer.addr = \"127.0.0.1\"\n" +
 		"webServer.port = 7400\n\n";
@@ -143,22 +143,22 @@ function frpConf(elCloud, elModule, elModule2, elModule3, fqdn: string[]): strin
 	return st;
 }
 
-async function modulesWork(elCloud, modulesDefault, modules, fqdn: string[]) {
-	if (!has(elCloud, "info")) {
+async function modulesWork(elCore, modulesDefault, modules, fqdn: string[]) {
+	if (!has(elCore, "info")) {
 		buildApache2ConfBeforeSetup();
 		await serviceAction("apache2.service", "ReloadOrRestartUnit");
 		return;
 	}
 	for (const [name, elModule] of Object.entries<any>(modulesDefault ?? {})) {
 		if (name === "apache2")
-			await modulesWorkApache2(elCloud, modulesDefault, modules, fqdn);
-		else if (name === "frp" && elCloud?.connectivity?.server)
+			await modulesWorkApache2(elCore, modulesDefault, modules, fqdn);
+		else if (name === "frp" && elCore?.connectivity?.server)
 			// The cloud VM is reached directly: frp.service is enabled in the image, stop it
 			await serviceAction("frp.service", "StopUnit");
 		else if (name === "frp") {
 			mkdirSync(adminPath + "frp", { recursive:true, mode:0o775 });
 			try {
-				writeFileSync(adminPath + "frp/frpc.toml", frpConf(elCloud, elModule, modules?.frp, elCloud?.frp, fqdn), "utf-8");
+				writeFileSync(adminPath + "frp/frpc.toml", frpConf(elCore, elModule, modules?.frp, elCore?.frp, fqdn), "utf-8");
 			} catch (e) {
 				console.error("modules.ts: frpc.toml", e);
 			}
@@ -181,9 +181,9 @@ async function modulesWork(elCloud, modulesDefault, modules, fqdn: string[]) {
 function modulesInit_(apache2Only: boolean): Promise<void> {
 	return withLock(async () => {
 		if (ipExternal.length == 0)
-			ipExternal = await getExternalIP();
+			ipExternal = await getIPExtern();
 		console.log("moduleInit_");
-		const cloud = jsonRead(cloudPath) ?? {};
+		const cloud = jsonRead(corePath) ?? {};
 		const modulesDefault = jsonRead(modulesDefaultPath);
 		const modules = jsonRead(modulesPath) ?? {};
 		const fqdn = fqdnInit(cloud);
@@ -328,32 +328,35 @@ export async function modulesSetup1(elSetup1, doSetup2: boolean) {
 		console.log("modulesSetup1 not run because inSetup");
 		return;
 	}
-	if (has(jsonRead(cloudPath), "info")) {
+	if (has(jsonRead(corePath), "info")) {
 		console.log("modulesSetup1 not run because cloud.info exists");
 		return;
 	}
-	const elCloud = elSetup1?.cloud;
-	if (elCloud === null || typeof elCloud !== "object") {
+	const elCore = elSetup1?._core_;
+	if (elCore === null || typeof elCore !== "object") {
 		console.log("modulesSetup1 not run because cloud is missing");
 		return;
 	}
 	inSetup = true;
 	try {
 		logicSetup("Initialization", 0, true);
-		const timezone = elCloud.hardware?.timezone;
-		if (typeof timezone === "string" && timezone.length > 0)
-			await run("sudo", [RESET, "-t", timezone]);
-		// Ccloud VM on a server: no Wi-Fi, no frp. Kept in _cloud_.json for the next boots
-		if (typeof elSetup1.connectivity?.server === "string" && elSetup1.connectivity.server != "")
-			elCloud.connectivity = { server:elSetup1.connectivity.server };
+		// Are we on hardware or server?
+		const server = elCore.server != "";
+		console.log("modulesSetup1: Scenario " + (server ? "server" : "hardware"));
+		if (server)
+			await run("sudo", [RESET, "-s", "0"]);
 		else {
-			const wifi = elSetup1.connectivity?.wifi;
+			const timezone = elCore.hardware?.timezone;
+			if (typeof timezone === "string" && timezone.length > 0)
+				await run("sudo", [RESET, "-t", timezone]);
+			const wifi = elCore.hardware.wifi;
 			if (wifi?.ssid && wifi?.password)
 				wifiAddActivate(wifi.ssid, wifi.password, wifiCallback);
+			await run("sudo", [RESET, "-s", elCore.security?.adminSudo === true ? "1" : "0"]);
 		}
-		if (has(elCloud, "info"))
-			elCloud.info.setup = "progress1";
-		jsonWrite(elCloud, cloudPath);
+		if (has(elCore, "info"))
+			elCore.info.setup = "progress1";
+		jsonWrite(elCore, corePath);
 
 		mkdirSync(adminPath + "letsencrypt", { recursive:true, mode:0o775 });
 		const fullchain = elSetup1.letsencrypt?.fullchain;
@@ -382,8 +385,8 @@ export async function modulesSetup1(elSetup1, doSetup2: boolean) {
 		for (const elModule of children(modulesDefault))
 			if (elModule?.setup === true && has(elModule, "setupPriority"))
 				total++;
-		const fqdn = fqdnInit(elCloud);
-		await setupLoop({ i:1 }, total, elCloud, modulesDefault, modules, fqdn, true);
+		const fqdn = fqdnInit(elCore);
+		await setupLoop({ i:1 }, total, elCore, modulesDefault, modules, fqdn, true);
 		jsonWrite(modules, modulesPath);
 		logicSetup("Finalization", 100, true);
 		buzzer(1);
@@ -395,9 +398,9 @@ export async function modulesSetup1(elSetup1, doSetup2: boolean) {
 	if (doSetup2)
 		await modulesSetup2_();
 	else {
-		if (has(elCloud, "info"))
-			elCloud.info.setup = "done1";
-		jsonWrite(elCloud, cloudPath);
+		if (has(elCore, "info"))
+			elCore.info.setup = "done1";
+		jsonWrite(elCore, corePath);
 		await modulesInit_(false);
 		logicMessage(1, 1);
 		inSetup = false;
@@ -405,33 +408,33 @@ export async function modulesSetup1(elSetup1, doSetup2: boolean) {
 }
 
 async function modulesSetup2_() {
-	const elCloud = jsonRead(cloudPath);
-	if (elCloud?.info?.setup === "done2") {
+	const elCore = jsonRead(corePath);
+	if (elCore?.info?.setup === "done2") {
 		console.log("modulesSetup2: Doing nothing");
 		inSetup = false;
 		return;
 	}
-	if (!has(elCloud, "info")) {
+	if (!has(elCore, "info")) {
 		console.log("modulesSetup2 not run because cloud.info is missing");
 		inSetup = false;
 		return;
 	}
 	inSetup = true;
 	try {
-		elCloud.info.setup = "progress2";
-		jsonWrite(elCloud, cloudPath);
+		elCore.info.setup = "progress2";
+		jsonWrite(elCore, corePath);
 		const modulesDefault = jsonRead(modulesDefaultPath);
 		const modules = jsonRead(modulesPath) ?? {};
-		const fqdn = fqdnInit(elCloud);
+		const fqdn = fqdnInit(elCore);
 		let total = 1;
 		for (const elModule of children(modulesDefault))
 			if (elModule?.setup === true && !has(elModule, "setupPriority"))
 				total++;
-		await setupLoop({ i:1 }, total, elCloud, modulesDefault, modules, fqdn, false);
+		await setupLoop({ i:1 }, total, elCore, modulesDefault, modules, fqdn, false);
 		jsonWrite(modules, modulesPath);
 		logicSetup("Finalization", 100, true);
-		elCloud.info.setup = "done2";
-		jsonWrite(elCloud, cloudPath);
+		elCore.info.setup = "done2";
+		jsonWrite(elCore, corePath);
 		broadcast({ a:"status", progress:100, module:"_setup_", state:"finish" });
 		jingle();
 		logicMessage(1, 1);

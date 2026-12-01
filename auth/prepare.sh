@@ -72,8 +72,6 @@ else
 			"rotation": 0,
 			"sleepKeepLed": 0
 		},
-		"internalIP": "",
-		"externalIP": "",
 		"mem": "31",
 		"model": "PC",
 		"serial": "1234567890abcdef",
@@ -87,9 +85,10 @@ else
 		"setup": "done2",
 		"shortname": "jd"
 	},
+	"ipLocal": "",
+	"ipExtern": "",
 	"security": {
 		"adminSudo": true,
-		"autoLogin": true,
 		"includeTorrent": true,
 		"grantLocalPermission": true,
 		"newUserNeedsApproval": true,

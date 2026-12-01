@@ -301,7 +301,6 @@ async doWiFi() {
 		this.global.consolelog(2, "Master final", ret2);
 	} catch(e) {}
 	const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-	const primary = this.name1.value + ".maxi.cloud";//this.domain1.value != "" ? this.domain1.value : (this.name1.value + ".maxi.cloud");
 	const data = {
 		a:"setup1",
 		betterauth: {
@@ -309,7 +308,7 @@ async doWiFi() {
 			name: this.displayname2.value,
 			password: this.password2.value
 		},
-		cloud: {
+		_core_: {
 			ai: {
 				keys: {
 					_server_: ret2.ai.keys._server_
@@ -327,21 +326,24 @@ async doWiFi() {
 					rotation: 0,
 					sleepKeepLed: 0
 				},
-				internalIP: "",
-				externalIP: "",
 				model: "",
 				serial: "",
-				timezone
+				timezone,
+				wifi: {
+					password: this.password3.value,
+					ssid: this.ssid3.value
+				}
 			},
 			info: {
 				cloudID: ret2.info.cloudID,
 				domain: this.domain1.value,
 				language: navigator.language.startsWith("fr") ? "fr" : "en",
 				name: this.name1.value,
-				primary,
 				setup: "none",
 				shortname: this.shortname1.value
 			},
+			ipExtern: "",
+			ipLocal: "",
 			postfix: ret2.postfix,
 			security: {
 				adminSudo: false,
@@ -351,13 +353,8 @@ async doWiFi() {
 				newUserNeedsApproval: true,
 				signInNotification: true,
 				updateRemoteIP: true
-			}
-		},
-		connectivity: this.cloudip != "" ? { server:this.cloudip } : {
-			wifi: {
-				password: this.password3.value,
-				ssid: this.ssid3.value
-			}
+			},
+			server: this.cloudip != "" ? this.cloudip : ""
 		},
 		letsencrypt: {
 			fullchain: ret1.fullChain,
