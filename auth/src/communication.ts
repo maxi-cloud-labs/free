@@ -44,6 +44,7 @@ export async function communicationReceive(data: string, orig: string) {
 	const action = el?.a;
 	if (typeof action !== "string")
 		return;
+	if (action !== "pam" && action !== "wake")
 	console.log("communicationReceive: " + action + " via " + orig + " (" + data.length + " B)");
 	if (action === "forward") {
 		if (orig === "app")
@@ -76,9 +77,10 @@ export async function communicationReceive(data: string, orig: string) {
 			console.log("communication.ts: wifi not applied");
 	} else if (action === "alert")
 		console.log("communication.ts: alert type:" + el.type + " name:" + el.name);
-	else if (action === "wake")
+	else if (action === "wake") {
+		console.log("communicationReceive: wake " + el.module);
 		moduleWake(el.module);
-	else if (action === "refresh-webserver") {
+	} else if (action === "refresh-webserver") {
 		touchClick();
 		modulesInitA2o();
 	} else if (action !== "date")
