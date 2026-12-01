@@ -8,7 +8,7 @@ DIR=/usr/local/modules/$MODULE
 apt-get install -y flex bison bc
 
 cd /home/ai/build
- wget -nv --show-progress --progress=bar:force:noscroll https://github.com/firecracker-microvm/firecracker/releases/download/v1.18.0/firecracker-v1.18.0-aarch64.tgz
+wget -nv https://github.com/firecracker-microvm/firecracker/releases/download/v1.18.0/firecracker-v1.18.0-aarch64.tgz
 tar -xpf firecracker-*.tgz
 mkdir /usr/local/modules/firecracker
 mv release-*/firecracker*aarch64 /usr/local/modules/firecracker/firecracker
@@ -17,7 +17,7 @@ mv release-*/jailer*aarch64 /usr/local/modules/firecracker/jailer
 cd /home/ai/build
  wget https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.54.tar.xz
 tar -xpf linux-6.18.54.tar.xz
- wget -nv --show-progress --progress=bar:force:noscroll https://raw.githubusercontent.com/firecracker-microvm/firecracker/refs/heads/main/resources/guest_configs/microvm-kernel-ci-aarch64-6.18.config
+wget -nv https://raw.githubusercontent.com/firecracker-microvm/firecracker/refs/heads/main/resources/guest_configs/microvm-kernel-ci-aarch64-6.18.config
 cat > linux-6.18.54.patch << EOF
 --- microvm-kernel-ci-aarch64-6.18.config	2026-09-26 10:12:58.887297188 -0700
 +++ microvm-kernel-ci-aarch64-6.18.config	2026-09-25 16:55:46.000000000 -0700
@@ -221,7 +221,7 @@ cp linux-6.18.54/arch/arm64/boot/Image /usr/local/modules/firecracker
 cd /home/ai/build
 rm -rf initramfs
 mkdir -p initramfs/bin
- wget -nv --show-progress --progress=bar:force:noscroll http://ftp.us.debian.org/debian/pool/main/b/busybox/busybox-static_1.38.0-3+b2_arm64.deb
+wget -nv http://ftp.us.debian.org/debian/pool/main/b/busybox/busybox-static_1.38.0-3+b2_arm64.deb
 rm -rf extracted
 dpkg-deb -x busybox-static_1.38*.deb extracted
 cp ./extracted/usr/bin/busybox initramfs/bin/

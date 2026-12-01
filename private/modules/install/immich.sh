@@ -75,10 +75,10 @@ cp -a machine-learning/immich_ml $APP/machine-learning/
 
 mkdir -p $APP/geodata
 cd $APP/geodata
-wget -nv --show-progress --progress=bar:force:noscroll https://download.geonames.org/export/dump/admin1CodesASCII.txt
-wget -nv --show-progress --progress=bar:force:noscroll https://download.geonames.org/export/dump/admin2Codes.txt
-wget -nv --show-progress --progress=bar:force:noscroll https://download.geonames.org/export/dump/cities500.zip
-wget -nv --show-progress --progress=bar:force:noscroll https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson
+wget -nv https://download.geonames.org/export/dump/admin1CodesASCII.txt
+wget -nv https://download.geonames.org/export/dump/admin2Codes.txt
+wget -nv https://download.geonames.org/export/dump/cities500.zip
+wget -nv https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson
 unzip cities500.zip
 date --iso-8601=seconds | tr -d "\n" > geodata-date.txt
 rm cities500.zip

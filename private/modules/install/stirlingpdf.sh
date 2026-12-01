@@ -21,5 +21,5 @@ pip install unoserver
 PATH=$PATHOLD
 export PATH=$PATHOLD
 echo "PATH restored: $PATH"
-wget -nv --show-progress --progress=bar:force:noscroll https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v2.5.3/Stirling-PDF.jar
+wget -nv https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v2.5.3/Stirling-PDF.jar
 cp -a scripts Stirling-PDF.jar /usr/local/modules/stirlingpdf

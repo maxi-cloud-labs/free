@@ -6,7 +6,7 @@ echo "Installing $MODULE $VERSION"
 DIR=/usr/local/modules/$MODULE
 
 cd /home/ai/build
- wget -nv --show-progress --progress=bar:force:noscroll https://github.com/billchurch/webssh2/releases/download/webssh2-server-v$VERSION/webssh2-$VERSION.tar.gz
+wget -nv https://github.com/billchurch/webssh2/releases/download/webssh2-server-v$VERSION/webssh2-$VERSION.tar.gz
 mkdir $DIR
 tar -xzf webssh2-$VERSION.tar.gz -C $DIR
 cd /usr/local/modules/webssh2
