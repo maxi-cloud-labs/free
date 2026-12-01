@@ -19,7 +19,7 @@ make
 cd /home/ai/moduleIpApache2
 make
 
-mkdir -p /usr/local/modules/pam && echo -e "#!/bin/sh\nexit 0" > /usr/local/modules/pam/pam.sh && chmod a+x /usr/local/modules/pam/pam.sh
+mkdir -p /usr/local/modules/pam
 TT=`cat /etc/pam.d/common-auth`
 cat > /etc/pam.d/common-auth <<EOF
 auth [success=ignore default=1] pam_oath.so usersfile=/disk/admin/modules/pam/oath.txt
