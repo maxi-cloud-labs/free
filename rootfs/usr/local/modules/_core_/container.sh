@@ -396,7 +396,8 @@ gvisor() {
 motor() {
 	if [ "$MODULE" = "_os_" ]; then
 		# The cloud VM (scenario server): the whole OS, its init (empty RUN): systemd on Firecracker, systemctl.py on gVisor
-		VCPU=2
+		# 1 vCPU: with 2, a snapshot of Firecracker on arm64 resumes without timer interrupts (the guest hangs silently)
+		VCPU=1
 		MEM=2048
 		RUN=""
 		IMAGES="$IMG/_os_.img"
