@@ -4,7 +4,7 @@
 	"title": "Note Taking",
 	"category": "Productivity",
 	"version": "server-v3.4.1",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

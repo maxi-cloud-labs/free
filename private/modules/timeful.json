@@ -4,7 +4,7 @@
 	"title": "Scheduler",
 	"category": "Productivity",
 	"version": "HEAD",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

@@ -4,7 +4,7 @@
 	"title": "Indexer Manager",
 	"category": "Torrent",
 	"version": "v2.3.0.5236",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": true,

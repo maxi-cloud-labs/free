@@ -4,7 +4,7 @@
 	"title": "Newsletter",
 	"category": "Productivity",
 	"version": "3.6.16",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": true,

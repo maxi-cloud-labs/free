@@ -4,7 +4,7 @@
 	"title": "Meeting Scheduler",
 	"category": "Productivity",
 	"version": "v0.7.0",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

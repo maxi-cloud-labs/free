@@ -4,7 +4,7 @@
 	"title": "Metrics Collection",
 	"category": "Server",
 	"version": "v3.16.0",
-	"installMethod": "wget",
+	"installMethod": "apt",
 	"web": true,
 	"recommended": false,
 	"finished": false,

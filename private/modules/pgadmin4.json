@@ -4,7 +4,7 @@
 	"title": "PostgreSQL Viewer",
 	"category": "Database",
 	"version": "REL-9_10",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

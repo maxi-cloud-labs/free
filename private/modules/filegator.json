@@ -4,7 +4,7 @@
 	"title": "File Manager",
 	"category": "Collaboration",
 	"version": "v7.13.0",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

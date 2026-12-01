@@ -4,7 +4,7 @@
 	"title": "Live Markdown Editor",
 	"category": "Knowledge",
 	"version": "v2",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": true,

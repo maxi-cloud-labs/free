@@ -4,7 +4,7 @@
 	"title": "Change Tracker",
 	"category": "Utils",
 	"version": "0.50.7",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

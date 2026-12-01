@@ -4,7 +4,7 @@
 	"title": "Android Debug Bridge",
 	"category": "Developer",
 	"version": "34.0.5",
-	"installMethod": "deb",
+	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
 	"finished": true,

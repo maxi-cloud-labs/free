@@ -4,7 +4,7 @@
 	"title": "Hierarchical Notes",
 	"category": "Productivity",
 	"version": "v0.95.0",
-	"installMethod": "tar",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": true,

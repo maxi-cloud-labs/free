@@ -4,7 +4,7 @@
 	"title": "Collaborative Wiki",
 	"category": "Knowledge",
 	"version": "v1.12.0",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

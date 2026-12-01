@@ -4,7 +4,7 @@
 	"title": "Personal CRM",
 	"category": "Personal",
 	"version": "v4.1.2",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

@@ -4,7 +4,7 @@
 	"title": "Mail Server Suite",
 	"category": "Server",
 	"version": "2026-11",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

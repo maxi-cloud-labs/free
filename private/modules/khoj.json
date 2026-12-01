@@ -4,7 +4,7 @@
 	"title": "AI Second Brain",
 	"category": "AI Agentic",
 	"version": "2.0.0-beta.28",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

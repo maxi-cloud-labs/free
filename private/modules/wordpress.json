@@ -4,7 +4,7 @@
 	"title": "Website Creator",
 	"category": "Knowledge",
 	"version": "6.8.3",
-	"installMethod": "clone",
+	"installMethod": "apt",
 	"web": true,
 	"recommended": false,
 	"finished": false,

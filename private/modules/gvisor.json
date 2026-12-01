@@ -4,7 +4,7 @@
 	"title": "Container Sandbox",
 	"category": "Server",
 	"version": "20261123.2",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": false,
 	"recommended": true,
 	"finished": true,

@@ -4,7 +4,7 @@
 	"title": "Code Sandbox",
 	"category": "Developer",
 	"version": "46",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": true,

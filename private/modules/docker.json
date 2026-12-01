@@ -1,10 +1,11 @@
+
 {
 	"module": "docker",
 	"name": "Docker",
 	"title": "Container",
 	"category": "Server",
 	"version": "29.0.0",
-	"installMethod": "apt (source)",
+	"installMethod": "apt-source",
 	"web": false,
 	"recommended": false,
 	"finished": true,

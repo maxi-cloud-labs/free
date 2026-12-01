@@ -4,7 +4,7 @@
 	"title": "LLM Serving Engine",
 	"category": "AI Generative",
 	"version": "v0.33.0rc3",
-	"installMethod": "pip",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

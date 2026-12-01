@@ -4,7 +4,7 @@
 	"title": "Bookmarks",
 	"category": "Personal",
 	"version": "v0.26.0",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

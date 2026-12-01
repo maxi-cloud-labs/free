@@ -4,7 +4,7 @@
 	"title": "Identity Management",
 	"category": "Server",
 	"version": "1.0.25",
-	"installMethod": "npm",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": true,

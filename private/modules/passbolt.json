@@ -4,7 +4,7 @@
 	"title": "Password Manager",
 	"category": "Utils",
 	"version": "v5.7.2",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

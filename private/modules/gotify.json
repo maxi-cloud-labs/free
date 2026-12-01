@@ -4,7 +4,7 @@
 	"title": "Notification Server",
 	"category": "Utils",
 	"version": "v3.1.1",
-	"installMethod": "wget",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

@@ -4,7 +4,7 @@
 	"title": "Internal App Builder",
 	"category": "Developer",
 	"version": "v2.6.0",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

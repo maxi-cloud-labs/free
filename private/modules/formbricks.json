@@ -4,7 +4,7 @@
 	"title": "Form Creator",
 	"category": "Collaboration",
 	"version": "4.7.3",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

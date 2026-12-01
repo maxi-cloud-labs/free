@@ -4,7 +4,7 @@
 	"title": "Zsh Framework",
 	"category": "Developer",
 	"version": "",
-	"installMethod": "wget",
+	"installMethod": "?",
 	"web": false,
 	"recommended": false,
 	"finished": false,

@@ -4,7 +4,7 @@
 	"title": "File Storage",
 	"category": "Utils",
 	"version": "v1.3.1",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

@@ -4,7 +4,7 @@
 	"title": "File Sync",
 	"category": "Utils",
 	"version": "1.30.0",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": true,

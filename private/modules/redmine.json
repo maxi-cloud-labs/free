@@ -4,7 +4,7 @@
 	"title": "Project Management",
 	"category": "Collaboration",
 	"version": "6.1.0",
-	"installMethod": "clone",
+	"installMethod": "apt",
 	"web": true,
 	"recommended": false,
 	"finished": false,

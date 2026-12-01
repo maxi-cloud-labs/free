@@ -4,7 +4,7 @@
 	"title": "Business Intelligence",
 	"category": "Productivity",
 	"version": "v0.65.3",
-	"installMethod": "wget",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

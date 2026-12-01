@@ -4,7 +4,7 @@
 	"title": "Cemetery Management",
 	"category": "Productivity",
 	"version": "v1.0.0-alpha.19",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

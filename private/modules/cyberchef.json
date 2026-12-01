@@ -4,7 +4,7 @@
 	"title": "Data Tool",
 	"category": "Utils",
 	"version": "v10.19.4",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

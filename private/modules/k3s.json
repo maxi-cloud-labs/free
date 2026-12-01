@@ -4,7 +4,7 @@
 	"title": "Lightweight Container",
 	"category": "Server",
 	"version": "v1.35.0+k3s1",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": false,
 	"recommended": false,
 	"finished": false,

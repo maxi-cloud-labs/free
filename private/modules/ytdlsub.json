@@ -4,7 +4,7 @@
 	"title": "YouTube Channels",
 	"category": "Media",
 	"version": "2026.01.13",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": false,
 	"recommended": false,
 	"finished": true,

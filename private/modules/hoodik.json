@@ -4,7 +4,7 @@
 	"title": "File Storage",
 	"category": "Collaboration",
 	"version": "v1.8.1",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

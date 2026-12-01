@@ -4,7 +4,7 @@
 	"title": "Photo Gallery",
 	"category": "Media",
 	"version": "v2.4.0",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

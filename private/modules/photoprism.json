@@ -4,7 +4,7 @@
 	"title": "AI Photo",
 	"category": "Media",
 	"version": "250707-d28b3101e",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

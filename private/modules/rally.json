@@ -4,7 +4,7 @@
 	"title": "Scheduler",
 	"category": "Productivity",
 	"version": "v4.5.1",
-	"installMethod": "clone",
+	"installMethod": "apt",
 	"web": true,
 	"recommended": false,
 	"finished": false,

@@ -4,7 +4,7 @@
 	"title": "Live Server Stats",
 	"category": "Server",
 	"version": "HEAD",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": false,
 	"recommended": false,
 	"finished": true,

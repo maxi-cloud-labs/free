@@ -4,7 +4,7 @@
 	"title": "Reverse Proxy Manager",
 	"category": "Server",
 	"version": "v2.16.0",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

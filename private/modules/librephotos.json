@@ -4,7 +4,7 @@
 	"title": "Photos Management",
 	"category": "Media",
 	"version": "HEAD",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

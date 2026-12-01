@@ -4,7 +4,7 @@
 	"title": "Rust Language",
 	"category": "Developer",
 	"version": "1.85.0",
-	"installMethod": "apt",
+	"installMethod": "?",
 	"web": false,
 	"recommended": false,
 	"finished": true,

@@ -4,7 +4,7 @@
 	"title": "AI Image",
 	"category": "AI Generative",
 	"version": "iopaint-1.5.3",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

@@ -4,7 +4,7 @@
 	"title": "Knowledge Workspace",
 	"category": "Knowledge",
 	"version": "v0.27.4",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

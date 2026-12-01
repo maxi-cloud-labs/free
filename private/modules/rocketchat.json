@@ -4,7 +4,7 @@
 	"title": "Communication",
 	"category": "Collaboration",
 	"version": "8.1.0",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": true,

@@ -4,7 +4,7 @@
 	"title": "Embedded UI",
 	"category": "Developer",
 	"version": "a78c4a476ebc58f5",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": false,
 	"recommended": false,
 	"finished": true,

@@ -4,7 +4,7 @@
 	"title": "Personal Finance",
 	"category": "Personal",
 	"version": "v0.5.0",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

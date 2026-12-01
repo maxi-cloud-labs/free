@@ -4,7 +4,7 @@
 	"title": "No-Code Platform",
 	"category": "Productivity",
 	"version": "v1.9.6",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

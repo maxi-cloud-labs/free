@@ -4,7 +4,7 @@
 	"title": "Diagram Visualization Tool",
 	"category": "Productivity",
 	"version": "mermaid@11.9.0",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

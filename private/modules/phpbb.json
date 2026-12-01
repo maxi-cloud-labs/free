@@ -4,7 +4,7 @@
 	"title": "Bulletin Board",
 	"category": "Knowledge",
 	"version": "release-3.3.15",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

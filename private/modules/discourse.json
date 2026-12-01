@@ -4,7 +4,7 @@
 	"title": "Community Discussion",
 	"category": "Collaboration",
 	"version": "v3.4.6",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

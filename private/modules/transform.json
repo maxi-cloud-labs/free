@@ -4,7 +4,7 @@
 	"title": "Web Converter",
 	"category": "Developer",
 	"version": "e1294208",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

@@ -4,7 +4,7 @@
 	"title": "Mail and Collaboration",
 	"category": "Server",
 	"version": "v1.1.0",
-	"installMethod": "wget",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

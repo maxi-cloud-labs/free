@@ -4,7 +4,7 @@
 	"title": "Database Viewer",
 	"category": "Database",
 	"version": "v0.10.2",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

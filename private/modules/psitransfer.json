@@ -4,7 +4,7 @@
 	"title": "File Sharing",
 	"category": "Collaboration",
 	"version": "v2.3.1",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

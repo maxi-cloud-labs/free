@@ -4,7 +4,7 @@
 	"title": "AI Agents Deployer",
 	"category": "AI Agentic",
 	"version": "1.8.3",
-	"installMethod": "pip",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

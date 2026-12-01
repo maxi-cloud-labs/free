@@ -4,7 +4,7 @@
 	"title": "Fast Search",
 	"category": "Database",
 	"version": "",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": false,
 	"recommended": false,
 	"finished": true,

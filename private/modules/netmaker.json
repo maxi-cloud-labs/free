@@ -4,7 +4,7 @@
 	"title": "WireGuard Manager",
 	"category": "Server",
 	"version": "v1.4.0",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": false,
 	"recommended": false,
 	"finished": true,

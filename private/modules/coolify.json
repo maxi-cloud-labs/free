@@ -4,7 +4,7 @@
 	"title": "App Deployment",
 	"category": "Server",
 	"version": "v4.7.5",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

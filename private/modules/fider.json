@@ -4,7 +4,7 @@
 	"title": "Feedback Platform",
 	"category": "Collaboration",
 	"version": "v0.32.0",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

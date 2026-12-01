@@ -4,7 +4,7 @@
 	"title": "Document Archive",
 	"category": "Productivity",
 	"version": "v3.4.2",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": true,
 	"finished": false,

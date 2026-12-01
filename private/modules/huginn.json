@@ -4,7 +4,7 @@
 	"title": "Event Automation",
 	"category": "Collaboration",
 	"version": "v2026.11.09",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

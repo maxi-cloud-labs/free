@@ -4,7 +4,7 @@
 	"title": "Crawling Engine",
 	"category": "Developer",
 	"version": "v1.3.0",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": false,
 	"recommended": false,
 	"finished": true,

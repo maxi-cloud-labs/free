@@ -4,7 +4,7 @@
 	"title": "Stats Library",
 	"category": "Server",
 	"version": "v5.27.11",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": false,
 	"recommended": false,
 	"finished": true,

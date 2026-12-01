@@ -4,7 +4,7 @@
 	"title": "Team Documentation",
 	"category": "Knowledge",
 	"version": "v26.09.3",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

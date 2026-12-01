@@ -4,7 +4,7 @@
 	"title": "Service Dashboard",
 	"category": "Server",
 	"version": "v2.8.0",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": true,
 	"finished": false,

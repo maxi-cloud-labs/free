@@ -4,7 +4,7 @@
 	"title": "Container Management",
 	"category": "Server",
 	"version": "2.33.6",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": true,

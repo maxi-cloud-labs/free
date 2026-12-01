@@ -4,7 +4,7 @@
 	"title": "Mesh VPN Controller",
 	"category": "Server",
 	"version": "v0.29.7",
-	"installMethod": "deb",
+	"installMethod": "?",
 	"web": false,
 	"recommended": false,
 	"finished": false,

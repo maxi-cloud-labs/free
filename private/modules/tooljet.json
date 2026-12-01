@@ -4,7 +4,7 @@
 	"title": "AI Internal Tools",
 	"category": "Developer",
 	"version": "v3.20.256-lts",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

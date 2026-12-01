@@ -4,7 +4,7 @@
 	"title": "Git Web",
 	"category": "Developer",
 	"version": "v1.24.3",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

@@ -4,7 +4,7 @@
 	"title": "Docs Generator",
 	"category": "Knowledge",
 	"version": "1.6.1",
-	"installMethod": "clone",
+	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
 	"finished": false,

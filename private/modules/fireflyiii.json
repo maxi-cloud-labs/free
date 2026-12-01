@@ -4,7 +4,7 @@
 	"title": "Personal Finance",
 	"category": "Personal",
 	"version": "v6.7.9",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

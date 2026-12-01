@@ -4,7 +4,7 @@
 	"title": "Private Web Analytics",
 	"category": "Server",
 	"version": "v3.2.1",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

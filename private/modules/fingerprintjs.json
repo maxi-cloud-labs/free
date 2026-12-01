@@ -4,7 +4,7 @@
 	"title": "Browser Fingerprinting",
 	"category": "Developer",
 	"version": "5.0.1",
-	"installMethod": "npm",
+	"installMethod": "?",
 	"web": false,
 	"recommended": false,
 	"finished": true,

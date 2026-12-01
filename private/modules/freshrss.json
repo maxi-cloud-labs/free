@@ -4,7 +4,7 @@
 	"title": "RSS Feed",
 	"category": "Personal",
 	"version": "1.26.3",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

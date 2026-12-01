@@ -4,7 +4,7 @@
 	"title": "Identity Management",
 	"category": "Server",
 	"version": "26.8.2",
-	"installMethod": "tar",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

@@ -4,7 +4,7 @@
 	"title": "Ninja Build",
 	"category": "Developer",
 	"version": "1.7.0",
-	"installMethod": "deb",
+	"installMethod": "?",
 	"web": false,
 	"recommended": false,
 	"finished": true,

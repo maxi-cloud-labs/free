@@ -4,7 +4,7 @@
 	"title": "AI Knowledge Search",
 	"category": "AI Generative",
 	"version": "v5.1.1",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

@@ -4,7 +4,7 @@
 	"title": "Database Spreadsheet",
 	"category": "Productivity",
 	"version": "2026.10.1",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

@@ -4,7 +4,7 @@
 	"title": "Handy IT Tools",
 	"category": "Utils",
 	"version": "",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

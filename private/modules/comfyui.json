@@ -4,7 +4,7 @@
 	"title": "AI Media Workflows",
 	"category": "AI Generative",
 	"version": "v0.45.0",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

@@ -4,7 +4,7 @@
 	"title": "Collection Manager Music",
 	"category": "Torrent",
 	"version": "v3.1.0.4875",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": true,

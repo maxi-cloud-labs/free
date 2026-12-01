@@ -4,7 +4,7 @@
 	"title": "JavaScript ACME",
 	"category": "Server",
 	"version": "0.15.0",
-	"installMethod": "npm",
+	"installMethod": "?",
 	"web": false,
 	"recommended": false,
 	"finished": true,

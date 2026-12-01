@@ -4,7 +4,7 @@
 	"title": "Personal Notes",
 	"category": "Personal",
 	"version": "26.11.0",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

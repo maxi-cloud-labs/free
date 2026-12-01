@@ -4,7 +4,7 @@
 	"title": "Vector Search",
 	"category": "Database",
 	"version": "v1.17.1",
-	"installMethod": "tar",
+	"installMethod": "download",
 	"web": false,
 	"recommended": false,
 	"finished": true,

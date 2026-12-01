@@ -4,7 +4,7 @@
 	"title": "Micro VM",
 	"category": "Server",
 	"version": "v1.18.0",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": false,
 	"recommended": true,
 	"finished": true,

@@ -4,7 +4,7 @@
 	"title": "JavaScript Runtime",
 	"category": "Developer",
 	"version": "v2.6.4",
-	"installMethod": "wget",
+	"installMethod": "download",
 	"web": false,
 	"recommended": false,
 	"finished": true,

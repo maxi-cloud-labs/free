@@ -4,7 +4,7 @@
 	"title": "AI Observability",
 	"category": "Developer",
 	"version": "v4.78.0",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

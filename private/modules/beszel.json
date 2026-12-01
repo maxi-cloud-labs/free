@@ -4,7 +4,7 @@
 	"title": "Server Monitoring",
 	"category": "Server",
 	"version": "v0.21.1",
-	"installMethod": "wget",
+	"installMethod": "?",
 	"web": true,
 	"recommended": true,
 	"finished": false,

@@ -4,7 +4,7 @@
 	"title": "Newsletter Manager",
 	"category": "Productivity",
 	"version": "v7.0.0-beta.2",
-	"installMethod": "wget",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

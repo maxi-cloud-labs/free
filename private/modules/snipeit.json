@@ -4,7 +4,7 @@
 	"title": "IT Asset Management",
 	"category": "Productivity",
 	"version": "v8.8.3",
-	"installMethod": "clone",
+	"installMethod": "?",
 	"web": true,
 	"recommended": false,
 	"finished": false,

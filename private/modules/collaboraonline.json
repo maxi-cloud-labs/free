@@ -4,7 +4,7 @@
 	"title": "Office Suite",
 	"category": "Productivity",
 	"version": "",
-	"installMethod": "",
+	"installMethod": "?",
 	"web": true,
 	"recommended": true,
 	"finished": false,
