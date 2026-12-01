@@ -262,7 +262,8 @@ ln -sf /proc/self/mounts /mnt/final/etc/mtab
 # the VM would then look for the other VMs (10.<cloud>.x) directly on eth0. Make it a real /32, everything through the gateway
 read -r CMDLINE < /proc/cmdline
 for ARG in $CMDLINE; do
-	case "$ARG" in ip=*) VM_IP=${ARG#ip=}; VM_IP=${VM_IP%%:*};; esac
+	# ip=<client>::<gateway>:<netmask>::<device>:off:<dns>: the first field and the last one
+	case "$ARG" in ip=*) VM_IP=${ARG#ip=}; VM_IP=${VM_IP%%:*}; DNS=${ARG##*:};; esac
 done
 if [ -n "$VM_IP" ]; then
 	ip addr flush dev eth0 || true
@@ -271,6 +272,11 @@ fi
 # The gateway 169.254.0.1 (host tap) is not on the /32: route to it by hand
 ip route add 169.254.0.1/32 dev eth0 || true
 ip route add default via 169.254.0.1 || true
+# The DNS of ip= is only known by the kernel, and the resolv.conf of the image points to systemd-resolved, not running in a VM
+if [ -n "$DNS" ]; then
+	rm -f /mnt/final/etc/resolv.conf
+	printf 'nameserver %s\n' "$DNS" > /mnt/final/etc/resolv.conf
+fi
 if [ "$1" = "systemd" ]; then
 	# Cloud VM: the storage disk plays the role of the rootfs partition of the Pi5, mounted on /disk
 	# The fstab of the image wants LABEL=rootfs and the zram of rpi-swap: neither exists here, systemd would go to emergency mode
@@ -278,6 +284,9 @@ if [ "$1" = "systemd" ]; then
 	mkdir -p /mnt/final/etc/systemd/system
 	ln -sf /dev/null /mnt/final/etc/systemd/system/dev-zram0.swap
 	ln -sf /dev/null /mnt/final/etc/systemd/system/systemd-zram-setup@zram0.service
+	# NetworkManager keeps away from eth0, set by this init (/32), and from resolv.conf
+	mkdir -p /mnt/final/etc/NetworkManager/conf.d
+	printf '[main]\ndns=none\n\n[keyfile]\nunmanaged-devices=interface-name:eth0\n' > /mnt/final/etc/NetworkManager/conf.d/90-maxi-vm.conf
 	# Same protocol as the module VMs: a connection of the host to vsock port 1 (run.sh -p) is a proper poweroff
 	# Only the host can reach the vsock of a VM
 	printf '[Socket]\nListenStream=vsock::1\nAccept=yes\n\n[Install]\nWantedBy=sockets.target\n' > /mnt/final/etc/systemd/system/vsock-poweroff.socket
