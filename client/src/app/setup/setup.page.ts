@@ -347,7 +347,6 @@ async doWiFi() {
 			postfix: ret2.postfix,
 			security: {
 				adminSudo: false,
-				autoLogin: true,
 				includeTorrent: true,
 				grantLocalPermission: true,
 				newUserNeedsApproval: true,
