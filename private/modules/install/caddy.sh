@@ -6,3 +6,4 @@ echo "Installing $MODULE $VERSION"
 DIR=/usr/local/modules/$MODULE
 
 apt-get -y install caddy
+systemctl disable caddy
