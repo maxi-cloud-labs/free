@@ -1,5 +1,4 @@
 import { Component, ViewChildren, ViewChild, QueryList, ElementRef, ChangeDetectorRef, signal } from '@angular/core';
-import { Router } from '@angular/router';
 import { FormGroup, Validators, FormBuilder } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Global } from '../env';
@@ -35,7 +34,7 @@ formOtp: FormGroup;
 hasBlurredOnce: boolean = false;
 errorSt = null;
 
-constructor(public global: Global, private router: Router, private httpClient: HttpClient, private cdr: ChangeDetectorRef, private fb: FormBuilder) {
+constructor(public global: Global, private httpClient: HttpClient, private cdr: ChangeDetectorRef, private fb: FormBuilder) {
 	this.formLogin = fb.group({
 		"email1": [ "", [ Validators.required ] ],
 		"password1": [ "", [ Validators.required, Validators.minLength(6) ] ],
@@ -59,7 +58,7 @@ constructor(public global: Global, private router: Router, private httpClient: H
 		"otp54": ["", [ Validators.required, Validators.pattern(/^\d$/) ] ],
 		"otp64": ["", [ Validators.required, Validators.pattern(/^\d$/) ] ]
 	});
-	this.init(router.getCurrentNavigation()?.previousNavigation);
+	this.init();
 }
 
 handleBlur(event, element) {
@@ -101,7 +100,7 @@ checkPassword2(group: FormGroup) {
 	return group.controls.password2.value == group.controls.password2Confirm.value ? null : {"mismatch": true};
 }
 
-async init(prev) {
+async init() {
 	const params = new URLSearchParams(window.location.search);
 	const verify = params.get("verify");
 	if (params.has("verify")) {
@@ -112,12 +111,10 @@ async init(prev) {
 		this.global.logout();
 	this.ready = true;
 	if (this.global.demo) {
-		this.formLogin.get("email1").setValue("leo@gmail.com");
+		this.formLogin.get("email1").setValue("leo.demo@gmail.com");
 		this.formLogin.get("password1").setValue("demodemo");
 		if (window.self === window.top)
 			setTimeout(() => { this.submit1E.nativeElement.focus(); }, 100);
-		if (prev === null)
-			this.doLogin();
 		return;
 	}
 	let email = this.global.getCookie("email");

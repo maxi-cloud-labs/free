@@ -18,6 +18,12 @@ constructor(public global: Global, private router: Router, private bleService: B
 }
 
 async forwardWhenReady() {
+	if (this.global.demo) {
+		const data = { email:"leo.demo@gmail.com", password: "demodemo" };
+		const ret = await this.httpClient.post("/_app_/auth/sign-in/email", JSON.stringify(data), {headers:{"content-type": "application/json"}}).toPromise();
+		this.global.consolelog(2, "Auth sign-in/email: ", ret);
+		await this.global.getSession();
+	}
 	if (this.global.activateUrl === undefined || this.global.activateUrl == "/splash")
 		this.global.activateUrl = "/";
 	let count = 20;
