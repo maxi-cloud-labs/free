@@ -172,7 +172,7 @@ installModulesList() {
 echo "################################"
 echo "installModules: Early"
 echo "################################"
-installModulesList "mysql postfix python"
+installModulesList "mysql postfix python node"
 
 echo "################################"
 echo "installModules: Essential"
@@ -193,20 +193,9 @@ wget -nv https://bootlin.com/pub/mirror/devmem2.c
 gcc -o /usr/local/bin/devmem2 devmem2.c
 
 echo "################################"
-echo "node"
+echo "Some npm Packages"
 echo "################################"
-cd /home/ai/build
-FILENODE=`wget -q -O - https://nodejs.org/dist/latest-v24.x/ | grep "\-linux\-arm64\.tar\.xz" | sed -E "s|.*>([^<]*)<.*|\1|"`
-wget -nv https://nodejs.org/dist/latest-v24.x/$FILENODE
-tar -xJpf node-v*
-cp -a node-v*/bin/ node-v*/include/ node-v*/lib/ node-v*/share/ /usr/local
-cd ..
-npm -g install npm node-gyp pnpm
-
-echo "################################"
-echo "npm Packages"
-echo "################################"
-npm -g install @angular/cli @ionic/cli @vue/cli cordova-res yarn serve bun
+npm -g install @vue/cli cordova-res serve
 
 echo "################################"
 echo "pcpp"
