@@ -30,46 +30,25 @@ EOF
 
 helper() {
 echo "*******************************************************"
-echo "Usage for install [-c -d -h -p]"
+echo "Usage for install [-c -h -p -s]"
 echo "c:	Do full clone of all modules"
-echo "d:	Install only modules with installMethod=deb"
 echo "h:	Print this usage and exit"
 echo "p:	Do production image"
+echo "s:	Short install"
 exit 0
 }
 
 PROD=0
 CLONE=0
-ONLYDEBMODULES=0
-while getopts cdhp opt; do
+SHORTINSTALL=0
+while getopts chps opt; do
 	case "$opt" in
 		c) CLONE=1;;
-		d) ONLYDEBMODULES=1;;
 		h) helper;;
 		p) PROD=1;;
+		s) SHORTINSTALL=1;;
 	esac
 done
-
-installModule() {
-	if [ -z $1 ]; then
-		return
-	fi
-	LIST2=`jq -r '.default.setupDependencies | join(" ")' $PP/modules/$1.json 2> /dev/null`
-	for tt in $LIST2; do
-		installModule $tt
-	done
-	if [ ! -f /home/ai/build/_modulesInstalled/$1 -a -f $PP/modules/install/$1.sh ]; then
-		echo "################################"
-		echo "Module: $1"
-		echo "################################"
-		DATESTARTM=`date +%s`
-		PP=$PP $PP/modules/install/$1.sh
-		touch /home/ai/build/_modulesInstalled/$1
-		DATEFINISHM=`date +%s`
-		DELTAM=$((DATEFINISHM - DATESTARTM))
-		echo "Done in $((DELTAM / 60))m $((DELTAM % 60))s"
-	fi
-}
 
 if [ "m`id -u`" != "m0" ]; then
 	echo "You need to be root"
@@ -128,29 +107,83 @@ apt-get update
 apt-get -y upgrade
 
 echo "################################"
-echo "Basic"
+echo "Basic apt"
 echo "################################"
-apt-get -y install evtest qrencode dos2unix lrzsz libpam-oath oathtool cryptsetup-bin cmake lsof hdparm screen figlet toilet composer network-manager bind9 acl jq telnet netcat-openbsd socat pamtester expect rsyslog meson ninja-build node-typescript
-apt-get -y install liboath-dev libinput-dev libboost-dev libboost-system-dev libboost-thread-dev libboost-filesystem-dev libcurl4-openssl-dev libssl-dev libbluetooth-dev libturbojpeg0-dev libldap-dev libsasl2-dev apache2-dev libpam0g-dev libnm-dev libjwt-dev libsystemd-dev libdb-dev libsqlite3-dev
-apt-get -y install libprotobuf32 libjpeg62-turbo-dev
+apt-get -y install evtest qrencode dos2unix lrzsz libpam-oath oathtool cryptsetup-bin lsof hdparm screen figlet toilet composer network-manager bind9 acl telnet netcat-openbsd socat pamtester expect rsyslog ninja-build node-typescript
+apt-get -y install liboath-dev libinput-dev libboost-dev libboost-system-dev libboost-thread-dev libboost-filesystem-dev libcurl4-openssl-dev libssl-dev libbluetooth-dev libturbojpeg0-dev libldap-dev libsasl2-dev apache2-dev libpam0g-dev libnm-dev libjwt-dev libsystemd-dev libdb-dev libprotobuf32 libjpeg62-turbo-dev
+
+MM=$PP/modules
+INSTALL_LIST=`find $MM -name "*.json" -printf "%f\n" | sort`
+INSTALL_TOTAL=`echo "$INSTALL_LIST" | wc -l`
+INSTALL_COUNT=0
+clone() {
+	PATHB=/usr/local/modules
+	echo "################################"
+	echo "$1"
+	echo "################################"
+	cd $PATHB
+	if [ -n "$MM" ]; then
+		MM=/home/ai/private/modules
+	fi
+	git clone https://github.com/`jq -r .github $MM/$1.json` $1
+	cd $1
+	git checkout `jq -r .version $MM/$1.json`
+	rm -rf .git
+	cd ..
+}
+
+installModule() {
+	if [ -z $1 ]; then
+		return
+	fi
+	LIST=`jq -r '.default.setupDependencies | join(" ")' $PP/modules/$1.json 2> /dev/null`
+	for MM in $LIST; do
+		installModule $MM
+	done
+	if [ ! -f /home/ai/build/_modulesInstalled/$1 -a -f $PP/modules/install/$1.sh ]; then
+		echo "################################"
+		echo "Install: $1 ($INSTALL_COUNT / $INSTALL_TOTAL)"
+		echo "################################"
+		DATESTARTM=`date +%s`
+		PP=$PP $PP/modules/install/$1.sh
+		touch /home/ai/build/_modulesInstalled/$1
+		DATEFINISHM=`date +%s`
+		DELTAM=$((DATEFINISHM - DATESTARTM))
+		echo "Done in $((DELTAM / 60))m $((DELTAM % 60))s"
+		INSTALL_COUNT=$((INSTALL_COUNT + 1))
+	fi
+}
+
+installModulesByType() {
+	for NAME in $INSTALL_LIST; do
+		TYPE=`jq -r .installMethod $PP/modules/$NAME`
+		if [ "$TYPE" = "$1" ]; then
+			installModule ${NAME%.json}
+		fi
+	done
+}
+
+installModulesList() {
+	for mm in $1; do
+		installModule $mm
+	done
+}
 
 echo "################################"
-echo "python"
+echo "installModules: Early"
 echo "################################"
-apt-get -y install python3-venv python3-intelhex python3-certbot-apache python3-setuptools python3-attr python3-wheel python3-wheel-whl cython3 python3-dateutil python3-sniffio python3-astroid python3-tomlkit python3-isort python3-mccabe python3-platformdirs python3-serial python3-dill python3-dotenv python3-pytzdata
+installModulesList "mysql postfix python"
 
 echo "################################"
-echo "Early install"
+echo "installModules: Essential"
 echo "################################"
-installModule mysql
-installModule postfix
-installModule python
+installModulesList "_core_ betterauth firecracker frp gvisor kernel ollama umtpresponder websocat webssh2"
 
 echo "################################"
-echo "Modules via apt"
+echo "installModules: apt"
 echo "################################"
-apt-get -y install certbot dovecot-imapd dovecot-pop3d ffmpeg fscrypt hugo imagemagick libapache2-mod-php libapache2-mod-authnz-external libpam-fscrypt mosquitto nginx pandoc php php-json php-mysql php-gd php-sqlite3 php-xml php-yaml php-curl php-zip php-apcu php-memcache php-redis php-ldap php-bcmath php-imagick php-mongodb php-pgsql procmail rspamd sqlite3
-apt-get -y install ruby ruby-dev
+apt-get -y install libpam-fscrypt mosquitto procmail
+installModulesByType apt
 
 echo "################################"
 echo "devmem2"
@@ -207,8 +240,6 @@ make
 cp cc2538-prog /usr/local/bin/
 cd ../..
 
-MM=$PP/modules
-LIST=`find $MM -name "*.json" -printf "%f\n" | sort`
 if [ -f "/tmp/clone.tbz2" ]; then
 	echo "################################"
 	echo "Extraction instead of cloning"
@@ -217,22 +248,7 @@ if [ -f "/tmp/clone.tbz2" ]; then
 	sync
 	rm -f /tmp/clone.tbz2
 else
-	clone() {
-		PATHB=/usr/local/modules
-		echo "################################"
-		echo "$1"
-		echo "################################"
-		cd $PATHB
-		if [ -n "$MM" ]; then
-			MM=/home/ai/private/modules
-		fi
-		git clone https://github.com/`jq -r .github $MM/$1.json` $1
-		cd $1
-		git checkout `jq -r .version $MM/$1.json`
-		rm -rf .git
-		cd ..
-	}
-	for NAME in $LIST; do
+	for NAME in $INSTALL_LIST; do
 		METHOD=`jq -r .installMethod $MM/$NAME`
 		if [ "$METHOD" = "clone" ]; then
 			echo "clone ${NAME%.json}"
@@ -241,19 +257,13 @@ else
 fi
 
 echo "################################"
-echo "Install via modules scripts"
+echo "installModules: All"
 echo "################################"
-ESSENTIAL="_core_ betterauth firecracker frp gvisor kernel ollama umtpresponder websocat webssh2"
-COUNT=0
-TOTAL=`echo "$LIST" | wc -l` 
-for NAME in $LIST; do
-	NAME="${NAME%.json}"
-	if [ $ONLYDEBMODULES = 0 -o "${ESSENTIAL#*"$NAME"}" != "$ESSENTIAL" -o "m`jq -r .installMethod $PP/modules/$NAME.json`" = "mapt" ]; then
-	COUNT=$((COUNT + 1))
-	echo "$COUNT/$TOTAL"
-	installModule $NAME
-	fi
-done
+if [ $SHORTINSTALL = 0 ]; then
+	for NAME in $INSTALL_LIST; do
+		installModule ${NAME%.json}
+	done
+fi
 
 echo "################################"
 echo "Services"
