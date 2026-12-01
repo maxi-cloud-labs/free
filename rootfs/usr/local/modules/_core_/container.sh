@@ -331,6 +331,8 @@ gvisorConfig() {
 gvisor() {
 	# The binary. Its --root is the state of the sandboxes, in /run: gone after a reboot like the sandboxes themselves
 	RUNSC=/usr/local/modules/gvisor/runsc
+	# runsc finds a container by a prefix of its ID: fc-<cloud> would be ambiguous with fc-<cloud>-<module>. No name has a dot
+	CID="$UNIT.gvisor"
 	case "$1" in
 		boot|restore)
 			gvisorMount
@@ -346,11 +348,11 @@ gvisor() {
 			fi
 			# The limits are the ones of the unit (systemd): runsc must not make its own cgroup, which wants controllers the Pi5 may not have
 			systemd-run --collect --unit="$UNIT" -p MemoryMax="${MEM}M" -p CPUQuota="$((VCPU * 100))%" -p TimeoutStopSec=10 \
-				"$RUNSC" --root /run/runsc $RUNSC_DEBUG --network=sandbox --overlay2=none --ignore-cgroups $OS_OPT $OPT --bundle "$DIR" "$UNIT"
+				"$RUNSC" --root /run/runsc $RUNSC_DEBUG --network=sandbox --overlay2=none --ignore-cgroups $OS_OPT $OPT --bundle "$DIR" "$CID"
 			[ "$1" = "boot" ] && return
 			# Once restored, the disk moves on: an old checkpoint loaded later would corrupt it
 			i=0
-			while [ "$("$RUNSC" --root /run/runsc state "$UNIT" 2>/dev/null | jq -r .status)" != "running" ]; do
+			while [ "$("$RUNSC" --root /run/runsc state "$CID" 2>/dev/null | jq -r .status)" != "running" ]; do
 				i=$((i + 1))
 				[ $i -gt 100 ] && { echo "gVisor not restored"; exit 1; }
 				sleep 0.1
@@ -359,21 +361,23 @@ gvisor() {
 			;;
 		suspend)
 			# The container stops once checkpointed, runsc run then exits
-			"$RUNSC" --root /run/runsc $RUNSC_DEBUG checkpoint --image-path "$DIR/gvisor.checkpoint" "$UNIT"
+			# A failed checkpoint leaves the VM running: stopping it would lose its state
+			"$RUNSC" --root /run/runsc $RUNSC_DEBUG checkpoint --image-path "$DIR/gvisor.checkpoint" "$CID" || { rm -rf "$DIR/gvisor.checkpoint"; echo "Checkpoint of $MODULE failed"; exit 1; }
 			chmod -R go-rwx "$DIR/gvisor.checkpoint"
-			systemctl stop "$UNIT"
+			# Usually gone already: runsc run exits with the checkpointed container
+			systemctl stop "$UNIT" 2>/dev/null
 			gvisor down
 			;;
 		stop)
 			# The cloud VM: SIGTERM to systemctl.py (PID 1), which stops the services. An app: to all its processes
 			if [ "$MODULE" = "_os_" ]; then
-				"$RUNSC" --root /run/runsc kill "$UNIT" TERM 2>/dev/null
+				"$RUNSC" --root /run/runsc kill "$CID" TERM 2>/dev/null
 			else
-				"$RUNSC" --root /run/runsc kill --all "$UNIT" TERM 2>/dev/null
+				"$RUNSC" --root /run/runsc kill --all "$CID" TERM 2>/dev/null
 			fi
 			;;
 		down)
-			"$RUNSC" --root /run/runsc delete --force "$UNIT" 2>/dev/null
+			"$RUNSC" --root /run/runsc delete --force "$CID" 2>/dev/null
 			umount "$DIR/mnt/rootfs" 2>/dev/null
 			for M in "$DIR"/mnt/*; do
 				[ "$M" = "$DIR/mnt/rootfs" ] || umount "$M" 2>/dev/null
@@ -514,6 +518,8 @@ fi
 case "$ENGINE" in firecracker|gvisor) ;; *) echo "Bad engine $ENGINE"; exit 1;; esac
 
 if [ $ACTION = "suspend" ] ; then
+	# Only a running VM has a state to save: a snapshot of anything else would be restored at the next wake
+	systemctl -q is-active "$UNIT" || { echo "$MODULE is not running"; exit 1; }
 	$ENGINE suspend
 	status finish
 	exit
