@@ -231,7 +231,7 @@ export async function moduleWake(name) {
 	const elModule = jsonRead(modulesDefaultPath)?.[name];
 	const elModule2 = jsonRead(modulesPath)?.[name];
 	const elEnabled = has(elModule2, "enabled") ? elModule2.enabled : elModule?.enabled;
-	if (!has(elModule, "containerID") || elEnabled !== true)
+	if (!has(elModule, "container") || elEnabled !== true)
 		return;
 	// Two wakes at once would recreate the tap under the VM just started
 	modulesWaking.add(name);
