@@ -214,7 +214,7 @@ EOF
 patch -p0 < linux-6.18.54.patch
 cd linux-6.18.54
 mv ../microvm-kernel-ci-aarch64-6.18.config .config
-make -j 4 Image
+make -j 4 Image > /dev/null
 cd ..
 cp linux-6.18.54/arch/arm64/boot/Image /usr/local/modules/firecracker
 
