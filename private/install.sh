@@ -122,7 +122,7 @@ clone() {
 	echo "$1"
 	echo "################################"
 	cd $PATHB
-	if [ -n "$MM" ]; then
+	if [ -z "$MM" ]; then
 		MM=/home/ai/private/modules
 	fi
 	git clone https://github.com/`jq -r .github $MM/$1.json` $1
