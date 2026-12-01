@@ -21,8 +21,8 @@ const adminPath = (process.env.PRODUCTION === "true" ? "" : "../rootfs") + "/dis
 const secretPath = adminPath + "betterauth/secret.txt";
 const jwkPath = adminPath + "betterauth/jwk-pub.pem";
 const databasePath = adminPath + "betterauth/database.sqlite";
-const cloudPath = adminPath + "_config_/_cloud_.json";
-export let cloud = JSON.parse(readFileSync(cloudPath, "utf-8"));
+const corePath = adminPath + "_config_/_core_.json";
+export let _core_ = JSON.parse(readFileSync(corePath, "utf-8"));
 const aiProvidersPath = (process.env.PRODUCTION === "true" ? "" : "../rootfs") + "/usr/local/modules/_core_/aiproviders.json";
 const aiProviders = JSON.parse(readFileSync(aiProvidersPath, "utf-8"));
 const sshKeysPath = "/disk/admin/.ssh/authorized_keys";
@@ -51,33 +51,33 @@ function isContainer() {
 async function initCloud() {
 	console.log("auth.ts: initCloud");
 	let needSave = false;
-	if (cloud.hardware === undefined)
-		cloud.hardware = { model:"" };
-	if (cloud?.hardware?.model == "") {
+	if (_core_.hardware === undefined)
+		_core_.hardware = { model:"" };
+	if (_core_?.hardware?.model == "") {
 		try {
 			needSave = true;
 			if (isContainer()) {
-				cloud.hardware.model = "Cloud";
-				cloud.hardware.serial = (Math.random().toString(16).substring(2) + Math.random().toString(16).substring(2)).slice(0, 16);
+				_core_.hardware.model = "Cloud";
+				_core_.hardware.serial = (Math.random().toString(16).substring(2) + Math.random().toString(16).substring(2)).slice(0, 16);
 			} else {
-				cloud.hardware.model = readFileSync("/dev/dongle_platform/model", "utf-8").trimEnd();
-				cloud.hardware.serial = readFileSync("/dev/dongle_platform/serial", "utf-8").trimEnd();
+				_core_.hardware.model = readFileSync("/dev/dongle_platform/model", "utf-8").trimEnd();
+				_core_.hardware.serial = readFileSync("/dev/dongle_platform/serial", "utf-8").trimEnd();
 			}
 			const data = await fsSize();
-			cloud.hardware.disk = data.find(d => d.mount === "/disk")?.fs;
-			cloud.hardware.mem = Math.round(totalmem() / (1024 ** 3));
+			_core_.hardware.disk = data.find(d => d.mount === "/disk")?.fs;
+			_core_.hardware.mem = Math.round(totalmem() / (1024 ** 3));
 		} catch (e) {}
 	}
 	const ipLocal = getIPLocal();
 	console.log("IP local: " + ipLocal);
-	if (cloud?.hardware && cloud.hardware.ipLocal !== ipLocal) {
-		cloud.hardware.ipLocal = ipLocal;
+	if (_core_?.hardware && _core_.hardware.ipLocal !== ipLocal) {
+		_core_.hardware.ipLocal = ipLocal;
 		needSave = true;
 	}
 	const ipExtern = await getIPExtern();
 	console.log("IP extern: " + ipExtern);
-	if (cloud?.hardware && cloud.hardware.ipExtern !== ipExtern) {
-		cloud.hardware.ipExtern = ipExtern;
+	if (_core_?.hardware && _core_.hardware.ipExtern !== ipExtern) {
+		_core_.hardware.ipExtern = ipExtern;
 		needSave = true;
 	}
 	if (needSave) {
@@ -85,11 +85,11 @@ async function initCloud() {
 			await watcher.close();
 			watcher = null;
 		}
-		writeFileSync(cloudPath, JSON.stringify(cloud, null, "\t"), "utf-8");
+		writeFileSync(corePath, JSON.stringify(_core_, null, "\t"), "utf-8");
 	}
 	if (watcher == null)
-		watcher = watch(cloudPath, { persistent:true }).on("change", (path) => {
-			cloud = JSON.parse(readFileSync(cloudPath, "utf-8"));
+		watcher = watch(corePath, { persistent:true }).on("change", (path) => {
+			_core_ = JSON.parse(readFileSync(corePath, "utf-8"));
 			initCloud();
 		});
 }
@@ -109,10 +109,10 @@ function getTrustedOrigins(): string[] {
 	if (process.env.PRODUCTION !== "true")
 		return [ "http://localhost:8100" ];
 	const origins = [ "*.maxi.cloud" ];
-	const domain = cloud?.info?.domain;
+	const domain = _core_?.info?.domain;
 	if (typeof domain === "string" && domain.length > 0)
 		origins.push(domain, "*." + domain);
-	const ip = cloud?.hardware?.ipLocal;
+	const ip = _core_?.hardware?.ipLocal;
 	if (ip)
 		origins.push("http://" + ip, "http://" + ip + ":*");
 	return origins;
@@ -189,14 +189,14 @@ function extraEndpoints(): BetterAuthPlugin {
 					const groups = execSync("id -Gn").toString();
 					if (groups.split(" ").includes("sudo") != ctx.body?.security?.adminSudo)
 						execSync("sudo /usr/local/modules/_core_/reset.sh -s " + (ctx.body?.security?.adminSudo ? 1 : 0));
-					const cloud = JSON.parse(readFileSync(cloudPath, "utf-8"));
+					const cloud = JSON.parse(readFileSync(corePath, "utf-8"));
 					Object.entries(ctx.body).forEach(([key, value]) => { cloud[key] = value; });
-					writeFileSync(cloudPath, JSON.stringify(cloud, null, "\t"), "utf-8");
+					writeFileSync(corePath, JSON.stringify(cloud, null, "\t"), "utf-8");
 					ret = true;
 				} catch (error) {}
 				if (ctx.body?.security?.sshKeys !== "")
 					writeFileSync(sshKeysPath, ctx.body?.security?.sshKeys, "utf-8");
-				if (ctx.body?.timezone !== cloud.hardware.timezone)
+				if (ctx.body?.timezone !== _core_.hardware.timezone)
 					execFileSync("sudo", ["/usr/local/modules/_core_/reset.sh", "-t", String(ctx.body.timezone)]);
 				return Response.json({ status:(ret ? "success" : "error") }, { status:200 });
 			}),
@@ -264,9 +264,9 @@ function extraEndpoints(): BetterAuthPlugin {
 				method: "GET",
 				use: [sensitiveSessionMiddleware]
 			}, async(ctx) => {
-				cloud.hardware.ipLocal = getIPLocal();
-				cloud.hardware.ipExtern = await getIPExtern();
-				return Response.json(cloud.hardware, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
+				_core_.hardware.ipLocal = getIPLocal();
+				_core_.hardware.ipExtern = await getIPExtern();
+				return Response.json(_core_.hardware, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
 			}),
 
 			reinit: createAuthEndpoint("/reinit", {
@@ -500,7 +500,7 @@ function extraEndpoints(): BetterAuthPlugin {
 				use: [sensitiveSessionMiddleware]
 			}, async(ctx) => {
 				const user = ctx.context.session?.user;
-				if (user?.role != "admin" || user?.["username"] != cloud.info.name)
+				if (user?.role != "admin" || user?.["username"] != _core_.info.name)
 					return Response.json({ status:"error" }, { status:200 });
 				const now = Date.now();
 				for (const [token, exp] of sshTokens)
@@ -540,7 +540,7 @@ export const auth = betterAuth({
 		deleteUser: {
 			enabled: true,
 			beforeDelete: async (user, request) => {
-				if (user["username"] == cloud.info.name)
+				if (user["username"] == _core_.info.name)
 					throw new APIError("BAD_REQUEST", { message:"First account (username is the cloud name) can't be deleted" });
 			}
 		},
@@ -561,7 +561,7 @@ export const auth = betterAuth({
 	plugins: [
 		username(),
 		customSession(async ({ user, session }) => {
-			return { cloud:{ hardware:cloud.hardware, info:cloud.info, security:cloud.security }, session, user };
+			return { _core_:{ hardware:_core_.hardware, info:_core_.info, security:_core_.security }, session, user };
 		}),
 		emailOTP({
 			async sendVerificationOTP({ email, otp, type }) {
@@ -598,7 +598,7 @@ export const auth = betterAuth({
 					return {
 						role: user["role"],
 						username: user["username"],
-						cloudname: cloud["name"],
+						cloudname: _core_["name"],
 						user
 					};
 				}
@@ -609,7 +609,7 @@ export const auth = betterAuth({
 	],
 	hooks: {
 		before: createAuthMiddleware(async (ctx) => {
-			if (cloud?.security?.newUserNeedsApproval === true && (ctx.path == "/sign-in/email" || ctx.path == "/sign-in/username")) {
+			if (_core_?.security?.newUserNeedsApproval === true && (ctx.path == "/sign-in/email" || ctx.path == "/sign-in/username")) {
 				const identifier = ctx.body?.email || ctx.body?.username;
 				console.log("Attempting login for: " + identifier);
 				const userDb = await ctx.context.adapter.findOne({
@@ -626,7 +626,7 @@ export const auth = betterAuth({
 					model: "user",
 					where: [ { field:"id", value:ctx.body?.userId } ]
 				});
-				if (userDb && userDb?.["username"] == cloud.info.name)
+				if (userDb && userDb?.["username"] == _core_.info.name)
 					throw new APIError("UNAUTHORIZED", { message: "Can't change super admin." });
 			}
 		}),
@@ -652,7 +652,7 @@ export const auth = betterAuth({
 				if (statusDemo)
 					console.log("Sign-in for " + ctx.context.returned?.["user"]?.email + ", " + ctx.context.returned?.["user"]?.username);
 				else {
-					if (cloud?.security?.signInNotification === true && ctx.context.returned?.["user"]?.email !== "")
+					if (_core_?.security?.signInNotification === true && ctx.context.returned?.["user"]?.email !== "")
 						sendSignInNotification(ctx.context.returned?.["user"]?.email).catch((e) => console.error("auth.ts: sendSignInNotification " + e.message));
 				}
 				const domain = findDomain(ctx.request?.headers?.get("host") || "");
@@ -681,7 +681,7 @@ export const auth = betterAuth({
 				if (statusDemo)
 					console.log("Sign-up for " + ctx.context.returned?.["user"]?.email + ", " + ctx.context.returned?.["user"]?.username);
 				else {
-					if (cloud?.security?.signInNotification === true && ctx.context.returned?.["user"]?.email !== "")
+					if (_core_?.security?.signInNotification === true && ctx.context.returned?.["user"]?.email !== "")
 						sendSignInNotification(ctx.context.returned?.["user"]?.email).catch((e) => console.error("auth.ts: sendSignInNotification " + e.message));
 				}
 			}
@@ -694,9 +694,9 @@ export const auth = betterAuth({
 					const countStatement = ctx?.context.options.database.prepare("SELECT COUNT(*) AS count FROM user");
 					const result = countStatement.get();
 					if (result?.count == 0) {
-						const cloudF = JSON.parse(readFileSync(cloudPath, "utf-8"));
+						const cloudF = JSON.parse(readFileSync(corePath, "utf-8"));
 						if (Object.keys(cloudF).length === 0) {
-							console.log("PROBLEM: Creating first user but _cloud_.json is empty");
+							console.log("PROBLEM: Creating first user but _core_.json is empty");
 						}
 						user.username = cloudF.info.name;
 						user.approved = true;

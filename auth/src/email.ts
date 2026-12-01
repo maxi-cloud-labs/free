@@ -9,11 +9,11 @@ async function transporterInit() {
 	if (transporter)
 		return;
 	const pf = JSON.parse(readFileSync("/disk/admin/modules/_config_/postfix.json", "utf-8"));
-	const { cloud } = await import("./auth");
-	if (cloud.info.name) {
-		APP_NAME = "mAxI.cloud " + cloud.info.name;
-		APP_URL = "https://" + cloud.info.name + ".maxi.cloud";
-		APP_ADMIN = "admin@" + cloud.info.name + ".maxi.cloud";
+	const { _core_ } = await import("./auth");
+	if (_core_.info.name) {
+		APP_NAME = "mAxI.cloud " + _core_.info.name;
+		APP_URL = "https://" + _core_.info.name + ".maxi.cloud";
+		APP_ADMIN = "admin@" + _core_.info.name + ".maxi.cloud";
 		transporter = nodemailer.createTransport({
 			host: "127.0.0.1",
 			auth: {

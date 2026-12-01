@@ -286,7 +286,7 @@ async function wifiCallback() {
 	}
 }
 
-// Add and activate the _cloud_ Wi-Fi connection, cb called once done (successfully or not)
+// Add and activate the Wi-Fi connection, cb called once done (successfully or not)
 export function wifiAddActivate(ssid, pwd, cb?: () => void): boolean {
 	if (typeof ssid !== "string" || typeof pwd !== "string" || ssid.length == 0)
 		return false;
@@ -297,10 +297,10 @@ export function wifiAddActivate(ssid, pwd, cb?: () => void): boolean {
 	// Pass the WPA PSK rather than the passphrase, as the C version did
 	const psk = pbkdf2Sync(pwd, ssid, 4096, 32, "sha1").toString("hex");
 	(async () => {
-		await capture("nmcli", ["connection", "delete", "_cloud_"]);
-		let ret = await run("nmcli", ["connection", "add", "type", "wifi", "con-name", "_cloud_", "ssid", ssid, "802-11-wireless.mode", "infrastructure", "ipv4.method", "auto", "wifi-sec.key-mgmt", "wpa-psk", "wifi-sec.psk", psk]);
+		await capture("nmcli", ["connection", "delete", "preconfigured"]);
+		let ret = await run("nmcli", ["connection", "add", "type", "wifi", "con-name", "preconfigured", "ssid", ssid, "802-11-wireless.mode", "infrastructure", "ipv4.method", "auto", "wifi-sec.key-mgmt", "wpa-psk", "wifi-sec.psk", psk]);
 		if (ret == 0)
-			ret = await run("nmcli", ["connection", "up", "_cloud_"]);
+			ret = await run("nmcli", ["connection", "up", "preconfigured"]);
 		console.log("WiFi: " + (ret == 0 ? "Connected" : "Failed to connect"));
 		if (cb)
 			cb();

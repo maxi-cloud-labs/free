@@ -67,8 +67,8 @@ export async function communicationReceive(data: string, orig: string) {
 		broadcast(el);
 	} else if (action === "cloud") {
 		// Only what the setup page needs: not the AI keys or frp token to any BLE or websocket client
-		const cloud = jsonRead(adminPath + "_config_/_cloud_.json") ?? {};
-		broadcast({ a:"cloud", info:cloud.info, hardware:cloud.hardware });
+		const _core_ = jsonRead(adminPath + "_config_/_core_.json") ?? {};
+		broadcast({ a:"cloud", info:_core_.info, hardware:_core_.hardware });
 	} else if (action === "wifi-scan")
 		broadcast(await wifiScan());
 	else if (action === "wifi") {

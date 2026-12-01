@@ -24,7 +24,7 @@ done
 cd `dirname $0`
 if [ $INSTALL = 1 ]; then
 	#During install only
-	echo "{}" > /disk/admin/modules/_config_/_cloud_.json
+	echo "{}" > /disk/admin/modules/_config_/_core_.json
 	echo "{}" > /disk/admin/modules/_config_/_modules_.json
 	rm -rf betterauth /disk/admin/modules/betterauth
 	mkdir /disk/admin/modules/betterauth/
@@ -39,12 +39,12 @@ if [ $INSTALL = 1 ]; then
 	cp -a node_modules /usr/local/modules/betterauth
 elif [ $CLEAN = 1 ]; then
 	#On PC only
-	echo "{}" > ../rootfs/disk/admin/modules/_config_/_cloud_.json
+	echo "{}" > ../rootfs/disk/admin/modules/_config_/_core_.json
 	echo "{}" > ../rootfs/disk/admin/modules/_config_/_modules_.json
 	rm -rf node_modules betterauth ../rootfs/disk/admin/modules/apache2 ../rootfs/disk/admin/modules/betterauth ../rootfs/disk/admin/modules/frp
 elif [ $CLEAN = 2 ]; then
 	#On PC only
-	echo "{}" > ../rootfs/disk/admin/modules/_config_/_cloud_.json
+	echo "{}" > ../rootfs/disk/admin/modules/_config_/_core_.json
 	echo "{}" > ../rootfs/disk/admin/modules/_config_/_modules_.json
 	rm -rf betterauth ../rootfs/disk/admin/modules/betterauth
 	./prepare.sh
@@ -97,7 +97,7 @@ else
 }
 EOF
 )
-		echo $DATA | jq . > ../rootfs/disk/admin/modules/_config_/_cloud_.json
+		echo $DATA | jq . > ../rootfs/disk/admin/modules/_config_/_core_.json
 		mkdir -p ../rootfs/disk/admin/modules/betterauth
 		npx @better-auth/cli migrate -y
 		(sleep 3 && ./test.sh -c) &

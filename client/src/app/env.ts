@@ -299,9 +299,9 @@ async openModuleClick(event, identifier:number|string) {
 		id = this.modulesDataFindId(identifier);
 	if (this.modulesData[id].notReady != 0) {
 		event.preventDefault();
-		if (this.session.cloud.info.setup.startsWith("progress"))
+		if (this.session._core_.info.setup.startsWith("progress"))
 			this.presentToast("The setup of this module is under progress. It should be ready shortly...");
-		else if (this.session.cloud.info.setup == "done1") {
+		else if (this.session._core_.info.setup == "done1") {
 			if (this.modulesData[id].notReady == 3)
 				this.presentToast("The module is being set up. Please wait...", "warning");
 			else if (await (this.presentQuestion("First-time setup", "Do you want to setup this module now?", "You will be notified when the module is ready."))) {
@@ -364,9 +364,9 @@ async openCModuleClick(event, identifier:number|string, t = null) {
 			this.presentAlert("Not finished", "This module has not yet been fully integrated.", "It should be available in the next release.");
 		} else if (this.modulesData[id].notReady != 0) {
 			event.preventDefault();
-			if (this.session.cloud.info.setup.startsWith("progress"))
+			if (this.session._core_.info.setup.startsWith("progress"))
 				this.presentToast("The setup of this module is under progress. It should be ready shortly...");
-			else if (this.session.cloud.info.setup == "done1") {
+			else if (this.session._core_.info.setup == "done1") {
 				if (this.modulesData[id].notReady == 3)
 					this.presentToast("The module is being set up. Please wait...", "warning");
 				else if (await (this.presentQuestion("First-time setup", "Do you want to setup this module now?", "You will be notified when the module is ready."))) {
@@ -569,7 +569,7 @@ async modulesDataPrepare() {
 			this.consolelog(1, "Error: " + key + " not in modulesmeta");
 			return;
 		}
-		if (value["reservedToFirstUser"] === true && this.session.user.username != this.session.cloud.info.name)
+		if (value["reservedToFirstUser"] === true && this.session.user.username != this.session._core_.info.name)
 			return;
 		if (this.session.user.role == "user" && !value["web"])
 			return;
@@ -614,7 +614,7 @@ async modulesDataPrepare() {
 		this.modulesData.push(value);
 	});
 	this.refreshUI.next("modules");
-	if (this.session.user.role == "admin" && this.session.cloud.info.setup.startsWith("progress"))
+	if (this.session.user.role == "admin" && this.session._core_.info.setup.startsWith("progress"))
 		this.setup2Start(false);
 }
 
@@ -622,7 +622,7 @@ async setup2Start(start) {
 	if (start) {
 		const ret = await this.httpClient.get("/_app_/auth/modules/setup2", {headers:{"content-type": "application/json"}}).toPromise();
 		this.consolelog(2, "Auth setup2: ", ret);
-		this.session.cloud.info.setup = "progress2";
+		this.session._core_.info.setup = "progress2";
 	}
 	appConnectToggle(true);
 	this.presentToast("First-time setup is under progress...", "warning");
@@ -655,7 +655,7 @@ async statusRefresh(data) {
 		this.modulesData[this.modulesDataFindId(data.module)]["notReady"] = 1;
 	} else if (data.module && data.state === "finish") {
 		this.modulesData[this.modulesDataFindId(data.module)]["notReady"] = 0;
-		if (!this.session.cloud.info.setup.startsWith("progress"))
+		if (!this.session._core_.info.setup.startsWith("progress"))
 			this.presentToast("The module '" + this.modulesData[this.modulesDataFindId(data.module)].name + "' is now ready.", "success");
 	}
 	this.refreshUI.next("refresh");
