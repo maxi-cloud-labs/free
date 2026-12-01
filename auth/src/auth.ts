@@ -89,7 +89,13 @@ async function initCloud() {
 	}
 	if (watcher == null)
 		watcher = watch(corePath, { persistent:true }).on("change", (path) => {
-			_core_ = JSON.parse(readFileSync(corePath, "utf-8"));
+			// A change can come while the file is being written (empty or partial): keep the current value, the end of the write is another change
+			try {
+				_core_ = JSON.parse(readFileSync(corePath, "utf-8"));
+			} catch(e) {
+				console.log("auth.ts: " + corePath + " not readable yet");
+				return;
+			}
 			initCloud();
 		});
 }
