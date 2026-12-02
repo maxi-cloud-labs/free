@@ -27,8 +27,8 @@ async function onStart() {
 }
 </script>
 </head>
-<body onload="onStart();">
-<p id="status">Connecting...</p>
+<body onload="onStart();" style="background-color:#090e1e">
+<p id="status" style="color:#aaaaaa">Connecting...</p>
 <form method="POST" action="/ssh" id="idForm">
 	<input name="username" type="hidden" value="admin">
 	<input name="host" type="hidden" value="localhost">
