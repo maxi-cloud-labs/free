@@ -3,7 +3,7 @@
 	"name": "webtrees",
 	"title": "Genealogy",
 	"category": "Personal",
-	"version": "2.1.25",
+	"version": "2.2.6",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

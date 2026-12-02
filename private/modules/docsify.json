@@ -3,7 +3,7 @@
 	"name": "docsify",
 	"title": "Live Docs",
 	"category": "Knowledge",
-	"version": "v4.13.1",
+	"version": "v5.1.0",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

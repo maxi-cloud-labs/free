@@ -3,7 +3,7 @@
 	"name": "Excalidraw",
 	"title": "Whiteboard",
 	"category": "Collaboration",
-	"version": "v0.18.0",
+	"version": "v0.18.1",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

@@ -3,7 +3,7 @@
 	"name": "New API",
 	"title": "AI Model Hub",
 	"category": "AI Generative",
-	"version": "v0.11.0-alpha.9",
+	"version": "v1.0.0-rc.52",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

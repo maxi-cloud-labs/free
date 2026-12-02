@@ -3,7 +3,7 @@
 	"name": "YOURLS",
 	"title": "URL Shortener",
 	"category": "Utils",
-	"version": "1.10.2",
+	"version": "1.10.6",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

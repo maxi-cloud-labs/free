@@ -3,7 +3,7 @@
 	"name": "ProjectSend",
 	"title": "File Sharing",
 	"category": "Collaboration",
-	"version": "r1720",
+	"version": "v2.10.0",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

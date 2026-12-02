@@ -3,7 +3,7 @@
 	"name": "MicroBin",
 	"title": "Simple Pastebin",
 	"category": "Utils",
-	"version": "v2.0.4",
+	"version": "v2.1.0",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

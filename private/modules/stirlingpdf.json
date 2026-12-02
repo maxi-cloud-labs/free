@@ -3,7 +3,7 @@
 	"name": "Stirling-PDF",
 	"title": "PDF Manipulation Tool",
 	"category": "Productivity",
-	"version": "v2.5.3",
+	"version": "v3.5.0",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

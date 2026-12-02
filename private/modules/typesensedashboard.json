@@ -3,7 +3,7 @@
 	"name": "Typesense Dashboard",
 	"title": "Search API Viewer",
 	"category": "Database",
-	"version": "v2.4.4",
+	"version": "v2.5.0",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

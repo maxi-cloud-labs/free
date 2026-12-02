@@ -3,7 +3,7 @@
 	"name": "Mantis Bug Tracker",
 	"title": "Bug Tracker",
 	"category": "Developer",
-	"version": "release-2.27.1",
+	"version": "release-2.29.0",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

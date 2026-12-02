@@ -3,7 +3,7 @@
 	"name": "Grav",
 	"title": "Flat-File CMS",
 	"category": "Knowledge",
-	"version": "1.7.48",
+	"version": "2.2.36",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

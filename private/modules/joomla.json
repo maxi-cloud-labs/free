@@ -3,7 +3,7 @@
 	"name": "Joomla!",
 	"title": "Content Publisher",
 	"category": "Knowledge",
-	"version": "5.3.2",
+	"version": "6.2.2",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

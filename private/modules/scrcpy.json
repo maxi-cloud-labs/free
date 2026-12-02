@@ -3,7 +3,7 @@
 	"name": "scrcpy",
 	"title": "Android Remote Control",
 	"category": "Utils",
-	"version": "v3.3.4",
+	"version": "v5.0.1",
 	"installMethod": "clone",
 	"web": false,
 	"recommended": false,

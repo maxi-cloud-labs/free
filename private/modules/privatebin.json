@@ -3,7 +3,7 @@
 	"name": "PrivateBin",
 	"title": "Private Pastebin",
 	"category": "Utils",
-	"version": "2.0.3",
+	"version": "2.1.1",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

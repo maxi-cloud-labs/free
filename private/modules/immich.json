@@ -3,7 +3,7 @@
 	"name": "Immich",
 	"title": "Photo Video Backup",
 	"category": "Media",
-	"version": "v1.135.3",
+	"version": "v3.4.2",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

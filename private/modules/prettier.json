@@ -3,7 +3,7 @@
 	"name": "Prettier",
 	"title": "Code Formatter",
 	"category": "Developer",
-	"version": "3.7.4",
+	"version": "3.10.1",
 	"installMethod": "clone",
 	"web": false,
 	"recommended": false,

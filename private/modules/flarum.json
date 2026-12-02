@@ -3,7 +3,7 @@
 	"name": "Flarum",
 	"title": "Simple Forum",
 	"category": "Knowledge",
-	"version": "v1.8.1",
+	"version": "v2.0.0",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

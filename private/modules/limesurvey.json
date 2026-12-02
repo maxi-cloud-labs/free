@@ -3,7 +3,7 @@
 	"name": "LimeSurvey",
 	"title": "Survey Management",
 	"category": "Collaboration",
-	"version": "6.15.3+250708",
+	"version": "7.12.1+261125",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

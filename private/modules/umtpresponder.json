@@ -3,7 +3,7 @@
 	"name": "uMTP-Responder",
 	"title": "OTG File Transfer",
 	"category": "Server",
-	"version": "umtprd-1.6.8",
+	"version": "umtprd-1.8.1",
 	"installMethod": "clone",
 	"web": false,
 	"recommended": false,

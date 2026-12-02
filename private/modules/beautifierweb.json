@@ -3,7 +3,7 @@
 	"name": "JS Beautifier Web",
 	"title": "JavaScript Formatter",
 	"category": "Developer",
-	"version": "a1fa4975",
+	"version": "4b9bb028",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

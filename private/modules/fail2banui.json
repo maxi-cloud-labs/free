@@ -3,7 +3,7 @@
 	"name": "Fail2Ban UI",
 	"title": "Intrusion Prevention UI",
 	"category": "Server",
-	"version": "v1.4.5",
+	"version": "v1.6.2",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,

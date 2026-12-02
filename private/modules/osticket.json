@@ -3,7 +3,7 @@
 	"name": "osTicket",
 	"title": "Support Ticket",
 	"category": "Productivity",
-	"version": "v1.18.2",
+	"version": "v1.18.4",
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
