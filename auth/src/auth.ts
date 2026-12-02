@@ -11,6 +11,7 @@ import { username, customSession, emailOTP, magicLink, twoFactor, haveIBeenPwned
 import { sendMagicLinkEmail, sendVerificationEmail, sendPasswordResetVerificationEmail, sendSignInNotification, sendSignInOTP, sendVerificationEmailURL } from "./email";
 import { folderAndChildren } from "./tree";
 import { communicationReceive } from "./communication";
+import { modulesInitA2o } from "./modules";
 import Database from "better-sqlite3";
 import "dotenv/config";
 
@@ -191,18 +192,24 @@ function extraEndpoints(): BetterAuthPlugin {
 				if (ctx.context.session?.user?.role != "admin")
 					return Response.json({ status:"error" }, { status:200 })
 				let ret = false;
+				// sshKeys go to their own file, the other keys are merged into _core_.json security
+				const { sshKeys, ...security } = ctx.body?.security ?? {};
 				try {
 					const groups = execSync("id -Gn").toString();
-					if (groups.split(" ").includes("sudo") != ctx.body?.security?.adminSudo)
-						execSync("sudo /usr/local/modules/_core_/reset.sh -s " + (ctx.body?.security?.adminSudo ? 1 : 0));
+					if (typeof security.adminSudo === "boolean" && groups.split(" ").includes("sudo") != security.adminSudo)
+						execSync("sudo /usr/local/modules/_core_/reset.sh -s " + (security.adminSudo ? 1 : 0));
 					const cloud = JSON.parse(readFileSync(corePath, "utf-8"));
-					Object.entries(ctx.body).forEach(([key, value]) => { cloud[key] = value; });
+					const autoLoginOld = cloud.security?.autoLogin === true;
+					cloud.security = { ...cloud.security, ...security };
 					writeFileSync(corePath, JSON.stringify(cloud, null, "\t"), "utf-8");
+					// AppALEnabled lives in the Apache2 configuration: regenerate it and reload Apache2, as refresh.sh does
+					if ((cloud.security.autoLogin === true) != autoLoginOld)
+						modulesInitA2o();
 					ret = true;
 				} catch (error) {}
-				if (ctx.body?.security?.sshKeys !== "")
-					writeFileSync(sshKeysPath, ctx.body?.security?.sshKeys, "utf-8");
-				if (ctx.body?.timezone !== _core_.hardware.timezone)
+				if (typeof sshKeys === "string" && sshKeys !== "")
+					writeFileSync(sshKeysPath, sshKeys, "utf-8");
+				if (ctx.body?.timezone !== undefined && ctx.body.timezone !== _core_.hardware.timezone)
 					execFileSync("sudo", ["/usr/local/modules/_core_/reset.sh", "-t", String(ctx.body.timezone)]);
 				return Response.json({ status:(ret ? "success" : "error") }, { status:200 });
 			}),

@@ -12,10 +12,17 @@ export class Settings {
 L(st) { return this.global.mytranslate(st); }
 tabs = ["general", "domains", "connectivity", "vpn", "security"];
 activeTab = this.tabs[0];
-adminSudo;
+adminSudo: boolean;
+autoLogin: boolean;
+newUserNeedsApproval: boolean;
+signInNotification: boolean;
+torrentDisable: boolean;
 sshKeys = "";
 dSshKeys = true;
-signInNotification;
+// Wi-Fi and VPN controls are not wired to the backend yet
+wifiSsid = "";
+wifiPassword = "";
+vpnEnable = false;
 dSave: boolean = true;
 dWiFi: boolean = true;
 externalIP = "";
@@ -29,8 +36,7 @@ constructor(public global: Global, private cdr: ChangeDetectorRef, private httpC
 	global.refreshUI.subscribe(event => {
 		this.cdr.detectChanges();
 	});
-	this.adminSudo = true;
-	this.signInNotification = true;
+	this.securityLoad();
 	this.dSave = true;
 	this.global.getExternalIP().then((ip) => {
 		this.externalIP = ip;
@@ -57,10 +63,28 @@ ngAfterViewInit() {
 		this.activeTab = this.tabs[(this.tabs.indexOf(this.activeTab) + 1) % this.tabs.length];
 }
 
+securityLoad() {
+	const security = this.global.session?._core_?.security ?? {};
+	this.adminSudo = security.adminSudo === true;
+	this.autoLogin = security.autoLogin === true;
+	this.newUserNeedsApproval = security.newUserNeedsApproval === true;
+	this.signInNotification = security.signInNotification === true;
+	this.torrentDisable = security.includeTorrent === false;
+}
+
 async save() {
-	const data = { security:{ adminSudo:this.adminSudo, signInNotification:this.signInNotification, sshKeys:this.sshKeys } };
+	const security = { adminSudo:this.adminSudo, autoLogin:this.autoLogin, newUserNeedsApproval:this.newUserNeedsApproval, signInNotification:this.signInNotification, includeTorrent:!this.torrentDisable };
+	const data = { security:{ ...security, sshKeys:this.sshKeys } };
 	const ret = await this.httpClient.post("/_app_/auth/settings/save", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise();
 	this.global.consolelog(2, "Auth settings/save: ", ret);
+	if (ret?.["status"] !== "success") {
+		this.global.presentToast(this.L("Settings could not be saved."), "error");
+		return;
+	}
+	// Keep the session in sync so the page shows the saved values when it is opened again
+	if (this.global.session?._core_)
+		this.global.session._core_.security = { ...this.global.session._core_.security, ...security };
+	this.dSave = true;
 }
 
 async refresh() {

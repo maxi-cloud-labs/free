@@ -88,7 +88,7 @@
 							<p class="text-sm font-medium text-white/80">{{L("Disable")}}</p>
 							<p class="text-sm text-white/60">{{L("Don't show Transmission, qBittorrent and rr modules.")}}</p>
 						</div>
-						<input type="checkbox" [(ngModel)]="signInNotification" (change)="dSave = false;" class="w-4 h-4 shrink-0 accent-white text-red-400 focus:border-white/60 border-white/10 rounded">
+						<input type="checkbox" [(ngModel)]="torrentDisable" (change)="dSave = false;" class="w-4 h-4 shrink-0 accent-white text-red-400 focus:border-white/60 border-white/10 rounded">
 					</div>
 					<div class="border-t border-white/10 my-6"></div>
 					<h4 class="text-md font-medium text-white mb-2">{{L("Backend")}}</h4>
@@ -139,7 +139,7 @@
 					<h3 class="text-lg font-semibold text-white mb-4">{{L("Wi-Fi")}}</h3>
 					<div class="flex flex-wrap items-center justify-between gap-3">
 						<p class="text-sm font-medium text-white/80">{{L("SSID")}}</p>
-						<input type="text" [(ngModel)]="adminSudo" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white border-white/10 rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:grow sm:ml-5 sm:w-auto sm:max-w-[50%]">
+						<input type="text" [(ngModel)]="wifiSsid" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white border-white/10 rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:grow sm:ml-5 sm:w-auto sm:max-w-[50%]">
 					</div>
 					<div class="border-t border-white/10 my-6"></div>
 					<div class="flex flex-wrap items-center justify-between gap-3">
@@ -153,7 +153,7 @@
 					<div class="border-t border-white/10 my-6"></div>
 					<div class="flex flex-wrap items-center justify-between gap-3">
 						<p class="text-sm font-medium text-white/80">{{L("Password")}}</p>
-						<input type="text" [(ngModel)]="adminSudo" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white border-white/10 rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:grow sm:ml-5 sm:w-auto sm:max-w-[50%]">
+						<input type="text" [(ngModel)]="wifiPassword" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white border-white/10 rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:grow sm:ml-5 sm:w-auto sm:max-w-[50%]">
 					</div>
 					<div class="border-t border-white/10 my-6"></div>
 					<button (click)="wifiApply()" [disabled]="dWiFi" class="min-h-10 shrink-0 focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70 inline-flex items-center gap-2 px-4 py-2 bg-white text-slate-950 rounded-lg text-sm font-medium hover:bg-slate-200 transition-colors cursor-pointer">
@@ -183,7 +183,7 @@
 					<div class="border-t border-white/10 my-6"></div>
 					<div class="flex flex-wrap items-center justify-between gap-3">
 						<p class="text-sm font-medium text-white/80">{{L("Enable")}}</p>
-						<input type="checkbox" [(ngModel)]="adminSudo" (change)="dSave = false;" class="w-4 h-4 shrink-0 accent-white text-red-400 focus:border-white/60 border-white/10 rounded">
+						<input type="checkbox" [(ngModel)]="vpnEnable" class="w-4 h-4 shrink-0 accent-white text-red-400 focus:border-white/60 border-white/10 rounded">
 					</div>
 					<div class="border-t border-white/10 my-6"></div>
 					<h4 class="text-md font-medium text-white mb-2">{{L("Traffic Routing")}}</h4>
@@ -204,7 +204,7 @@
 							<p class="text-sm font-medium text-white/80">{{L("Approval Requirement")}}</p>
 							<p class="text-sm text-white/60">{{L("A new user sign-up needs admin approval.")}}</p>
 						</div>
-						<input type="checkbox" [(ngModel)]="adminSudo" (change)="dSave = false;" class="w-4 h-4 shrink-0 accent-white text-red-400 focus:border-white/60 border-white/10 rounded">
+						<input type="checkbox" [(ngModel)]="newUserNeedsApproval" (change)="dSave = false;" class="w-4 h-4 shrink-0 accent-white text-red-400 focus:border-white/60 border-white/10 rounded">
 					</div>
 					<div class="border-t border-white/10 my-6"></div>
 					<h4 class="text-md font-medium text-white mb-2">{{L("Notification")}}</h4>
@@ -222,7 +222,7 @@
 							<p class="text-sm font-medium text-white/80">{{L("Enable AutoLogin")}}</p>
 							<p class="text-sm text-white/60">{{L("AutoLogin button is present on login page (if any) of the modules.")}}</p>
 						</div>
-						<input type="checkbox" [(ngModel)]="adminSudo" (change)="dSave = false;" class="w-4 h-4 shrink-0 accent-white text-red-400 focus:border-white/60 border-white/10 rounded">
+						<input type="checkbox" [(ngModel)]="autoLogin" (change)="dSave = false;" class="w-4 h-4 shrink-0 accent-white text-red-400 focus:border-white/60 border-white/10 rounded">
 					</div>
 					<div class="border-t border-white/10 my-6"></div>
 					<h4 class="text-md font-medium text-white mb-2">{{L("Sudo")}}</h4>
