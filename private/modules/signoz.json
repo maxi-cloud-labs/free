@@ -3,7 +3,7 @@
 	"name": "SigNoz",
 	"title": "OpenTelemetry Tool",
 	"category": "Server",
-	"version": "v0.108.0",
+	"version": "v0.152.0",
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,

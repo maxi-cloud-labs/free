@@ -3,7 +3,7 @@
 	"name": "Go",
 	"title": "Go Language",
 	"category": "Developer",
-	"version": "1.25.5",
+	"version": "1.27.4",
 	"installMethod": "download",
 	"web": false,
 	"recommended": false,

@@ -3,7 +3,7 @@
 	"name": "Qdrant",
 	"title": "Vector Search",
 	"category": "Database",
-	"version": "v1.17.1",
+	"version": "v1.20.3",
 	"installMethod": "download",
 	"web": false,
 	"recommended": false,

@@ -6,5 +6,5 @@ echo "Installing $MODULE $VERSION"
 DIR=/usr/local/modules/$MODULE
 
 cd /home/ai/build
-wget -nv https://download.rethinkdb.com/repository/debian-bookworm/pool/r/rethinkdb/rethinkdb_2.4.4~0bookworm_arm64.deb
+wget -nv https://download.rethinkdb.com/repository/debian-trixie/pool/r/rethinkdb/rethinkdb_2.4.5~0trixie_arm64.deb
 dpkg -i rethinkdb*.deb

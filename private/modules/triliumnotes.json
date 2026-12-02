@@ -3,7 +3,7 @@
 	"name": "Trilium Notes",
 	"title": "Hierarchical Notes",
 	"category": "Productivity",
-	"version": "v0.95.0",
+	"version": "v0.108.0",
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,

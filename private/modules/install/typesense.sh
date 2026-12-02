@@ -6,7 +6,7 @@ echo "Installing $MODULE $VERSION"
 DIR=/usr/local/modules/$MODULE
 
 cd /home/ai/build
-wget -nv https://dl.typesense.org/releases/29.0/typesense-server-29.0-arm64-lg-page16.deb
+wget -nv https://dl.typesense.org/releases/30.2/typesense-server-30.2-arm64-lg-page16.deb
 dpkg -i typesense-server*.deb
 systemctl disable typesense-server
 rm -f /etc/typesense/typesense-server.ini

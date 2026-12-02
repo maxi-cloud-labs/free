@@ -3,7 +3,7 @@
 	"name": "Rocket.Chat",
 	"title": "Communication",
 	"category": "Collaboration",
-	"version": "8.1.0",
+	"version": "9.0.0",
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,

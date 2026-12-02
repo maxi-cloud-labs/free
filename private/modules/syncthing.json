@@ -3,7 +3,7 @@
 	"name": "Syncthing",
 	"title": "File Sync",
 	"category": "Utils",
-	"version": "1.30.0",
+	"version": "2.1.7",
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,

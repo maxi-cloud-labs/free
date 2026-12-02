@@ -3,7 +3,7 @@
 	"name": "Typesense",
 	"title": "Search API",
 	"category": "Database",
-	"version": "29",
+	"version": "30.2",
 	"installMethod": "deb",
 	"web": true,
 	"recommended": false,

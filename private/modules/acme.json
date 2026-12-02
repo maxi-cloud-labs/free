@@ -3,7 +3,7 @@
 	"name": "acme.sh",
 	"title": "ACME Shell",
 	"category": "Server",
-	"version": "3.1.1",
+	"version": "3.1.7",
 	"installMethod": "download",
 	"web": false,
 	"recommended": false,

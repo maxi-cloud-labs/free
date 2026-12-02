@@ -3,7 +3,7 @@
 	"name": "OpenObserve",
 	"title": "Observability Tool",
 	"category": "Server",
-	"version": "v0.50.3",
+	"version": "v1.2.0",
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,

@@ -3,7 +3,7 @@
 	"name": "Crystal",
 	"title": "Crystal Language",
 	"category": "Developer",
-	"version": "1.18.2",
+	"version": "1.22.3",
 	"installMethod": "deb",
 	"web": false,
 	"recommended": false,

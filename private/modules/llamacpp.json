@@ -4,7 +4,7 @@
 	"title": "LLM Inference",
 	"category": "AI Generative",
 	"version": "b7315",
-	"installMethod": "clone",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": true,

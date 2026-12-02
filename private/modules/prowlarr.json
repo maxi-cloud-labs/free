@@ -3,7 +3,7 @@
 	"name": "Prowlarr",
 	"title": "Indexer Manager",
 	"category": "Torrent",
-	"version": "v2.3.0.5236",
+	"version": "v3.1.0.5799",
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,

@@ -3,7 +3,7 @@
 	"name": "Netmaker",
 	"title": "WireGuard Manager",
 	"category": "Server",
-	"version": "v1.4.0",
+	"version": "v1.8.0",
 	"installMethod": "download",
 	"web": false,
 	"recommended": false,

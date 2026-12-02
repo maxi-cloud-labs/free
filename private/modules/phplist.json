@@ -3,7 +3,7 @@
 	"name": "phpList",
 	"title": "Newsletter",
 	"category": "Productivity",
-	"version": "3.6.16",
+	"version": "3.7.0",
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,

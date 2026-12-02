@@ -3,7 +3,7 @@
 	"name": "Radarr",
 	"title": "Collection Manager Movies",
 	"category": "Torrent",
-	"version": "v6.0.4.10291",
+	"version": "v7.0.3.10918",
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,

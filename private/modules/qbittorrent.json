@@ -3,7 +3,7 @@
 	"name": "qBittorrent",
 	"title": "BitTorrent",
 	"category": "Torrent",
-	"version": "5.1.2",
+	"version": "5.1.4",
 	"installMethod": "deb",
 	"web": true,
 	"recommended": false,
