@@ -188,7 +188,7 @@ function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boo
 		// Module shown in an iframe of the client site: replace the backend's "deny" framing headers
 		// X-Frame-Options can't allow another origin, so only CSP frame-ancestors is kept
 		if (elModule?.frameable === true) {
-			const ancestors = fqdn.flatMap((f) => ["https://" + f, "https://www." + f]).join(" ");
+			const ancestors = fqdn.map((f) => `https://${f}`).join(" ") + " http://" + ipLocal + " http://" + ipExtern;
 			m += "\tHeader always unset X-Frame-Options\n\tHeader unset X-Frame-Options\n";
 			m += "\tHeader edit Content-Security-Policy-Report-Only \"frame-ancestors 'none'\" \"frame-ancestors " + ancestors + "\"\n";
 			m += "\tHeader edit Content-Security-Policy \"frame-ancestors 'none'\" \"frame-ancestors " + ancestors + "\"\n";
