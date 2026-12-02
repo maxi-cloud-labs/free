@@ -3,7 +3,7 @@
 	"name": "w3m",
 	"title": "Text Browser",
 	"category": "Utils",
-	"version": "0.5.3+git20230121",
+	"version": "0.5.3",
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,

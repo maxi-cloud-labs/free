@@ -3,7 +3,7 @@
 	"name": "WireGuard",
 	"title": "VPN Backend",
 	"category": "Server",
-	"version": "",
+	"version": "1.0.20210914",
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,

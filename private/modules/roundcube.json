@@ -3,7 +3,7 @@
 	"name": "Roundcube",
 	"title": "Webmail",
 	"category": "Personal",
-	"version": "1.6.11",
+	"version": "1.6.22",
 	"installMethod": "apt",
 	"web": true,
 	"recommended": true,

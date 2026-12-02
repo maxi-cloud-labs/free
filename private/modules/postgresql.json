@@ -3,7 +3,7 @@
 	"name": "PostgreSQL",
 	"title": "PostgreSQL Database",
 	"category": "Database",
-	"version": "17.6",
+	"version": "17",
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,

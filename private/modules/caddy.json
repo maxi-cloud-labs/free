@@ -3,7 +3,7 @@
 	"name": "Caddy",
 	"title": "HTTPS Web Server",
 	"category": "Server",
-	"version": "v2.11.9",
+	"version": "2.6.2",
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,

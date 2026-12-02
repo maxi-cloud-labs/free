@@ -3,7 +3,7 @@
 	"name": "Prometheus",
 	"title": "Metrics Collection",
 	"category": "Server",
-	"version": "v3.16.0",
+	"version": "2.53.3",
 	"installMethod": "apt",
 	"web": true,
 	"recommended": false,

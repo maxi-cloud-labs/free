@@ -3,7 +3,7 @@
 	"name": "ntfy",
 	"title": "Push Notifications",
 	"category": "Utils",
-	"version": "v2.37.2",
+	"version": "2.11.0",
 	"installMethod": "apt",
 	"web": true,
 	"recommended": true,

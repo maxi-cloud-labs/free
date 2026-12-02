@@ -3,7 +3,7 @@
 	"name": "Redis",
 	"title": "In-memory Data Server",
 	"category": "Database",
-	"version": "8.0.2",
+	"version": "6.2.0",
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,

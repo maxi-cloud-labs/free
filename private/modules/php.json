@@ -3,7 +3,7 @@
 	"name": "PHP",
 	"title": "PHP Language",
 	"category": "Developer",
-	"version": "8.4.11",
+	"version": "8.4",
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,

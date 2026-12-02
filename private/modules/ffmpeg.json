@@ -3,7 +3,7 @@
 	"name": "FFmpeg",
 	"title": "Audio Video",
 	"category": "Media",
-	"version": "7.1.2",
+	"version": "7.1.5",
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,

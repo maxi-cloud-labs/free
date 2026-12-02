@@ -3,7 +3,7 @@
 	"name": "Clang",
 	"title": "C Compiler",
 	"category": "Developer",
-	"version": "19.1.7",
+	"version": "19.0",
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,

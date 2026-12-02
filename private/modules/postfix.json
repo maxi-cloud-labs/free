@@ -3,7 +3,7 @@
 	"name": "Postfix",
 	"title": "Mail Agent",
 	"category": "Server",
-	"version": "3.10.4",
+	"version": "3.10.13",
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,

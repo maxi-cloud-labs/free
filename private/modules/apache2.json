@@ -3,7 +3,7 @@
 	"name": "Apache HTTP Server",
 	"title": "Web Server",
 	"category": "Server",
-	"version": "2.4.65",
+	"version": "2.4.71",
 	"installMethod": "apt",
 	"web": true,
 	"recommended": true,

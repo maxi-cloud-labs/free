@@ -3,7 +3,7 @@
 	"name": "pwgen",
 	"title": "Password Generator",
 	"category": "Utils",
-	"version": "v2.08",
+	"version": "2.08",
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,

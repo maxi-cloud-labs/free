@@ -3,7 +3,7 @@
 	"name": "Redmine",
 	"title": "Project Management",
 	"category": "Collaboration",
-	"version": "6.1.0",
+	"version": "6.0.5",
 	"installMethod": "apt",
 	"web": true,
 	"recommended": false,

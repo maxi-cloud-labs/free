@@ -3,7 +3,7 @@
 	"name": "restic",
 	"title": "Encrypted Backup",
 	"category": "Utils",
-	"version": "v0.19.1",
+	"version": "0.18.0",
 	"installMethod": "apt",
 	"web": false,
 	"recommended": true,

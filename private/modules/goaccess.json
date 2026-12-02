@@ -3,7 +3,7 @@
 	"name": "GoAccess",
 	"title": "Log Analysis",
 	"category": "Server",
-	"version": "v1.9.3",
+	"version": "1.9.3",
 	"installMethod": "apt",
 	"web": true,
 	"recommended": false,

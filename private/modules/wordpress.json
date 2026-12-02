@@ -3,7 +3,7 @@
 	"name": "WordPress",
 	"title": "Website Creator",
 	"category": "Knowledge",
-	"version": "6.8.3",
+	"version": "6.8.13",
 	"installMethod": "apt",
 	"web": true,
 	"recommended": false,

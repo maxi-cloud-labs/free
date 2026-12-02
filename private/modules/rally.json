@@ -3,7 +3,7 @@
 	"name": "Rallly",
 	"title": "Scheduler",
 	"category": "Productivity",
-	"version": "v4.5.1",
+	"version": "4.1.0",
 	"installMethod": "apt",
 	"web": true,
 	"recommended": false,
