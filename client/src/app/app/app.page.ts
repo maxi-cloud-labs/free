@@ -58,6 +58,7 @@ queryInit(params) {
 		this.cardIdCur = this.global.modulesDataFindId(params["name"].toLowerCase());
 	else
 		this.cardIdCur = this.global.modulesDataFindId(Object.keys(params)[0].toLowerCase());
+	this.showIFrame = false;
 	this.reviewsLoad();
 }
 
