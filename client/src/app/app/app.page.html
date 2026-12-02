@@ -95,11 +95,27 @@
 							<div>
 								<div class="mb-1 text-white/50">{{L("Access")}}</div>
 								<span *ngIf="!card.enabled" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord('_disabled_')">{{L("Disabled")}}</span>
-								<a *ngIf="card.enabled" routerLink="/permissions" class="flex flex-wrap gap-1 cursor-pointer"><span *ngFor="let pm of card.permissions" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord(pm)">{{LG(global.permissions(pm))}}</span></a>
+								<a *ngIf="card.enabled" routerLink="/permissions" [queryParams]="{ search:card.module }" class="flex flex-wrap gap-1 cursor-pointer"><span *ngFor="let pm of card.permissions" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord(pm)">{{LG(global.permissions(pm))}}</span></a>
 							</div>
-							<div *ngIf="card.config">
-								<div class="mb-1 text-white/50">{{L("Config")}}</div>
-								<pre class="whitespace-pre-wrap break-all rounded-lg bg-black/40 p-3 text-xs">{{ cardConfig | json }}</pre>
+							<div *ngIf="card.notReady != 0">
+								<div class="mb-1 text-white/50">{{L("Setup")}}</div>
+								<button type="button" (click)="openModuleClick($event, card.module)" [disabled]="card.notReady != 2" class="inline-flex items-center gap-2 rounded-lg bg-green-700 hover:bg-green-600 px-4 py-2 text-sm font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"><ion-icon name="cog-outline" class="w-5 h-5"></ion-icon>{{L("Setup")}}</button>
+							</div>
+							<div *ngIf="card.config && cardConfig">
+								<div class="mb-2 flex items-center justify-between gap-2">
+									<span class="text-white/50">{{L("Config")}}</span>
+									<button type="button" (click)="cardConfigJson = !cardConfigJson" [title]="L('Show JSON file')" class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs text-white/60 hover:text-white hover:bg-white/10 transition-colors cursor-pointer" [class.bg-modernthird]="cardConfigJson"><ion-icon name="code-slash-outline" class="w-4 h-4"></ion-icon>JSON</button>
+								</div>
+								<div *ngIf="!cardConfigJson" class="flex flex-col gap-3">
+									<label *ngFor="let f of cardConfigFields" class="block min-w-0">
+										<span class="mb-1 block break-all text-xs font-medium text-white/70">{{f.key}}</span>
+										<div class="flex">
+											<input readonly [type]="f.secret && !cardConfigShow[f.key] ? 'password' : 'text'" [value]="f.value" class="min-w-0 block w-full rounded-lg bg-modernthird px-3 py-2 text-sm text-white focus:outline-none focus-visible:border-2 focus-visible:border-white/70 focus:border-2 focus:border-white/60">
+											<button *ngIf="f.secret" type="button" (click)="cardConfigShow[f.key] = !cardConfigShow[f.key]" class="ml-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 text-white/60 hover:text-white hover:bg-white/10 cursor-pointer focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70" [attr.aria-label]="cardConfigShow[f.key] ? L('Hide password') : L('Show password')"><ion-icon [name]="cardConfigShow[f.key] ? 'eye-off-outline' : 'eye-outline'" class="text-white"></ion-icon></button>
+										</div>
+									</label>
+								</div>
+								<pre *ngIf="cardConfigJson" class="whitespace-pre-wrap break-all rounded-lg bg-modernthird p-3 text-xs">{{cardConfig | json}}</pre>
 							</div>
 							<div *ngIf="card.services">
 								<div class="mb-1 text-white/50">{{L("Refresh")}}</div>
@@ -140,7 +156,7 @@
 								<div class="mb-2 flex items-center gap-1 text-yellow-400" role="radiogroup">
 									<button *ngFor="let n of [1,2,3,4,5]" type="button" class="cursor-pointer" role="radio" (click)="reviewRating = n" (mouseenter)="reviewHover = n" (mouseleave)="reviewHover = 0"><ion-icon [name]="n <= (reviewHover || reviewRating) ? 'star' : 'star-outline'" class="w-6 h-6"></ion-icon></button>
 								</div>
-								<textarea [(ngModel)]="reviewText" rows="3" maxlength="1000" class="w-full resize-none rounded-lg bg-modernsecond p-3 text-sm placeholder-white/50 focus:outline-none focus-visible:border-2 focus-visible:border-white/70 focus:border-2 focus:border-white/60" [placeholder]="L('Write your review...')"></textarea>
+								<textarea [(ngModel)]="reviewText" rows="3" maxlength="1000" class="w-full resize-none rounded-lg bg-modernthird p-3 text-sm placeholder-white/50 focus:outline-none focus-visible:border-2 focus-visible:border-white/70 focus:border-2 focus:border-white/60" [placeholder]="L('Write your review...')"></textarea>
 								<div class="mt-2 flex flex-wrap items-center justify-between gap-3">
 									<span class="text-xs text-white/40">{{reviewText.length}} / 1000</span>
 									<button type="button" class="rounded-full bg-red-700 hover:bg-red-600 px-5 py-2 text-sm font-bold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default" [disabled]="!reviewRating || !reviewText.trim() || reviewBusy" (click)="reviewSubmit()">{{L("Post review")}}</button>

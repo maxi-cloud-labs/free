@@ -21,7 +21,10 @@ LMT(st) { return this.global.mytranslateMT(st); }
 LMD(st) { return this.global.mytranslateMD(st); }
 @ViewChild("modernbar") modernbar: any;
 cardIdCur = 0;
-cardConfig;
+cardConfig = null;
+cardConfigFields: any[] = []; // [{ key, value, secret }]
+cardConfigShow: any = {}; // key -> password visible
+cardConfigJson = false;
 cards = this.global.modulesData;
 category: string = "All";
 presentation: string = "cards";
@@ -53,11 +56,30 @@ constructor(public global: Global, private cdr: ChangeDetectorRef, private httpC
 	global.sidebarFilterType = "";
 }
 
-queryInit(params) {
+async queryInit(params) {
 	if (params["name"])
 		this.cardIdCur = this.global.modulesDataFindId(params["name"].toLowerCase());
 	else
 		this.cardIdCur = this.global.modulesDataFindId(Object.keys(params)[0].toLowerCase());
+	const data = { module:this.global.modulesData[this.cardIdCur].module };
+	this.cardConfig = null;
+	this.cardConfigFields = [];
+	this.cardConfigShow = {};
+	this.cardConfigJson = false;
+	let ret: any = null;
+	try {
+		ret = await this.httpClient.post("/_app_/auth/module/config", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise();
+	} catch (err) {
+		console.error("Module config load failed:", err);
+	}
+	this.global.consolelog(2, "Auth module-config: ", ret);
+	// Ignore the answer if the user navigated to another module meanwhile
+	if (data.module !== this.global.modulesData[this.cardIdCur].module)
+		return;
+	if (ret && typeof ret == "object" && ret.status !== "error") {
+		this.cardConfig = ret;
+		this.cardConfigFlatten(ret, "");
+	}
 	this.showIFrame = false;
 	this.reviewsLoad();
 }
@@ -83,6 +105,18 @@ async openModuleClick(event, identifier:number|string) {
 		return;
 	}
 	this.global.openModuleClick(event, id);
+}
+
+// Nested objects become dotted keys; arrays and scalars are shown as a single value
+cardConfigFlatten(obj, prefix: string) {
+	for (const key of Object.keys(obj)) {
+		const value = obj[key];
+		const path = prefix ? prefix + "." + key : key;
+		if (value && typeof value == "object" && !Array.isArray(value))
+			this.cardConfigFlatten(value, path);
+		else
+			this.cardConfigFields.push({ key:path, value:typeof value == "string" ? value : JSON.stringify(value), secret:/password/i.test(key) });
+	}
 }
 
 async moduleRefresh() {}
