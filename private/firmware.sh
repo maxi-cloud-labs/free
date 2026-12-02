@@ -146,12 +146,10 @@ else
 	rm -rf ${ROOTFS}/home/admin.default
 	cp -a ${ROOTFS}/disk/admin ${ROOTFS}/home/admin.default
 	rm -f /tmp/squashfs-exclude.txt
-	rm -f /tmp/squashfs-exclude.txt
 	cat > /tmp/squashfs-exclude.txt <<EOF
 ./disk/
 ./home/ai/build/
 ./home/gregoire/
-./usr/local/modules/trash/
 EOF
 	LIST=$(jq -r 'to_entries[] | select(.value.container != null) | .key' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesdefault.json)
 	for MODULE in ${LIST}; do
