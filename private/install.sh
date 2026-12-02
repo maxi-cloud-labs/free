@@ -208,6 +208,11 @@ echo "################################"
 installModulesByType "install"
 
 echo "################################"
+echo "installModules: download"
+echo "################################"
+installModulesByType "download"
+
+echo "################################"
 echo "devmem2"
 echo "################################"
 cd /home/ai/build
