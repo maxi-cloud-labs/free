@@ -70,14 +70,14 @@ async function initCloud() {
 	}
 	const ipLocal = getIPLocal();
 	console.log("IP local: " + ipLocal);
-	if (_core_?.hardware && _core_.hardware.ipLocal !== ipLocal) {
-		_core_.hardware.ipLocal = ipLocal;
+	if (_core_.ipLocal !== ipLocal) {
+		_core_.ipLocal = ipLocal;
 		needSave = true;
 	}
 	const ipExtern = await getIPExtern();
 	console.log("IP extern: " + ipExtern);
-	if (_core_?.hardware && _core_.hardware.ipExtern !== ipExtern) {
-		_core_.hardware.ipExtern = ipExtern;
+	if (_core_.ipExtern !== ipExtern) {
+		_core_.ipExtern = ipExtern;
 		needSave = true;
 	}
 	if (needSave) {
@@ -118,7 +118,7 @@ function getTrustedOrigins(): string[] {
 	const domain = _core_?.info?.domain;
 	if (typeof domain === "string" && domain.length > 0)
 		origins.push(domain, "*." + domain);
-	const ip = _core_?.hardware?.ipLocal;
+	const ip = _core_.ipLocal;
 	if (ip)
 		origins.push("http://" + ip, "http://" + ip + ":*");
 	return origins;
@@ -134,7 +134,7 @@ export async function getIPExtern() {
 			return data["ip"];
 		}
 	} catch (error) {
-		console.error("Cannot get external IP address", error);
+		//console.error("Cannot get extern IP address", error);
 	}
 	return "";
 }
@@ -270,8 +270,8 @@ function extraEndpoints(): BetterAuthPlugin {
 				method: "GET",
 				use: [sensitiveSessionMiddleware]
 			}, async(ctx) => {
-				_core_.hardware.ipLocal = getIPLocal();
-				_core_.hardware.ipExtern = await getIPExtern();
+				_core_.ipLocal = getIPLocal();
+				_core_.ipExtern = await getIPExtern();
 				return Response.json(_core_.hardware, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
 			}),
 

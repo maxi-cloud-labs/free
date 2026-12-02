@@ -5,7 +5,6 @@ import { watch } from "chokidar";
 import { buildApache2Conf, buildApache2ConfBeforeSetup } from "./apache2";
 import { appSend, broadcast } from "./websocket";
 import { adminPath, frpPath, webPath, jsonRead, jsonWrite, has, num, children, printArray } from "./common";
-import { getIPExtern } from "./auth";
 
 //Define
 const PERFORMANCE = true;
@@ -20,7 +19,7 @@ const modulesDefaultPath = webPath + "assets/modulesdefault.json";
 
 //Variables
 let inSetup = false;
-let ipExternal = "";
+let ipExtern = "";
 let modulesLock: Promise<void> = Promise.resolve();
 const modulesWaking = new Set<string>();
 
@@ -104,7 +103,7 @@ async function modulesWorkApache2(elCore, modulesDefault, modules, fqdn: string[
 	if (modules?.apache2?.overwrite === true)
 		console.log("Apache2: No creation of main.conf");
 	else
-		buildApache2Conf(elCore, modulesDefault, modules, fqdn, ipExternal);
+		buildApache2Conf(elCore, modulesDefault, modules, fqdn);
 	await serviceAction("apache2.service", "ReloadOrRestartUnit");
 }
 
@@ -180,18 +179,16 @@ async function modulesWork(elCore, modulesDefault, modules, fqdn: string[]) {
 
 function modulesInit_(apache2Only: boolean): Promise<void> {
 	return withLock(async () => {
-		if (ipExternal.length == 0)
-			ipExternal = await getIPExtern();
 		console.log("moduleInit_");
-		const cloud = jsonRead(corePath) ?? {};
+		const _core_ = jsonRead(corePath) ?? {};
 		const modulesDefault = jsonRead(modulesDefaultPath);
 		const modules = jsonRead(modulesPath) ?? {};
-		const fqdn = fqdnInit(cloud);
+		const fqdn = fqdnInit(_core_);
 		// Before setup, apache2 only refresh also needs the configuration before setup
-		if (apache2Only && has(cloud, "info"))
-			await modulesWorkApache2(cloud, modulesDefault, modules, fqdn);
+		if (apache2Only && has(_core_, "info"))
+			await modulesWorkApache2(_core_, modulesDefault, modules, fqdn);
 		else
-			await modulesWork(cloud, modulesDefault, modules, fqdn);
+			await modulesWork(_core_, modulesDefault, modules, fqdn);
 	});
 }
 
@@ -255,7 +252,7 @@ function setupDone(modules, name: string): boolean {
 	return modules?.[name]?.setupDone === true;
 }
 
-async function setupLoop(counter: { i:number }, total: number, cloud, modulesDefault, modules, fqdn: string[], priority: boolean) {
+async function setupLoop(counter: { i:number }, total: number, _core_, modulesDefault, modules, fqdn: string[], priority: boolean) {
 	for (const [name, elModule] of Object.entries<any>(modulesDefault ?? {})) {
 		if (!has(elModule, "setup") || has(elModule, "setupPriority") != priority)
 			continue;
@@ -263,13 +260,13 @@ async function setupLoop(counter: { i:number }, total: number, cloud, modulesDef
 			const elModuleDep = modulesDefault[dep];
 			if (has(elModuleDep, "setup") && !setupDone(modules, dep)) {
 				await setupOne(counter.i++, total, dep, has(elModuleDep, "setupRoot") ? 1 : 0, modules);
-				buildApache2Conf(cloud, modulesDefault, modules, fqdn, ipExternal);
+				buildApache2Conf(_core_, modulesDefault, modules, fqdn);
 				await serviceAction("apache2.service", "ReloadOrRestartUnit");
 			}
 		}
 		if (!setupDone(modules, name)) {
 			await setupOne(counter.i++, total, name, has(elModule, "setupRoot") ? 1 : 0, modules);
-			buildApache2Conf(cloud, modulesDefault, modules, fqdn, ipExternal);
+			buildApache2Conf(_core_, modulesDefault, modules, fqdn);
 			await serviceAction("apache2.service", "ReloadOrRestartUnit");
 		}
 	}
@@ -329,12 +326,12 @@ export async function modulesSetup1(elSetup1, doSetup2: boolean) {
 		return;
 	}
 	if (has(jsonRead(corePath), "info")) {
-		console.log("modulesSetup1 not run because cloud.info exists");
+		console.log("modulesSetup1 not run because _core_.info exists");
 		return;
 	}
 	const elCore = elSetup1?._core_;
 	if (elCore === null || typeof elCore !== "object") {
-		console.log("modulesSetup1 not run because cloud is missing");
+		console.log("modulesSetup1 not run because _core_ is missing");
 		return;
 	}
 	inSetup = true;
@@ -415,7 +412,7 @@ async function modulesSetup2_() {
 		return;
 	}
 	if (!has(elCore, "info")) {
-		console.log("modulesSetup2 not run because cloud.info is missing");
+		console.log("modulesSetup2 not run because _core_.info is missing");
 		inSetup = false;
 		return;
 	}
