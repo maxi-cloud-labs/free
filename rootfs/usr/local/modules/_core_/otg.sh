@@ -160,17 +160,17 @@ if [ $MTP = 1 ]; then
 	echo "0x4ee1" > $PATHg1/idProduct
 	mkdir $PATHg1/functions/$FFS
 	ln -s functions/$FFS configs/c.1/
-	mkdir -p /dev/ffs-umtp
-	mount -t functionfs mtp /dev/ffs-umtp
+	mkdir /dev/ffs-mtp
+	mount -t functionfs mtp /dev/ffs-mtp
 	/usr/local/bin/umtprd -conf /disk/admin/modules/mtp/umtprd.conf &
 	UMTP_PID=$!
 	i=0
-	while [ ! -e /dev/ffs-umtp/ep1 ] && [ $i -lt 50 ]; do
+	while [ ! -e /dev/ffs-mtp/ep1 ] && [ $i -lt 50 ]; do
 		kill -0 $UMTP_PID 2>/dev/null || break
 		sleep 0.1
 		i=$((i+1))
 	done
-	if [ ! -e /dev/ffs-umtp/ep1 ]; then
+	if [ ! -e /dev/ffs-mtp/ep1 ]; then
 		echo "umtprd failed to initialise FunctionFS"
 		exit 1
 	fi
