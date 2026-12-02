@@ -464,7 +464,7 @@ function extraEndpoints(): BetterAuthPlugin {
 			}, async(ctx) => {
 				let ret;
 				try {
-					ret = JSON.parse(readFileSync("/disk/admin/modules/_config_/" + ctx.body?.module + ".json", "utf8"));
+					ret = JSON.parse(readFileSync(adminPath + "_config_/" + ctx.body?.module + ".json", "utf8"));
 				} catch (e) {
 					ret = { status:"error" };
 				}
