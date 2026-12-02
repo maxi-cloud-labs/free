@@ -333,8 +333,7 @@ rm -f /etc/udev/rules.d/99-rpi-keyboard.rules
 rm -f /etc/systemd/system/multi-user.target.wants/nginx.service
 rm -f /etc/systemd/system/multi-user.target.wants/named.service
 rm -f /etc/systemd/system/multi-user.target.wants/sshswitch.service
-#rm -rf /var/cache/apt/archives/*.deb /home/ai/build/*.deb /home/ai/build/*.xz /home/ai/build/*.gz /home/ai/.cache/*
-rm -rf /home/ai/.cache/*
+rm -rf /var/cache/apt/archives/*.deb
 rm -rf /root /lost+found /usr/local/games /opt/containerd /opt/pigpio
 rm -rf /var/lib/bluetooth /var/lib/docker /var/lib/raspberrypi /var/lib/NetworkManager /var/cache-admin
 mkdir /var/cache-admin /var/log/_core_ /var/log/zigbee2mqtt /var/log/triliumnotes
