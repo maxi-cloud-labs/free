@@ -3,7 +3,7 @@
 #On PC
 cat > /dev/null << EOF
 tar -cjpf a.tbz2 app/ auth/ kernel/ rootfs/ screenAvr/ moduleApache2/ pam/ moduleIpApache2/ private/install.sh private/modules/ private/preseed*.cfg build/screen
-scp a.tbz2 build/img/clone.tbz2 ai@pi5:/tmp
+scp a.tbz2 build/img/clone.tbz2 ai@pi5:/home/ai
 rm a.tbz2
 EOF
 
@@ -22,7 +22,8 @@ exit
 
 sudo -s
 
-tar -xjpf /tmp/a.tbz2
+tar -xjpf a.tbz2
+rm a.tbz2
 build/screen -RD
 
 private/install.sh 2>&1 | tee log
@@ -30,23 +31,20 @@ EOF
 
 helper() {
 echo "*******************************************************"
-echo "Usage for install [-c -h -p -s]"
+echo "Usage for install [-c -h -p]"
 echo "c:	Do full clone of all modules"
 echo "h:	Print this usage and exit"
 echo "p:	Do production image"
-echo "s:	Short install"
 exit 0
 }
 
 PROD=0
 CLONE=0
-SHORTINSTALL=0
 while getopts chps opt; do
 	case "$opt" in
 		c) CLONE=1;;
 		h) helper;;
 		p) PROD=1;;
-		s) SHORTINSTALL=1;;
 	esac
 done
 
@@ -109,6 +107,7 @@ apt-get -y upgrade
 echo "################################"
 echo "Basic apt"
 echo "################################"
+apt-get -y install jq
 apt-get -y install evtest qrencode dos2unix lrzsz libpam-oath oathtool cryptsetup-bin lsof hdparm screen figlet toilet composer network-manager bind9 acl telnet netcat-openbsd socat pamtester expect rsyslog ninja-build node-typescript
 apt-get -y install liboath-dev libinput-dev libboost-dev libboost-system-dev libboost-thread-dev libboost-filesystem-dev libcurl4-openssl-dev libssl-dev libbluetooth-dev libturbojpeg0-dev libldap-dev libsasl2-dev apache2-dev libpam0g-dev libnm-dev libjwt-dev libsystemd-dev libdb-dev libprotobuf32 libjpeg62-turbo-dev
 
@@ -194,9 +193,14 @@ apt-get -y install libpam-fscrypt mosquitto procmail
 installModulesByType "apt"
 
 echo "################################"
-echo "installModules: Important"
+echo "installModules: apt-source"
 echo "################################"
-installModulesList "betterauth kernel umtpresponder"
+installModulesByType "apt-source"
+
+echo "################################"
+echo "installModules: deb"
+echo "################################"
+installModulesByType "deb"
 
 echo "################################"
 echo "installModules: install"
@@ -238,13 +242,24 @@ make
 cp cc2538-prog /usr/local/bin/
 cd ../..
 
-if [ -f "/tmp/clone.tbz2" ]; then
+echo "################################"
+echo "installModules: npm"
+echo "################################"
+installModulesByType "npm"
+
+echo "################################"
+echo "installModules: pip"
+echo "################################"
+installModulesByType "pip"
+
+if [ -f "/home/ai/clone.tbz2" ]; then
 	echo "################################"
 	echo "Extraction instead of cloning"
 	echo "################################"
-	tar -xjpf /tmp/clone.tbz2 -C /usr/local/modules
+	apt-get -y install lbzip2
+	tar -I lbzip2 -xpf /home/ai/clone.tbz2 -C /usr/local/modules
 	sync
-	rm -f /tmp/clone.tbz2
+	rm -f /home/ai/clone.tbz2
 else
 	for NAME in $INSTALL_LIST; do
 		METHOD=`jq -r .installMethod $MM/$NAME`
@@ -257,11 +272,10 @@ fi
 echo "################################"
 echo "installModules: All"
 echo "################################"
-if [ $SHORTINSTALL = 0 ]; then
-	for NAME in $INSTALL_LIST; do
-		installModule ${NAME%.json}
-	done
-fi
+#for NAME in $INSTALL_LIST; do
+#	installModule ${NAME%.json}
+#done
+installModulesList "umtpresponder"
 
 echo "################################"
 echo "Services"
@@ -314,7 +328,8 @@ rm -f /etc/udev/rules.d/99-rpi-keyboard.rules
 rm -f /etc/systemd/system/multi-user.target.wants/nginx.service
 rm -f /etc/systemd/system/multi-user.target.wants/named.service
 rm -f /etc/systemd/system/multi-user.target.wants/sshswitch.service
-rm -rf /var/cache/apt/archives/*.deb /home/ai/build/*.deb /home/ai/build/*.xz /home/ai/build/*.gz /home/ai/.cache/*
+#rm -rf /var/cache/apt/archives/*.deb /home/ai/build/*.deb /home/ai/build/*.xz /home/ai/build/*.gz /home/ai/.cache/*
+rm -rf /home/ai/.cache/*
 rm -rf /root /lost+found /usr/local/games /opt/containerd /opt/pigpio
 rm -rf /var/lib/bluetooth /var/lib/docker /var/lib/raspberrypi /var/lib/NetworkManager /var/cache-admin
 mkdir /var/cache-admin /var/log/_core_ /var/log/zigbee2mqtt /var/log/triliumnotes
