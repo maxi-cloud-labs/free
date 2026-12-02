@@ -13,7 +13,7 @@ install() {
 	tar -xpf Python-$1.tar.xz
 	cd Python-$1
 	./configure --enable-optimizations
-	make -j 2
+	make -j 4
 	make altinstall
 }
 
