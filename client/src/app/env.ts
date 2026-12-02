@@ -359,10 +359,7 @@ async openCModuleClick(event, identifier:number|string, t = null) {
 			page: page_
 		} });
 	} else {
-		if (this.modulesData[id].finished === false) {
-			event.preventDefault();
-			this.presentAlert("Not finished", "This module has not yet been fully integrated.", "It should be available in the next release.");
-		} else if (this.modulesData[id].notReady != 0) {
+		if (this.modulesData[id].notReady != 0) {
 			event.preventDefault();
 			if (this.session._core_.info.setup.startsWith("progress"))
 				this.presentToast("The setup of this module is under progress. It should be ready shortly...");
@@ -575,8 +572,6 @@ async modulesDataPrepare() {
 			return;
 		value["enabled"] = modules[key]?.enabled ?? value["enabled"] ?? true;
 		value["notReady"] = modules[key]?.["setupDone"] !== true && value["setup"] === true && !this.demo ? 2 : 0;
-		if (this.demo)
-			this.modulesMeta[key]["finished"] = true;
 		value["permissions"] = modules[key]?.permissions ?? value["permissions"];
 		if (this.session.user.role == "user" && !(value["permissions"].includes("public") || value["permissions"].includes("user")))
 			return;
