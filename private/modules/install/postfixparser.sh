@@ -2,11 +2,10 @@
 
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
-cd /home/ai/build
-git clone https://github.com/Privex/python-loghelper
-cd python-loghelper
+# The libraries used by postfix-parser
+CLONE Privex/python-loghelper HEAD
+cd /home/ai/build/cache/clone/python-loghelper
 python3 setup.py install
-cd ..
-git clone https://github.com/Privex/python-helpers
-cd python-helpers
+CLONE Privex/python-helpers HEAD
+cd /home/ai/build/cache/clone/python-helpers
 python3 setup.py install
