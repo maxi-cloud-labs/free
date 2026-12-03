@@ -4,11 +4,11 @@
 	"title": "Business Intelligence",
 	"category": "Productivity",
 	"version": "v0.65.3",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "PostgreSQL",
+	"database": "MySQL",
 	"github": "metabase/metabase",
 	"description": "A business intelligence platform for querying databases, exploring data, and sharing reports and dashboards.",
 	"hero": "a researcher lifting a crystal lens over database tables to reveal a vivid landscape of charts. insightful, approachable, expansive",
@@ -32,6 +32,22 @@
 		"localPort": 9499,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8151,
+				"path": "/"
+			}
+		],
+		"services": [
+			"metabase"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"mysql"
+		],
+		"setupRoot": true
 	}
 }
