@@ -1,0 +1,20 @@
+[Unit]
+Description=Memos
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/bin/memos --addr 127.0.0.1 --port 8126 --data /disk/admin/modules/memos/data --config-dir /disk/admin/modules/memos/config
+WorkingDirectory=/disk/admin/modules/memos
+
+[Install]
+WantedBy=multi-user.target

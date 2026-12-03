@@ -4,7 +4,7 @@
 	"title": "Personal Notes",
 	"category": "Personal",
 	"version": "26.11.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,25 @@
 		"Microsoft OneNote"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9497,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8126,
+				"path": "/"
+			}
+		],
+		"services": [
+			"memos"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
