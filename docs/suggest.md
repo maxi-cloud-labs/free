@@ -67,6 +67,12 @@ Each module is described by an exhaustive json config file. All the top-level pr
 		"autoLoginNoGzip": [ "Regular expressions of the request URIs for which gzip is disabled so that auto-login can be injected." ],
 		"cmds": [ "The commands provided by a terminal module, shown to the user." ],
 		"config": "A boolean to indicate if the module has a user configuration.",
+		"container": {
+			"id": "The incremental ID of the container, starting at 2.",
+			"ram": "The RAM size of the container",
+			"storage": "The storage size of the disk of the container",
+			"run": "The run command executed when the container starts",
+		},
 		"enabled": "A boolean to indicate if the module web interface is enabled or not.",
 		"enabledUnalterable": "A boolean to indicate if the user cannot disable the module.",
 		"frameable": "A boolean if the app can be iframed.",
