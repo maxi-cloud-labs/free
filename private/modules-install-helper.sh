@@ -7,7 +7,7 @@ DIR=/usr/local/modules/$MODULE
 WGET() {
 	NAME=${2:-$(basename "$1")}
 	mkdir -p /home/ai/build/cache/download
-	if [ ! -f "/home/ai/build/cache/download/$NAME" ]; then
+	if [ ! -s "/home/ai/build/cache/download/$NAME" ]; then
 		wget -nv -O "/home/ai/build/cache/download/$NAME" "$1"
 	fi
 	cp "/home/ai/build/cache/download/$NAME" .
