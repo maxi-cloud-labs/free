@@ -1,9 +1,6 @@
 #!/bin/sh
 
-MODULE=$(basename "$0" .sh)
-VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json")
-echo "Installing $MODULE $VERSION"
-DIR=/usr/local/modules/$MODULE
+. "$(dirname "$0")/../../modules-install-helper.sh"
 
 mkdir /etc/rpi/swap.conf.d/
 cat > /etc/rpi/swap.conf.d/zram-custom.conf << EOF

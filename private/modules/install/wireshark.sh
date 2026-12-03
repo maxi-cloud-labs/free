@@ -1,9 +1,6 @@
 #!/bin/sh
 
-MODULE=$(basename "$0" .sh)
-VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json")
-echo "Installing $MODULE $VERSION"
-DIR=/usr/local/modules/$MODULE
+. "$(dirname "$0")/../../modules-install-helper.sh"
 
 cat $PP/preseed_wireshark.cfg | debconf-set-selections
 apt-get -y install tshark

@@ -1,9 +1,6 @@
 #!/bin/sh
 
-MODULE=$(basename "$0" .sh)
-VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json")
-echo "Installing $MODULE $VERSION"
-DIR=/usr/local/modules/$MODULE
+. "$(dirname "$0")/../../modules-install-helper.sh"
 
 apt-get -y install redis-server optipng pngquant jhead jpegoptim gifsicle nodejs imagemagick ffmpeg libpq-dev libxml2-dev libxslt1-dev file g++ libprotobuf-dev protobuf-compiler pkg-config gcc autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdbm-dev libidn11-dev libicu-dev libjemalloc-dev
 apt-get -y install libvips libvips-dev libicu-dev libidn11-dev

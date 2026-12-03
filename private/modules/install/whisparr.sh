@@ -1,9 +1,6 @@
 #!/bin/sh
 
-MODULE=$(basename "$0" .sh)
-VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json")
-echo "Installing $MODULE $VERSION"
-DIR=/usr/local/modules/$MODULE
+. "$(dirname "$0")/../../modules-install-helper.sh"
 
 cd /home/ai/build
 wget -nv -O Whisparr.linux.tar.gz "http://whisparr.servarr.com/v1/update/nightly/updatefile?os=linux&runtime=netcore&arch=arm64"

@@ -1,9 +1,6 @@
 #!/bin/sh
 
-MODULE=$(basename "$0" .sh)
-VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json")
-echo "Installing $MODULE $VERSION"
-DIR=/usr/local/modules/$MODULE
+. "$(dirname "$0")/../../modules-install-helper.sh"
 
 cd /home/ai/build
 wget -nv https://launchpad.net/~qbittorrent-team/+archive/ubuntu/qbittorrent-stable/+files/qbittorrent-nox_5.1.4.99~202511192332-8742-33e5e7722~ubuntu25.04.1_arm64.deb

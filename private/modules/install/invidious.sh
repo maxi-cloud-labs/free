@@ -1,9 +1,6 @@
 #!/bin/sh
 
-MODULE=$(basename "$0" .sh)
-VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json")
-echo "Installing $MODULE $VERSION"
-DIR=/usr/local/modules/$MODULE
+. "$(dirname "$0")/../../modules-install-helper.sh"
 
 apt-get -y install fonts-open-sans libevent-dev libevent-extra-2.1-7t64 libevent-openssl-2.1-7t64 libreadline-dev librsvg2-bin libyaml-dev
 cd /usr/local/modules
