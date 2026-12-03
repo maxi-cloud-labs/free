@@ -15,8 +15,8 @@ mkdir /disk/admin/modules/pinchflat/config
 echo "SECRET_KEY_BASE=${SECRET_KEY_BASE}" > /disk/admin/modules/pinchflat/config/env
 export SECRET_KEY_BASE=${SECRET_KEY_BASE}
 export CONFIG_PATH=/disk/admin/modules/pinchflat/config
-cd /usr/local/modules/pinchflat/_build/prod/rel/pinchflat
-/usr/local/modules/pinchflat/_build/prod/rel/pinchflat/bin/pinchflat eval "Pinchflat.Release.migrate" > /dev/null
+cd /usr/local/modules/pinchflat
+/usr/local/modules/pinchflat/bin/pinchflat eval "Pinchflat.Release.migrate" > /dev/null
 systemctl start pinchflat.service
 systemctl enable pinchflat.service
 

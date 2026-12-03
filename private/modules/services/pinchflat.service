@@ -13,8 +13,8 @@ StandardOutput=inherit
 StandardError=inherit
 RestartSec=5s
 User=admin
-ExecStart=/usr/local/modules/pinchflat/_build/prod/rel/pinchflat/bin/pinchflat start
-WorkingDirectory=/usr/local/modules/pinchflat/_build/prod/rel/pinchflat
+ExecStart=/usr/local/modules/pinchflat/bin/pinchflat start
+WorkingDirectory=/usr/local/modules/pinchflat
 EnvironmentFile=/disk/admin/modules/pinchflat/config/env
 Environment=MEDIA_PATH=/disk/admin/modules/pinchflat/downloads
 Environment=CONFIG_PATH=/disk/admin/modules/pinchflat/config
