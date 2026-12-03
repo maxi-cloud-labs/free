@@ -4,7 +4,7 @@
 	"title": "Project Management",
 	"category": "Collaboration",
 	"version": "v16.6.1",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,28 @@
 		"Microsoft Project"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9521,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8188,
+				"path": "/"
+			}
+		],
+		"services": [
+			"openproject",
+			"openprojectworker"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql"
+		],
+		"setupRoot": true
 	}
 }

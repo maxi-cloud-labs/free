@@ -1,0 +1,22 @@
+[Unit]
+Description=OpenProject
+After=network.target postgresql.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/ruby-3.4/bin/bundle exec rails server -u puma -b 127.0.0.1 -p 8188
+WorkingDirectory=/usr/local/modules/openproject
+Environment=PATH=/usr/local/ruby-3.4/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=/disk/admin/modules/openproject/env
+
+[Install]
+WantedBy=multi-user.target
