@@ -1,0 +1,25 @@
+[Unit]
+Description=PsiTransfer
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/bin/node app.js
+WorkingDirectory=/usr/local/modules/psitransfer/node_modules/psitransfer
+Environment=NODE_ENV=production
+Environment=PSITRANSFER_IFACE=127.0.0.1
+Environment=PSITRANSFER_PORT=8142
+Environment=PSITRANSFER_UPLOAD_DIR=/disk/admin/modules/psitransfer/data
+EnvironmentFile=/disk/admin/modules/psitransfer/env
+
+[Install]
+WantedBy=multi-user.target
