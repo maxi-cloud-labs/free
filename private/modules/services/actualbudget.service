@@ -1,0 +1,24 @@
+[Unit]
+Description=Actual Budget
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/modules/actualbudget/node_modules/.bin/actual-server
+WorkingDirectory=/disk/admin/modules/actualbudget
+Environment=ACTUAL_HOSTNAME=127.0.0.1
+Environment=ACTUAL_PORT=8141
+Environment=ACTUAL_DATA_DIR=/disk/admin/modules/actualbudget
+Environment=ACTUAL_TRUSTED_PROXIES=127.0.0.1
+
+[Install]
+WantedBy=multi-user.target

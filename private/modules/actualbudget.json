@@ -4,7 +4,7 @@
 	"title": "Personal Budget",
 	"category": "Personal",
 	"version": "v26.11.0",
-	"installMethod": "?",
+	"installMethod": "npm",
 	"web": true,
 	"recommended": true,
 	"finished": false,
@@ -32,6 +32,20 @@
 		"localPort": 9401,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8141,
+				"path": "/"
+			}
+		],
+		"services": [
+			"actualbudget"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
