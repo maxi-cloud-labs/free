@@ -4,7 +4,7 @@
 	"title": "Terminal",
 	"category": "Server",
 	"version": "v2.7.0",
-	"installMethod": "?",
+	"installMethod": "npm",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -31,6 +31,24 @@
 		"localPort": 9597,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
-		"reservedToFirstUser": true
+		"reservedToFirstUser": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8135,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8135,
+				"path": "/socket.io"
+			}
+		],
+		"services": [
+			"wetty"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
