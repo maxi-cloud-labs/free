@@ -4,7 +4,7 @@
 	"title": "Application Proxy",
 	"category": "Server",
 	"version": "v3.7.18",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": false,
 	"recommended": false,
 	"finished": false,
