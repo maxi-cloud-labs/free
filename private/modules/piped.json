@@ -28,6 +28,7 @@
 	"default": {
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9541,
 		"path": "/usr/local/modules/piped/dist",
 		"permissions": [
