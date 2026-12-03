@@ -3,8 +3,8 @@
 	"name": "Oh My Zsh",
 	"title": "Zsh Framework",
 	"category": "Developer",
-	"version": "",
-	"installMethod": "?",
+	"version": "8ba0ed4e",
+	"installMethod": "download",
 	"web": false,
 	"recommended": false,
 	"finished": false,
@@ -24,6 +24,8 @@
 	],
 	"proprietary": [],
 	"default": {
-		"cmds": []
+		"cmds": [
+			"/usr/bin/zsh"
+		]
 	}
 }
