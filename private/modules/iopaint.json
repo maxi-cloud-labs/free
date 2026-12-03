@@ -3,8 +3,8 @@
 	"name": "IOPaint",
 	"title": "AI Image",
 	"category": "AI Generative",
-	"version": "iopaint-1.5.3",
-	"installMethod": "?",
+	"version": "1.6.0",
+	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -31,6 +31,25 @@
 		"localPort": 9467,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8161,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8161,
+				"path": "/socket.io"
+			}
+		],
+		"services": [
+			"iopaint"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
