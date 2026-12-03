@@ -4,11 +4,11 @@
 	"title": "Cemetery Management",
 	"category": "Productivity",
 	"version": "v1.0.0-alpha.19",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "cityssm/sunrise-cms",
 	"description": "A cemetery records system for managing burial plots, interments, and cemetery administration.",
 	"hero": "a serene cemetery at sunrise with glowing digital record tablets at each headstone. peaceful, respectful, golden-hour",
@@ -27,10 +27,26 @@
 		"PlotBox"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9576,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8169,
+				"path": "/"
+			}
+		],
+		"services": [
+			"sunrisecms"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
