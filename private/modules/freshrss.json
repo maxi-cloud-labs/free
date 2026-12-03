@@ -4,11 +4,11 @@
 	"title": "RSS Feed",
 	"category": "Personal",
 	"version": "1.26.3",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "FreshRSS/FreshRSS",
 	"description": "A self-hosted RSS reader for following news feeds, blogs, and website updates.",
 	"hero": "a fresh stream of glowing RSS feed icons flowing from a drinking glass of orange juice. refreshing, summery, lively",
@@ -31,11 +31,16 @@
 		"alias": [
 			"rss"
 		],
+		"config": true,
 		"enabled": true,
 		"localPort": 9453,
 		"path": "/usr/local/modules/freshrss/p",
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
