@@ -4,7 +4,7 @@
 	"title": "Password Vault",
 	"category": "Utils",
 	"version": "1.37.5",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": true,
 	"finished": false,
@@ -28,10 +28,25 @@
 		"Keeper Security"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9592,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8143,
+				"path": "/"
+			}
+		],
+		"services": [
+			"vaultwarden"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
