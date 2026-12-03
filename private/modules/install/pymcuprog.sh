@@ -2,9 +2,7 @@
 
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
-cd /home/ai/build
-git clone https://github.com/microchip-pic-avr-tools/pymcuprog
-cd pymcuprog
+cd /home/ai/build/cache/clone/pymcuprog
 cat > setup.py <<EOF
 from setuptools import setup
 if __name__ == '__main__':
