@@ -8,7 +8,7 @@ fi
 echo "#Reset mastodon##################"
 CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 EMAIL="admin@${CLOUDNAME}.maxi.cloud"
-PRIMARY=$(jq -r ".info.primary" /disk/admin/modules/_config_/_core_.json)
+PRIMARY="$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json).maxi.cloud"
 SMTPPASSWD=$(jq -r ".password" /disk/admin/modules/_config_/postfix.json)
 SECRET_KEY_BASE=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 64)
 DBPASSP=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/," 12 1)
