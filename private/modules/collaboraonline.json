@@ -3,13 +3,13 @@
 	"name": "Collabora Online",
 	"title": "Office Suite",
 	"category": "Productivity",
-	"version": "",
-	"installMethod": "?",
+	"version": "26.04.6.2",
+	"installMethod": "apt-source",
 	"web": true,
 	"recommended": true,
 	"finished": false,
 	"database": "",
-	"github": "",
+	"github": "CollaboraOnline/online",
 	"description": "A collaborative online office suite for editing documents, spreadsheets, and presentations.",
 	"hero": "a bright open-air office desk with floating shared documents and cursors of different colors working together. sunny, collaborative, optimistic",
 	"keywords": [
@@ -27,10 +27,32 @@
 		"Microsoft 365"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
+		"hibernation": true,
+		"homepage": "/browser/dist/admin/admin.html",
 		"localPort": 9423,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 9980,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 9980,
+				"path": "/cool"
+			}
+		],
+		"services": [
+			"coolwsd"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
