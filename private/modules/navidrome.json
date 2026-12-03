@@ -4,7 +4,7 @@
 	"title": "Music Streaming",
 	"category": "Media",
 	"version": "v0.64.2",
-	"installMethod": "?",
+	"installMethod": "deb",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,25 @@
 		"Spotify"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9506,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8122,
+				"path": "/"
+			}
+		],
+		"services": [
+			"navidrome"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
