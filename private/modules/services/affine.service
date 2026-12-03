@@ -1,0 +1,23 @@
+[Unit]
+Description=AFFiNE
+After=network.target postgresql.service redis-server.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/bin/node ./dist/main.js
+WorkingDirectory=/usr/local/modules/affine
+# Config (private.key, config.json) and storage in ~/.affine
+Environment=HOME=/disk/admin/modules/affine NODE_ENV=production LD_PRELOAD=libjemalloc.so.2 MALLOC_ARENA_MAX=2 LISTEN_ADDR=127.0.0.1 AFFINE_SERVER_PORT=8201
+EnvironmentFile=/disk/admin/modules/affine/env
+
+[Install]
+WantedBy=multi-user.target

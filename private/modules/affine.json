@@ -4,7 +4,7 @@
 	"title": "Knowledge Workspace",
 	"category": "Knowledge",
 	"version": "v0.27.4",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,33 @@
 		"Obsidian Sync"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9404,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8201,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8201,
+				"path": "/socket.io"
+			}
+		],
+		"services": [
+			"affine"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql",
+			"redis"
+		],
+		"setupRoot": true
 	}
 }
