@@ -3,12 +3,12 @@
 	"name": "Sharry",
 	"title": "File Sharing",
 	"category": "Collaboration",
-	"version": "v1.15.0",
-	"installMethod": "?",
+	"version": "v1.17.0",
+	"installMethod": "deb",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "PostgreSQL",
 	"github": "eikek/sharry",
 	"description": "A web-based file sharing service for uploading and exchanging files with registered or guest users.",
 	"hero": "a glowing file as a paper airplane flying between authenticated and anonymous hands. friendly, light, whimsical",
@@ -27,10 +27,27 @@
 		"WeTransfer"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9566,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8149,
+				"path": "/"
+			}
+		],
+		"services": [
+			"sharry"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql"
+		],
+		"setupRoot": true
 	}
 }
