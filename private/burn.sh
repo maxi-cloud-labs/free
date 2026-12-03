@@ -38,7 +38,7 @@ if [ ! -b ${DISK}1 ]; then
 	exit 0
 fi
 if [ $FORCE = 0 ]; then
-	if [ "m`blockdev --getsize64 ${DISK}`" != "m1024209543168" ]; then
+	if [ "m`blockdev --getsize64 ${DISK}`" != "m128035676160" ]; then
 		echo "Disk doesn't have the usual size. Are you sure? You can force with option -z"
 		exit 0
 	fi
