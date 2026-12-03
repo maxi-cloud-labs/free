@@ -4,11 +4,11 @@
 	"title": "AI Photo",
 	"category": "Media",
 	"version": "250707-d28b3101e",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "photoprism/photoprism",
 	"description": "An AI-assisted photo library for organizing, tagging, browsing, and searching personal pictures.",
 	"hero": "a prism splitting a photo into a rainbow of AI-tagged faces, places and colors. radiant, discovery, kaleidoscopic",
@@ -28,10 +28,31 @@
 		"Google Photos"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9533,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8144,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8144,
+				"path": "/api/v1/ws"
+			}
+		],
+		"services": [
+			"photoprism"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
