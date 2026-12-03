@@ -26,9 +26,9 @@
 		"4K Video Downloader Plus"
 	],
 	"default": {
-		"enabled": true,
 		"cmds": [
 			"/usr/local/bin/ytdl-sub"
-		]
+		],
+		"enabled": true
 	}
 }
