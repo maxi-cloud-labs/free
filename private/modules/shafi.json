@@ -4,7 +4,7 @@
 	"title": "File Sharing",
 	"category": "Collaboration",
 	"version": "e55e339f",
-	"installMethod": "?",
+	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -27,10 +27,18 @@
 		"WeTransfer"
 	],
 	"default": {
+		"addLineInDirectory": "AllowOverride FileInfo",
+		"config": true,
 		"enabled": true,
 		"localPort": 9565,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [
+			"mysql"
+		],
+		"setupRoot": true
 	}
 }
