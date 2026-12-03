@@ -1,0 +1,22 @@
+[Unit]
+Description=Huginn
+After=network.target mysql.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/ruby-4.0/bin/bundle exec puma -C config/puma.rb
+WorkingDirectory=/usr/local/modules/huginn
+Environment=PATH=/usr/local/ruby-4.0/bin:/usr/local/bin:/usr/bin:/bin
+Environment=RAILS_ENV=production RAILS_LOG_TO_STDOUT=true IP=127.0.0.1 PORT=8179 HOME=/disk/admin/modules/huginn
+
+[Install]
+WantedBy=multi-user.target

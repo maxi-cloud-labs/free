@@ -4,7 +4,7 @@
 	"title": "Event Automation",
 	"category": "Collaboration",
 	"version": "v2026.11.09",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,29 @@
 		"Zapier"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9464,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8179,
+				"path": "/"
+			}
+		],
+		"services": [
+			"huginn",
+			"huginnjobs"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"ruby",
+			"mysql"
+		],
+		"setupRoot": true
 	}
 }
