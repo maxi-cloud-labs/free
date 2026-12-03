@@ -4,7 +4,7 @@
 	"title": "Authentication Gateway",
 	"category": "Server",
 	"version": "v4.39.28",
-	"installMethod": "?",
+	"installMethod": "deb",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,25 @@
 		"Okta"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9412,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8139,
+				"path": "/"
+			}
+		],
+		"services": [
+			"authelia"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
