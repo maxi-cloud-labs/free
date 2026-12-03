@@ -28,10 +28,15 @@
 		"Wix"
 	],
 	"default": {
+		"addLineInDirectory": "AllowOverride FileInfo Indexes Options=MultiViews,Indexes,FollowSymLinks",
 		"enabled": true,
 		"localPort": 9459,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
