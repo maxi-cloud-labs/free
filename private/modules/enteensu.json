@@ -4,7 +4,7 @@
 	"title": "Private AI Chat",
 	"category": "AI Generative",
 	"version": "bbfb99f8",
-	"installMethod": "?",
+	"installMethod": "install",
 	"web": true,
 	"recommended": false,
 	"finished": true,

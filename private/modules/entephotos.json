@@ -4,7 +4,7 @@
 	"title": "Encrypted Photos",
 	"category": "Media",
 	"version": "bbfb99f8",
-	"installMethod": "?",
+	"installMethod": "install",
 	"web": true,
 	"recommended": false,
 	"finished": true,
