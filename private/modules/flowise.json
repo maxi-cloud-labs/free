@@ -3,12 +3,12 @@
 	"name": "Flowise",
 	"title": "AI Agents Builder",
 	"category": "AI Agentic",
-	"version": "flowise@1.3.1",
-	"installMethod": "?",
+	"version": "3.1.4",
+	"installMethod": "npm",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "FlowiseAI/Flowise",
 	"description": "A visual drag-and-drop builder for AI agents, LLM workflows, and chatbot pipelines.",
 	"hero": "a visual flow of glowing nodes and wires forming a robot brain, being assembled by tiny hands. magical LEGO-like building, colorful, playful",
@@ -29,6 +29,25 @@
 	"default": {
 		"enabled": true,
 		"localPort": 9451,
-		"permissions": []
+		"permissions": [],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8137,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8137,
+				"path": "/socket.io"
+			}
+		],
+		"services": [
+			"flowise"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }

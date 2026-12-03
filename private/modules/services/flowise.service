@@ -1,0 +1,27 @@
+[Unit]
+Description=Flowise
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/modules/flowise/node_modules/.bin/flowise start
+WorkingDirectory=/disk/admin/modules/flowise
+Environment=HOST=127.0.0.1
+Environment=PORT=8137
+Environment=DATABASE_PATH=/disk/admin/modules/flowise
+Environment=SECRETKEY_PATH=/disk/admin/modules/flowise
+Environment=LOG_PATH=/disk/admin/modules/flowise/logs
+Environment=BLOB_STORAGE_PATH=/disk/admin/modules/flowise/storage
+Environment=DISABLE_FLOWISE_TELEMETRY=true
+
+[Install]
+WantedBy=multi-user.target
