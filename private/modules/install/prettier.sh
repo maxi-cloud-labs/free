@@ -2,6 +2,8 @@
 
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
-cd /usr/local/modules/prettier
+cd /home/ai/build/cache/clone/prettier
 yes | yarn install
-npm link
+yarn build
+# The CLI only, from the built package
+npm install -g ./dist/prettier
