@@ -28,6 +28,7 @@
 		"WeTransfer"
 	],
 	"default": {
+		"addLineInDirectory": "AllowOverride FileInfo Options=MultiViews,Indexes,FollowSymLinks",
 		"autoLogin": {
 			"inject": [
 				{
@@ -54,6 +55,7 @@
 		"enabled": true,
 		"followSymLinks": true,
 		"localPort": 9548,
+		"path": "/usr/local/modules/projectsend/public",
 		"permissions": [
 			"user"
 		],
