@@ -2,52 +2,38 @@
 
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
-REV=v2.7.2
 IMMICH_PATH=/usr/local/modules/immich
 APP=$IMMICH_PATH/app
 export NODE_OPTIONS="--max-old-space-size=4096"
-mkdir -p $APP
 mkdir -p /var/log/immich
-TMP=/home/ai/build/immich
-rm -rf $TMP
+# Built in the cached clone ($TMP), only the result is kept in $IMMICH_PATH
+TMP=/home/ai/build/cache/clone/immich
+rm -rf $IMMICH_PATH
+mkdir -p $APP
 
-cd /home/ai/build
-git clone https://github.com/immich-app/immich $TMP --depth=1 -b $REV
 cd $TMP
-git reset --hard $REV
-rm -rf .git
-grep -Rl /usr/src | xargs -n1 sed -i -e "s@/usr/src@$IMMICH_PATH@g"
+grep -Rl --exclude-dir=.git --exclude-dir=node_modules /usr/src . | xargs -n1 sed -i -e "s@/usr/src@$IMMICH_PATH@g"
 mkdir -p $IMMICH_PATH/cache
-grep -RlE "\"/build\"|'/build'" | xargs -n1 sed -i -e "s@\"/build\"@\"$APP\"@g" -e "s@'/build'@'$APP'@g"
-corepack use pnpm@latest
-
-cd server
-pnpm install --frozen-lockfile --force
-pnpm run build
-pnpm prune --prod --no-optional --config.ci=true
-cd -
-
-cd open-api/typescript-sdk
-pnpm install --frozen-lockfile --force
-pnpm run build
-cd -
-
-cd web
-pnpm install --frozen-lockfile --force
-pnpm run build
-cd -
-
-cd plugins
-pnpm install --frozen-lockfile --force
-pnpm run build
-cd -
-
-cp -aL server/node_modules server/dist server/bin $APP/
+grep -RlE --exclude-dir=.git --exclude-dir=node_modules "\"/build\"|'/build'" . | xargs -n1 sed -i -e "s@\"/build\"@\"$APP\"@g" -e "s@'/build'@'$APP'@g"
+# As server/Dockerfile of v3: sdk, plugin-sdk, server (pruned deploy), web, then the core plugin when its toolchain (extism-js of mise) is there
+pnpm --filter @immich/sdk install --frozen-lockfile
+pnpm --filter @immich/sdk build
+pnpm --filter @immich/plugin-sdk install --frozen-lockfile
+pnpm --filter @immich/plugin-sdk build
+pnpm --filter immich install --frozen-lockfile
+pnpm --filter immich build || exit 1
+rm -rf /home/ai/build/immich-server
+# With the optional dependencies: the prebuilt sharp of linux-arm64 (@img/sharp-linux-arm64)
+pnpm --filter immich --prod deploy /home/ai/build/immich-server || exit 1
+pnpm --filter immich-web install --frozen-lockfile
+pnpm --filter immich-web build || exit 1
+cp -a /home/ai/build/immich-server/. $APP/
+rm -rf /home/ai/build/immich-server
 cp -a web/build $APP/www
-cp -a server/package.json pnpm-lock.yaml $APP/
-mkdir -p $APP/corePlugin
-cp -a plugins/dist $APP/corePlugin/
-cp -a plugins/manifest.json $APP/corePlugin/
+if pnpm --filter @immich/plugin-core install --frozen-lockfile && pnpm --filter @immich/plugin-core build; then
+	mkdir -p $APP/plugins/immich-plugin-core
+	cp -a packages/plugin-core/dist packages/plugin-core/manifest.json $APP/plugins/immich-plugin-core/
+fi
 cp -a LICENSE $APP/
 cp -a i18n $APP/../
 cd $APP
@@ -72,16 +58,15 @@ cp -a machine-learning/immich_ml $APP/machine-learning/
 
 mkdir -p $APP/geodata
 cd $APP/geodata
-wget -nv https://download.geonames.org/export/dump/admin1CodesASCII.txt
-wget -nv https://download.geonames.org/export/dump/admin2Codes.txt
-wget -nv https://download.geonames.org/export/dump/cities500.zip
-wget -nv https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson
+WGET https://download.geonames.org/export/dump/admin1CodesASCII.txt
+WGET https://download.geonames.org/export/dump/admin2Codes.txt
+WGET https://download.geonames.org/export/dump/cities500.zip
+WGET https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson
 unzip cities500.zip
 date --iso-8601=seconds | tr -d "\n" > geodata-date.txt
 rm cities500.zip
 
 cd $APP
-pnpm install sharp
 
 ln -sf /disk/admin/modules/immich/upload $APP/
 ln -sf /disk/admin/modules/immich/upload $APP/machine-learning/
