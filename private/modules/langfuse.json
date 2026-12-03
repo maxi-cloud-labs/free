@@ -4,7 +4,7 @@
 	"title": "AI Observability",
 	"category": "Developer",
 	"version": "v4.78.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,31 @@
 		"Weights & Biases Weave"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9479,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8197,
+				"path": "/"
+			}
+		],
+		"services": [
+			"langfuse",
+			"langfuseworker"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql",
+			"redis",
+			"clickhouse",
+			"minio"
+		],
+		"setupRoot": true
 	}
 }
