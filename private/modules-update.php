@@ -38,8 +38,10 @@ $modulesKeywords = array();
 $modulesInstall = array();
 $modulesSetup = array();
 $modulesReset = array();
+$modulesSeparateSquashfs = array();
+$modulesHibernation = array();
 $modulesContainer = array();
-$finishedStrange = array();
+$modulesStatus = array();
 $count = 0;
 foreach ($files as $file) {
     $fullPath = $modulesPath . "/" . $file;
@@ -63,8 +65,6 @@ foreach ($files as $file) {
 		echo "\n\ndefault.SetupDependencies for " . $name . " doesn't exist but has default.setup property\n\n";
 		exit;
 	}
-	if ($module["finished"] == true && $module["installMethod"] != "apt" && !file_exists($modulesPath . "/install/" . $name . ".sh") && !file_exists($modulesPath . "/reset/" . $name . ".sh"))
-		array_push($finishedStrange, $name);
 	if ($module["web"] === true) {
 		if (isset($modulesLocalPort[$module["default"]["localPort"]])) {
 			echo "\nProblem localPort " . $module["default"]["localPort"] . " for " . $name . "\n\n";
@@ -78,8 +78,15 @@ foreach ($files as $file) {
 		array_push($modulesSetup, $name);
 	if (isset($module["default"]["reset"]))
 		array_push($modulesReset, $name);
-	if (isset($module["default"]["containerID"]))
+	if (isset($module["default"]["separateSquashfs"]))
+		array_push($modulesSeparateSquashfs, $name);
+	if (isset($module["default"]["hibernation"]))
+		array_push($modulesHibernation, $name);
+	if (isset($module["default"]["container"]))
 		array_push($modulesContainer, $name);
+	if (!isset($modulesStatus[$module["installMethod"]]))
+		$modulesStatus[$module["installMethod"]] = array();
+	array_push($modulesStatus[$module["installMethod"]], $name);
 	if (!$bypassGithub && $module["github"] != "") {
 		$headers = array("Accept: application/json", "Authorization: Bearer " . $githubAPIKey, "X-GitHub-Api-Version: 2022-11-28", "User-Agent: X");
 		$ch = curl_init("https://api.github.com/repos/" . $module["github"]);
@@ -107,7 +114,11 @@ foreach ($files as $file) {
 	$modulesMarkdown[$count] = str_replace("0.0k", "", $modulesMarkdown[$count]);
 	$count++;
 }
-echo "\n\nSTATS: Install (" . count($modulesInstall) . "), Setup (" . count($modulesSetup) . "), Reset (" . count($modulesReset) . "), Container (" . count($modulesContainer) . "), Total (" . $count . ", " . $starsTotal . " ⭐)\n";
+echo "\n\nSTATS: Install (" . count($modulesInstall) . "), Setup (" . count($modulesSetup) . "), Reset (" . count($modulesReset) . "), SeparateSquashfs (" . count($modulesSeparateSquashfs) . "), Hibernation (" . count($modulesHibernation) . "), Container (" . count($modulesContainer) . "), Total (" . $count . ", " . $starsTotal . " ⭐)\n";
+echo "###########################";
+ksort($modulesStatus);
+foreach ($modulesStatus as $k => $v)
+	printf("\n%s (%d): %s\n", $k, count($v), implode(" ", $v));
 echo "###########################\n";
 store(__DIR__ . "/../client/src/assets/modulesmeta.json", $modulesMeta);
 storeC(__DIR__ . "/../client/src/assets/modulesmeta.json.br", $modulesMeta);
