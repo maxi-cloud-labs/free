@@ -4,7 +4,7 @@
 	"title": "Static Docs",
 	"category": "Knowledge",
 	"version": "v3.9.2",
-	"installMethod": "?",
+	"installMethod": "npm",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -33,6 +33,7 @@
 		],
 		"enabled": true,
 		"localPort": 9434,
+		"path": "/usr/local/modules/docusaurus/build",
 		"permissions": [
 			"public"
 		]
