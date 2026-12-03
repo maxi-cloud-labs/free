@@ -2,7 +2,11 @@
 
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
-cd /usr/local/modules/html5qrcode
+cd /home/ai/build/cache/clone/html5qrcode
 npm ci
 npm run build
-cp dist/html5-qrcode.min.js examples/html5
+# Only the demo page and the built library
+rm -rf $DIR
+mkdir -p $DIR
+cp -a examples/html5/. $DIR/
+cp dist/html5-qrcode.min.js $DIR/
