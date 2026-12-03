@@ -28,10 +28,18 @@
 		"Wix"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
+		"followSymLinks": true,
 		"localPort": 9471,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [
+			"mysql"
+		],
+		"setupRoot": true
 	}
 }
