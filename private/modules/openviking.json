@@ -3,8 +3,8 @@
 	"name": "OpenViking",
 	"title": "AI Agents Database",
 	"category": "AI Agentic",
-	"version": "4feb0cd7",
-	"installMethod": "?",
+	"version": "0.5.7",
+	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,8 +28,24 @@
 		"Zep"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
+		"homepage": "/studio/",
 		"localPort": 9522,
-		"permissions": []
+		"permissions": [],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8186,
+				"path": "/"
+			}
+		],
+		"services": [
+			"openviking"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
