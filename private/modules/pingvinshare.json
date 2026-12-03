@@ -4,11 +4,11 @@
 	"title": "File Sharing",
 	"category": "Collaboration",
 	"version": "v1.13.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "stonith404/pingvin-share",
 	"description": "A lightweight self-hosted service for uploading and sharing files through download links.",
 	"hero": "a cute penguin pushing a glowing file across the ice to another penguin. charming, snowy, light-hearted",
@@ -32,6 +32,26 @@
 		"localPort": 9540,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8156,
+				"path": "/api"
+			},
+			{
+				"type": "http",
+				"port": 8155,
+				"path": "/"
+			}
+		],
+		"services": [
+			"pingvinshare-backend",
+			"pingvinshare"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
