@@ -3,8 +3,8 @@
 	"name": "Automatisch",
 	"title": "Business Automation",
 	"category": "Collaboration",
-	"version": "v5.6.1",
-	"installMethod": "?",
+	"version": "v0.15.0",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,6 +28,7 @@
 		"Zapier"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"indexes": true,
 		"localPort": 9414,
@@ -36,9 +37,22 @@
 			"user"
 		],
 		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8177,
+				"path": "/"
+			}
+		],
+		"services": [
+			"automatisch",
+			"automatischworker"
+		],
 		"setup": true,
 		"setupDependencies": [
+			"redis",
 			"postgresql"
-		]
+		],
+		"setupRoot": true
 	}
 }
