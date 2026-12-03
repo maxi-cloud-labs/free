@@ -3,12 +3,12 @@
 	"name": "Langflow",
 	"title": "AI Agents Deployer",
 	"category": "AI Agentic",
-	"version": "1.8.3",
-	"installMethod": "?",
+	"version": "1.13.5",
+	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "langflow-ai/langflow",
 	"description": "A visual development platform for designing, testing, and deploying AI agents and LLM workflows.",
 	"hero": "a luminous river of connected glowing nodes forming a flowing waterfall of AI agents. serene, intricate, colorful",
@@ -28,8 +28,23 @@
 		"Microsoft Copilot Studio"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9478,
-		"permissions": []
+		"permissions": [],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8162,
+				"path": "/"
+			}
+		],
+		"services": [
+			"langflow"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
