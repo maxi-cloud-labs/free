@@ -1,0 +1,23 @@
+[Unit]
+Description=AliasVault API
+After=network.target postgresql.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/modules/aliasvault/dotnet/dotnet AliasVault.Api.dll
+WorkingDirectory=/usr/local/modules/aliasvault/api
+# Container mode: secrets read from files in SECRETS_PATH, data protection keys in the database
+Environment=DOTNET_RUNNING_IN_CONTAINER=true SECRETS_PATH=/disk/admin/modules/aliasvault/secrets DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_gcServer=0 HOME=/disk/admin/modules/aliasvault ASPNETCORE_URLS=http://127.0.0.1:8202 ASPNETCORE_PATHBASE=/api
+EnvironmentFile=/disk/admin/modules/aliasvault/env
+
+[Install]
+WantedBy=multi-user.target

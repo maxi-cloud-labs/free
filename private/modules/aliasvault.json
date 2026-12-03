@@ -1,0 +1,70 @@
+{
+	"module": "aliasvault",
+	"name": "AliasVault",
+	"title": "Password & Alias Manager",
+	"category": "Utils",
+	"version": "0.32.0",
+	"installMethod": "download",
+	"web": true,
+	"recommended": false,
+	"finished": false,
+	"database": "PostgreSQL",
+	"github": "aliasvault/aliasvault",
+	"description": "An end-to-end encrypted password manager that generates email aliases and receives their mail on your own server.",
+	"hero": "a vault door opening onto a wall of masked envelopes, each a different alias. private, protective, clever",
+	"keywords": [
+		"alias",
+		"e2ee",
+		"email",
+		"identity",
+		"password",
+		"privacy",
+		"totp",
+		"vault"
+	],
+	"proprietary": [
+		"1Password",
+		"Apple Hide My Email",
+		"Dashlane"
+	],
+	"default": {
+		"addLineInDirectory": "RewriteEngine On\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteRule ^ index.html [L]",
+		"config": true,
+		"enabled": true,
+		"followSymLinks": true,
+		"localPort": 9605,
+		"path": "/usr/local/modules/aliasvault/client",
+		"permissions": [
+			"user"
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8202,
+				"path": "/api"
+			},
+			{
+				"type": "http",
+				"port": 8203,
+				"path": "/admin"
+			},
+			{
+				"type": "ws",
+				"port": 8203,
+				"path": "/admin/_blazor"
+			}
+		],
+		"services": [
+			"aliasvault",
+			"aliasvaultadmin",
+			"aliasvaultsmtp",
+			"aliasvaulttaskrunner"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql"
+		],
+		"setupRoot": true
+	}
+}
