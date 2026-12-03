@@ -8,7 +8,7 @@ fi
 echo "#Reset signoz##################"
 CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 EMAIL="admin@${CLOUDNAME}.maxi.cloud"
-PRIMARY=$(jq -r ".info.primary" /disk/admin/modules/_config_/_core_.json)
+PRIMARY="$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json).maxi.cloud"
 PASSWD=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 12 1)
 
 systemctl stop signoz.service
