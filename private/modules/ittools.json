@@ -3,8 +3,8 @@
 	"name": "IT-Tools",
 	"title": "Handy IT Tools",
 	"category": "Utils",
-	"version": "",
-	"installMethod": "?",
+	"version": "v2024.10.22-7ca5933",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -24,6 +24,7 @@
 	],
 	"proprietary": [],
 	"default": {
+		"addLineInDirectory": "RewriteBase /\n\t\tRewriteRule ^index\\.html$ - [L]\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteCond %{REQUEST_FILENAME} !-d\n\t\tRewriteRule . /index.html [L]",
 		"enabled": true,
 		"localPort": 9468,
 		"permissions": [
