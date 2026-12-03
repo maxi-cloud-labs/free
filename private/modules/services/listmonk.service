@@ -1,0 +1,20 @@
+[Unit]
+Description=listmonk
+After=network.target postgresql.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/bin/listmonk --config /disk/admin/modules/listmonk/config.toml
+WorkingDirectory=/disk/admin/modules/listmonk
+
+[Install]
+WantedBy=multi-user.target

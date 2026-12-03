@@ -4,7 +4,7 @@
 	"title": "Newsletter Manager",
 	"category": "Productivity",
 	"version": "v7.0.0-beta.2",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,27 @@
 		"Mailchimp"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9485,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8129,
+				"path": "/"
+			}
+		],
+		"services": [
+			"listmonk"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql"
+		],
+		"setupRoot": true
 	}
 }
