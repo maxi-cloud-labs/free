@@ -3,12 +3,12 @@
 	"name": "NocoDB",
 	"title": "Database Spreadsheet",
 	"category": "Productivity",
-	"version": "2026.10.1",
-	"installMethod": "?",
+	"version": "2026.06.1",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "PostgreSQL",
+	"database": "SQLite",
 	"github": "nocodb/nocodb",
 	"description": "A spreadsheet-style database platform for organizing records, building forms, and sharing structured data.",
 	"hero": "a spreadsheet unfolding into a three-dimensional city of linked database tables. structured, accessible, inventive",
@@ -28,10 +28,25 @@
 		"Smartsheet"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9511,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8159,
+				"path": "/"
+			}
+		],
+		"services": [
+			"nocodb"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
