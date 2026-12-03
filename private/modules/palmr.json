@@ -4,7 +4,7 @@
 	"title": "File Sharing",
 	"category": "Collaboration",
 	"version": "v3.2.5-beta",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,27 @@
 		"WeTransfer"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9527,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8173,
+				"path": "/"
+			}
+		],
+		"services": [
+			"palmr",
+			"palmrweb"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }

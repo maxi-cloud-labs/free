@@ -1,0 +1,21 @@
+[Unit]
+Description=Palmr web
+After=network.target palmr.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/bin/node /usr/local/modules/palmr/web/server.js
+WorkingDirectory=/usr/local/modules/palmr/web
+Environment=PORT=8173 HOSTNAME=127.0.0.1 API_BASE_URL=http://127.0.0.1:8174 NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+
+[Install]
+WantedBy=multi-user.target
