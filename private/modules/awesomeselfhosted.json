@@ -4,7 +4,7 @@
 	"title": "Selfhosted List",
 	"category": "Knowledge",
 	"version": "becfdb62",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": true,
