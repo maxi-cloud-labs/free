@@ -4,11 +4,11 @@
 	"title": "Calendar",
 	"category": "Productivity",
 	"version": "2.6.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "agendav/agendav",
 	"description": "A browser-based CalDAV calendar for scheduling events and coordinating shared agendas.",
 	"hero": "an ornate wall calendar page with golden hands of a clock pulling dates into place. classic, elegant, retro-office adventure",
@@ -28,10 +28,17 @@
 		"Microsoft Outlook Calendar"
 	],
 	"default": {
+		"addLineInDirectory": "RewriteEngine On\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteRule ^ index.php [QSA,L]",
 		"enabled": true,
+		"followSymLinks": true,
 		"localPort": 9406,
+		"path": "/usr/local/modules/agendav/web/public",
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
