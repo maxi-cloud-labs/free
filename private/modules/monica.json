@@ -4,11 +4,11 @@
 	"title": "Personal CRM",
 	"category": "Personal",
 	"version": "v4.1.2",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "monicahq/monica",
 	"description": "A personal relationship manager for contacts, life events, interactions, and reminders.",
 	"hero": "a warm glowing contact book with portraits of friends and family reaching out with thin golden threads. heartfelt, nostalgic, caring",
@@ -27,10 +27,18 @@
 		"Dex"
 	],
 	"default": {
+		"addLineInDirectory": "AllowOverride FileInfo Options=MultiViews,Indexes,FollowSymLinks",
+		"config": true,
 		"enabled": true,
+		"followSymLinks": true,
 		"localPort": 9504,
+		"path": "/usr/local/modules/monica/public",
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
