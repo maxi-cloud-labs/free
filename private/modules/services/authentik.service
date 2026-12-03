@@ -1,0 +1,26 @@
+[Unit]
+Description=authentik
+After=network.target postgresql.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+# Server and worker in one process tree; it runs gunicorn and python from the venv found in PATH
+ExecStart=/usr/local/modules/authentik/bin/authentik allinone
+WorkingDirectory=/usr/local/modules/authentik
+# The prometheus multiprocess dir that lifecycle/ak makes (the python processes fail without it)
+RuntimeDirectory=authentik authentik/prometheus
+Environment=PATH=/usr/local/modules/authentik/.venv/bin:/usr/local/modules/authentik/bin:/usr/local/bin:/usr/bin:/bin
+Environment=TMPDIR=/run/authentik PROMETHEUS_MULTIPROC_DIR=/run/authentik/prometheus PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MALLOC_ARENA_MAX=2
+EnvironmentFile=/disk/admin/modules/authentik/env
+
+[Install]
+WantedBy=multi-user.target

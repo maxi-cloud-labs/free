@@ -4,7 +4,7 @@
 	"title": "Single Sign-On",
 	"category": "Server",
 	"version": "version/2026.8.5",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": true,
 	"finished": false,
@@ -28,10 +28,32 @@
 		"Okta"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9413,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8189,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8189,
+				"path": "/ws"
+			}
+		],
+		"services": [
+			"authentik"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql"
+		],
+		"setupRoot": true
 	}
 }
