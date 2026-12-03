@@ -4,11 +4,11 @@
 	"title": "Photo Gallery",
 	"category": "Media",
 	"version": "v2.4.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "photoview/photoview",
 	"description": "A self-hosted photo gallery for browsing large image libraries, albums, and shared collections.",
 	"hero": "a panoramic window view of a family photo gallery in warm evening light. peaceful, nostalgic, gentle",
@@ -36,6 +36,25 @@
 		"localPort": 9534,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8154,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8154,
+				"path": "/api/graphql"
+			}
+		],
+		"services": [
+			"photoview"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
