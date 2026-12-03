@@ -3,8 +3,8 @@
 	"name": "Khoj",
 	"title": "AI Second Brain",
 	"category": "AI Agentic",
-	"version": "2.0.0-beta.28",
-	"installMethod": "?",
+	"version": "1.42.10",
+	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,32 @@
 		"Microsoft Copilot"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9476,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8166,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8166,
+				"path": "/api/chat/ws"
+			}
+		],
+		"services": [
+			"khoj"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql"
+		],
+		"setupRoot": true
 	}
 }
