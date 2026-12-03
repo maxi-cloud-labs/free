@@ -4,7 +4,7 @@
 	"title": "AI Internal Tools",
 	"category": "Developer",
 	"version": "v3.20.256-lts",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,39 @@
 		"Superblocks"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9582,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8199,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8199,
+				"path": "/yjs"
+			},
+			{
+				"type": "ws",
+				"port": 8199,
+				"path": "/ws"
+			}
+		],
+		"services": [
+			"tooljet",
+			"tooljetpostgrest"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql",
+			"redis"
+		],
+		"setupRoot": true
 	}
 }

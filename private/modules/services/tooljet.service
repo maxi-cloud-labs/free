@@ -1,0 +1,22 @@
+[Unit]
+Description=ToolJet
+After=network.target postgresql.service redis-server.service tooljetpostgrest.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/bin/node dist/src/main
+WorkingDirectory=/usr/local/modules/tooljet/server
+EnvironmentFile=/disk/admin/modules/tooljet/env
+Environment=NODE_ENV=production NODE_OPTIONS=--max-old-space-size=2048 MALLOC_ARENA_MAX=2 LISTEN_ADDR=127.0.0.1 PORT=8199
+
+[Install]
+WantedBy=multi-user.target
