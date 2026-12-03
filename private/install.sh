@@ -125,19 +125,10 @@ MM=$PP/modules
 INSTALL_LIST=`find $MM -name "*.json" -printf "%f\n" | sort`
 INSTALL_TOTAL=`echo "$INSTALL_LIST" | wc -l`
 INSTALL_COUNT=0
+# The tree of a clone module at the revision of its json (CLONE of modules-install-helper.sh), when clone.tbz2 doesn't have it
 clone() {
-	CACHE=/home/ai/build/cache/clone/$1
-	GITHUB=$(jq -r .github "$PP/modules/$1.json")
-	VERSION=$(jq -r .version "$PP/modules/$1.json")
-	echo "Clone $1 ($GITHUB $VERSION)"
-	mkdir -p /home/ai/build/cache/clone
-	git clone "https://github.com/$GITHUB" "$CACHE" || return 1
-	if [ -n "$VERSION" ] && [ "$VERSION" != "HEAD" ]; then
-		if ! git -c safe.directory="$CACHE" -C "$CACHE" checkout -q -f "$VERSION"; then
-			git -c safe.directory="$CACHE" -C "$CACHE" fetch -q --tags origin
-			git -c safe.directory="$CACHE" -C "$CACHE" checkout -q -f "$VERSION" || return 1
-		fi
-	fi
+	echo "Clone $1"
+	(. "$PP/modules-install-helper.sh" > /dev/null; CLONE "$(jq -r .github "$PP/modules/$1.json")" "$(jq -r .version "$PP/modules/$1.json")" "$1")
 }
 
 installModule() {
@@ -153,7 +144,7 @@ installModule() {
 		echo "Install: $1 ($INSTALL_COUNT / $INSTALL_TOTAL)"
 		echo "################################"
 		DATESTARTM=`date +%s`
-		if [ "$(jq -r .installMethod $PP/modules/$1.json)" = "clone" ] && [ ! -d /home/ai/build/cache/clone/$1 ]; then
+		if [ "$(jq -r .installMethod $PP/modules/$1.json)" = "clone" ]; then
 			clone $1
 		fi
 		if [ -f $PP/modules/install/$1.sh ]; then

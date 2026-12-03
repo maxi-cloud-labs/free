@@ -1,7 +1,7 @@
 #!/bin/sh
 
 MODULE=$(basename "$0" .sh)
-VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json")
+VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json" 2> /dev/null)
 DIR=/usr/local/modules/$MODULE
 
 WGET() {
@@ -11,21 +11,30 @@ WGET() {
 		wget -nv -O "/home/ai/build/cache/download/$NAME" "$1"
 	fi
 	cp "/home/ai/build/cache/download/$NAME" .
+	echo $NAME >> /home/ai/build/cache/download/.wget-used
 }
 
+# CLONE owner/repo [revision] [name]: the source tree of github.com/owner/repo at revision (tag, branch, commit, HEAD by default)
+# in $CLONEDIR/name, without .git nor submodules. .clone records "owner/repo revision": an existing tree is kept when it matches,
+# fetched again otherwise.
 CLONE() {
 	NAME=${3:-$(basename "$1")}
-	C=/home/ai/build/cache/clone/$NAME
-	mkdir -p /home/ai/build/cache/clone
-	if [ ! -d "$C/.git" ]; then
-		git clone "https://github.com/$1" "$C" || return 1
+	REV=${2:-HEAD}
+	C=${CLONEDIR:-/home/ai/build/cache/clone}/$NAME
+	[ "$(cat "$C/.clone" 2> /dev/null)" = "$1 $REV" ] && return 0
+	rm -rf "$C"
+	mkdir -p "$C"
+	G="git -c safe.directory=* -C $C"
+	$G init -q
+	$G remote add origin "https://github.com/$1"
+	# Shallow fetch of the revision; a short commit hash can't be fetched by name: full fetch
+	if $G fetch -q --depth 1 origin "$REV" 2> /dev/null; then
+		$G checkout -q FETCH_HEAD || return 1
+	else
+		$G fetch -q --tags origin && $G checkout -q "$REV" || return 1
 	fi
-	if [ -n "$2" ] && [ "$2" != "HEAD" ]; then
-		if ! git -c safe.directory="$C" -C "$C" checkout -q -f "$2"; then
-			git -c safe.directory="$C" -C "$C" fetch -q --tags origin
-			git -c safe.directory="$C" -C "$C" checkout -q -f "$2" || return 1
-		fi
-	fi
+	rm -rf "$C/.git"
+	echo "$1 $REV" > "$C/.clone"
 }
 
 echo "Installing $MODULE $VERSION"
