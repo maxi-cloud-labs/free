@@ -12,6 +12,7 @@ const MAIN_DOMAIN = "maxi.cloud";
 const SHORT_DOMAIN = "maxi.cloud";
 const RESET = "/usr/local/modules/_core_/reset.sh";
 const CONTAINER = "/usr/local/modules/_core_/container.sh";
+const HIBERNATION = "/usr/local/modules/_core_/hibernation.sh";
 const authURL = "http://localhost:8091/auth/";
 const corePath = adminPath + "_config_/_core_.json";
 const modulesPath = adminPath + "_config_/_modules_.json";
@@ -228,9 +229,13 @@ export async function moduleWake(name) {
 	const elModule = jsonRead(modulesDefaultPath)?.[name];
 	const elModule2 = jsonRead(modulesPath)?.[name];
 	const elEnabled = has(elModule2, "enabled") ? elModule2.enabled : elModule?.enabled;
-	if (!has(elModule, "container") || elEnabled !== true)
+	if ((!has(elModule, "container") && elModule?.hibernation !== true) || elEnabled !== true)
 		return;
 	// Two wakes at once would recreate the tap under the VM just started
+	if (elModule.hibernation === true) {
+		await run("sudo", [HIBERNATION, "-w", name]);
+		return;
+	}
 	modulesWaking.add(name);
 	await run("sudo", [CONTAINER, "-w", name]);
 	modulesWaking.delete(name);

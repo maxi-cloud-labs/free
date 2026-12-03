@@ -71,6 +71,7 @@ Each module is described by an exhaustive json config file. All the top-level pr
 		"enabledUnalterable": "A boolean to indicate if the user cannot disable the module.",
 		"frameable": "A boolean if the app can be iframed.",
 		"followSymLinks": "A boolean to indicate if Apache2 FollowSymLinks directive should be added or removed.",
+		"hibernation": "A boolean to indicate if the module is hibernating to save RAM: its services are stopped when idle (hibernation.sh -S) and started again by the 503 of Apache2 (starting.php, wake). Never for a critical module (a module listed in the setupDependencies of another one: databases, redis...). Note that hibernation and container are exclusive of each other.",
 		"homepage": "The path appended to the module URL when opening it, for instance '/login'.",
 		"indexes": "A boolean if Apache2 Indexes directive should be added or removed.",
 		"localPort": "The local port of the Apache2 module virtual host, unique among all modules (9400 and above).",

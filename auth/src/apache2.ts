@@ -137,7 +137,8 @@ function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boo
 
 		// A stopped container answers 503 quickly (no 60 s connect, no 60 s retry delay), starting.php wakes it up
 		const containerized = has(elModule, "container");
-		if (containerized)
+		const hibernation = elModule.hibernation === true;
+		if (containerized || hibernation)
 			m += "\tErrorDocument 503 /_app_/starting.php?m=" + name + "\n";
 		let doDirectory = true;
 		if (has(elModule, "reverseProxy")) {
@@ -149,7 +150,7 @@ function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boo
 				// 10.<cloud ID / 256>.<cloud ID % 256>.<container.id>: the VM of the module (container.sh)
 				const localhost = containerized ? "10." + Math.floor(num(cloudID) / 256) + "." + (num(cloudID) % 256) + "." + num(elModule.container.id) : "localhost";
 				if (type_ === "http") {
-					m += "\tProxyPass " + path_ + " http://" + localhost + ":" + reversePort + path2_ + (containerized ? " connectiontimeout=2 retry=0 disablereuse=On" : "") + "\n";
+					m += "\tProxyPass " + path_ + " http://" + localhost + ":" + reversePort + path2_ + (containerized || hibernation ? " connectiontimeout=2 retry=0 disablereuse=On" : "") + "\n";
 					m += "\tProxyPassReverse " + path_ + " http://" + localhost + ":" + reversePort + path2_ + "\n";
 					if (path_ === "/")
 						doDirectory = false;
