@@ -4,7 +4,7 @@
 	"title": "Server Monitoring",
 	"category": "Server",
 	"version": "v0.21.1",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": true,
 	"finished": false,
@@ -28,9 +28,24 @@
 		"PRTG"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9417,
 		"permissions": [],
-		"permissionsPublicForbidden": true
+		"permissionsPublicForbidden": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8131,
+				"path": "/"
+			}
+		],
+		"services": [
+			"beszel"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
