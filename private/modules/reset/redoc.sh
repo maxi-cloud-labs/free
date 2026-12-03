@@ -7,7 +7,7 @@ fi
 
 echo "#Reset redoc##################"
 CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
-PRIMARY=$(jq -r ".info.primary" /disk/admin/modules/_config_/_core_.json)
+PRIMARY="$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json).maxi.cloud"
 rm -rf /disk/admin/modules/redoc
 mkdir -p /disk/admin/modules/redoc
 

@@ -4,7 +4,7 @@
 	"title": "API Docs Renderer",
 	"category": "Knowledge",
 	"version": "2.5.2",
-	"installMethod": "?",
+	"installMethod": "npm",
 	"web": true,
 	"recommended": false,
 	"finished": true,
