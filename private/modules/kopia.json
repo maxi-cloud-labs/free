@@ -4,7 +4,7 @@
 	"title": "Backup Snapshots",
 	"category": "Utils",
 	"version": "v0.23.1",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,9 +28,24 @@
 		"Veeam"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9477,
 		"permissions": [],
-		"permissionsPublicForbidden": true
+		"permissionsPublicForbidden": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8130,
+				"path": "/"
+			}
+		],
+		"services": [
+			"kopia"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }

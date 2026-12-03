@@ -1,0 +1,23 @@
+[Unit]
+Description=Kopia
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/bin/kopia server start --insecure --without-password --address=127.0.0.1:8130 --config-file=/disk/admin/modules/kopia/repository.config
+WorkingDirectory=/disk/admin/modules/kopia
+Environment=KOPIA_CACHE_DIRECTORY=/disk/admin/modules/kopia/cache
+Environment=KOPIA_LOG_DIR=/disk/admin/modules/kopia/logs
+EnvironmentFile=/disk/admin/modules/kopia/env
+
+[Install]
+WantedBy=multi-user.target
