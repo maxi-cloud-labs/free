@@ -24,7 +24,7 @@ Each module is described by an exhaustive json config file. All the top-level pr
 	"category": "The category of the module ('Productivity', 'Knowledge', 'Collaboration', 'Personal', 'Media', 'Torrent', 'Utils', 'Server', 'Developer', 'Database', 'AI Generative', 'AI Agentic').",
 	"version": "The installed version of the module, usually the latest release or tag on the GitHub repository, or a short commit hash.",
 	"installMethod": "The main installation method of the module ('apt', 'apt (source)', 'deb', 'wget', 'tar', 'clone', 'npm', 'pip').",
-	"web": "A boolean if the module has a web interface (recommended). If true, default.localPort is mandatory.",
+	"web": "A boolean if the module has a web interface. If true, default.localPort is mandatory.",
 	"recommended": "A boolean if the module is a 'recommended' module.",
 	"finished": "A boolean if the module integration has been finished.",
 	"database": "The database used by the module ('SQLite', 'MySQL', 'PostgreSQL', 'MongoDB', 'BoltDB'), or an empty string.",
@@ -103,6 +103,6 @@ Each module is described by an exhaustive json config file. All the top-level pr
 }
 ```
 
-A few modules use specific properties in default, such as localRanges (apache2), bindingPort and protocols (frp), containerID and containerRun (ollama), configFile (tabby), features and mtp (umtpresponder). Look at these modules if you need something similar.
+A few modules use specific properties in default, such as localRanges (apache2), bindingPort and protocols (frp), configFile (tabby), features and mtp (umtpresponder). Look at these modules if you need something similar.
 
 The best way is to start from a similar module in [https://github.com/maxi-cloud-labs/free/tree/master/private/modules](https://github.com/maxi-cloud-labs/free/tree/master/private/modules).
