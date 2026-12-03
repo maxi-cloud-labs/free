@@ -4,7 +4,7 @@
 	"title": "Feedback Platform",
 	"category": "Collaboration",
 	"version": "v0.32.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,27 @@
 		"UserVoice"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9446,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8185,
+				"path": "/"
+			}
+		],
+		"services": [
+			"fider"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql"
+		],
+		"setupRoot": true
 	}
 }
