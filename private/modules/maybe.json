@@ -4,7 +4,7 @@
 	"title": "Personal Finance",
 	"category": "Personal",
 	"version": "v0.5.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,35 @@
 		"YNAB"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9496,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "ws",
+				"port": 8180,
+				"path": "/cable"
+			},
+			{
+				"type": "http",
+				"port": 8180,
+				"path": "/"
+			}
+		],
+		"services": [
+			"maybe",
+			"maybeworker"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"ruby",
+			"redis",
+			"postgresql"
+		],
+		"setupRoot": true
 	}
 }
