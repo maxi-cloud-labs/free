@@ -40,6 +40,10 @@ const routes: Routes = [
 		loadChildren: () => import('./find/find.module').then( m => m.FindModule)
 	},
 	{
+		path: 'free',
+		loadChildren: () => import('./free/free.module').then( m => m.FreeModule)
+	},
+	{
 		path: 'hardware',
 		canActivate: [Global],
 		loadChildren: () => import('./hardware/hardware.module').then( m => m.HardwareModule)

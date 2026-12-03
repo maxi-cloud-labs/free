@@ -237,10 +237,10 @@
 	<div class="flex-1"></div>
 	<span class="hidden 2xl:block text-sm font-bold text-white leading-relaxed px-2 text-right max-w-xs"><!--<span class="text-red-600">{{LG("Your concierge:")}}</span>&nbsp;--><span [class]="global.colorWord(categoriesTitle, false)">{{categoriesAppCount}} {{LG("apps")}} ({{global.formatCount(categoriesAppStars)}}&nbsp;<span class="text-xs">⭐</span>) {{LG("configured, secured and fully maintained")}}</span></span>
 <!-- User Menu -->
-	<div class="flex shrink-0 items-center">
-		<div class="relative rounded-xl bg-modernsecond">
+	<div class="flex shrink-0 items-center gap-4">
+		<div class="relative rounded-xl bg-modernsecond w-12 h-12" *ngIf="!global.demo">
 			<button type="button" (click)="toggleUserMenu()" class="flex min-h-11 items-center gap-3 p-2 rounded-lg hover:bg-white/10 transition-colors ">
-				<div class="w-8 h-8 bg-red-700 rounded-full flex items-center justify-center cursor-pointer">
+				<div class="w-8 h-8 bg-modernthird rounded-full flex items-center justify-center cursor-pointer">
 					<span class="text-sm font-medium text-white">{{getInitials()}}</span>
 				</div>
 				<div class="hidden xl:block max-w-48 truncate text-left cursor-pointer">
@@ -252,6 +252,15 @@
 			@if (showUserMenu) {
 			<div class="fixed inset-0 z-40" (click)="showUserMenu = false"></div>
 			<div class="absolute bg-modernsecond right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] max-h-[75dvh] overflow-y-auto rounded-2xl shadow-2xl border-1 border-white/50 z-50">
+				<div class="px-4 py-3 border-b border-white/10 flex flex-row gap-4 items-center">
+					<div class="w-8 h-8 bg-modernthird rounded-full flex items-center justify-center cursor-pointer">
+						<span class="text-sm font-medium text-white">{{getInitials()}}</span>
+					</div>
+					<div>
+						<p class="text-sm font-medium text-white">{{global.session?.user?.name}} <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord(global.session?.user?.role)">{{LG( (global.session?.user?.role?.charAt(0)?.toUpperCase()) + (global.session?.user?.role?.slice(1)) )}}</span></p>
+						<p class="text-xs mt-1 text-white/60">{{global.session?.user?.email}}</p>
+					</div>
+				</div>
 				<div class="p-4 border-b border-white/10 xl:hidden">
 					<p class="text-sm font-medium text-white">{{global.session?.user?.name}}</p>
 					<p class="break-all text-sm text-white/60">{{global.session?.user?.email}}</p>
@@ -274,7 +283,7 @@
 						{{LG("About")}}
 					</a>
 				</div>
-				<div class="border-t border-white/10 px-4 py-2">
+				<div class="border-t border-white/10 px-4 py-2 flex items-center">
 					<ion-icon name="language-outline" class="h-4 w-4"></ion-icon>
 					<select [value]="global.settings.lang" (change)="global.changeLanguage($any($event.target).value); showUserMenu = false" class="ml-2 text-sm cursor-pointer bg-transparent text-white focus:outline-none">
 						<option *ngFor="let lang of global.languages" [value]="lang.code" [lang]="lang.code" [selected]="lang.code == global.settings.lang" class="bg-modernsecond text-white">{{lang.name}}</option>
@@ -288,6 +297,18 @@
 				</div>
 			</div>
 			}
+		</div>
+		<div class="flex flex-row gap-4" *ngIf="global.demo">
+			<button (click)="global.logoutRedirect();" class="w-12 h-12 bg-modernsecond rounded-xl flex items-center justify-center cursor-pointer">
+				<ion-icon name="log-in-outline" class="h-6 w-6"></ion-icon>
+			</button>
+			<a routerLink="/free" class="w-12 h-12 bg-green-700 rounded-xl flex items-center justify-center cursor-pointer">
+				<ion-icon name="gift-outline" class="h-6 w-6"></ion-icon>
+<!--				<span class="text-sm font-medium text-white">{{LG("Free")}}</span>-->
+			</a>
+			<a routerLink="/pricing" class="w-12 h-12 bg-modernsecond rounded-xl flex items-center justify-center cursor-pointer">
+				<ion-icon name="cash-outline" class="h-6 w-6"></ion-icon>
+			</a>
 		</div>
 	</div>
 </header>
