@@ -4,7 +4,7 @@
 	"title": "Collaborative Wiki",
 	"category": "Knowledge",
 	"version": "v1.12.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,28 @@
 		"Slab"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9526,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8187,
+				"path": "/"
+			}
+		],
+		"services": [
+			"outline"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql",
+			"redis"
+		],
+		"setupRoot": true
 	}
 }
