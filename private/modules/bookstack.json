@@ -4,7 +4,7 @@
 	"title": "Team Documentation",
 	"category": "Knowledge",
 	"version": "v26.09.3",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,20 @@
 		"Notion"
 	],
 	"default": {
+		"addLineInDirectory": "AllowOverride FileInfo Options=MultiViews,Indexes,FollowSymLinks",
+		"config": true,
 		"enabled": true,
+		"followSymLinks": true,
 		"localPort": 9419,
+		"path": "/usr/local/modules/bookstack/public",
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [
+			"mysql"
+		],
+		"setupRoot": true
 	}
 }
