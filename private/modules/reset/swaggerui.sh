@@ -7,7 +7,7 @@ fi
 
 echo "#Reset swaggerui##################"
 CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
-PRIMARY=$(jq -r ".info.primary" /disk/admin/modules/_config_/_core_.json)
+PRIMARY="$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json).maxi.cloud"
 rm -rf /disk/admin/modules/swaggerui
 mkdir -p /disk/admin/modules/swaggerui
 
