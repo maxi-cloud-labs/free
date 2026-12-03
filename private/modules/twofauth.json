@@ -61,7 +61,7 @@
 		"indexes": true,
 		"localPort": 9586,
 		"multiViews": true,
-		"path": "/usr/local/modules/2fauth/public",
+		"path": "/usr/local/modules/twofauth/public",
 		"permissions": [
 			"user"
 		],

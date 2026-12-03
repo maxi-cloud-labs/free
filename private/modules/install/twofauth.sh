@@ -2,8 +2,8 @@
 
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
-cd /usr/local/modules/2fauth
-composer -n install
+cd /home/ai/build/cache/clone/twofauth
+composer -n install --no-dev
 cat > .env << EOF
 APP_NAME=2FAuth
 APP_ENV=local
@@ -19,7 +19,7 @@ LOG_LEVEL=notice
 CACHE_DRIVER=file
 SESSION_DRIVER=file
 DB_CONNECTION=sqlite
-DB_DATABASE=/usr/local/modules/2fauth/database/database.sqlite
+DB_DATABASE=/home/ai/build/cache/clone/twofauth/database/database.sqlite
 DB_HOST=
 DB_PORT=
 DB_USERNAME=
@@ -65,6 +65,9 @@ sed -i -e "s@^APP_KEY=.*@APP_KEY=base64:${KEY}@" .env
 sqlite3 database/database.sqlite ""
 php artisan 2fauth:install --no-interaction
 mv .env env
-ln -sf /disk/admin/modules/2fauth/env .env
 rm database/database.sqlite
-rm bootstrap/cache/*
+rm -f bootstrap/cache/*
+rm -rf $DIR
+mkdir -p $DIR
+rsync -a --exclude .git --exclude tests --exclude node_modules --exclude .env ./ $DIR/
+ln -sf /disk/admin/modules/twofauth/env $DIR/.env
