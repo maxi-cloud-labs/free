@@ -4,7 +4,7 @@
 	"title": "JavaScript Sandbox",
 	"category": "Developer",
 	"version": "master",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": true,
