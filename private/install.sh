@@ -3,7 +3,7 @@
 #On PC
 cat > /dev/null << EOF
 tar -cjpf a.tbz2 app/ auth/ kernel/ rootfs/ screenAvr/ moduleApache2/ pam/ moduleIpApache2/ private/install.sh private/modules/ private/preseed*.cfg build/screen
-scp a.tbz2 build/img/clone.tbz2 ai@pi5:/home/ai
+cp a.tbz2 build/img/cache.tbz2 /tmp/2/home/ai
 rm a.tbz2
 EOF
 
@@ -97,6 +97,16 @@ echo "################################"
 sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
 locale-gen
 
+if [ -f "/home/ai/cache.tbz2" ]; then
+	echo "################################"
+	echo "Extraction of cache"
+	echo "################################"
+	apt-get -y install lbzip2
+	tar -I lbzip2 -xpf /home/ai/cache.tbz2 -C /home/ai/build
+	mv /home/ai/build/cache/apt-archives/* /var/cache/apt/archives/
+	rm -f /home/ai/cache.tbz2
+fi
+
 echo "################################"
 echo "Upgrade"
 echo "################################"
@@ -116,19 +126,18 @@ INSTALL_LIST=`find $MM -name "*.json" -printf "%f\n" | sort`
 INSTALL_TOTAL=`echo "$INSTALL_LIST" | wc -l`
 INSTALL_COUNT=0
 clone() {
-	PATHB=/usr/local/modules
-	echo "################################"
-	echo "$1"
-	echo "################################"
-	cd $PATHB
-	if [ -z "$MM" ]; then
-		MM=/home/ai/private/modules
+	CACHE=/home/ai/build/cache/clone/$1
+	GITHUB=$(jq -r .github "$PP/modules/$1.json")
+	VERSION=$(jq -r .version "$PP/modules/$1.json")
+	echo "Clone $1 ($GITHUB $VERSION)"
+	mkdir -p /home/ai/build/cache/clone
+	git clone "https://github.com/$GITHUB" "$CACHE" || return 1
+	if [ -n "$VERSION" ] && [ "$VERSION" != "HEAD" ]; then
+		if ! git -c safe.directory="$CACHE" -C "$CACHE" checkout -q -f "$VERSION"; then
+			git -c safe.directory="$CACHE" -C "$CACHE" fetch -q --tags origin
+			git -c safe.directory="$CACHE" -C "$CACHE" checkout -q -f "$VERSION" || return 1
+		fi
 	fi
-	git clone https://github.com/`jq -r .github $MM/$1.json` $1
-	cd $1
-	git checkout `jq -r .version $MM/$1.json`
-	rm -rf .git
-	cd ..
 }
 
 installModule() {
@@ -144,6 +153,9 @@ installModule() {
 		echo "Install: $1 ($INSTALL_COUNT / $INSTALL_TOTAL)"
 		echo "################################"
 		DATESTARTM=`date +%s`
+		if [ "$(jq -r .installMethod $PP/modules/$1.json)" = "clone" ] && [ ! -d /home/ai/build/cache/clone/$1 ]; then
+			clone $1
+		fi
 		if [ -f $PP/modules/install/$1.sh ]; then
 			PP=$PP $PP/modules/install/$1.sh
 		else
@@ -257,22 +269,10 @@ echo "installModules: pip"
 echo "################################"
 installModulesByType "pip"
 
-if [ -f "/home/ai/clone.tbz2" ]; then
-	echo "################################"
-	echo "Extraction instead of cloning"
-	echo "################################"
-	apt-get -y install lbzip2
-	tar -I lbzip2 -xpf /home/ai/clone.tbz2 -C /usr/local/modules
-	sync
-	rm -f /home/ai/clone.tbz2
-else
-	for NAME in $INSTALL_LIST; do
-		METHOD=`jq -r .installMethod $MM/$NAME`
-		if [ "$METHOD" = "clone" ]; then
-			echo "clone ${NAME%.json}"
-		fi
-	done
-fi
+echo "################################"
+echo "installModules: clone"
+echo "################################"
+installModulesByType "clone"
 
 echo "################################"
 echo "installModules: All"
@@ -333,7 +333,7 @@ rm -f /etc/udev/rules.d/99-rpi-keyboard.rules
 rm -f /etc/systemd/system/multi-user.target.wants/nginx.service
 rm -f /etc/systemd/system/multi-user.target.wants/named.service
 rm -f /etc/systemd/system/multi-user.target.wants/sshswitch.service
-rm -rf /var/cache/apt/archives/*.deb
+mv /var/cache/apt/archives/* /home/ai/build/cache/apt-archives/
 rm -rf /root /lost+found /usr/local/games /opt/containerd /opt/pigpio
 rm -rf /var/lib/bluetooth /var/lib/docker /var/lib/raspberrypi /var/lib/NetworkManager /var/cache-admin
 mkdir /var/cache-admin /var/log/_core_ /var/log/zigbee2mqtt /var/log/triliumnotes
