@@ -4,7 +4,7 @@
 	"title": "Community Discussion",
 	"category": "Collaboration",
 	"version": "v3.4.6",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,28 @@
 		"vBulletin"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9431,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8184,
+				"path": "/"
+			}
+		],
+		"services": [
+			"discourse"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"redis",
+			"postgresql"
+		],
+		"setupRoot": true
 	}
 }

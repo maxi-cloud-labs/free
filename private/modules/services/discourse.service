@@ -1,0 +1,21 @@
+[Unit]
+Description=Discourse
+After=network.target postgresql.service redis-server.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/bin/bundle exec unicorn -c config/unicorn.conf.rb
+WorkingDirectory=/usr/local/modules/discourse
+EnvironmentFile=/disk/admin/modules/discourse/env
+
+[Install]
+WantedBy=multi-user.target
