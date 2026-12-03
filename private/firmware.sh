@@ -39,6 +39,7 @@ fi
 cd `dirname $0`
 echo "Current directory is now `pwd`"
 PP=`pwd`/..
+TMP_IMG=${PP}/build/tmp
 
 umount ${DISK}*
 umount ${DISK}*
@@ -65,11 +66,11 @@ zip -q -r ${PP}/build/img/partition1.zip ./bcm2712-rpi-5-b.dtb ./bcm2712-rpi-cm5
 cd ${PP}
 ROOTFS=/tmp/2
 if [ $CLEAN = 1 ]; then
-	rm -rf /tmp/_img/
+	rm -rf ${TMP_IMG}
 fi
-mkdir -p /tmp/_img/
-if [ -f /tmp/_img/_os${POSTNAME}_.img ]; then
-	echo "No creation as /tmp/_img/_os${POSTNAME}_.img already exists"
+mkdir -p ${TMP_IMG}
+if [ -f ${TMP_IMG}/_os${POSTNAME}_.img ]; then
+	echo "No creation as ${TMP_IMG}/_os${POSTNAME}_.img already exists"
 else
 	if [ ! -f ${PP}/client/src/assets/modulesmeta.json -o $(find ${PP}/private/modules -type f -printf '%T@ %p\n' | sort -n | tail -1 | cut -d " " -f2-) -nt ${PP}/client/src/assets/modulesmeta.json ]; then
 		php ${PP}/private/modules-update.php
@@ -160,7 +161,7 @@ EOF
 	echo "${ROOTFS}/etc/fstab has been modified. It will be reverted once squashfs is finished"
 	cd ${ROOTFS}
 	DATESTARTS=`date +%s`
-	mksquashfs . /tmp/_img/_os${POSTNAME}_.img -comp zstd -Xcompression-level $COMPRESSION -b 256K -ef /tmp/squashfs-exclude.txt
+	mksquashfs . ${TMP_IMG}/_os${POSTNAME}_.img -comp zstd -Xcompression-level $COMPRESSION -b 256K -ef /tmp/squashfs-exclude.txt
 	DATEFINISHS=`date +%s`
 	DELTAS=$((DATEFINISHS - DATESTARTS))
 	echo "Squashfs done in $((DELTAS / 60))m $((DELTAS % 60))s"
@@ -168,7 +169,7 @@ EOF
 	for MODULE in ${LIST}; do
 		mkdir -p /tmp/_stage/usr/local/modules/${MODULE}
 		mount --bind ${ROOTFS}/usr/local/modules/${MODULE} /tmp/_stage/usr/local/modules/${MODULE}
-		mksquashfs /tmp/_stage /tmp/_img/${MODULE}.img -comp gzip
+		mksquashfs /tmp/_stage ${TMP_IMG}/${MODULE}.img -comp gzip
 		umount /tmp/_stage/usr/local/modules/${MODULE}
 		rmdir /tmp/_stage/usr/local/modules/${MODULE}
 	done
@@ -180,7 +181,7 @@ sync
 umount ${DISK}*
 umount ${DISK}*
 
-SIZEOS=$(du -b /tmp/_img | cut -f1)
+SIZEOS=$(du -b ${TMP_IMG} | cut -f1)
 echo "Squashfs Size: $((SIZEOS / 1024 / 1024)) MiB = $((SIZEOS / 1024 / 1024 / 1024)) GiB"
 SIZE=$(((SIZEOS + (1024 + 128 + 4) * 1024 * 1024) / 1024 / 1024 / 4))
 echo "Img Size: $((SIZE * 4)) MiB = $((SIZE * 4 / 1024)) GiB"
@@ -219,9 +220,9 @@ mount ${LOSETUP}p2 /tmp/2
 rm -rf /tmp/2/lost+found/
 mkdir -p /tmp/2/fs/upper/ /tmp/2/fs/lower/ /tmp/2/fs/overlay/ /tmp/2/fs/work/ /tmp/2/fs/img/
 DATESTARTS=`date +%s`
-LIST=$(ls /tmp/_img/)
+LIST=$(ls ${TMP_IMG})
 for FILE in ${LIST}; do
-	dd if=/tmp/_img/${FILE} of=/tmp/2/fs/img/${FILE} bs=16M oflag=direct status=progress
+	dd if=${TMP_IMG}/${FILE} of=/tmp/2/fs/img/${FILE} bs=16M oflag=direct status=progress
 done
 sync
 sync
