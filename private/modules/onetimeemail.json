@@ -4,7 +4,7 @@
 	"title": "Disposable Email",
 	"category": "Utils",
 	"version": "2025-11-11",
-	"installMethod": "?",
+	"installMethod": "install",
 	"web": true,
 	"recommended": false,
 	"finished": false,
