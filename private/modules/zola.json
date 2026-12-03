@@ -4,7 +4,7 @@
 	"title": "Site Generator",
 	"category": "Knowledge",
 	"version": "v0.21.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": false,
 	"recommended": false,
 	"finished": false,
@@ -28,6 +28,8 @@
 		"Wix"
 	],
 	"default": {
-		"cmds": []
+		"cmds": [
+			"/usr/local/bin/zola"
+		]
 	}
 }
