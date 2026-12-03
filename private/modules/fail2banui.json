@@ -41,7 +41,7 @@
 			}
 		],
 		"services": [
-			"fail2bainui"
+			"fail2banui"
 		],
 		"setup": true,
 		"setupDependencies": [],

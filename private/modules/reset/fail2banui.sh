@@ -12,7 +12,7 @@ mkdir /disk/admin/modules/fail2banui
 systemctl start fail2banui.service
 systemctl enable fail2banui.service
 
-PORT=8118
+PORT=8120
 URL="http://localhost:$PORT"
 TIMEOUT=20
 while [ $TIMEOUT -gt 0 ]; do

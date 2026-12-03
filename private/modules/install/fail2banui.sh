@@ -2,9 +2,13 @@
 
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
-cd /usr/local/modules/fail2banui
+cd /home/ai/build/cache/clone/fail2banui
 go mod tidy
-go -o fail2ban-ui cmd/server/main.go
+go build -o fail2ban-ui ./cmd/server
+rm -rf $DIR
+mkdir -p $DIR
+cp fail2ban-ui $DIR/
+cd $DIR
 ln -sf /disk/admin/modules/fail2banui/fail2ban-ui.db
 ln -sf /disk/admin/modules/fail2banui/fail2ban-ui.db-shm
 ln -sf /disk/admin/modules/fail2banui/fail2ban-ui.db-wal
