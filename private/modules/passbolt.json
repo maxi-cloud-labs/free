@@ -4,11 +4,11 @@
 	"title": "Password Manager",
 	"category": "Utils",
 	"version": "v5.7.2",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "MySQL",
 	"github": "passbolt/passbolt_api",
 	"description": "A team password manager for securely storing, organizing, and sharing credentials.",
 	"hero": "a glowing bolt-shaped key being passed securely between team members' hands. high-stakes, collaborative, heist-like",
@@ -28,10 +28,21 @@
 		"Keeper Security"
 	],
 	"default": {
+		"addLineInDirectory": "AllowOverride FileInfo Options=MultiViews,Indexes,FollowSymLinks",
+		"config": true,
 		"enabled": true,
+		"followSymLinks": true,
 		"localPort": 9530,
+		"path": "/usr/local/modules/passbolt/webroot",
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [
+			"mysql",
+			"postfix"
+		],
+		"setupRoot": true
 	}
 }
