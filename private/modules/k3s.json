@@ -4,7 +4,7 @@
 	"title": "Lightweight Container",
 	"category": "Server",
 	"version": "v1.35.0+k3s1",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": false,
 	"recommended": false,
 	"finished": false,
@@ -29,7 +29,7 @@
 	],
 	"default": {
 		"cmds": [
-			""
+			"/usr/local/bin/k3s"
 		]
 	}
 }
