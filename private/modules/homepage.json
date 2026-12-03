@@ -4,7 +4,7 @@
 	"title": "Service Dashboard",
 	"category": "Server",
 	"version": "v2.8.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": true,
 	"finished": false,
@@ -28,8 +28,23 @@
 	],
 	"default": {
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9461,
 		"permissions": [],
-		"permissionsPublicForbidden": true
+		"permissionsPublicForbidden": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8152,
+				"path": "/"
+			}
+		],
+		"services": [
+			"homepage"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
