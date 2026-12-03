@@ -3,8 +3,8 @@
 	"name": "Netdata",
 	"title": "Live Infrastructure Monitor",
 	"category": "Server",
-	"version": "v2.12.3",
-	"installMethod": "?",
+	"version": "2.13.0",
+	"installMethod": "apt-source",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -31,6 +31,19 @@
 		"enabled": true,
 		"localPort": 9507,
 		"permissions": [],
-		"permissionsPublicForbidden": true
+		"permissionsPublicForbidden": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 19999,
+				"path": "/"
+			}
+		],
+		"services": [
+			"netdata"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
