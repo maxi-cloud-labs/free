@@ -28,11 +28,20 @@
 		"vBulletin"
 	],
 	"default": {
+		"addLineInDirectory": "AllowOverride FileInfo Options=MultiViews,Indexes,FollowSymLinks",
+		"config": true,
 		"enabled": true,
+		"followSymLinks": true,
 		"localPort": 9450,
 		"path": "/usr/local/modules/flarum/public",
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [
+			"mysql"
+		],
+		"setupRoot": true
 	}
 }
