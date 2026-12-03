@@ -4,7 +4,7 @@
 	"title": "File Manager",
 	"category": "Collaboration",
 	"version": "v7.13.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,17 @@
 		"Google Drive"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
+		"followSymLinks": true,
 		"localPort": 9448,
+		"path": "/usr/local/modules/filegator/dist",
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
