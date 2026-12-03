@@ -4,7 +4,7 @@
 	"title": "Note Taking",
 	"category": "Productivity",
 	"version": "server-v3.4.1",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,25 @@
 		"Notion"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9472,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8176,
+				"path": "/"
+			}
+		],
+		"services": [
+			"joplin"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
