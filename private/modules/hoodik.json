@@ -4,11 +4,11 @@
 	"title": "File Storage",
 	"category": "Collaboration",
 	"version": "v1.8.1",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "hudikhq/hoodik",
 	"description": "A self-hosted encrypted cloud drive for private file storage and sharing.",
 	"hero": "a hooded figure guarding a glowing encrypted drive-shaped vault. mysterious, protective, stealthy",
@@ -32,6 +32,20 @@
 		"localPort": 9462,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8132,
+				"path": "/"
+			}
+		],
+		"services": [
+			"hoodik"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
