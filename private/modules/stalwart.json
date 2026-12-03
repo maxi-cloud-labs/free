@@ -4,7 +4,7 @@
 	"title": "Mail and Collaboration",
 	"category": "Server",
 	"version": "v1.1.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,9 +28,25 @@
 		"Zoho Mail"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
+		"homepage": "/admin",
 		"localPort": 9573,
 		"permissions": [],
-		"permissionsPublicForbidden": true
+		"permissionsPublicForbidden": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8158,
+				"path": "/"
+			}
+		],
+		"services": [
+			"stalwart"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
