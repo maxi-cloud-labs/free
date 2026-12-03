@@ -1,0 +1,22 @@
+[Unit]
+Description=Mattermost
+After=network.target postgresql.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=notify
+TimeoutStartSec=300
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/modules/mattermost/bin/mattermost
+WorkingDirectory=/usr/local/modules/mattermost
+LimitNOFILE=49152
+
+[Install]
+WantedBy=multi-user.target

@@ -4,11 +4,11 @@
 	"title": "Software Collaboration",
 	"category": "Collaboration",
 	"version": "v11.1.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "PostgreSQL",
 	"github": "mattermost/mattermost",
 	"description": "A secure team collaboration platform for messaging, channels, and software development workflows.",
 	"hero": "a crew of engineers on a ship deck with glowing speech bubbles coordinating over the sea. teamwork, adventurous, secure",
@@ -27,10 +27,32 @@
 		"Slack"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9495,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8147,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8147,
+				"path": "/api/v4/websocket"
+			}
+		],
+		"services": [
+			"mattermost"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql"
+		],
+		"setupRoot": true
 	}
 }
