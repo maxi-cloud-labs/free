@@ -4,11 +4,11 @@
 	"title": "Audiobook Podcast",
 	"category": "Media",
 	"version": "v2.26.2",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "advplyr/audiobookshelf",
 	"description": "A personal server for streaming audiobooks and podcasts with synchronized listening progress.",
 	"hero": "a cozy old bookshelf with glowing sound waves rising from open books, headphones resting on top. warm, nostalgic, storytelling magic",
@@ -33,12 +33,24 @@
 		"permissions": [
 			"user"
 		],
+		"reset": true,
 		"reverseProxy": [
 			{
 				"type": "http",
 				"port": 8092,
 				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8092,
+				"path": "/socket.io"
 			}
-		]
+		],
+		"services": [
+			"audiobookshelf"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
