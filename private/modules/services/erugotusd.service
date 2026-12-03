@@ -1,0 +1,21 @@
+[Unit]
+Description=Erugo tusd
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/modules/erugo/tusd -host 127.0.0.1 -port 8182 -behind-proxy -hooks-http http://127.0.0.1:8181/api/tusd-hooks -upload-dir /disk/admin/modules/erugo/storage/app/uploads -base-path /files/
+WorkingDirectory=/usr/local/modules/erugo
+Environment=PHP_CLI_SERVER_WORKERS=4
+
+[Install]
+WantedBy=multi-user.target

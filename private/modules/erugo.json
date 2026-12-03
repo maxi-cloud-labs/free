@@ -4,7 +4,7 @@
 	"title": "File Sharing",
 	"category": "Collaboration",
 	"version": "v0.2.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,33 @@
 		"WeTransfer"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9443,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8182,
+				"path": "/files"
+			},
+			{
+				"type": "http",
+				"port": 8181,
+				"path": "/"
+			}
+		],
+		"services": [
+			"erugo",
+			"erugoqueue",
+			"erugoscheduler",
+			"erugotusd"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }

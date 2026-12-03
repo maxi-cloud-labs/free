@@ -1,0 +1,21 @@
+[Unit]
+Description=Erugo
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/bin/php artisan serve --host=127.0.0.1 --port=8181 --no-reload
+WorkingDirectory=/usr/local/modules/erugo
+Environment=PHP_CLI_SERVER_WORKERS=4
+
+[Install]
+WantedBy=multi-user.target
