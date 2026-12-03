@@ -3,12 +3,12 @@
 	"name": "Superset",
 	"title": "Data Visualization",
 	"category": "Productivity",
-	"version": "5.0.0",
-	"installMethod": "?",
+	"version": "6.1.0",
+	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "apache/superset",
 	"description": "A business intelligence platform for exploring data, building charts, and sharing interactive dashboards.",
 	"hero": "a majestic glowing dashboard of charts forming a mountain range, the sun rising behind. data-landscape, vivid, grand",
@@ -28,10 +28,25 @@
 		"Tableau"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9577,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8163,
+				"path": "/"
+			}
+		],
+		"services": [
+			"superset"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }

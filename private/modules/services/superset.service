@@ -1,0 +1,22 @@
+[Unit]
+Description=Superset
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/modules/superset/bin/gunicorn --workers 2 --threads 4 --timeout 120 --bind 127.0.0.1:8163 "superset.app:create_app()"
+WorkingDirectory=/disk/admin/modules/superset
+Environment=SUPERSET_CONFIG_PATH=/disk/admin/modules/superset/superset_config.py
+Environment=SUPERSET_HOME=/disk/admin/modules/superset
+
+[Install]
+WantedBy=multi-user.target
