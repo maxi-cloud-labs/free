@@ -4,7 +4,7 @@
 	"title": "Database Viewer",
 	"category": "Database",
 	"version": "v0.10.2",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -29,9 +29,23 @@
 	],
 	"default": {
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9525,
 		"permissions": [
 			"user"
-		]
+		],
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8168,
+				"path": "/"
+			}
+		],
+		"services": [
+			"outerbasestudio"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
