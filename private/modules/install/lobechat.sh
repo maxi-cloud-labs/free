@@ -2,9 +2,10 @@
 
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
-cd /usr/local/modules/lobechat
+cd /home/ai/build/cache/clone/lobechat
+# pnpm refuses to install (and to run scripts) while dependency build scripts aren't approved
+grep -q "^dangerouslyAllowAllBuilds:" pnpm-workspace.yaml || echo "dangerouslyAllowAllBuilds: true" >> pnpm-workspace.yaml
 pnpm install
-pnpm install @clerk/shared @playwright/browser-chromium @scarf/scarf @tree-sitter-grammars/tree-sitter-yaml canvas core-js core-js-pure es5-ext esbuild protobufjs sharp tree-sitter tree-sitter-json unrs-resolver
 
 KEY_VAULTS_SECRET=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
 BETTER_AUTH_SECRET=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
@@ -41,5 +42,9 @@ pnpm run build
 sync
 echo 3 > /proc/sys/vm/drop_caches
 
+rm -rf $DIR
+mkdir -p $DIR
+rsync -a --exclude .git --exclude tests --exclude e2e ./ $DIR/
+cd $DIR
 rm -f .env
 ln -sf /disk/admin/modules/lobechat/env .env
