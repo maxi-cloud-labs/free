@@ -4,11 +4,11 @@
 	"title": "Personal Finance",
 	"category": "Personal",
 	"version": "v6.7.9",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "MySQL",
+	"database": "SQLite",
 	"github": "firefly-iii/firefly-iii",
 	"description": "A personal finance manager for tracking accounts, transactions, budgets, and recurring expenses.",
 	"hero": "a glowing firefly illuminating a household ledger as golden transaction trails form a balanced constellation. warm, careful, hopeful",
@@ -28,10 +28,17 @@
 		"YNAB"
 	],
 	"default": {
+		"addLineInDirectory": "AllowOverride FileInfo Options=MultiViews,Indexes,FollowSymLinks",
 		"enabled": true,
+		"followSymLinks": true,
 		"localPort": 9449,
+		"path": "/usr/local/modules/fireflyiii/public",
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
