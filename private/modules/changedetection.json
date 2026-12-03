@@ -4,7 +4,7 @@
 	"title": "Change Tracker",
 	"category": "Utils",
 	"version": "0.50.7",
-	"installMethod": "?",
+	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -31,6 +31,25 @@
 		"localPort": 9421,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8134,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8134,
+				"path": "/socket.io"
+			}
+		],
+		"services": [
+			"changedetection"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
