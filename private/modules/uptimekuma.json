@@ -4,11 +4,11 @@
 	"title": "Uptime Monitor",
 	"category": "Server",
 	"version": "2.0.2",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "louislam/uptime-kuma",
 	"description": "A self-hosted uptime monitor with service checks, downtime alerts, and public status pages.",
 	"hero": "a cute bear mascot standing proudly on a glowing green status board of uptime bars. heroic, cheerful, steadfast",
@@ -32,6 +32,25 @@
 		"localPort": 9591,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8138,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8138,
+				"path": "/socket.io"
+			}
+		],
+		"services": [
+			"uptimekuma"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
