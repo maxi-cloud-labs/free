@@ -4,11 +4,11 @@
 	"title": "Mini Blogging",
 	"category": "Knowledge",
 	"version": "v0.16.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "writefreely/writefreely",
 	"description": "A minimalist Markdown blogging platform for focused writing, publishing, and federated posts.",
 	"hero": "a free-flying quill pen scattering glowing words as it goes, no walls. calm, liberating, literary",
@@ -28,10 +28,25 @@
 		"Substack"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9601,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8128,
+				"path": "/"
+			}
+		],
+		"services": [
+			"writefreely"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
