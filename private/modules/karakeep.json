@@ -4,11 +4,11 @@
 	"title": "Bookmarks",
 	"category": "Personal",
 	"version": "v0.26.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "karakeep-app/karakeep",
 	"description": "A bookmark manager for saving links, notes, and images with AI tags and full-text search.",
 	"hero": "a shiny magpie bird collecting links, notes, and photos into a glowing nest. curious, hoarder-hero, whimsical",
@@ -29,9 +29,27 @@
 	],
 	"default": {
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9474,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8172,
+				"path": "/"
+			}
+		],
+		"services": [
+			"karakeep-workers",
+			"karakeep"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"meilisearch"
+		],
+		"setupRoot": true
 	}
 }
