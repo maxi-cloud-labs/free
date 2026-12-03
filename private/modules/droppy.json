@@ -4,7 +4,7 @@
 	"title": "File Storage",
 	"category": "Utils",
 	"version": "v1.3.1",
-	"installMethod": "?",
+	"installMethod": "npm",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -32,6 +32,25 @@
 		"localPort": 9437,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8136,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8136,
+				"path": "/!/socket"
+			}
+		],
+		"services": [
+			"droppy"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
