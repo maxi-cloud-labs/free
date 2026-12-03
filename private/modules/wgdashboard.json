@@ -64,7 +64,7 @@
 			}
 		],
 		"services": [
-			"wireguarddashboard"
+			"wgdashboard"
 		],
 		"setup": true,
 		"setupDependencies": [],

@@ -2,21 +2,24 @@
 
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
-cd /home/ai
-/home/ai/rootfs/usr/local/modules/_core_/pip.sh -f /usr/local/modules/wgdashboard/penv -s
-echo "PATH before any modif: $PATH"
-PATHOLD=$PATH
-PATH=/usr/local/modules/wgdashboard/penv/bin:$PATHOLD
-export PATH=/usr/local/modules/wgdashboard/penv/bin:$PATHOLD
-echo "PATH new: $PATH python: `python --version`"
-cd /usr/local/modules/wgdashboard/src
-pip install -r requirements.txt
-PATH=$PATHOLD
-export PATH=$PATHOLD
-echo "PATH restored: $PATH"
+# The web interfaces (admin and client) are built into static/dist
+for APP in app client; do
+	cd /home/ai/build/cache/clone/wgdashboard/src/static/$APP
+	npm ci
+	npm run build
+done
+# src/ without the sources of the web interfaces, with its venv in $DIR (a venv can't be moved)
+rm -rf $DIR
+mkdir -p $DIR
+rsync -a --exclude static/app --exclude static/client /home/ai/build/cache/clone/wgdashboard/src $DIR/
+/home/ai/rootfs/usr/local/modules/_core_/pip.sh -f $DIR/penv -s
+$DIR/penv/bin/pip install -r $DIR/src/requirements.txt
+cd $DIR/src
+# systemd supervises gunicorn: no daemon mode
+sed -i -e 's|^daemon = True|daemon = False|' gunicorn.conf.py
 ln -sf /disk/admin/modules/wgdashboard/db
 ln -sf /disk/admin/modules/wgdashboard/attachments
-mkdir /var/log/wgdashboard
+mkdir -p /var/log/wgdashboard
 ln -sf /var/log/wgdashboard log
 cat > ssl-tls.ini << EOF
 [SSL/TLS]
