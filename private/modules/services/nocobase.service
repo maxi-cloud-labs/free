@@ -1,0 +1,23 @@
+[Unit]
+Description=NocoBase
+After=network.target mysql.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/modules/nocobase/node_modules/.bin/nocobase start
+WorkingDirectory=/usr/local/modules/nocobase
+Environment=HOME=/disk/admin/modules/nocobase
+# Plain node (systemd supervises it), not pm2-runtime
+Environment=APP_LAUNCH_MODE=node
+
+[Install]
+WantedBy=multi-user.target

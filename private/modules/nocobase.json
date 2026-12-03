@@ -4,11 +4,11 @@
 	"title": "No-Code Platform",
 	"category": "Productivity",
 	"version": "v1.9.6",
-	"installMethod": "?",
+	"installMethod": "npm",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "PostgreSQL",
 	"github": "nocobase/nocobase",
 	"description": "An AI-assisted no-code platform for building customizable business apps and data workflows.",
 	"hero": "a glowing building-block workshop assembling a business app from colorful modular pieces, AI assistant spark above. creative, empowering, playful",
@@ -28,10 +28,32 @@
 		"Retool"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9510,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "ws",
+				"port": 8175,
+				"path": "/ws"
+			},
+			{
+				"type": "http",
+				"port": 8175,
+				"path": "/"
+			}
+		],
+		"services": [
+			"nocobase"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql"
+		],
+		"setupRoot": true
 	}
 }
