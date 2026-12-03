@@ -1,0 +1,21 @@
+[Unit]
+Description=Paperless-ngx consumer
+After=network.target redis-server.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/modules/paperlessngx/venv/bin/python3 manage.py document_consumer --skip-checks
+WorkingDirectory=/usr/local/modules/paperlessngx/src
+Environment=PAPERLESS_CONFIGURATION_PATH=/disk/admin/modules/paperlessngx/paperless.conf
+
+[Install]
+WantedBy=multi-user.target
