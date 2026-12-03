@@ -4,12 +4,12 @@
 	"title": "Scheduler",
 	"category": "Productivity",
 	"version": "HEAD",
-	"installMethod": "?",
+	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
 	"finished": false,
 	"database": "",
-	"github": "schej-it/timeful.app",
+	"github": "schej-it/timeful",
 	"description": "A calendar-integrated scheduling tool for finding shared meeting times through availability polls.",
 	"hero": "a glowing hourglass whose sand forms overlapping calendar blocks of many friends. harmonious, warm, serene",
 	"keywords": [
@@ -27,10 +27,27 @@
 		"Doodle"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9581,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8183,
+				"path": "/"
+			}
+		],
+		"services": [
+			"timeful"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"mongodb"
+		],
+		"setupRoot": true
 	}
 }
