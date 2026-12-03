@@ -91,6 +91,7 @@ Each module is described by an exhaustive json config file. All the top-level pr
 				"path2": "The optional target path of the Apache2 module virtual host reverse proxy (default: path)."
 			}
 		],
+		"separateSquashfs": "A boolean to indicate if the module has a separate squashfs for /usr/local/modules/module.",
 		"services": [
 			"The systemd service names of the module."
 		],

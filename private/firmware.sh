@@ -151,7 +151,7 @@ else
 ./home/ai/build/
 ./home/gregoire/
 EOF
-	LIST=$(jq -r 'to_entries[] | select(.value.container != null) | .key' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesdefault.json)
+	LIST=$(jq -r 'to_entries[] | select(.value.separateSquashfs == true) | .key' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesdefault.json)
 	for MODULE in ${LIST}; do
 		echo ./usr/local/modules/${MODULE} >> /tmp/squashfs-exclude.txt
 	done
@@ -164,7 +164,7 @@ EOF
 	DATEFINISHS=`date +%s`
 	DELTAS=$((DATEFINISHS - DATESTARTS))
 	echo "Squashfs done in $((DELTAS / 60))m $((DELTAS % 60))s"
-	LIST=$(jq -r 'to_entries[] | select(.value.container != null) | .key' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesdefault.json)
+	LIST=$(jq -r 'to_entries[] | select(.value.separateSquashfs == true) | .key' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesdefault.json)
 	for MODULE in ${LIST}; do
 		mkdir -p /tmp/_stage/usr/local/modules/${MODULE}
 		mount --bind ${ROOTFS}/usr/local/modules/${MODULE} /tmp/_stage/usr/local/modules/${MODULE}
