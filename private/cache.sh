@@ -44,7 +44,7 @@ for F in $PP/modules/*.json; do
 	[ "$(jq -r .installMethod "$F")" = "clone" ] || continue
 	NAME=$(basename "$F" .json)
 	echo "Clone $NAME"
-	#CLONE "$(jq -r .github "$F")" "$(jq -r .version "$F")" "$NAME" || { echo "ERROR: $NAME"; ERROR=1; }
+	CLONE "$(jq -r .github "$F")" "$(jq -r .version "$F")" "$NAME" || { echo "ERROR: $NAME"; ERROR=1; }
 	KEEP="$KEEP $NAME"
 done
 # CLONE lines of the install scripts with literal arguments (CLONE owner/repo revision [name])
@@ -52,7 +52,7 @@ for L in $(sed -n '/\$/!s/^CLONE \([^|]*[^| ]\).*$/\1/p' $PP/modules/install/*.s
 	set -- $(echo "$L" | tr ':' ' ')
 	NAME=${3:-$(basename "$1")}
 	echo "Clone $NAME"
-	#CLONE "$1" "$2" "$NAME" || { echo "ERROR: $NAME"; ERROR=1; }
+	CLONE "$1" "$2" "$NAME" || { echo "ERROR: $NAME"; ERROR=1; }
 	KEEP="$KEEP $NAME"
 done
 # Trees of modules that are no longer cloned
@@ -72,7 +72,7 @@ cp /tmp/2/home/ai/build/cache/download/* build/cache/download/ 2> /dev/null
 cp /tmp/2/home/ai/build/cache/apt-archives/* build/cache/apt-archives/ 2> /dev/null
 cp /tmp/2/var/cache/apt/archives/*.deb build/cache/apt-archives/ 2> /dev/null
 
-rm -f $PP/../build/cache.tbz2
+mv $PP/../build/cache.tbz2 $PP/../build/cache.tbz2.bak
 echo "Creation of cache.tbz2"
 tar -I lbzip2 -cpf $PP/../build/cache.tbz2 -C $PP/../build cache
 rm -rf $CACHEDIR
