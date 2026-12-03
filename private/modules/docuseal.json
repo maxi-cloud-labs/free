@@ -4,7 +4,7 @@
 	"title": "Document Signature",
 	"category": "Productivity",
 	"version": "3.3.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,13 +28,32 @@
 		"Dropbox Sign"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9435,
 		"permissions": [
 			"user"
 		],
 		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "ws",
+				"port": 8178,
+				"path": "/cable"
+			},
+			{
+				"type": "http",
+				"port": 8178,
+				"path": "/"
+			}
+		],
+		"services": [
+			"docuseal"
+		],
 		"setup": true,
-		"setupDependencies": []
+		"setupDependencies": [
+			"ruby"
+		],
+		"setupRoot": true
 	}
 }
