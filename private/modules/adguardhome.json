@@ -4,7 +4,7 @@
 	"title": "DNS Filtering",
 	"category": "Server",
 	"version": "v0.107.80",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,9 +28,24 @@
 		"NextDNS"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9402,
 		"permissions": [],
-		"permissionsPublicForbidden": true
+		"permissionsPublicForbidden": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8157,
+				"path": "/"
+			}
+		],
+		"services": [
+			"adguardhome"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
