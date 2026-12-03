@@ -23,6 +23,7 @@ let inSetup = false;
 let ipExtern = "";
 let modulesLock: Promise<void> = Promise.resolve();
 const modulesWaking = new Set<string>();
+let idleRunning = false;
 
 //Functions
 // Serialize like the modulesMutex of the C version
@@ -220,6 +221,22 @@ export function moduleSetupDone(moduleSt) {
 			jsonWrite(modules, modulesPath);
 		}
 	});
+}
+
+// Every minute: stop the services of the hibernating modules and suspend the containers idle for 5 minutes (no request, no connection)
+export function modulesIdleWatch() {
+	setInterval(async () => {
+		if (idleRunning || inSetup)
+			return;
+		idleRunning = true;
+		const modulesDefault = jsonRead(modulesDefaultPath) ?? {};
+		const all = Object.values(modulesDefault) as any[];
+		if (all.some((m) => m?.hibernation === true))
+			await run("sudo", [HIBERNATION, "-S", "300"]);
+		if (all.some((m) => has(m, "container")))
+			await run("sudo", [CONTAINER, "-S", "300"]);
+		idleRunning = false;
+	}, 60 * 1000);
 }
 
 // Start or resume the container of an enabled module, asked by /_app_/starting.php on every reload

@@ -4,7 +4,7 @@ import { toNodeHandler } from "better-auth/node";
 import cookieParser from "cookie-parser";
 import { auth, jwkInit, port } from "./auth";
 import { websocketInit } from "./websocket";
-import { modulesInit, modulesWatch } from "./modules";
+import { modulesIdleWatch, modulesInit, modulesWatch } from "./modules";
 import express from "express";
 import morgan from "morgan";
 import cors from "cors";
@@ -44,6 +44,7 @@ function main() {
 		websocketInit();
 		modulesInit();
 		modulesWatch();
+		modulesIdleWatch();
 		console.log("Server running at http://localhost: " + port + " (" + (process.env.PRODUCTION === "true" ? "production" : "development") + ")");
 	});
 }
