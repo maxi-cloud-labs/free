@@ -4,7 +4,7 @@
 	"title": "Sqlite Viewer",
 	"category": "Database",
 	"version": "0.6.6",
-	"installMethod": "?",
+	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -30,6 +30,20 @@
 		"enabled": true,
 		"localPort": 9572,
 		"permissions": [],
-		"permissionsPublicForbidden": true
+		"permissionsPublicForbidden": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8133,
+				"path": "/"
+			}
+		],
+		"services": [
+			"sqliteweb"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }

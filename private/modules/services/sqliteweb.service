@@ -1,0 +1,20 @@
+[Unit]
+Description=sqlite-web
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/modules/sqliteweb/bin/sqlite_web --host 127.0.0.1 --port 8133 --no-browser /disk/admin/modules/sqliteweb/database.db
+WorkingDirectory=/disk/admin/modules/sqliteweb
+
+[Install]
+WantedBy=multi-user.target
