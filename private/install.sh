@@ -164,7 +164,7 @@ installModule() {
 		touch /home/ai/build/_modulesInstalled/$1
 		DATEFINISHM=`date +%s`
 		DELTAM=$((DATEFINISHM - DATESTARTM))
-		echo "Done in $((DELTAM / 60))m $((DELTAM % 60))s"
+		echo "Duration: $1 in $((DELTAM / 60))m $((DELTAM % 60))s ($INSTALL_COUNT / $INSTALL_TOTAL)"
 		INSTALL_COUNT=$((INSTALL_COUNT + 1))
 	fi
 }
