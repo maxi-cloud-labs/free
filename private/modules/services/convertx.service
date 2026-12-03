@@ -1,0 +1,23 @@
+[Unit]
+Description=ConvertX
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/bin/bun run src/index.tsx
+WorkingDirectory=/usr/local/modules/convertx
+Environment=NODE_ENV=production
+Environment=HTTP_ALLOWED=true
+EnvironmentFile=/disk/admin/modules/convertx/env
+
+[Install]
+WantedBy=multi-user.target

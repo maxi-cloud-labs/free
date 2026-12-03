@@ -4,11 +4,11 @@
 	"title": "File Converter",
 	"category": "Utils",
 	"version": "v0.14.1",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "C4illin/ConvertX",
 	"description": "A self-hosted file conversion service for documents, images, media, and numerous file formats.",
 	"hero": "a glowing alchemy transmutation circle turning one file icon into many different formats. mystical, shape-shifting, endless possibilities",
@@ -32,6 +32,20 @@
 		"localPort": 9425,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8150,
+				"path": "/"
+			}
+		],
+		"services": [
+			"convertx"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
