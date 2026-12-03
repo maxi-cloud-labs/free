@@ -2,7 +2,11 @@
 
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
-cd /usr/local/modules/yourls
+cd /home/ai/build/cache/clone/yourls
+rm -rf $DIR
+mkdir -p $DIR
+rsync -a --exclude .git --exclude tests ./ $DIR/
+cd $DIR
 ln -sf /disk/admin/modules/yourls/config.php user/config.php
 mkdir user/plugins/allow-privatebin
 cat > user/plugins/allow-privatebin/plugin.php << EOF
