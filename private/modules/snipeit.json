@@ -4,7 +4,7 @@
 	"title": "IT Asset Management",
 	"category": "Productivity",
 	"version": "v8.8.3",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,20 @@
 		"ManageEngine AssetExplorer"
 	],
 	"default": {
+		"addLineInDirectory": "AllowOverride FileInfo Options=MultiViews,Indexes,FollowSymLinks",
+		"config": true,
 		"enabled": true,
+		"followSymLinks": true,
 		"localPort": 9570,
+		"path": "/usr/local/modules/snipeit/public",
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [
+			"mysql"
+		],
+		"setupRoot": true
 	}
 }
