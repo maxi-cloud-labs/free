@@ -4,7 +4,7 @@
 	"title": "AI Media Workflows",
 	"category": "AI Generative",
 	"version": "v0.45.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -32,6 +32,25 @@
 		"localPort": 9424,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8164,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8164,
+				"path": "/ws"
+			}
+		],
+		"services": [
+			"comfyui"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }

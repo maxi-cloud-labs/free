@@ -1,0 +1,20 @@
+[Unit]
+Description=ComfyUI
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/modules/comfyui/venv/bin/python main.py --listen 127.0.0.1 --port 8164 --cpu --disable-auto-launch --base-directory /disk/admin/modules/comfyui
+WorkingDirectory=/usr/local/modules/comfyui
+
+[Install]
+WantedBy=multi-user.target
