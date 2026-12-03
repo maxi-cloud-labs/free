@@ -27,7 +27,7 @@ EOF
 unset PGPASSWORD
 
 rm -rf /disk/admin/modules/invidious
-mkdir -p /disk/admin/modules/invidious/tmp
+mkdir -p /disk/admin/modules/invidious/tmp /disk/admin/modules/invidious/companion/deno
 cp /usr/local/modules/invidious/config/config.example.yml /disk/admin/modules/invidious/config.yml
 sed -i -e "s/^  user:.*/  user: invidioususer/" /disk/admin/modules/invidious/config.yml
 sed -i -e "s/^  password:.*/  password: ${DBPASSP}/" /disk/admin/modules/invidious/config.yml

@@ -15,6 +15,7 @@ StandardError=inherit
 RestartSec=5s
 User=admin
 ExecStart=/usr/local/modules/invidious/invidious -o /var/log/invidious/invidious.log
+LogsDirectory=invidious
 WorkingDirectory=/usr/local/modules/invidious
 
 [Install]

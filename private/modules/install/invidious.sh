@@ -3,17 +3,19 @@
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
 apt-get -y install fonts-open-sans libevent-dev libevent-extra-2.1-7t64 libevent-openssl-2.1-7t64 libreadline-dev librsvg2-bin libyaml-dev
-cd /usr/local/modules
-git clone https://github.com/iv-org/invidious
-cd invidious
-git checkout 749791cd
+cd /home/ai/build/cache/clone/invidious
 sync
 echo 3 > /proc/sys/vm/drop_caches
 make
-ln -sf /disk/admin/modules/invidious/config.yml /usr/local/modules/invidious/config/
-mkdir /var/log/invidious/
+# The binary and what it reads from its working directory
+rm -rf $DIR
+mkdir -p $DIR/invidious-companion
+cp -a invidious assets locales config $DIR/
+ln -sf /disk/admin/modules/invidious/config.yml $DIR/config/
+mkdir -p /var/log/invidious/
 
-git clone https://github.com/iv-org/invidious-companion
-cd invidious-companion
-git checkout cb8d9bbb
+# invidious-companion isn't a module: its clone is cached next to the clone modules
+CLONE iv-org/invidious-companion cb8d9bbb
+cd /home/ai/build/cache/clone/invidious-companion
 deno task compile
+cp invidious_companion $DIR/invidious-companion/
