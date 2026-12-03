@@ -4,11 +4,11 @@
 	"title": "Identity Management",
 	"category": "Server",
 	"version": "26.8.2",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "PostgreSQL",
+	"database": "MySQL",
 	"github": "keycloak/keycloak",
 	"description": "An identity and access management server with single sign-on, identity federation, and role-based authorization.",
 	"hero": "a cloaked keeper wearing a ring of golden identity keys before a grand fortress gate. authoritative, protective, mythic",
@@ -28,10 +28,27 @@
 		"Okta"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9475,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8146,
+				"path": "/"
+			}
+		],
+		"services": [
+			"keycloak"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"mysql"
+		],
+		"setupRoot": true
 	}
 }

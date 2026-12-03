@@ -1,0 +1,21 @@
+[Unit]
+Description=Keycloak
+After=network.target mysql.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/modules/keycloak/bin/kc.sh start --optimized
+WorkingDirectory=/disk/admin/modules/keycloak
+EnvironmentFile=/disk/admin/modules/keycloak/env
+
+[Install]
+WantedBy=multi-user.target
