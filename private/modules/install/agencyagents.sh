@@ -2,7 +2,11 @@
 
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
-cd /usr/local/modules/agencyagents
+# Markdown files served by docsify (lib of the docsify module)
+rm -rf $DIR
+mkdir -p $DIR
+rsync -a --exclude .git /home/ai/build/cache/clone/agencyagents/ $DIR/
+cd $DIR
 ln -sf /usr/local/modules/docsify/lib/docsify.min.js
 ln -sf /usr/local/modules/docsify/lib/plugins
 ln -sf /usr/local/modules/docsify/lib/themes
