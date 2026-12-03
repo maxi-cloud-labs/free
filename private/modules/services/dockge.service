@@ -1,0 +1,25 @@
+[Unit]
+Description=Dockge
+After=network.target docker.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/modules/dockge/node_modules/.bin/tsx ./backend/index.ts
+WorkingDirectory=/usr/local/modules/dockge
+Environment=NODE_ENV=production
+Environment=DOCKGE_HOSTNAME=127.0.0.1
+Environment=DOCKGE_PORT=8153
+Environment=DOCKGE_DATA_DIR=/disk/admin/modules/dockge/data
+Environment=DOCKGE_STACKS_DIR=/disk/admin/modules/dockge/stacks
+
+[Install]
+WantedBy=multi-user.target

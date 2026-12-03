@@ -4,11 +4,11 @@
 	"title": "Compose Stack Manager",
 	"category": "Server",
 	"version": "1.5.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
-	"database": "",
+	"database": "SQLite",
 	"github": "louislam/dockge",
 	"description": "A web-based Docker Compose stack manager for editing configurations and controlling container services.",
 	"hero": "a harbor master arranging neatly labeled shipping containers on a glowing dockside control panel. practical, calm, industrial",
@@ -29,8 +29,30 @@
 	],
 	"default": {
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9432,
 		"permissions": [],
-		"permissionsPublicForbidden": true
+		"permissionsPublicForbidden": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8153,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8153,
+				"path": "/socket.io"
+			}
+		],
+		"services": [
+			"dockge"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"docker"
+		],
+		"setupRoot": true
 	}
 }
