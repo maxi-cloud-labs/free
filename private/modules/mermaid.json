@@ -3,13 +3,13 @@
 	"name": "Mermaid",
 	"title": "Diagram Visualization Tool",
 	"category": "Productivity",
-	"version": "mermaid@11.9.0",
-	"installMethod": "?",
+	"version": "03fd248f",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
 	"database": "",
-	"github": "mermaid-js/mermaid",
+	"github": "mermaid-js/mermaid-live-editor",
 	"description": "A text-based diagram generator for flowcharts, sequence diagrams, and technical visualizations.",
 	"hero": "a graceful mermaid whose tail flows into a glowing flowchart diagram. mythical, elegant, underwater-dreamlike",
 	"keywords": [
@@ -28,6 +28,7 @@
 		"Miro"
 	],
 	"default": {
+		"addLineInDirectory": "RewriteBase /\n\t\tRewriteRule ^index\\.html$ - [L]\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteCond %{REQUEST_FILENAME} !-d\n\t\tRewriteRule . /index.html [L]",
 		"enabled": true,
 		"localPort": 9498,
 		"permissions": [
