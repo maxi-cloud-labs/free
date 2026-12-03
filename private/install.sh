@@ -117,7 +117,7 @@ apt-get -y upgrade
 echo "################################"
 echo "Basic apt"
 echo "################################"
-apt-get -y install jq
+apt-get -y install jq rsync
 apt-get -y install evtest qrencode dos2unix lrzsz libpam-oath oathtool cryptsetup-bin lsof hdparm screen figlet toilet composer network-manager bind9 acl telnet netcat-openbsd socat pamtester expect rsyslog ninja-build node-typescript
 apt-get -y install liboath-dev libinput-dev libboost-dev libboost-system-dev libboost-thread-dev libboost-filesystem-dev libcurl4-openssl-dev libssl-dev libbluetooth-dev libturbojpeg0-dev libldap-dev libsasl2-dev apache2-dev libpam0g-dev libnm-dev libjwt-dev libsystemd-dev libdb-dev libprotobuf32 libjpeg62-turbo-dev
 
