@@ -4,7 +4,7 @@
 	"title": "Private Web Analytics",
 	"category": "Server",
 	"version": "v3.2.1",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,10 +28,33 @@
 		"Google Analytics"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"localPort": 9543,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8196,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8196,
+				"path": "/live/websocket"
+			}
+		],
+		"services": [
+			"plausible"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql",
+			"clickhouse"
+		],
+		"setupRoot": true
 	}
 }

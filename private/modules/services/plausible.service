@@ -1,0 +1,23 @@
+[Unit]
+Description=Plausible Analytics
+After=network.target postgresql.service clickhouse.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+ExecStart=/usr/local/modules/plausible/bin/plausible start
+WorkingDirectory=/disk/admin/modules/plausible
+RuntimeDirectory=plausible
+Environment=RELEASE_TMP=/run/plausible HOME=/disk/admin/modules/plausible LANG=C.UTF-8
+EnvironmentFile=/disk/admin/modules/plausible/env
+
+[Install]
+WantedBy=multi-user.target
