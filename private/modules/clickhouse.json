@@ -1,0 +1,39 @@
+{
+	"module": "clickhouse",
+	"name": "ClickHouse",
+	"title": "ClickHouse Database",
+	"category": "Database",
+	"version": "26.8.53.10",
+	"installMethod": "apt-source",
+	"web": false,
+	"recommended": false,
+	"finished": false,
+	"database": "",
+	"github": "ClickHouse/ClickHouse",
+	"description": "A column-oriented database for fast analytical queries over large volumes of events and logs.",
+	"hero": "towering columns of light streaming numbers upward like a skyline of data. fast, analytical, monumental",
+	"keywords": [
+		"analytics",
+		"columnar",
+		"database",
+		"events",
+		"olap",
+		"query",
+		"sql",
+		"timeseries"
+	],
+	"proprietary": [
+		"Google BigQuery",
+		"Snowflake"
+	],
+	"default": {
+		"config": true,
+		"enabled": true,
+		"services": [
+			"clickhouse"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
+	}
+}

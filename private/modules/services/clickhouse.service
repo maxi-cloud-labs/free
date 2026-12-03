@@ -1,0 +1,22 @@
+[Unit]
+Description=ClickHouse
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=clickhouse
+ExecStart=/usr/bin/clickhouse-server --config=/etc/clickhouse-server/config.xml
+LimitNOFILE=500000
+RuntimeDirectory=clickhouse-server
+Environment=MALLOC_CONF=background_thread:true
+
+[Install]
+WantedBy=multi-user.target
