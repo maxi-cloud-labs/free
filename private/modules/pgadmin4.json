@@ -3,8 +3,8 @@
 	"name": "pgAdmin 4",
 	"title": "PostgreSQL Viewer",
 	"category": "Database",
-	"version": "REL-9_10",
-	"installMethod": "?",
+	"version": "9.19",
+	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -28,9 +28,27 @@
 		"dbForge Studio for PostgreSQL"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9532,
 		"permissions": [],
-		"permissionsPublicForbidden": true
+		"permissionsPublicForbidden": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8140,
+				"path": "/"
+			}
+		],
+		"services": [
+			"pgadmin4"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql"
+		],
+		"setupRoot": true
 	}
 }
