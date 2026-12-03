@@ -4,7 +4,7 @@
 	"title": "PHP Sandbox",
 	"category": "Developer",
 	"version": "v3.1",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"finished": false,
@@ -26,6 +26,7 @@
 	"default": {
 		"enabled": true,
 		"localPort": 9537,
+		"path": "/usr/local/modules/phpsandbox/toolkit",
 		"permissions": [
 			"user"
 		]
