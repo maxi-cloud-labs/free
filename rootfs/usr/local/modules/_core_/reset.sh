@@ -36,7 +36,10 @@ PP=`pwd`
 
 if [ -n "$TIMEZONE" ]; then
 	if timedatectl list-timezones | grep -qx "$TIMEZONE"; then
-		timedatectl set-timezone -- "$TIMEZONE"
+		timedatectl set-timezone -- "$TIMEZONE" || exit 1
+	else
+		echo "Unknown timezone $TIMEZONE"
+		exit 1
 	fi
 	exit
 fi
