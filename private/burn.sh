@@ -2,12 +2,13 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for burn [-d disk -e -f -h -r -z]"
+echo "Usage for burn [-d disk -e -f -h -r -s -z]"
 echo "d disk:	set /dev/disk[1-2] (sda or mmcblk0p)"
 echo "e:	Extract image"
 echo "f:	Use final image"
 echo "h:	Print this usage and exit"
 echo "r:	Resize disk"
+echo "s:	Don't copy all modules img"
 echo "z:	Force if disk size is not the usual"
 exit 0
 }
@@ -15,15 +16,17 @@ exit 0
 DISK=/dev/sda
 POSTNAME=""
 EXTRACT=0
+COPY_IMG=1
 FORCE=0
 RESIZE=0
-while getopts d:efhz opt; do
+while getopts d:efhrsz opt; do
 	case "$opt" in
 		d) DISK="/dev/${OPTARG}";FORCE=1;;
 		e) EXTRACT=1;RESIZE=1;;
 		f) POSTNAME="-final";;
 		h) helper;;
 		r) RESIZE=1;;
+		s) COPY_IMG=0;;
 		z) FORCE=1;;
 	esac
 done
@@ -61,15 +64,32 @@ dd if=${IMG} of=${OFF} bs=31M status=progress
 sync
 umount ${DISK}*
 umount ${DISK}*
-if [ $RESIZE = 1 ]; then
+if [ $COPY_IMG = 1 -o $RESIZE = 1 ]; then
+	echo "Resizing"
 	growpart ${OFF} 2
 	sleep 1
 	resize2fs ${DISK}2
 	#e2fsck -f -p ${DISK}2
 fi
-if [ $EXTRACT = 1 ]; then
+if [ $COPY_IMG = 1 ]; then
 	mount ${DISK}2 /tmp/2
-	unsquashfs -f -d /tmp/2 /tmp/2/fs/os.img
+	for F in `ls ../build/tmp/`; do
+		if [ $F = _os_.img ]; then
+			continue
+		fi
+		echo "Copying $F"
+		cp ../build/tmp/$F /tmp/2/fs/img/${F}
+	done
+	sync
+	umount ${DISK}*
+	umount ${DISK}*
+fi
+if [ $EXTRACT = 1 ]; then
+	echo "Extracting"
+	mount ${DISK}2 /tmp/2
+	for F in `ls /tmp/2/fs/img/*.img`; do
+		unsquashfs -f -d /tmp/2 /tmp/2/fs/img/$F
+	done
 	rm -rf /tmp/2/fs/
 	cp ../build/img/initramfs_2712.orig /tmp/1/initramfs_2712
 	sync

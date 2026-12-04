@@ -47,7 +47,7 @@
 +fi
 +mount -t squashfs -o loop /root_/fs/img/_os_.img /root_/fs/lower
 +if [ -f /root_/reset.overlay ]; then
-+	rm -rf /root_/fs/upper /root_/fs/work /root_/reset.overlay
++	rm -rf /root_/fs/upper /root_/fs/work /root_/fs/overlay/* /root_/reset.overlay
 +	mkdir /root_/fs/upper
 +	mkdir /root_/fs/work
 +fi
