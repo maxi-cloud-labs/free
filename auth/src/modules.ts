@@ -225,6 +225,8 @@ export function moduleSetupDone(moduleSt) {
 
 // Every minute: stop the services of the hibernating modules and suspend the containers idle for 5 minutes (no request, no connection)
 export function modulesIdleWatch() {
+	if (process.env.PRODUCTION !== "true")
+		return;
 	setInterval(async () => {
 		if (idleRunning || inSetup)
 			return;
