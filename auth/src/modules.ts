@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync, copyFileSync } from "fs";
+import { mkdirSync, writeFileSync, copyFileSync, existsSync } from "fs";
 import { execFile, spawn } from "child_process";
 import { pbkdf2Sync } from "crypto";
 import { watch } from "chokidar";
@@ -13,6 +13,8 @@ const SHORT_DOMAIN = "maxi.cloud";
 const RESET = "/usr/local/modules/_core_/reset.sh";
 const CONTAINER = "/usr/local/modules/_core_/container.sh";
 const HIBERNATION = "/usr/local/modules/_core_/hibernation.sh";
+const IMG = "/usr/local/modules/_core_/img.sh";
+const imgPath = "/disk/fs/img/";
 const authURL = "http://localhost:8091/auth/";
 const corePath = adminPath + "_config_/_core_.json";
 const modulesPath = adminPath + "_config_/_modules_.json";
@@ -250,13 +252,12 @@ export async function moduleWake(name) {
 	const elEnabled = has(elModule2, "enabled") ? elModule2.enabled : elModule?.enabled;
 	if ((!has(elModule, "container") && elModule?.hibernation !== true) || elEnabled !== true)
 		return;
-	// Two wakes at once would recreate the tap under the VM just started
-	if (elModule.hibernation === true) {
-		await run("sudo", [HIBERNATION, "-w", name]);
-		return;
-	}
+	// Two wakes at once would recreate the tap under the VM just started, or download the image twice
 	modulesWaking.add(name);
-	await run("sudo", [CONTAINER, "-w", name]);
+	// No image (firmware without it, new version): download it first, starting.php shows the progress
+	const imgMissing = elModule.separateSquashfs === true && !existsSync(imgPath + name + "-" + elModule.version + ".img");
+	if (!imgMissing || await run("sudo", [IMG, "-d", name]) == 0)
+		await run("sudo", [elModule.hibernation === true ? HIBERNATION : CONTAINER, "-w", name]);
 	modulesWaking.delete(name);
 }
 

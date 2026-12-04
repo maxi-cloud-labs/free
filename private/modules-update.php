@@ -110,6 +110,9 @@ foreach ($files as $file) {
 	$modulesDefault[$name] = $module["default"];
 	if ($module["web"] == true)
 		$modulesDefault[$name]["web"] = true;
+	// Name of the image /disk/fs/img/<name>-<version>.img (firmware.sh, init.sh, img.sh, container.sh, starting.php): file-name safe
+	if (isset($module["default"]["separateSquashfs"]))
+		$modulesDefault[$name]["version"] = preg_replace("/[^A-Za-z0-9._+-]/", "_", $module["version"]);
 	foreach($module["keywords"] as $k)
 		$modulesKeywords[$k] =  "";
 	$modulesMeta[$name] = $module;

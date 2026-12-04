@@ -73,12 +73,9 @@ if [ $COPY_IMG = 1 -o $RESIZE = 1 ]; then
 fi
 if [ $COPY_IMG = 1 ]; then
 	mount ${DISK}2 /tmp/2
-	for F in `ls ../build/tmp/`; do
-		if [ $F = _os_.img ]; then
-			continue
-		fi
+	for F in `ls ../build/download/`; do
 		echo "Copying $F"
-		cp ../build/tmp/$F /tmp/2/fs/img/${F}
+		cp ../build/download/$F /tmp/2/fs/img/${F}
 	done
 	sync
 	umount ${DISK}*

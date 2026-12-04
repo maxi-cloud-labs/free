@@ -151,14 +151,21 @@ else
 	DATEFINISHS=`date +%s`
 	DELTAS=$((DATEFINISHS - DATESTARTS))
 	echo "Squashfs done in $((DELTAS / 60))m $((DELTAS % 60))s"
+	# <module>-<version>.img (version file-name safe in modulesdefault.json) and its sha256: both go to
+	# https://maxi.cloud/download/ for the devices without the image (img.sh -d)
 	for MODULE in ${LIST}; do
-		if [ ! -f ${TMP_IMG}/${MODULE}.img ]; then
+		NAME=${MODULE}-$(jq -r --arg m ${MODULE} '.[$m].version' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesdefault.json)
+		for F in ${TMP_IMG}/${MODULE}-*.img; do
+			[ -f "$F" ] && [ "$F" != ${TMP_IMG}/${NAME}.img ] && rm -f "$F"
+		done
+		if [ ! -f ${TMP_IMG}/${NAME}.img ]; then
 			mkdir -p /tmp/_stage/usr/local/modules/${MODULE}
 			mount --bind ${ROOTFS}/usr/local/modules/${MODULE} /tmp/_stage/usr/local/modules/${MODULE}
-			mksquashfs /tmp/_stage ${TMP_IMG}/${MODULE}.img -comp zstd -Xcompression-level $COMPRESSION -b 256K -noappend
+			mksquashfs /tmp/_stage ${TMP_IMG}/${NAME}.img -comp zstd -Xcompression-level $COMPRESSION -b 256K -noappend
 			umount /tmp/_stage/usr/local/modules/${MODULE}
 			rmdir /tmp/_stage/usr/local/modules/${MODULE}
 		fi
+		[ ${TMP_IMG}/${NAME}.img.sha256 -nt ${TMP_IMG}/${NAME}.img ] || (cd ${TMP_IMG} && sha256sum ${NAME}.img) > ${TMP_IMG}/${NAME}.img.sha256
 	done
 	cd ${PP}
 	sed -i -e 's|LABEL=rootfs  /disk|#LABEL=rootfs  /disk|' ${ROOTFS}/etc/fstab
