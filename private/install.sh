@@ -2,7 +2,7 @@
 
 #On PC
 cat > /dev/null << EOF
-tar -cjpf a.tbz2 app/ auth/ kernel/ rootfs/ screenAvr/ moduleApache2/ pam/ moduleIpApache2/ private/install.sh private/modules-install-helper.sh private/modules-clean.sh private/modules/ private/preseed*.cfg build/screen
+tar --exclude="private/modules/icons" --exclude="private/modules/images" -cjpf a.tbz2 app/ auth/ kernel/ rootfs/ screenAvr/ moduleApache2/ pam/ moduleIpApache2/ private/install.sh private/modules-install-helper.sh private/modules-clean.sh private/modules/ private/preseed*.cfg build/screen
 cp a.tbz2 build/img/cache.tbz2 /tmp/2/home/ai
 rm a.tbz2
 EOF
