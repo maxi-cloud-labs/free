@@ -123,7 +123,7 @@ function header(_core_): string {
 	].join("\n");
 }
 
-function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boolean, elLocalRanges, ipLocal: string, ipExtern: string, fqdn: string[]): string {
+function macroModule(name: string, _core_, elModule, elModule2, grantLocal: boolean, elLocalRanges, fqdn: string[]): string {
 	const path = has(elModule, "path") ? elModule.path : "/usr/local/modules/" + name;
 	let m = "<Macro Macro_" + name + ">\n\tAppModuleName " + name + "\n\tUse Macro_Redirect " + name + "\n";
 	const elEnabled = has(elModule2, "enabled") ? elModule2.enabled : elModule.enabled;
@@ -150,7 +150,7 @@ function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boo
 				const path2_ = typeof elReverseProxy?.path2 === "string" ? elReverseProxy.path2 : path_;
 				const reversePort = num(elReverseProxy?.port);
 				// 10.<cloud ID / 256>.<cloud ID % 256>.<container.id>: the VM of the module (container.sh)
-				const localhost = containerized ? "10." + Math.floor(num(cloudID) / 256) + "." + (num(cloudID) % 256) + "." + num(elModule.container.id) : "localhost";
+				const localhost = containerized ? "10." + Math.floor(num(_core_.info.cloudID) / 256) + "." + (num(_core_.info.cloudID) % 256) + "." + num(elModule.container.id) : "localhost";
 				if (type_ === "http") {
 					m += "\tProxyPass " + path_ + " http://" + localhost + ":" + reversePort + path2_ + (containerized || hibernation ? " connectiontimeout=2 retry=0 disablereuse=On" : "") + "\n";
 					m += "\tProxyPassReverse " + path_ + " http://" + localhost + ":" + reversePort + path2_ + "\n";
@@ -161,7 +161,7 @@ function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boo
 					m += "\tRewriteRule ^" + path_ + "(.*) ws://" + localhost + ":" + reversePort + path_ + "$1 [P,L]\n";
 				}
 			}
-			m += "\t<Proxy *>\n" + writePermissions(elPermissions, grantLocal, elLocalRanges, ipExtern) + "\t</Proxy>\n";
+			m += "\t<Proxy *>\n" + writePermissions(elPermissions, grantLocal, elLocalRanges, _core_.ipExtern) + "\t</Proxy>\n";
 		}
 		if (doDirectory) {
 			m += "\tDocumentRoot " + path + "\n\t<Directory " + path + ">\n";
@@ -169,7 +169,7 @@ function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boo
 				m += "\t\t" + elModule.addLineInDirectory + "\n";
 			if (has(elModule2, "addLineInDirectory"))
 				m += "\t\t" + elModule2.addLineInDirectory + "\n";
-			m += writePermissions(elPermissions, grantLocal, elLocalRanges, ipExtern);
+			m += writePermissions(elPermissions, grantLocal, elLocalRanges, _core_.ipExtern);
 			if (has(elModule2, "directoryIndex"))
 				m += "\t\tDirectoryIndex " + elModule2.directoryIndex + "\n";
 			else if (has(elModule, "directoryIndex"))
@@ -191,7 +191,7 @@ function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boo
 		// Module shown in an iframe of the client site: replace the backend's "deny" framing headers
 		// X-Frame-Options can't allow another origin, so only CSP frame-ancestors is kept
 		if (elModule?.frameable === true) {
-			const ancestors = fqdn.map((f) => `https://${f}`).join(" ") + " http://" + ipLocal + " http://" + ipExtern;
+			const ancestors = fqdn.map((f) => `https://${f}`).join(" ") + " http://" + _core_.ipLocal + " http://" + _core_.ipExtern;
 			m += "\tHeader always unset X-Frame-Options\n\tHeader unset X-Frame-Options\n";
 			m += "\tHeader edit Content-Security-Policy-Report-Only \"frame-ancestors 'none'\" \"frame-ancestors " + ancestors + "\"\n";
 			m += "\tHeader edit Content-Security-Policy \"frame-ancestors 'none'\" \"frame-ancestors " + ancestors + "\"\n";
@@ -230,7 +230,7 @@ export function buildApache2Conf(_core_, modulesDefault, modules, fqdn: string[]
 		if (!has(elModule, "web"))
 			continue;
 		const elModule2 = modules?.[name];
-		m += macroModule(name, _core_.info.cloudID, elModule, elModule2, grantLocal, elLocalRanges, _core_.ipLocal, _core_.ipExtern, fqdn);
+		m += macroModule(name, _core_, elModule, elModule2, grantLocal, elLocalRanges, fqdn);
 
 		const localPort = num(elModule.localPort);
 		p += "Listen " + localPort + "\n";
