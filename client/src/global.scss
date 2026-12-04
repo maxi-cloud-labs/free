@@ -46,3 +46,16 @@ ion-modal {
 .toast-warning {
 	background-color: var(--color-red-700) !important;
 }
+
+// Timezone world map in settings
+.timezone-picker polygon {
+	fill: var(--color-slate-700);
+	stroke: var(--color-slate-500);
+	stroke-width: 0.5;
+	cursor: pointer;
+}
+
+.timezone-picker polygon.selected, .timezone-picker polygon:hover {
+	fill: var(--color-red-400);
+	stroke: var(--color-red-400);
+}
