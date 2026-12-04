@@ -2,7 +2,7 @@
 
 #On PC
 cat > /dev/null << EOF
-tar -cjpf a.tbz2 app/ auth/ kernel/ rootfs/ screenAvr/ moduleApache2/ pam/ moduleIpApache2/ private/install.sh private/modules/ private/preseed*.cfg build/screen
+tar -cjpf a.tbz2 app/ auth/ kernel/ rootfs/ screenAvr/ moduleApache2/ pam/ moduleIpApache2/ private/install.sh private/modules-install-helper.sh private/modules-clean.sh private/modules/ private/preseed*.cfg build/screen
 cp a.tbz2 build/img/cache.tbz2 /tmp/2/home/ai
 rm a.tbz2
 EOF
@@ -31,18 +31,15 @@ EOF
 
 helper() {
 echo "*******************************************************"
-echo "Usage for install [-c -h -p]"
-echo "c:	Do full clone of all modules"
+echo "Usage for install [-h -p]"
 echo "h:	Print this usage and exit"
 echo "p:	Do production image"
 exit 0
 }
 
 PROD=0
-CLONE=0
-while getopts chps opt; do
+while getopts hp opt; do
 	case "$opt" in
-		c) CLONE=1;;
 		h) helper;;
 		p) PROD=1;;
 	esac
@@ -97,6 +94,7 @@ echo "################################"
 sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
 locale-gen
 
+apt-get update
 if [ -f "/home/ai/cache.tbz2" ]; then
 	echo "################################"
 	echo "Extraction of cache"
@@ -111,7 +109,6 @@ echo "################################"
 echo "Upgrade"
 echo "################################"
 sed -i -e "s/Suites: trixie trixie-updates/Suites: trixie trixie-updates trixie-backports/" /etc/apt/sources.list.d/debian.sources
-apt-get update
 apt-get -y upgrade
 
 echo "################################"
