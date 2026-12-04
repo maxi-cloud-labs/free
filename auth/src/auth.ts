@@ -584,7 +584,7 @@ export const auth = betterAuth({
 	plugins: [
 		username(),
 		customSession(async ({ user, session }) => {
-			return { _core_:{ hardware:_core_.hardware, info:_core_.info, security:_core_.security }, session, user };
+			return { _core_:{ hardware:_core_.hardware, info:_core_.info, security:_core_.security, ipLocal:_core_.ipLocal, ipExtern:_core_.ipExtern }, session, user };
 		}),
 		emailOTP({
 			async sendVerificationOTP({ email, otp, type }) {

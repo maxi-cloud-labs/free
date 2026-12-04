@@ -55,8 +55,8 @@ constructor(public global: Global, private cdr: ChangeDetectorRef, private httpC
 	this.global.getExternalIP().then((ip) => {
 		this.externalIP = ip;
 		const ipv4Regex = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$/;
-		if (!this.global.developer && !ipv4Regex.test(window.location.hostname) && !this.global.demo && this.externalIP == this.global.session?.cloud?.hardware?.externalIP && this.global.session?.cloud?.hardware?.internalIP != "")
-			this.global.presentToast("You seem to be on the same network as the " + global.session?.cloud?.hardware?.model + ". You can have direct access through <a href='http://" + this.global.session?.cloud?.hardware?.internalIP + "' class='underline' target='_blank'>http://" + this.global.session?.cloud?.hardware?.internalIP + "</a>", "info", { timeOut:10000, enableHtml:true });
+		if (!this.global.developer && !ipv4Regex.test(window.location.hostname) && !this.global.demo && this.externalIP == this.global.session?._core_?.ipExtern && this.global.session?._core_?.ipLocal != "")
+			this.global.presentToast("You seem to be on the same network as the " + global.session?._core_?.hardware?.model + ". You can have direct access through <a href='http://" + this.global.session?._core_?.ipLocal + "' class='underline' target='_blank'>http://" + this.global.session?._core_?.ipLocal + "</a>", "info", { timeOut:10000, enableHtml:true });
 	});
 	this.updateTime();
 	this.timer = setInterval(() => { this.updateTime(); }, 1000);
@@ -65,9 +65,9 @@ constructor(public global: Global, private cdr: ChangeDetectorRef, private httpC
 }
 
 ngAfterViewInit() {
-	if (this.global.session?.cloud?.hardware?.disk?.startsWith("/dev/mmcblk"))
+	if (this.global.session?._core_?.hardware?.disk?.startsWith("/dev/mmcblk"))
 		this.global.presentToast(this.L("It seems that you are using a micro SD card. This OS requires a high performance disk, so we recommend to use a NVMe SSD."), "warning", { timeOut:0 });
-	if (this.global.session?.cloud?.hardware?.mem < 8)
+	if (this.global.session?._core_?.hardware?.mem < 8)
 		this.global.presentToast(this.L("This OS requires at least 8GB of RAM."), "warning", { timeOut:0 });
 }
 

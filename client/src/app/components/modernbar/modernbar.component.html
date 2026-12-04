@@ -66,7 +66,7 @@
 					</div>
 					<span>{{LG("Hardware")}}</span>
 				</a>
-				<a [href]="global.openCModuleHref('webssh2')" (click)="global.openCModuleClick($event, 'webssh2');" title="" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-white/85 group cursor-pointer" *ngIf="global.session?.user?.username && global.session?.user?.username == global.session?.cloud?.info?.name">
+				<a [href]="global.openCModuleHref('webssh2')" (click)="global.openCModuleClick($event, 'webssh2');" title="" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-white/85 group cursor-pointer" *ngIf="global.session?.user?.username && global.session?.user?.username == global.session?._core_?.info?.name">
 					<div class="w-5 h-5 flex items-center justify-center">
 						<ion-icon name="terminal-outline" class="w-5 h-5"></ion-icon>
 					</div>

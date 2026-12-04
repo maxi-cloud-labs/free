@@ -30,7 +30,7 @@ constructor(public global: Global, private cdr: ChangeDetectorRef, public ble: B
 }
 
 async ngAfterViewInit() {
-	await appInit("assets/js/app.js", false, true, this.canvasE.nativeElement, this.global.session?.cloud);
+	await appInit("assets/js/app.js", false, true, this.canvasE.nativeElement, this.global.session?._core_);
 	setTimeout(appRefreshScreen, 250);
 	this.ble.connectedWS = 2;
 }
