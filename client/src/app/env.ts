@@ -574,7 +574,7 @@ async modulesDataPrepare() {
 		if (this.torrentDisabled() && this.modulesMeta[key]["category"] == "Torrent")
 			return;
 		value["enabled"] = modules[key]?.enabled ?? value["enabled"] ?? true;
-		value["notReady"] = modules[key]?.["setupDone"] !== true && value["setup"] === true ? 2 : 0;
+		value["notReady"] = modules[key]?.["setupDone"] !== true && value["setup"] === true && !this.demo ? 2 : 0;
 		value["permissions"] = modules[key]?.permissions ?? value["permissions"];
 		if (this.session.user.role == "user" && !(value["permissions"].includes("public") || value["permissions"].includes("user")))
 			return;
