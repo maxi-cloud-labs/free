@@ -18,7 +18,7 @@ elif [ $OS = "pios" ]; then
 	apt-get -y install libevent-pthreads-2.1-7 libmecab2
 	cd /home/ai/build
 	wget -nv https://ports.ubuntu.com/pool/main/liba/libaio/libaio1t64_0.3.113-10_arm64.deb
-	wget -nv https://ports.ubuntu.com/pool/main/i/icu/libicu74_74.2-1ubuntu3.1_arm64.deb
+	wget -nv https://ports.ubuntu.com/pool/main/i/icu/libicu74_74.2-1ubuntu3.2_arm64.deb
 	wget -nv https://ports.ubuntu.com/pool/main/p/protobuf/libprotobuf-lite32t64_3.21.12-17_arm64.deb
 	wget -nv https://ports.ubuntu.com/pool/main/m/mysql-defaults/mysql-common_5.8+1.1.1ubuntu2_all.deb
 	wget -nv https://ports.ubuntu.com/pool/main/m/mysql-8.0/mysql-server-core-8.0_8.0.46-0ubuntu0.24.04.5_arm64.deb
