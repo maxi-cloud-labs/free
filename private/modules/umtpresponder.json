@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "viveris/uMTP-Responder",
 	"description": "A lightweight Linux USB MTP responder for transferring files to connected devices.",

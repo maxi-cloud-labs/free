@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "PostgreSQL",
 	"github": "mastodon/mastodon",
 	"description": "A federated social network for independent communities, short posts, and public conversations.",

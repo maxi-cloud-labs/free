@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "redmine/redmine",
 	"description": "A project tracking platform for managing tasks, issues, milestones, and team schedules.",

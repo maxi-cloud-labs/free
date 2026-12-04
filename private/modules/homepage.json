@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": true,
-	"finished": false,
 	"database": "",
 	"github": "gethomepage/homepage",
 	"description": "A customizable service dashboard with application links, status widgets, and container integrations.",

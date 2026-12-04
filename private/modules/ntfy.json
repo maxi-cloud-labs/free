@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": true,
 	"recommended": true,
-	"finished": false,
 	"database": "SQLite",
 	"github": "binwiederhier/ntfy",
 	"description": "A self-hosted notification service for sending push messages to phones and desktops over HTTP.",

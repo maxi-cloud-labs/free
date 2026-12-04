@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "formbricks/formbricks",
 	"description": "A survey and feedback platform for creating forms, collecting responses, and analyzing user insights.",

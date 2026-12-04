@@ -7,7 +7,6 @@
 	"installMethod": "deb",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "rethinkdb/rethinkdb",
 	"description": "A real-time document database for JSON data, live queries, and responsive applications.",

@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "zeroclaw-labs/zeroclaw",
 	"description": "A compact autonomous AI assistant runtime for cross-platform task automation and agent deployment.",

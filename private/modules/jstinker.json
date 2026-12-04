@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "johncipponeri/jstinker",
 	"description": "An online JavaScript playground for editing and previewing HTML, CSS, and JavaScript snippets.",

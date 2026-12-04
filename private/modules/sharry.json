@@ -7,7 +7,6 @@
 	"installMethod": "deb",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "eikek/sharry",
 	"description": "A web-based file sharing service for uploading and exchanging files with registered or guest users.",

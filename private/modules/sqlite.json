@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "sqlite/sqlite",
 	"description": "A self-contained SQL database engine for embedded applications and local data storage.",

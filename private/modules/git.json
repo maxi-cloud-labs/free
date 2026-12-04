@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "git/git",
 	"description": "A distributed version control system for tracking code changes and collaborating on software projects.",

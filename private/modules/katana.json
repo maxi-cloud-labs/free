@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "projectdiscovery/katana",
 	"description": "A web crawling engine for discovering URLs, endpoints, and linked website content.",

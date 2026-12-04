@@ -7,7 +7,6 @@
 	"installMethod": "deb",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "navidrome/navidrome",
 	"description": "A personal music server for organizing audio libraries and streaming to browsers and compatible mobile clients.",

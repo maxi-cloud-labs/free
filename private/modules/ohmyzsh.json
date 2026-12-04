@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": false,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "ohmyzsh/ohmyzsh",
 	"description": "A Zsh configuration framework with terminal themes, plugins, and shell productivity shortcuts.",

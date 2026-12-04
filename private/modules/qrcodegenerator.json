@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "bizzycola/qrcode-generator",
 	"description": "A simple web utility for generating downloadable QR codes from links and text.",

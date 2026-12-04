@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": true,
-	"finished": false,
 	"database": "SQLite",
 	"github": "dani-garcia/vaultwarden",
 	"description": "A lightweight Bitwarden-compatible server for storing, synchronizing, and sharing encrypted passwords.",

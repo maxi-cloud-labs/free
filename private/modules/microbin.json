@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "szabodanika/microbin",
 	"description": "A lightweight pastebin for sharing text snippets, files, and short links privately.",

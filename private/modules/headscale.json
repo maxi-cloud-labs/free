@@ -7,7 +7,6 @@
 	"installMethod": "deb",
 	"web": false,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "juanfont/headscale",
 	"description": "A self-hosted implementation of the Tailscale control server for coordinating private mesh VPN networks.",

@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "ggml-org/llama.cpp",
 	"description": "An efficient local inference engine for running large language models on everyday hardware.",

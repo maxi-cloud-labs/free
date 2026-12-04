@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "gotify/server",
 	"description": "A simple self-hosted notification server for delivering application messages to web and Android clients.",

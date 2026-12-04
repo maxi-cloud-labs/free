@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "louislam/dockge",
 	"description": "A web-based Docker Compose stack manager for editing configurations and controlling container services.",

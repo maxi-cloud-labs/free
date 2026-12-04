@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "aliasvault/aliasvault",
 	"description": "An end-to-end encrypted password manager that generates email aliases and receives their mail on your own server.",

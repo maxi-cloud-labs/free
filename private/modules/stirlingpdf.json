@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "Stirling-Tools/Stirling-PDF",
 	"description": "An all-in-one PDF editor for merging, splitting, converting, securing, and processing documents.",

@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "gravitl/netmaker",
 	"description": "A network management platform for creating secure virtual networks using WireGuard.",

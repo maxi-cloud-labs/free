@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "nodejs/node",
 	"description": "A JavaScript runtime for backend services, command-line applications, and web development.",

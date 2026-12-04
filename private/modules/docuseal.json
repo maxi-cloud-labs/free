@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "docusealco/docuseal",
 	"description": "An electronic document signing platform for preparing forms, collecting signatures, and tracking completion.",

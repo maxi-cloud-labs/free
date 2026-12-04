@@ -7,7 +7,6 @@
 	"installMethod": "npm",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "FlowiseAI/Flowise",
 	"description": "A visual drag-and-drop builder for AI agents, LLM workflows, and chatbot pipelines.",

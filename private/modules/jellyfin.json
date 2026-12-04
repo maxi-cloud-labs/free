@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "jellyfin/jellyfin",
 	"description": "A personal media server for organizing and streaming movies, TV shows, music, and photos.",

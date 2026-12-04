@@ -7,7 +7,6 @@
 	"installMethod": "install",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "maxi-cloud-labs/free",
 	"description": "A central dashboard for configuring and managing your personal cloud and self-hosted applications.",

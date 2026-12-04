@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "phpList/core",
 	"description": "An email newsletter management platform for subscriber lists, campaigns, and bulk mailing.",

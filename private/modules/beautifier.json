@@ -7,7 +7,6 @@
 	"installMethod": "npm",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "beautifier/js-beautify",
 	"description": "A source-code formatter for readable JavaScript, HTML, and CSS with consistent indentation.",

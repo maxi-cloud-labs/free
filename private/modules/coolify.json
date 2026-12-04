@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "coollabsio/coolify",
 	"description": "A self-hosted deployment platform for publishing applications, databases, and services from code repositories.",

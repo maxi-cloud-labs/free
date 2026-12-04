@@ -7,7 +7,6 @@
 	"installMethod": "deb",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "mysql/mysql-server",
 	"description": "A relational SQL database server for storing application data and processing transactions.",

@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "mebjas/html5-qrcode",
 	"description": "A browser-based QR code and barcode scanner using a device camera.",

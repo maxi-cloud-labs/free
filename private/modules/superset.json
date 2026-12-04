@@ -7,7 +7,6 @@
 	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "apache/superset",
 	"description": "A business intelligence platform for exploring data, building charts, and sharing interactive dashboards.",

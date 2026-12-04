@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "silverbulletmd/silverbullet",
 	"description": "A customizable Markdown knowledge base for linked notes, documents, and personal workflows.",

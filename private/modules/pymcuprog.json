@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "microchip-pic-avr-tools/pymcuprog",
 	"description": "A Python-based programming utility for flashing firmware to supported Microchip microcontrollers.",

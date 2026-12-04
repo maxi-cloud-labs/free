@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "TriliumNext/Trilium",
 	"description": "A hierarchical note-taking application for building structured personal knowledge bases.",

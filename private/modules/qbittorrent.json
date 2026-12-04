@@ -7,7 +7,6 @@
 	"installMethod": "deb",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "qbittorrent/qBittorrent",
 	"description": "A full-featured BitTorrent client for downloading, organizing, and remotely managing torrents.",

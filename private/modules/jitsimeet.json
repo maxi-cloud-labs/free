@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": true,
-	"finished": false,
 	"database": "",
 	"github": "jitsi/jitsi-meet",
 	"description": "A secure online meeting platform with video conferencing, screen sharing, and group calls.",

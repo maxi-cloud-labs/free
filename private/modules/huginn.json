@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "MySQL",
 	"github": "huginn/huginn",
 	"description": "An event automation platform with agents for monitoring services, transforming data, and triggering actions.",

@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "MongoDB",
 	"github": "LibreChat-AI/LibreChat",
 	"description": "A self-hosted AI chat workspace with multiple language models, agents, and conversation tools.",

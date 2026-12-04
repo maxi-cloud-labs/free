@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "AppFlowy-IO/AppFlowy",
 	"description": "An AI-assisted collaborative workspace for documents, databases, project boards, and shared team knowledge.",

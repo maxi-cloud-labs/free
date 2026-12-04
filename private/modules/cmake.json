@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "Kitware/CMake",
 	"description": "A cross-platform build configuration system for compiling and packaging software projects.",

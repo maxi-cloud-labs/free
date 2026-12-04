@@ -7,7 +7,6 @@
 	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "langflow-ai/langflow",
 	"description": "A visual development platform for designing, testing, and deploying AI agents and LLM workflows.",

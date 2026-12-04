@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "MySQL",
 	"github": "domainmod/domainmod",
 	"description": "A centralized dashboard for domain registrations, renewals, DNS details, and internet assets.",

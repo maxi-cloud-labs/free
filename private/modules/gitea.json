@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "go-gitea/gitea",
 	"description": "A self-hosted Git development platform for repositories, pull requests, issues, and CI/CD.",

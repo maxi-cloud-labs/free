@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "stonith404/pingvin-share",
 	"description": "A lightweight self-hosted service for uploading and sharing files through download links.",

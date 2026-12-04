@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "live-codes/livecodes",
 	"description": "An online code playground for experimenting with many languages and frontend frameworks.",

@@ -7,7 +7,6 @@
 	"installMethod": "npm",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "facebook/docusaurus",
 	"description": "A static website generator for versioned documentation, technical guides, and project sites.",

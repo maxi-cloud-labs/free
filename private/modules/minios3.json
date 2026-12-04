@@ -7,7 +7,6 @@
 	"installMethod": "install",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "",
 	"description": "An S3-compatible API endpoint for object storage, buckets, and programmatic file access.",

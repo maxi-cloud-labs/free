@@ -129,10 +129,6 @@ searchCards(typing = false) {
 		this.searchedCards = this.cards.filter(card => {
 			if (this.global.showTerminal == false && card.web == false)
 				return false;
-			if (this.global.showDone == false && card.finished)
-				return false;
-			if (this.global.showNotDone == false && !card.finished)
-				return false;
 			if (this.category == "All")
 				return true;
 			else if (this.category == "Recommended")
@@ -146,26 +142,16 @@ searchCards(typing = false) {
 		const isFinalized = input.endsWith(" ");
 		const tokens = [...input.toLowerCase().matchAll(/"([^"]+)"|(\S+)/g)].map(m => m[1] || m[2]);
 		let retAtLeastOnceTerminal = false;
-		let retAtLeastOnceDone = false;
-		let retAtLeastOnceNotDone = false;
 		let retAtLeastOnceCategory = false;
 		this.searchedCards = this.cards.filter(card => {
 			const ret = this.validation(input, isFinalized, tokens, card.hayStack);
 			if (ret) {
 				if (this.global.showTerminal == false && card.web == false)
 					retAtLeastOnceTerminal = true;
-				if (this.global.showDone == false && card.finished)
-					retAtLeastOnceDone = true;
-				if (this.global.showNotDone == false && !card.finished)
-					retAtLeastOnceNotDone = true;
 				if (this.category != "All")
 					retAtLeastOnceCategory = true;
 			}
 			if (this.global.showTerminal == false && card.web == false)
-				return false;
-			if (this.global.showDone == false && card.finished)
-				return false;
-			if (this.global.showNotDone == false && !card.finished)
 				return false;
 			if (this.category == "All")
 				return ret;
@@ -176,13 +162,9 @@ searchCards(typing = false) {
 			else
 				return ret && card.category.includes(this.category);
 		});
-		if (typing && this.searchedCards.length == 0 && (retAtLeastOnceTerminal || retAtLeastOnceDone || retAtLeastOnceNotDone || retAtLeastOnceCategory)) {
+		if (typing && this.searchedCards.length == 0 && (retAtLeastOnceTerminal || retAtLeastOnceCategory)) {
 			if (retAtLeastOnceTerminal)
 				this.global.showTerminal = true;
-			if (retAtLeastOnceDone)
-				this.global.showDone = true;
-			if (retAtLeastOnceNotDone)
-				this.global.showNotDone = true;
 			if (retAtLeastOnceCategory)
 				this.category = "All";
 			this.searchCards();

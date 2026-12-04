@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "joemccann/dillinger",
 	"description": "A browser-based Markdown editor with live preview and document export.",

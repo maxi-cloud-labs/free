@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "toeverything/AFFiNE",
 	"description": "A collaborative workspace combining documents, whiteboards, and structured information for knowledge management.",

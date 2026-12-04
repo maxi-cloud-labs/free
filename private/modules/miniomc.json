@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "minio/mc",
 	"description": "A command-line manager for browsing, copying, and administering S3-compatible object storage.",

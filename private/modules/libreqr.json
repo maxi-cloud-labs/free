@@ -7,7 +7,6 @@
 	"installMethod": "install",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "",
 	"description": "A simple QR code utility for creating and managing scannable codes.",

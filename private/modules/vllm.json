@@ -7,7 +7,6 @@
 	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "vllm-project/vllm",
 	"description": "A high-throughput language model inference server with efficient batching and compatible API endpoints.",

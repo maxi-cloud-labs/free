@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "Comfy-Org/ComfyUI",
 	"description": "A node-based interface and execution engine for generative image, video, and other AI media workflows.",

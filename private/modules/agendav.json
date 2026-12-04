@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "agendav/agendav",
 	"description": "A browser-based CalDAV calendar for scheduling events and coordinating shared agendas.",

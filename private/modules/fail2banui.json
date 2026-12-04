@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "swissmakers/fail2ban-ui",
 	"description": "A centralized web dashboard for reviewing Fail2Ban bans, jails, and protected servers.",

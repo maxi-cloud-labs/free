@@ -7,7 +7,6 @@
 	"installMethod": "install",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "lvgl/lvgl",
 	"description": "A lightweight graphics library for creating embedded device interfaces, screens, and interactive widgets.",

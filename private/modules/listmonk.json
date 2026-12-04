@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "knadh/listmonk",
 	"description": "A self-hosted newsletter manager for maintaining subscriber lists, designing campaigns, and sending bulk email.",

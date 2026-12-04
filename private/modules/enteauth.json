@@ -7,7 +7,6 @@
 	"installMethod": "install",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "",
 	"description": "An end-to-end encrypted authenticator for generating and syncing two-factor login codes.",

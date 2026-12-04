@@ -7,7 +7,6 @@
 	"installMethod": "deb",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "authelia/authelia",
 	"description": "An authentication gateway with single sign-on and multifactor protection for reverse-proxied web applications.",

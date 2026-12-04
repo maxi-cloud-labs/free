@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "Whisparr/Whisparr",
 	"description": "An automated adult-video library manager for monitoring releases and organizing downloads.",

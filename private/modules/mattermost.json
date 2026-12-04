@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "mattermost/mattermost",
 	"description": "A secure team collaboration platform for messaging, channels, and software development workflows.",

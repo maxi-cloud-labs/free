@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "ente/ente",
 	"description": "A privacy-focused encrypted cloud service for personal photos, videos, and authentication data.",

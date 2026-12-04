@@ -7,7 +7,6 @@
 	"installMethod": "install",
 	"web": true,
 	"recommended": true,
-	"finished": true,
 	"database": "",
 	"github": "agent0ai/agent-zero",
 	"description": "An autonomous AI agent framework for task execution, tool use, and multi-step workflows.",

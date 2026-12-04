@@ -7,7 +7,6 @@
 	"installMethod": "npm",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "angular/angular",
 	"description": "A TypeScript web application framework for interactive websites and single-page applications.",

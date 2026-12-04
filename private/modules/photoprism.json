@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "photoprism/photoprism",
 	"description": "An AI-assisted photo library for organizing, tagging, browsing, and searching personal pictures.",

@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "monicahq/monica",
 	"description": "A personal relationship manager for contacts, life events, interactions, and reminders.",

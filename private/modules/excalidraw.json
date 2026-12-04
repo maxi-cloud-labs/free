@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "excalidraw/excalidraw",
 	"description": "A collaborative digital whiteboard for hand-drawn diagrams, sketches, and visual brainstorming.",

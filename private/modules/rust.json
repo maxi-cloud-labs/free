@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "rust-lang/rust",
 	"description": "A systems programming language for fast, reliable software with memory safety.",

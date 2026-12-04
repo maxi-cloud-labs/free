@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "golang/go",
 	"description": "A compiled programming language for efficient backend services, command-line tools, and concurrent applications.",

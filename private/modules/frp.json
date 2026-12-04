@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "fatedier/frp",
 	"description": "A reverse proxy and tunneling service for remote access to servers behind NAT or firewalls.",

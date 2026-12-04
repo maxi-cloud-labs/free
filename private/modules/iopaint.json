@@ -7,7 +7,6 @@
 	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "Sanster/IOPaint",
 	"description": "An AI-powered image inpainting editor for removing objects, fixing defects, and replacing image content.",

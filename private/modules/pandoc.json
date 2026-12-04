@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "jgm/pandoc",
 	"description": "A universal document converter for transforming Markdown, HTML, Word, and other text formats.",

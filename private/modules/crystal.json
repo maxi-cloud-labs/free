@@ -7,7 +7,6 @@
 	"installMethod": "deb",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "crystal-lang/crystal",
 	"description": "A compiled, statically typed programming language with Ruby-inspired syntax.",

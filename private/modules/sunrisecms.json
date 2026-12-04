@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "cityssm/sunrise-cms",
 	"description": "A cemetery records system for managing burial plots, interments, and cemetery administration.",

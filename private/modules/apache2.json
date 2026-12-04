@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": true,
 	"recommended": true,
-	"finished": true,
 	"database": "",
 	"github": "apache/httpd",
 	"description": "A configurable HTTP web server for hosting websites and delivering web content.",

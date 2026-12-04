@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "RightNow-AI/openfang",
 	"description": "An autonomous AI agent operating system for scheduling, coordinating, and running assistants.",

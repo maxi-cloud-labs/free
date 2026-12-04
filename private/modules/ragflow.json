@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "MySQL",
 	"github": "infiniflow/ragflow",
 	"description": "An AI retrieval platform for parsing documents, indexing knowledge, and grounding answers in source content.",

@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "AdguardTeam/AdGuardHome",
 	"description": "A network-wide DNS filtering server for blocking advertisements, trackers, and unwanted domains.",

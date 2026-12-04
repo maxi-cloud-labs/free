@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "novaspirit/rpi_zram",
 	"description": "A Raspberry Pi memory optimization script for compressed RAM swap using zram.",

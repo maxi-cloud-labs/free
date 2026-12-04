@@ -7,7 +7,6 @@
 	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "coleifer/sqlite-web",
 	"description": "A browser-based SQLite database viewer for exploring tables, editing records, and running queries.",

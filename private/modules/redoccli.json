@@ -7,7 +7,6 @@
 	"installMethod": "npm",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "",
 	"description": "A command-line generator for publishing static API documentation from OpenAPI specifications.",

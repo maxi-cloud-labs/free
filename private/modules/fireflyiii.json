@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "firefly-iii/firefly-iii",
 	"description": "A personal finance manager for tracking accounts, transactions, budgets, and recurring expenses.",

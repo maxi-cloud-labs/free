@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "Bubka/2FAuth",
 	"description": "A web-based manager for two-factor authentication accounts and one-time login codes.",

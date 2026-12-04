@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "Corveda/PHPSandbox",
 	"description": "A configurable PHP code execution sandbox with restrictions and validation controls.",

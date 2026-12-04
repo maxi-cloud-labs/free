@@ -7,7 +7,6 @@
 	"installMethod": "apt-source",
 	"web": true,
 	"recommended": true,
-	"finished": false,
 	"database": "",
 	"github": "CollaboraOnline/online",
 	"description": "A collaborative online office suite for editing documents, spreadsheets, and presentations.",

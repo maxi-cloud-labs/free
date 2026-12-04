@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "MongoDB",
 	"github": "appsmithorg/appsmith",
 	"description": "A low-code application builder for creating internal dashboards and admin panels connected to databases and APIs.",

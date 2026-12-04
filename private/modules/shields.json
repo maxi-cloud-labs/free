@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "badges/shields",
 	"description": "A badge generation service for displaying project status, versions, and metrics in documentation.",

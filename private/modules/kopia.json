@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "kopia/kopia",
 	"description": "An encrypted backup application with incremental snapshots, compression, deduplication, and a graphical interface.",

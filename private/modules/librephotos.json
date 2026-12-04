@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "LibrePhotos/librephotos",
 	"description": "A private photo management service for organizing albums, recognizing faces, and searching pictures.",

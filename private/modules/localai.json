@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "mudler/LocalAI",
 	"description": "A self-hosted AI server for running language, image, and speech models through compatible APIs.",

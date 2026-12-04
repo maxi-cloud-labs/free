@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "ToolJet/ToolJet",
 	"description": "An AI-assisted internal application builder for assembling dashboards, business tools, and connected workflows.",

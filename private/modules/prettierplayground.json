@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "prettier/prettier",
 	"description": "An interactive online sandbox for testing Prettier formatting rules and code styles.",

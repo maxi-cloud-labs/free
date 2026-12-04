@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "sharkdp/fd",
 	"description": "A fast command-line file and directory finder with intuitive search filters.",

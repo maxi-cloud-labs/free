@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "BoltDB",
 	"github": "portainer/portainer",
 	"description": "A graphical management console for deploying and administering Docker and Kubernetes containers.",

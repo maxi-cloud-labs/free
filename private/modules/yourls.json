@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "MySQL",
 	"github": "YOURLS/YOURLS",
 	"description": "A self-hosted URL shortening service with custom links, click statistics, and link management.",

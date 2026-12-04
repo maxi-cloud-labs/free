@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "MySQL",
 	"github": "mailcow/mailcow-dockerized",
 	"description": "An integrated mail server suite with mailbox administration, spam filtering, webmail, and groupware.",

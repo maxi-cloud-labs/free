@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "penpot/penpot",
 	"description": "A collaborative interface design platform for UI mockups, prototypes, and developer handoff.",

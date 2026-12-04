@@ -7,7 +7,6 @@
 	"installMethod": "npm",
 	"web": true,
 	"recommended": true,
-	"finished": false,
 	"database": "SQLite",
 	"github": "actualbudget/actual",
 	"description": "A local-first personal budgeting application with envelope budgets, account tracking, and device synchronization.",

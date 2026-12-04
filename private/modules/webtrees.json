@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "MySQL",
 	"github": "fisharebest/webtrees",
 	"description": "An online genealogy platform for organizing family trees, relatives, and historical records.",

@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "fail2ban/fail2ban",
 	"description": "A server protection service against repeated failed logins and malicious IP addresses.",

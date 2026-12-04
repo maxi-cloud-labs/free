@@ -7,7 +7,6 @@
 	"installMethod": "install",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "",
 	"description": "A private AI chat assistant with locally running language models on your device.",

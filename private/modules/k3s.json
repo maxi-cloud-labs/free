@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": false,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "k3s-io/k3s",
 	"description": "A lightweight Kubernetes distribution for deploying containers on resource-constrained servers and devices.",

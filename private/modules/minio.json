@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "minio/minio",
 	"description": "A high-performance S3-compatible object storage server for application files and large datasets.",

@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "MySQL",
 	"github": "LimeSurvey/LimeSurvey",
 	"description": "A flexible online survey platform for questionnaires, response collection, and research analysis.",

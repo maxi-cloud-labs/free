@@ -7,7 +7,6 @@
 	"installMethod": "install",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "fingerprintjs/fingerprintjs",
 	"description": "A browser fingerprinting library for recognizing visitors through device and browser characteristics.",

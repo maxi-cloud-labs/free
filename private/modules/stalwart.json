@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "stalwartlabs/stalwart",
 	"description": "A mail and collaboration server supporting email, calendars, contacts, and modern messaging protocols.",

@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "debpalash/VoiceStudio",
 	"description": "A local AI audio studio for voice cloning, speech synthesis, transcription, and video dubbing.",

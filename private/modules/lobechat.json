@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "PostgreSQL",
 	"github": "lobehub/lobehub",
 	"description": "An AI agent workspace for chatting with models, managing assistants, and coordinating AI tasks.",

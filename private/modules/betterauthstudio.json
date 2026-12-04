@@ -7,7 +7,6 @@
 	"installMethod": "install",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "Kinfe123/better-auth-studio",
 	"description": "A graphical management interface for Better Auth users, sessions, and authentication settings.",

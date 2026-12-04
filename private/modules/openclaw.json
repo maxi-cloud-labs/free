@@ -7,7 +7,6 @@
 	"installMethod": "npm",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "openclaw/openclaw",
 	"description": "A personal AI assistant platform for taking actions, using tools, and automating everyday tasks.",

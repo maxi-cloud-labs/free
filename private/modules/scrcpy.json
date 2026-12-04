@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "Genymobile/scrcpy",
 	"description": "A desktop utility for mirroring and controlling an Android device over USB or a network.",

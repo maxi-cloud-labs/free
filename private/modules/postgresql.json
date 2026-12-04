@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "postgres/postgres",
 	"description": "An extensible relational database server for SQL queries, structured data, and transactions.",

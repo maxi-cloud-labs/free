@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "awesome-selfhosted/awesome-selfhosted-html",
 	"description": "A curated directory of self-hosted software for discovering apps and independent services.",

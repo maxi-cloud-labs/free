@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "prettier/prettier",
 	"description": "An opinionated code formatter for consistent styling across JavaScript and other source files.",

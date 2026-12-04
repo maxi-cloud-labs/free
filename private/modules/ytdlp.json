@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "yt-dlp/yt-dlp",
 	"description": "A command-line downloader for videos, audio, and playlists from YouTube and other websites.",

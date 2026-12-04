@@ -7,7 +7,6 @@
 	"installMethod": "install",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "fishballapp/acme",
 	"description": "A TypeScript ACME client for automated HTTPS certificate creation and domain validation.",

@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "ThomasDickey/lynx-snapshots",
 	"description": "A text-based web browser for navigating websites and reading HTML documents directly in the terminal.",

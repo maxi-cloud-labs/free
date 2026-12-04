@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "denoland/deno",
 	"description": "A modern JavaScript and TypeScript runtime with built-in development tooling.",

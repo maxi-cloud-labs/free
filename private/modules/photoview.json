@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "photoview/photoview",
 	"description": "A self-hosted photo gallery for browsing large image libraries, albums, and shared collections.",

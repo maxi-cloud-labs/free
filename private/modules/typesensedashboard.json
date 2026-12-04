@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "bfritscher/typesense-dashboard",
 	"description": "A web dashboard for browsing, searching, and administering Typesense collections.",

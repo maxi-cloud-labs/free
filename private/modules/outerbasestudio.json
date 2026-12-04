@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "outerbase/studio",
 	"description": "A browser-based database editor for exploring tables and querying PostgreSQL, MySQL, and SQLite.",

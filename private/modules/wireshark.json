@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "wireshark/wireshark",
 	"description": "A network protocol analyzer for capturing, filtering, and examining packet traffic.",

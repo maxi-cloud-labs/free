@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "FreshRSS/FreshRSS",
 	"description": "A self-hosted RSS reader for following news feeds, blogs, and website updates.",

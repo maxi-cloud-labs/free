@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "automatisch/automatisch",
 	"description": "A visual workflow automation platform for connecting online services and streamlining business processes.",

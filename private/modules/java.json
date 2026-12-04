@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "openjdk/jdk",
 	"description": "An object-oriented programming language and runtime for cross-platform applications.",

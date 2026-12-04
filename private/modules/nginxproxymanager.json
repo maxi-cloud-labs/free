@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "NginxProxyManager/nginx-proxy-manager",
 	"description": "A web control panel for managing NGINX reverse proxy hosts, access rules, and TLS certificates.",

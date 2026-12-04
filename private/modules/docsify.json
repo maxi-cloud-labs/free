@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "docsifyjs/docsify",
 	"description": "A documentation website generator with live rendering of Markdown files.",

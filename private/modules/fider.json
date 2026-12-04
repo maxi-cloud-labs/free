@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "getfider/fider",
 	"description": "A feedback portal for collecting product ideas, voting on requests, and prioritizing improvements.",

@@ -7,7 +7,6 @@
 	"installMethod": "pip",
 	"web": true,
 	"recommended": true,
-	"finished": true,
 	"database": "SQLite",
 	"github": "open-webui/open-webui",
 	"description": "A self-hosted conversational AI interface for local and cloud-based language models.",

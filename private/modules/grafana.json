@@ -7,7 +7,6 @@
 	"installMethod": "deb",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "grafana/grafana",
 	"description": "An observability dashboard platform for visualizing metrics, logs, and traces from multiple data sources.",

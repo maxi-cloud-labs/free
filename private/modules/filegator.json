@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "filegator/filegator",
 	"description": "A multi-user web file manager for browsing, uploading, organizing, and sharing files.",

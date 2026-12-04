@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "openobserve/openobserve",
 	"description": "An observability dashboard for analyzing logs, metrics, traces, and application performance.",

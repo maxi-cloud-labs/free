@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "Mintplex-Labs/anything-llm",
 	"description": "A private AI workspace for chatting with documents and running agents using local or remote language models.",

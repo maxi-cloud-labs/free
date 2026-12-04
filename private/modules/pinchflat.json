@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "kieraneglin/pinchflat",
 	"description": "An automated YouTube channel and playlist downloader for maintaining a local media library.",

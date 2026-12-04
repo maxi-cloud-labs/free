@@ -52,7 +52,6 @@ for ($i = 1; $i < count($modules); $i++) {
 		$out[$names[$j]] = $m[$j];
 	$out["recommended"] = $out["recommended"] === "1";
 	$out["web"] = $out["web"] === "1";
-	$out["finished"] = $out["finished"] === "1";
 	$out["default"] = $modulesDefault[$m[0]];
 	unset($out["reverseProxy"]);
 	unset($out["services"]);

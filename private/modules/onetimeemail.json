@@ -7,7 +7,6 @@
 	"installMethod": "install",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "",
 	"description": "A temporary inbox service for disposable email addresses and one-time registrations.",

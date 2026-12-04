@@ -7,7 +7,6 @@
 	"installMethod": "install",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "",
 	"description": "A secure photo casting application for viewing Ente albums and slideshows on a TV.",

@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "maybe-finance/maybe",
 	"description": "A personal finance dashboard for tracking accounts, budgets, transactions, and net worth.",

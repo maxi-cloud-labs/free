@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "",
 	"description": "A workflow automation engine for processing, converting, and organizing files and media.",

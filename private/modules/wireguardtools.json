@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "WireGuard/wireguard-tools",
 	"description": "Command-line tools for configuring and administering WireGuard VPN interfaces and peers.",

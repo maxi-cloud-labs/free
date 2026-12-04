@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "acmesh-official/acme.sh",
 	"description": "A lightweight command-line ACME client for automated SSL/TLS certificate issuance and renewal.",

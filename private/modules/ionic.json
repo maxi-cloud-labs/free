@@ -7,7 +7,6 @@
 	"installMethod": "npm",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "ionic-team/ionic-framework",
 	"description": "A cross-platform interface toolkit for mobile applications and progressive web apps.",

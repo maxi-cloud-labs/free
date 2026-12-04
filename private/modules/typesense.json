@@ -7,7 +7,6 @@
 	"installMethod": "deb",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "typesense/typesense",
 	"description": "A fast search API for typo-tolerant full-text, fuzzy, and hybrid search experiences.",

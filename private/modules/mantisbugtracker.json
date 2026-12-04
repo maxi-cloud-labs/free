@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "MySQL",
 	"github": "mantisbt/mantisbt",
 	"description": "A web-based bug tracking system for software issues, defect reports, and project teams.",

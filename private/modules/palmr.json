@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "kyantech/Palmr",
 	"description": "A private file-sharing platform with secure links, password protection, and access controls.",

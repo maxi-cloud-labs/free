@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "phpbb/phpbb",
 	"description": "A traditional online bulletin board for threaded discussions and community forums.",

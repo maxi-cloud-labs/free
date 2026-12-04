@@ -7,7 +7,6 @@
 	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "pgadmin-org/pgadmin4",
 	"description": "A graphical PostgreSQL administration tool for querying databases and managing server objects.",

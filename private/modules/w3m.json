@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "tats/w3m",
 	"description": "A text-based web browser and pager for viewing websites, tables, and HTML documents in the terminal.",

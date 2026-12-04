@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "umami-software/umami",
 	"description": "A privacy-focused analytics platform for measuring website traffic, events, campaigns, and conversions.",

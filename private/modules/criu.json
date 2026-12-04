@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "checkpoint-restore/criu",
 	"description": "A Linux checkpoint-and-restore utility for saving and resuming running processes or containers.",

@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "qdrant/qdrant",
 	"description": "A vector database and similarity search engine for embeddings and AI-powered retrieval.",

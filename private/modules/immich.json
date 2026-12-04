@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "PostgreSQL",
 	"github": "immich-app/immich",
 	"description": "A self-hosted photo and video library with automatic backup, browsing, and album sharing.",

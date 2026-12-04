@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "gchq/CyberChef",
 	"description": "A browser-based toolkit for encoding, decoding, encrypting, hashing, and analyzing data.",

@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "MySQL",
 	"github": "passbolt/passbolt_api",
 	"description": "A team password manager for securely storing, organizing, and sharing credentials.",

@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "Sonarr/Sonarr",
 	"description": "An automated TV series collection manager for tracking episodes, downloads, and media libraries.",

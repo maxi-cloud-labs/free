@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "ollama/ollama",
 	"description": "A local AI model runtime for downloading, serving, and chatting with large language models.",

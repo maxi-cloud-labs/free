@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "PrivateBin/PrivateBin",
 	"description": "An encrypted online pastebin for confidential text and links with client-side privacy.",

@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "onyx-dot-app/onyx",
 	"description": "An AI chat and knowledge search platform that connects language models to organizational documents and applications.",

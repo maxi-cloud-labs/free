@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "laurent22/joplin",
 	"description": "A private note-taking and task manager with Markdown editing, encryption, and device synchronization.",

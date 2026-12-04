@@ -7,7 +7,6 @@
 	"installMethod": "npm",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "swagger-api/swagger-ui",
 	"description": "An interactive API documentation viewer for exploring and testing OpenAPI endpoints.",

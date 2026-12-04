@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "WGDashboard/WGDashboard",
 	"description": "A web control panel for configuring WireGuard tunnels, peers, and VPN connections.",

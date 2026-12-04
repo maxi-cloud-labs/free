@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "C4illin/ConvertX",
 	"description": "A self-hosted file conversion service for documents, images, media, and numerous file formats.",

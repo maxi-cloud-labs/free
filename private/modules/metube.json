@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "alexta69/metube",
 	"description": "A browser-based video downloader for YouTube and other sites, including playlists.",

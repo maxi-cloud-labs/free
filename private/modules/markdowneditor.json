@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "jbt/markdown-editor",
 	"description": "A live Markdown editor with instant previews of GitHub-flavored text and formatting.",

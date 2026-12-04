@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "php/php-src",
 	"description": "A server-side scripting language for creating dynamic websites and web applications.",

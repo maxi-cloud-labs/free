@@ -7,7 +7,6 @@
 	"installMethod": "install",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "sebhildebrandt/systeminformation",
 	"description": "A Node.js library for reading hardware details and operating system performance metrics.",

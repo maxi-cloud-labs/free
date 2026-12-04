@@ -7,7 +7,6 @@
 	"installMethod": "pip",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "volcengine/OpenViking",
 	"description": "A context database for AI agent memory, knowledge retrieval, and reusable skills.",

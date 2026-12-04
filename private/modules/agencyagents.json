@@ -7,7 +7,6 @@
 	"installMethod": "clone",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "msitarzewski/agency-agents",
 	"description": "A collection of specialized AI agents for creative, technical, marketing, and business tasks.",

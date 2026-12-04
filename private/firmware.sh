@@ -135,15 +135,6 @@ else
 	rm -rf ${ROOTFS}/usr/local/modules/apache2/web
 	cp -a ${PP}/login/web ${ROOTFS}/usr/local/modules/apache2
 	rm -rf ${PP}/login/web
-	if [ $FINAL = 1 ]; then
-		mkdir -p ${ROOTFS}/usr/local/modules/trash/
-		LIST=$(jq -r 'to_entries[] | select(.value.finished == false) | .key' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesmeta.json)
-		for ITEM in ${LIST}; do
-			if [ -d ${ROOTFS}/usr/local/modules/${ITEM} ]; then
-				mv ${ROOTFS}/usr/local/modules/${ITEM} ${ROOTFS}/usr/local/modules/trash/
-			fi
-		done
-	fi
 	rm -rf ${ROOTFS}/home/admin.default
 	cp -a ${ROOTFS}/disk/admin ${ROOTFS}/home/admin.default
 	grep -v -e '^#' -e '^$' ${PP}/private/squashfs-exclude.txt > /tmp/squashfs-exclude.txt
@@ -162,11 +153,11 @@ else
 	echo "Squashfs done in $((DELTAS / 60))m $((DELTAS % 60))s"
 	for MODULE in ${LIST}; do
 		if [ ! -f ${TMP_IMG}/${MODULE}.img ]; then
-		mkdir -p /tmp/_stage/usr/local/modules/${MODULE}
-		mount --bind ${ROOTFS}/usr/local/modules/${MODULE} /tmp/_stage/usr/local/modules/${MODULE}
+			mkdir -p /tmp/_stage/usr/local/modules/${MODULE}
+			mount --bind ${ROOTFS}/usr/local/modules/${MODULE} /tmp/_stage/usr/local/modules/${MODULE}
 			mksquashfs /tmp/_stage ${TMP_IMG}/${MODULE}.img -comp zstd -Xcompression-level $COMPRESSION -b 256K -noappend
-		umount /tmp/_stage/usr/local/modules/${MODULE}
-		rmdir /tmp/_stage/usr/local/modules/${MODULE}
+			umount /tmp/_stage/usr/local/modules/${MODULE}
+			rmdir /tmp/_stage/usr/local/modules/${MODULE}
 		fi
 	done
 	cd ${PP}
@@ -178,7 +169,7 @@ umount ${DISK}*
 umount ${DISK}*
 
 if [ $FINAL = 1 ]; then
-SIZEOS=$(du -b ${TMP_IMG} | cut -f1)
+	SIZEOS=$(du -b ${TMP_IMG} | cut -f1)
 else
 	SIZEOS=$(du -b ${TMP_IMG}/_os${POSTNAME}_.img | cut -f1)
 fi
@@ -221,10 +212,10 @@ rm -rf /tmp/2/lost+found/
 mkdir -p /tmp/2/fs/upper/ /tmp/2/fs/lower/ /tmp/2/fs/overlay/ /tmp/2/fs/work/ /tmp/2/fs/img/
 DATESTARTS=`date +%s`
 if [ $FINAL = 1 ]; then
-LIST=$(ls ${TMP_IMG})
-for FILE in ${LIST}; do
-	dd if=${TMP_IMG}/${FILE} of=/tmp/2/fs/img/${FILE} bs=16M oflag=direct status=progress
-done
+	LIST=$(ls ${TMP_IMG})
+	for FILE in ${LIST}; do
+		dd if=${TMP_IMG}/${FILE} of=/tmp/2/fs/img/${FILE} bs=16M oflag=direct status=progress
+	done
 else
 	dd if=${TMP_IMG}/_os${POSTNAME}_.img of=/tmp/2/fs/img/_os${POSTNAME}_.img bs=16M oflag=direct status=progress
 fi

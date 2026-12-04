@@ -47,8 +47,8 @@
 								<span class="rounded bg-white/15 px-2 py-0.5 font-bold">{{card.web ? "WEB" : "CLI"}}</span>
 								<span *ngIf="!card.enabled" class="inline-flex items-center px-3 py-1 rounded-full font-medium" [class]="global.colorWord('_disabled_')">{{L("Disabled")}}</span>
 								<span *ngIf="card.enabled && card.notReady != 0" class="rounded-full bg-red-700/30 text-red-300 px-3 py-1 font-medium">{{card.notReady == 2 ? L("Setup needed") : L("Reset in progress")}}</span>
-								<span *ngIf="card.enabled && card.notReady == 0 && card.finished === false" class="rounded-full bg-yellow-700/30 text-yellow-300 px-3 py-1 font-medium">{{L("Module not yet finished")}}</span>
-								<span *ngIf="card.enabled && card.notReady == 0 && card.finished !== false" class="rounded-full bg-green-700/30 text-green-300 px-3 py-1 font-medium">{{L("Ready")}}</span>
+								<span *ngIf="card.enabled && card.notReady == 0 && card.installMethod === '?'" class="rounded-full bg-yellow-700/30 text-yellow-300 px-3 py-1 font-medium">{{L("Module not yet finished")}}</span>{{ card.installMethod}}
+								<span *ngIf="card.enabled && card.notReady == 0 && card.installMethod !== '?'" class="rounded-full bg-green-700/30 text-green-300 px-3 py-1 font-medium">{{L("Ready")}}</span>
 								<span *ngIf="card.github != ''" class="inline-flex items-center gap-1 rounded-full bg-modernsecond px-3 py-1"><ion-icon name="logo-github"></ion-icon>{{global.formatCount(card.githubStars)}} ⭐</span>
 							</div>
 							<p class="mt-4 break-words leading-relaxed text-white/85">{{LMD(card.description)}}</p>
@@ -57,7 +57,7 @@
 								<dd>{{card.web ? L("Web app") : L("Command line")}}</dd>
 								<dt class="text-white/50">{{card.web ? L("Links") : L("Cmds")}}</dt>
 								<dd class="min-w-0 flex flex-col gap-1">
-									<span *ngIf="card.finished === false">{{L("Module not yet finished")}}</span>
+									<span *ngIf="card.installMethod === '?'">{{L("Module not yet finished")}}</span>
 									<ng-container *ngIf="card.web">
 										<a [href]="card.link2" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener" class="text-red-400 hover:underline break-all">{{card.link2}}</a>
 										<a [href]="card.link" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener" class="text-red-400 hover:underline break-all">{{card.link}}</a>

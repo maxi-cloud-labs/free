@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "SQLite",
 	"github": "hudikhq/hoodik",
 	"description": "A self-hosted encrypted cloud drive for private file storage and sharing.",

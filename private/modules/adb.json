@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "",
 	"description": "A command-line bridge for Android device debugging, application installation, and file transfer.",

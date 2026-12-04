@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "jelhan/croodle",
 	"description": "A simple event scheduling and polling service for finding convenient group meeting times.",

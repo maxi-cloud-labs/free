@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "langfuse/langfuse",
 	"description": "An AI engineering platform for tracing model calls, managing prompts, and evaluating application behavior.",

@@ -7,7 +7,6 @@
 	"installMethod": "npm",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "pnpm/pnpm",
 	"description": "A fast, space-efficient JavaScript package manager for projects and monorepos.",

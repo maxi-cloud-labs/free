@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "discourse/discourse",
 	"description": "A community discussion platform for organized forums, conversations, and member support.",

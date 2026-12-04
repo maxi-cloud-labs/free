@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "transmission/transmission",
 	"description": "A lightweight BitTorrent client for downloading and managing peer-to-peer files.",

@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "Prowlarr/Prowlarr",
 	"description": "A centralized indexer manager for configuring Usenet and torrent sources across media apps.",

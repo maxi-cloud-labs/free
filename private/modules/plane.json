@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "makeplane/plane",
 	"description": "A project management platform for tracking issues, planning work cycles, and organizing team roadmaps.",

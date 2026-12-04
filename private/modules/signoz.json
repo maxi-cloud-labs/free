@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "SQLite",
 	"github": "SigNoz/signoz",
 	"description": "An OpenTelemetry-based observability platform for logs, metrics, traces, and application monitoring.",

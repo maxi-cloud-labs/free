@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "billchurch/webssh2",
 	"description": "A browser-based SSH terminal for remotely accessing and administering servers.",

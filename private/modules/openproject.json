@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "opf/openproject",
 	"description": "A collaborative project management platform for tasks, roadmaps, agile boards, and timelines.",

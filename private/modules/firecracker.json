@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": false,
 	"recommended": true,
-	"finished": true,
 	"database": "",
 	"github": "firecracker-microvm/firecracker",
 	"description": "A lightweight microVM runtime for securely isolated workloads and serverless applications.",

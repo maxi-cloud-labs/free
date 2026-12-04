@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "elixir-lang/elixir",
 	"description": "A functional programming language for concurrent, scalable, and fault-tolerant applications.",

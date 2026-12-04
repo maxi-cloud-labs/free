@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "mermaid-js/mermaid-live-editor",
 	"description": "A text-based diagram generator for flowcharts, sequence diagrams, and technical visualizations.",

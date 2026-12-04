@@ -7,7 +7,6 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "RocketChat/Rocket.Chat",
 	"description": "A secure workplace messaging platform for team chat, collaboration, and customer conversations.",

@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": true,
 	"database": "",
 	"github": "the-tcpdump-group/tcpdump",
 	"description": "A command-line network packet capture utility for inspecting TCP/IP and other traffic.",

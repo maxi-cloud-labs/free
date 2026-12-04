@@ -7,7 +7,6 @@
 	"installMethod": "?",
 	"web": true,
 	"recommended": false,
-	"finished": false,
 	"database": "PostgreSQL",
 	"github": "langgenius/dify",
 	"description": "A visual AI application platform for building agents, retrieval pipelines, and automated language model workflows.",

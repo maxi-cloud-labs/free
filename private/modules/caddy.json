@@ -7,7 +7,6 @@
 	"installMethod": "apt",
 	"web": false,
 	"recommended": false,
-	"finished": false,
 	"database": "",
 	"github": "caddyserver/caddy",
 	"description": "A web server and reverse proxy with automatic HTTPS certificate issuance and renewal.",
