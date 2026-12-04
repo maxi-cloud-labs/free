@@ -128,7 +128,9 @@ function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boo
 	let m = "<Macro Macro_" + name + ">\n\tAppModuleName " + name + "\n\tUse Macro_Redirect " + name + "\n";
 	const elEnabled = has(elModule2, "enabled") ? elModule2.enabled : elModule.enabled;
 	const ready = !has(elModule, "setup") || has(elModule2, "setupDone");
-	if (elEnabled === true && ready) {
+	// security.includeTorrent == false: torrent modules are redirected to disabled.php as if disabled
+	const torrentBlocked = _core_.security?.includeTorrent === false && elModule.category === "Torrent";
+	if (elEnabled === true && ready && !torrentBlocked) {
 		const elPermissions = has(elModule2, "permissions") ? elModule2.permissions : elModule.permissions;
 		if (has(elModule, "addConfigBegin"))
 			m += "\t" + elModule.addConfigBegin + "\n";
@@ -204,7 +206,7 @@ function macroModule(name: string, cloudID, elModule, elModule2, grantLocal: boo
 		}
 	} else {
 		m += "\tRewriteCond %{REQUEST_URI} !^/_app_/disabled.php$\n";
-		m += "\tRewriteRule ^/.*$ /_app_/disabled.php?m=" + name + (!ready ? "&notSetup" : "") + " [PT,L]\n";
+		m += "\tRewriteRule ^/.*$ /_app_/disabled.php?m=" + name + (torrentBlocked ? "&torrent" : !ready ? "&notSetup" : "") + " [PT,L]\n";
 	}
 	m += "\tCustomLog /var/log/apache2/module-" + name + ".log combined\n";
 	return m + "</Macro>\n";

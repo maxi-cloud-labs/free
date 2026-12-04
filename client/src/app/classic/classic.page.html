@@ -51,6 +51,7 @@
 				</div>
 				<div class="my-4 overflow-y-auto flex-1">
 					<span joyrideStep="anchor1" title="Welcome" text="This small guide tour will briefly explain the features of this app." stepPosition="center"></span>
+					<div class="m-3" *ngIf="category == 'Torrent' && global.torrentDisabled()">{{L("Torrent apps are disabled.")}} <a *ngIf="global.session?.user?.role == 'admin'" routerLink="/settings" class="underline underline-offset-4 hover:text-white cursor-pointer">{{L("Change it in settings.")}}</a></div>
 					<div class="m-3" *ngIf="category == 'Tag' && filteredCards.length == 0">{{L("There is no tagged module. Use the icon")}} <ion-icon name="bookmark-outline" class="w-4 h-4"></ion-icon> {{L("to tag your prefered modules.")}}</div>
 		 			<div joyrideStep="anchor2" title="Modules" text="These are all available modules." stepPosition="top" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" *ngIf="presentation == 'cards'">
 						<div class="rounded-xl border border-white/10 p-3 shadow-lg flex flex-col text-white transition duration-300 hover:border-white/75" *ngFor="let card of filteredCards; let cc = index;" [class]="card.web != true ? 'bg-modernthird' : 'bg-modernsecond'">

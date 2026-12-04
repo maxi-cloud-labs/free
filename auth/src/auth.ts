@@ -204,10 +204,11 @@ function extraEndpoints(): BetterAuthPlugin {
 						await execFileAsync("sudo", [RESET, "-s", security.adminSudo ? "1" : "0"]);
 					const cloud = JSON.parse(readFileSync(corePath, "utf-8"));
 					const autoLoginOld = cloud.security?.autoLogin === true;
+					const torrentOld = cloud.security?.includeTorrent !== false;
 					cloud.security = { ...cloud.security, ...security };
 					writeFileSync(corePath, JSON.stringify(cloud, null, "\t"), "utf-8");
 					// AppALEnabled lives in the Apache2 configuration: regenerate it and reload Apache2, as refresh.sh does
-					if ((cloud.security.autoLogin === true) != autoLoginOld)
+					if ((cloud.security.autoLogin === true) != autoLoginOld || (cloud.security.includeTorrent !== false) != torrentOld)
 						modulesInitA2o();
 					ret = true;
 				} catch (error) {}

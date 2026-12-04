@@ -549,6 +549,10 @@ formatCount(count) {
 		return "" + count;
 }
 
+torrentDisabled() {
+	return this.session?._core_?.security?.includeTorrent === false;
+}
+
 async modulesDataPrepare() {
 	this.modulesData.length = 0;
 	const modules = await this.httpClient.get("/_app_/auth/modules/data").toPromise();
@@ -566,6 +570,8 @@ async modulesDataPrepare() {
 		if (value["reservedToFirstUser"] === true && this.session.user.username != this.session._core_.info.name)
 			return;
 		if (this.session.user.role == "user" && !value["web"])
+			return;
+		if (this.torrentDisabled() && this.modulesMeta[key]["category"] == "Torrent")
 			return;
 		value["enabled"] = modules[key]?.enabled ?? value["enabled"] ?? true;
 		value["notReady"] = modules[key]?.["setupDone"] !== true && value["setup"] === true ? 2 : 0;
