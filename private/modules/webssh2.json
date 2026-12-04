@@ -26,13 +26,12 @@
 		"Termius"
 	],
 	"default": {
-		"addConfigBegin": "Alias /access /usr/local/modules/webssh2/access\n\t<Directory /usr/local/modules/webssh2/access>\n\t\tRequire AppModulePermission admin\n\t</Directory>\n\tProxyPass /access !",
+		"addConfigBegin": "Alias /access /usr/local/modules/webssh2/access\n\t<Directory /usr/local/modules/webssh2/access>\n\t\tRequire AppModulePermission admin\n\t</Directory>\n\tProxyPass /access !\n\tRewriteRule ^/$ /access/ [R=302,L]",
 		"alias": [
 			"ssh"
 		],
 		"enabled": true,
 		"frameable": true,
-		"homepage": "/access",
 		"localPort": 9595,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
