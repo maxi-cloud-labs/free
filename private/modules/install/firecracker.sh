@@ -5,16 +5,16 @@
 apt-get install -y flex bison bc
 
 cd /home/ai/build
-wget -nv https://github.com/firecracker-microvm/firecracker/releases/download/v1.18.0/firecracker-v1.18.0-aarch64.tgz
+WGET https://github.com/firecracker-microvm/firecracker/releases/download/v1.18.0/firecracker-v1.18.0-aarch64.tgz
 tar -xpf firecracker-*.tgz
 mkdir /usr/local/modules/firecracker
 mv release-*/firecracker*aarch64 /usr/local/modules/firecracker/firecracker
 mv release-*/jailer*aarch64 /usr/local/modules/firecracker/jailer
 
 cd /home/ai/build
-wget -nv https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.54.tar.xz
+WGET https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.54.tar.xz
 tar -xpf linux-6.18.54.tar.xz
-wget -nv https://raw.githubusercontent.com/firecracker-microvm/firecracker/refs/heads/main/resources/guest_configs/microvm-kernel-ci-aarch64-6.18.config
+WGET https://raw.githubusercontent.com/firecracker-microvm/firecracker/refs/heads/main/resources/guest_configs/microvm-kernel-ci-aarch64-6.18.config
 cat > linux-6.18.54.patch << EOF
 --- microvm-kernel-ci-aarch64-6.18.config	2026-09-26 10:12:58.887297188 -0700
 +++ microvm-kernel-ci-aarch64-6.18.config	2026-09-25 16:55:46.000000000 -0700
@@ -208,9 +208,9 @@ cat > linux-6.18.54.patch << EOF
  CONFIG_ARCH_USE_MEMTEST=y
  # CONFIG_MEMTEST is not set
 EOF
-patch -p0 < linux-6.18.54.patch
+cp -L microvm-kernel-ci-aarch64-6.18.config linux-6.18.54/.config
+patch linux-6.18.54/.config < linux-6.18.54.patch
 cd linux-6.18.54
-mv ../microvm-kernel-ci-aarch64-6.18.config .config
 make -j 4 Image > /dev/null
 cd ..
 cp linux-6.18.54/arch/arm64/boot/Image /usr/local/modules/firecracker

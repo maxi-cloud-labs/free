@@ -9,9 +9,9 @@ WGET() {
 	mkdir -p /home/ai/build/cache/download
 	if [ ! -s "/home/ai/build/cache/download/$NAME" ]; then
 		wget -nv -O "/home/ai/build/cache/download/$NAME" "$1"
-		echo $NAME >> /home/ai/build/cache/download/.wget-downloaded
+		echo "$NAME" >> /home/ai/build/cache/download/.wget-downloaded
 	else
-		echo $NAME >> /home/ai/build/cache/download/.wget-used
+		echo "$NAME" >> /home/ai/build/cache/download/.wget-used
 	fi
 	ln -sf "/home/ai/build/cache/download/$NAME" .
 }

@@ -3,7 +3,7 @@
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
 cd /home/ai/build
-wget -nv https://github.com/billchurch/webssh2/releases/download/webssh2-server-v$VERSION/webssh2-$VERSION.tar.gz
+WGET https://github.com/billchurch/webssh2/releases/download/webssh2-server-v$VERSION/webssh2-$VERSION.tar.gz
 mkdir $DIR
 tar -xzf webssh2-$VERSION.tar.gz -C $DIR
 cd /usr/local/modules/webssh2
