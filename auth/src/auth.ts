@@ -1,5 +1,6 @@
 import { existsSync, statSync, readFileSync, readdirSync, writeFileSync } from "fs";
-import { execSync, execFileSync } from "child_process";
+import { execSync, execFile } from "child_process";
+import { promisify } from "util";
 import { randomBytes, X509Certificate } from "crypto";
 import { watch, FSWatcher } from "chokidar";
 import { totalmem, networkInterfaces } from "os";
@@ -34,6 +35,9 @@ let usersNb = 0;
 let version = "";
 let watcher: FSWatcher | null = null;
 const sshTokens = new Map<string, number>();
+const RESET = "/usr/local/modules/_core_/reset.sh";
+// Never execSync a sudo: its PAM session runs pam.sh, whose websocat waits on this process (port 8094), a deadlock
+const execFileAsync = promisify(execFile);
 
 //Functions
 function isContainer() {
@@ -197,7 +201,7 @@ function extraEndpoints(): BetterAuthPlugin {
 				try {
 					const groups = execSync("id -Gn").toString();
 					if (typeof security.adminSudo === "boolean" && groups.split(" ").includes("sudo") != security.adminSudo)
-						execSync("sudo /usr/local/modules/_core_/reset.sh -s " + (security.adminSudo ? 1 : 0));
+						await execFileAsync("sudo", [RESET, "-s", security.adminSudo ? "1" : "0"]);
 					const cloud = JSON.parse(readFileSync(corePath, "utf-8"));
 					const autoLoginOld = cloud.security?.autoLogin === true;
 					cloud.security = { ...cloud.security, ...security };
@@ -210,7 +214,7 @@ function extraEndpoints(): BetterAuthPlugin {
 				if (typeof sshKeys === "string" && sshKeys !== "")
 					writeFileSync(sshKeysPath, sshKeys, "utf-8");
 				if (ctx.body?.timezone !== undefined && ctx.body.timezone !== _core_.hardware.timezone)
-					execFileSync("sudo", ["/usr/local/modules/_core_/reset.sh", "-t", String(ctx.body.timezone)]);
+					await execFileAsync("sudo", [RESET, "-t", String(ctx.body.timezone)]).catch(() => {});
 				return Response.json({ status:(ret ? "success" : "error") }, { status:200 });
 			}),
 
@@ -455,14 +459,15 @@ function extraEndpoints(): BetterAuthPlugin {
 					return Response.json({ status:"error" }, { status:200 });
 				if (typeof ctx.body.module != "string" || !/^[0-9a-z]+$/.test(ctx.body.module))
 					return Response.json({ status:"error" }, { status:200 });
-				const tbe = "sudo /usr/local/modules/_core_/reset.sh -d " + ctx.body?.module;
 				let ret = false;
-				let output;
+				let output = "";
 				try {
-					output = execSync(tbe);
+					output = (await execFileAsync("sudo", [RESET, "-d", ctx.body.module], { maxBuffer:64 * 1024 * 1024 })).stdout;
 					ret = true;
-				} catch (e) {}
-				return Response.json({ status:ret ? "success" : "error", log:output.toString() }, { status:200 });
+				} catch (e) {
+					output = (e as { stdout?: string }).stdout ?? "";
+				}
+				return Response.json({ status:ret ? "success" : "error", log:output }, { status:200 });
 			}),
 
 			moduleConfig: createAuthEndpoint("/module/config", {
