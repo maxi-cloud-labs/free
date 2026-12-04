@@ -47,6 +47,7 @@
 				"path": "/api/agent-invocation"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"anythingllm-collector",
 			"anythingllm"

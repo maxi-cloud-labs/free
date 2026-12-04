@@ -41,6 +41,7 @@
 				"path": "/"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"openproject",
 			"openprojectworker"

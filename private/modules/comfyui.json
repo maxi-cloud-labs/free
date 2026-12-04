@@ -45,6 +45,7 @@
 				"path": "/ws"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"comfyui"
 		],

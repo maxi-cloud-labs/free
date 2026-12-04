@@ -47,6 +47,7 @@
 				"path": "/api/v1/ws"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"photoprism"
 		],

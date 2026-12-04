@@ -67,6 +67,7 @@
 				"path": "/"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"mastodon",
 			"mastodon-sidekiq"

@@ -46,6 +46,7 @@
 				"path": "/"
 			}
 		],
+		"separateSquashfs": true,
 		"setup": true,
 		"setupDependencies": [
 			"redis",

@@ -46,6 +46,7 @@
 				"path": "/api/chat/ws"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"khoj"
 		],

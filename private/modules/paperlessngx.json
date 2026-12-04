@@ -46,6 +46,7 @@
 				"path": "/ws"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"paperlessngx",
 			"paperlessngx-consumer",

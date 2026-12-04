@@ -44,6 +44,7 @@
 				"path": "/socket.io"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"iopaint"
 		],

@@ -84,6 +84,7 @@
 				"path": "/api/websocket"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"homeassistant"
 		],
