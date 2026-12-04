@@ -28,6 +28,20 @@ dWiFi: boolean = true;
 externalIP = "";
 currentTime: string = "";
 selectedTimezone: string = "America/Los_Angeles";
+timezones: { value: string, label: string }[] = [];
+timezoneZones: { timezone: string, points: string }[] = [];
+timezoneHover = "";
+// Legacy names used by the timezone-picker map data that timedatectl (reset.sh -t) does not list
+private static timezoneAliases = {
+	"America/Godthab": "America/Nuuk",
+	"Asia/Calcutta": "Asia/Kolkata",
+	"Asia/Choibalsan": "Asia/Ulaanbaatar",
+	"Asia/Rangoon": "Asia/Yangon",
+	"Europe/Kiev": "Europe/Kyiv",
+	"Europe/Uzhgorod": "Europe/Kyiv",
+	"Europe/Zaporozhye": "Europe/Kyiv",
+	"Pacific/Enderbury": "Pacific/Kanton"
+};
 private timer: any;
 certificateExpirationDate;
 certificateDomains;
@@ -47,6 +61,7 @@ constructor(public global: Global, private cdr: ChangeDetectorRef, private httpC
 	this.updateTime();
 	this.timer = setInterval(() => { this.updateTime(); }, 1000);
 	this.certificateGetInfo();
+	this.timezonesLoad();
 }
 
 ngAfterViewInit() {
@@ -136,10 +151,53 @@ updateTime() {
 	});
 }
 
-onTimezoneChange(event: Event) {
-	const selectElement = event.target as HTMLSelectElement;
-	this.selectedTimezone = selectElement.value;
+onTimezoneChange() {
+	this.dSave = false;
 	this.updateTime();
+}
+
+timezoneClick(timezone: string) {
+	this.selectedTimezone = timezone;
+	this.onTimezoneChange();
+}
+
+// World map polygons from timezones.json, copied from timezone-picker 2.0.0-1 (MIT, Keval Bhatt,
+// https://github.com/kevalbhatt/timezone-picker), loaded as a lazy chunk
+async timezonesLoad() {
+	const data: any = await import("./timezones.json");
+	this.timezoneZones = (data.default ?? data).map(zone => ({ timezone: Settings.timezoneAliases[zone.timezone] ?? zone.timezone, points: zone.points }));
+	// Select options are the map timezones plus UTC, sorted by current offset (Intl handles daylight saving)
+	const names = [...new Set(["UTC", ...this.timezoneZones.map(zone => zone.timezone)])];
+	if (!names.includes(this.selectedTimezone))
+		names.push(this.selectedTimezone);
+	const now = new Date();
+	this.timezones = names.map(name => ({ name, offset: this.timezoneOffset(name, now) }))
+		.sort((a, b) => (a.offset ?? 0) - (b.offset ?? 0) || a.name.localeCompare(b.name))
+		.map(tz => ({ value: tz.name, label: (tz.offset == null ? "" : this.timezoneOffsetLabel(tz.offset) + " ") + "(" + tz.name.replace(/_/g, " ") + ")" }));
+	this.cdr.detectChanges();
+}
+
+// Offset in minutes, or null when the browser does not know the timezone
+timezoneOffset(timezone: string, date: Date): number {
+	try {
+		const name = new Intl.DateTimeFormat("en-US", { timeZone: timezone, timeZoneName: "longOffset" }).formatToParts(date).find(part => part.type == "timeZoneName")?.value ?? "";
+		const match = name.match(/^GMT([+-])(\d{2}):(\d{2})$/);
+		if (!match)
+			return 0;
+		return (match[1] == "-" ? -1 : 1) * (parseInt(match[2]) * 60 + parseInt(match[3]));
+	} catch (e) {
+		return null;
+	}
+}
+
+timezoneOffsetLabel(offset: number) {
+	const abs = Math.abs(offset);
+	return "GMT " + (offset < 0 ? "-" : "+") + String(Math.floor(abs / 60)).padStart(2, "0") + ":" + String(abs % 60).padStart(2, "0");
+}
+
+timezoneHoverSet(timezone: string) {
+	const offset = this.timezoneOffset(timezone, new Date());
+	this.timezoneHover = timezone.replace(/_/g, " ") + (offset == null ? "" : " (" + this.timezoneOffsetLabel(offset) + ")");
 }
 
 }

@@ -53,33 +53,21 @@
 					<h4 class="text-md font-medium text-white mb-2">{{L("System Time:")}} {{ currentTime }}</h4>
 					<div class="flex flex-wrap items-center justify-between gap-3">
 						<p class="text-sm font-medium text-white/80">{{L("Time Zone")}}</p>
-						<select class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white border-white/10 rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:grow sm:ml-5 sm:w-auto sm:max-w-[50%]" (change)="onTimezoneChange($event)" [value]="selectedTimezone">
-							<option class="bg-modernsecond text-white" value="UTC">GMT +0 (UTC)</option>
-							<option class="bg-modernsecond text-white" value="Europe/London">GMT +0 (London)</option>
-							<option class="bg-modernsecond text-white" value="Europe/Paris">GMT +1 (Paris)</option>
-							<option class="bg-modernsecond text-white" value="Europe/Athens">GMT +2 (Athens)</option>
-							<option class="bg-modernsecond text-white" value="Europe/Moscow">GMT +3 (Moscow)</option>
-							<option class="bg-modernsecond text-white" value="Asia/Dubai">GMT +4 (Dubai)</option>
-							<option class="bg-modernsecond text-white" value="Asia/Karachi">GMT +5 (Karachi)</option>
-							<option class="bg-modernsecond text-white" value="Asia/Dhaka">GMT +6 (Dhaka)</option>
-							<option class="bg-modernsecond text-white" value="Asia/Bangkok">GMT +7 (Bangkok)</option>
-							<option class="bg-modernsecond text-white" value="Asia/Shanghai">GMT +8 (Shanghai)</option>
-							<option class="bg-modernsecond text-white" value="Asia/Tokyo">GMT +9 (Tokyo)</option>
-							<option class="bg-modernsecond text-white" value="Australia/Sydney">GMT +10 (Sydney)</option>
-							<option class="bg-modernsecond text-white" value="Asia/Magadan">GMT +11 (Magadan)</option>
-							<option class="bg-modernsecond text-white" value="Pacific/Auckland">GMT +12 (Auckland)</option>
-							<option class="bg-modernsecond text-white" value="Pacific/Midway">GMT -11 (Midway)</option>
-							<option class="bg-modernsecond text-white" value="Pacific/Honolulu">GMT -10 (Honolulu)</option>
-							<option class="bg-modernsecond text-white" value="America/Anchorage">GMT -9 (Anchorage)</option>
-							<option class="bg-modernsecond text-white" value="America/Los_Angeles" selected>GMT -8 (Los Angeles)</option>
-							<option class="bg-modernsecond text-white" value="America/Denver">GMT -7 (Denver)</option>
-							<option class="bg-modernsecond text-white" value="America/Chicago">GMT -6 (Chicago)</option>
-							<option class="bg-modernsecond text-white" value="America/New_York">GMT -5 (New York)</option>
-							<option class="bg-modernsecond text-white" value="America/Halifax">GMT -4 (Halifax)</option>
-							<option class="bg-modernsecond text-white" value="America/Sao_Paulo">GMT -3 (Sao Paulo)</option>
-							<option class="bg-modernsecond text-white" value="America/Noronha">GMT -2 (Noronha)</option>
-							<option class="bg-modernsecond text-white" value="Atlantic/Azores">GMT -1 (Azores)</option>
+						<select class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white border-white/10 rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:grow sm:ml-5 sm:w-auto sm:max-w-[50%]" [(ngModel)]="selectedTimezone" (change)="onTimezoneChange()">
+							@for (tz of timezones; track tz.value) {
+							<option class="bg-modernsecond text-white" [value]="tz.value">{{tz.label}}</option>
+							} @empty {
+							<option class="bg-modernsecond text-white" [value]="selectedTimezone">{{selectedTimezone}}</option>
+							}
 						</select>
+					</div>
+					<div class="timezone-picker mt-4 mx-auto max-w-3xl">
+						<div class="h-6 text-center text-sm text-white/80">{{timezoneHover}}</div>
+						<svg class="block w-full h-auto" viewBox="0 0 500 250" (mouseleave)="timezoneHover = ''">
+							@for (zone of timezoneZones; track $index) {
+							<polygon [attr.points]="zone.points" [class.selected]="zone.timezone == selectedTimezone" (click)="timezoneClick(zone.timezone)" (mouseenter)="timezoneHoverSet(zone.timezone)"></polygon>
+							}
+						</svg>
 					</div>
 					<div class="border-t border-white/10 my-6"></div>
 					<h4 class="text-md font-medium text-white mb-2">{{L("Torrent")}}</h4>
