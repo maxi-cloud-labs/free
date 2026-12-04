@@ -364,10 +364,10 @@ heroInit(params) {
 		Development: ["gitea", "appsmith", "swaggerui", "shields", "adminer", "sqliteweb", "pgadmin4"]
 	}
 	if (params["e"] == "")
-		this.heroCards = editorPick["extended"].map(hero => this.cards[this.global.modulesDataFindId(hero)]);
+		this.heroCards = editorPick["extended"].map(hero => this.cards.find(c => c.module === hero)).filter(Boolean);
 	else if (params["category"]) {
 		if (editorPick[params["category"]])
-			this.heroCards = editorPick[params["category"]].map(hero => this.cards[this.global.modulesDataFindId(hero)]);
+			this.heroCards = editorPick[params["category"]].map(hero => this.cards.find(c => c.module === hero)).filter(Boolean);
 		else
 			this.heroCards = this.cards.filter(c => c.web && params["category"] == c.category).sort((a, b) => (b.githubStars ?? 0) - (a.githubStars ?? 0)).slice(0, 7);
 	} else if (params["app"]) {
@@ -376,7 +376,7 @@ heroInit(params) {
 			papp = [params["app"].toLowerCase()];
 		this.heroCards = papp.map(module => this.cards.find(c => c.module === module)).filter(Boolean);
 	} else
-		this.heroCards = editorPick["all"].map(hero => this.cards[this.global.modulesDataFindId(hero)]);
+		this.heroCards = editorPick["all"].map(hero => this.cards.find(c => c.module === hero)).filter(Boolean);
 	this.heroIdx = 0;
 	this.heroProgressKey = 0;
 	this.heroPaused = false;
