@@ -84,6 +84,12 @@ foreach ($files as $file) {
 		array_push($modulesHibernation, $name);
 	if (isset($module["default"]["container"]))
 		array_push($modulesContainer, $name);
+	if (isset($module["default"]["separateSquashfs"])) {
+		if (!isset($module["default"]["hibernation"]) && !isset($module["default"]["container"]))
+			echo "\nERROR: $name has separateSquashfs but is not hibernated or containerized\n";
+		else if (!isset($module["default"]["services"]))
+			echo "\nERROR: $name has separateSquashfs but has no service\n";
+	}
 	if (!isset($modulesStatus[$module["installMethod"]]))
 		$modulesStatus[$module["installMethod"]] = array();
 	array_push($modulesStatus[$module["installMethod"]], $name);
