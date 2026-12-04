@@ -8,7 +8,7 @@ OnFailure=notify-failure@%n.service
 [Service]
 Restart=on-failure
 RestartMode=direct
-Type=oneshot
+Type=simple
 StandardOutput=inherit
 StandardError=inherit
 RestartSec=1s
