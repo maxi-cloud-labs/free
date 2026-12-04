@@ -84,8 +84,8 @@ fi
 if [ $EXTRACT = 1 ]; then
 	echo "Extracting"
 	mount ${DISK}2 /tmp/2
-	for F in `ls /tmp/2/fs/img/*.img`; do
-		unsquashfs -f -d /tmp/2 /tmp/2/fs/img/$F
+	for F in /tmp/2/fs/img/*.img; do
+		unsquashfs -f -d /tmp/2 "$F"
 	done
 	rm -rf /tmp/2/fs/
 	cp ../build/img/initramfs_2712.orig /tmp/1/initramfs_2712
