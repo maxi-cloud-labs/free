@@ -1,5 +1,49 @@
-./boot/
-./home/ai/app/
-./home/ai/build/
-./home/ai/kernel/
-./var/cache/apt/
+# Excluded from _os_.img by firmware.sh (mksquashfs -wildcards -ef): paths relative to the rootfs, no leading ./
+# The separateSquashfs modules (usr/local/modules/$MODULE) are appended by firmware.sh
+# Mount point and data partition
+disk/*
+# Build trees, sources and caches of the build (nothing at runtime uses /home/ai)
+home/ai/build
+home/ai/kernel
+home/ai/screenAvr
+home/ai/go
+home/ai/.bun
+home/ai/.bundle
+home/ai/.cache
+home/ai/.cargo
+home/ai/.config
+home/ai/.gradle
+home/ai/.hex
+home/ai/.local
+home/ai/.mix
+home/ai/.npm
+home/ai/.rustup
+home/ai/.yarn
+home/gregoire
+root/.bun
+root/.cache
+root/.cargo
+root/.npm
+root/.rustup
+root/.yarn
+usr/local/share/.cache
+# Caches of the admin home copied from /disk/admin (home/admin.default)
+home/admin.default/.bun
+home/admin.default/.cache
+home/admin.default/.npm
+# apt: downloaded packages and lists (apt-get update rebuilds them)
+var/cache/apt/archives/*.deb
+var/cache/apt/*.bin
+var/lib/apt/lists/*_*
+# Docker/containerd images (agentzero pull)
+var/lib/containerd
+var/lib/docker
+# Go toolchain (modules are built before), test suites of the compiled pythons
+usr/local/go
+usr/local/lib/python3.*/test
+# Logs and temporary files of the build
+var/log/*.gz
+var/log/*.[0-9]
+var/log/journal/*
+tmp/*
+var/tmp/*
