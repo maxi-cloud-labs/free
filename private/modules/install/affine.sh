@@ -21,6 +21,8 @@ fi
 export PATH=$CARGO_HOME/bin:/usr/local/bin:/usr/bin:/bin
 cd $B
 rustup toolchain install "$(sed -n 's/channel = "\(.*\)"/\1/p' rust-toolchain.toml)" --profile minimal || exit 1
+# No [Y/n] prompt when corepack downloads the yarn version of packageManager
+export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 corepack enable
 export NODE_OPTIONS=--max-old-space-size=6144 BUILD_TYPE=stable
 yarn install || exit 1
