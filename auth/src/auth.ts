@@ -206,6 +206,12 @@ function extraEndpoints(): BetterAuthPlugin {
 					const autoLoginOld = cloud.security?.autoLogin === true;
 					const torrentOld = cloud.security?.includeTorrent !== false;
 					cloud.security = { ...cloud.security, ...security };
+					// reset.sh -t validates against timedatectl list-timezones and fails on unknown names
+					const timezone = ctx.body?.timezone;
+					if (typeof timezone === "string" && /^[A-Za-z0-9_+\-\/]+$/.test(timezone) && timezone !== cloud.hardware?.timezone) {
+						await execFileAsync("sudo", [RESET, "-t", timezone]);
+						cloud.hardware = { ...cloud.hardware, timezone };
+					}
 					writeFileSync(corePath, JSON.stringify(cloud, null, "\t"), "utf-8");
 					// AppALEnabled lives in the Apache2 configuration: regenerate it and reload Apache2, as refresh.sh does
 					if ((cloud.security.autoLogin === true) != autoLoginOld || (cloud.security.includeTorrent !== false) != torrentOld)
@@ -214,8 +220,6 @@ function extraEndpoints(): BetterAuthPlugin {
 				} catch (error) {}
 				if (typeof sshKeys === "string" && sshKeys !== "")
 					writeFileSync(sshKeysPath, sshKeys, "utf-8");
-				if (ctx.body?.timezone !== undefined && ctx.body.timezone !== _core_.hardware.timezone)
-					await execFileAsync("sudo", [RESET, "-t", String(ctx.body.timezone)]).catch(() => {});
 				return Response.json({ status:(ret ? "success" : "error") }, { status:200 });
 			}),
 

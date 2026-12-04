@@ -70,11 +70,12 @@ securityLoad() {
 	this.newUserNeedsApproval = security.newUserNeedsApproval === true;
 	this.signInNotification = security.signInNotification === true;
 	this.torrentDisable = security.includeTorrent === false;
+	this.selectedTimezone = this.global.session?._core_?.hardware?.timezone || "America/Los_Angeles";
 }
 
 async save() {
 	const security = { adminSudo:this.adminSudo, autoLogin:this.autoLogin, newUserNeedsApproval:this.newUserNeedsApproval, signInNotification:this.signInNotification, includeTorrent:!this.torrentDisable };
-	const data = { security:{ ...security, sshKeys:this.sshKeys } };
+	const data = { security:{ ...security, sshKeys:this.sshKeys }, timezone:this.selectedTimezone };
 	const ret = await this.httpClient.post("/_app_/auth/settings/save", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise();
 	this.global.consolelog(2, "Auth settings/save: ", ret);
 	if (ret?.["status"] !== "success") {
@@ -84,6 +85,9 @@ async save() {
 	// Keep the session in sync so the page shows the saved values when it is opened again
 	if (this.global.session?._core_)
 		this.global.session._core_.security = { ...this.global.session._core_.security, ...security };
+	if (this.global.session?._core_?.hardware)
+		this.global.session._core_.hardware.timezone = this.selectedTimezone;
+	this.global.modulesDataPrepare();
 	this.dSave = true;
 }
 
