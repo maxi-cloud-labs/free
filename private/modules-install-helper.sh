@@ -9,9 +9,11 @@ WGET() {
 	mkdir -p /home/ai/build/cache/download
 	if [ ! -s "/home/ai/build/cache/download/$NAME" ]; then
 		wget -nv -O "/home/ai/build/cache/download/$NAME" "$1"
+		echo $NAME >> /home/ai/build/cache/download/.wget-downloaded
+	else
+		echo $NAME >> /home/ai/build/cache/download/.wget-used
 	fi
-	cp "/home/ai/build/cache/download/$NAME" .
-	echo $NAME >> /home/ai/build/cache/download/.wget-used
+	ln -sf "/home/ai/build/cache/download/$NAME" .
 }
 
 # CLONE owner/repo [revision] [name]: the source tree of github.com/owner/repo at revision (tag, branch, commit, HEAD by default)
