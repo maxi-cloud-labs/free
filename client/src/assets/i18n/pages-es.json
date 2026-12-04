@@ -109,7 +109,9 @@
 		"Table": "Tabla",
 		"Terminal modules": "Módulos de terminal",
 		"There is no tagged module. Use the icon": "No hay ningún módulo marcado. Usa el icono",
-		"to tag your prefered modules.": "para marcar tus módulos favoritos."
+		"to tag your prefered modules.": "para marcar tus módulos favoritos.",
+		"Torrent apps are disabled.": "Las aplicaciones torrent están desactivadas.",
+		"Change it in settings.": "Cámbielo en la configuración."
 	},
 	"delete": {
 		"Cloud Name": "Nombre de la nube",
@@ -229,7 +231,9 @@
 		"Your sovereignty:": "Tu soberanía:",
 		"apps": "apps",
 		"mAxI.cloud has a strict no-log policy. Those are your private apps with full admin privileges.": "mAxI.cloud tiene una estricta política sin registros. Son tus apps privadas con privilegios de administrador completos.",
-		"mAxI.cloud provides the best Cloud and AI apps, all setup, secured, configured and maintained.": "mAxI.cloud ofrece las mejores apps de cloud e IA, instaladas, protegidas, configuradas y mantenidas."
+		"mAxI.cloud provides the best Cloud and AI apps, all setup, secured, configured and maintained.": "mAxI.cloud ofrece las mejores apps de cloud e IA, instaladas, protegidas, configuradas y mantenidas.",
+		"Torrent apps are disabled.": "Las aplicaciones torrent están desactivadas.",
+		"Change it in settings.": "Cámbielo en la configuración."
 	},
 	"permissions": {
 		"DESCRIPTION": "DESCRIPCIÓN",

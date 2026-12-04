@@ -156,6 +156,7 @@
 								<a routerLink="/" [queryParams]="{ category:supercat.key }" class="text-lg text-white">{{visibleCards.length}} {{L("apps")}}</a>
 							</div>
 						</div>
+						<div class="mb-4 text-white/80" *ngIf="global.torrentDisabled() && $any(supercat.value).categories.includes('Torrent')">{{L("Torrent apps are disabled.")}} <a *ngIf="global.session?.user?.role == 'admin'" routerLink="/settings" class="underline underline-offset-4 hover:text-white cursor-pointer">{{L("Change it in settings.")}}</a></div>
 						<div class="pt-2">
 							<div class="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 2xl:grid-cols-6">
 								<ng-container *ngFor="let card of visibleCards | slice:0:(CategoriesVisibleAll ? 17 : 999)">

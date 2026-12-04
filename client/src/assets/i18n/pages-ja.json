@@ -109,7 +109,9 @@
 		"Table": "表",
 		"Terminal modules": "ターミナルモジュール",
 		"There is no tagged module. Use the icon": "タグ付きのモジュールはありません。アイコン",
-		"to tag your prefered modules.": "でお気に入りのモジュールにタグを付けましょう。"
+		"to tag your prefered modules.": "でお気に入りのモジュールにタグを付けましょう。",
+		"Torrent apps are disabled.": "Torrent アプリは無効になっています。",
+		"Change it in settings.": "設定で変更してください。"
 	},
 	"delete": {
 		"Cloud Name": "クラウド名",
@@ -229,7 +231,9 @@
 		"Your sovereignty:": "あなたの主権:",
 		"apps": "アプリ",
 		"mAxI.cloud has a strict no-log policy. Those are your private apps with full admin privileges.": "mAxI.cloud は厳格なノーログポリシーを採用しています。完全な管理者権限を持つ、あなた専用のアプリです。",
-		"mAxI.cloud provides the best Cloud and AI apps, all setup, secured, configured and maintained.": "mAxI.cloud は最高のクラウドアプリと AI アプリを、インストール・保護・設定・メンテナンス済みでお届けします。"
+		"mAxI.cloud provides the best Cloud and AI apps, all setup, secured, configured and maintained.": "mAxI.cloud は最高のクラウドアプリと AI アプリを、インストール・保護・設定・メンテナンス済みでお届けします。",
+		"Torrent apps are disabled.": "Torrent アプリは無効になっています。",
+		"Change it in settings.": "設定で変更してください。"
 	},
 	"permissions": {
 		"DESCRIPTION": "説明",

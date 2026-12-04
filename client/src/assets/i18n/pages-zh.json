@@ -109,7 +109,9 @@
 		"Table": "表格",
 		"Terminal modules": "终端模块",
 		"There is no tagged module. Use the icon": "没有已标记的模块。使用图标",
-		"to tag your prefered modules.": "标记你常用的模块。"
+		"to tag your prefered modules.": "标记你常用的模块。",
+		"Torrent apps are disabled.": "Torrent 应用已禁用。",
+		"Change it in settings.": "请在设置中更改。"
 	},
 	"delete": {
 		"Cloud Name": "云名称",
@@ -229,7 +231,9 @@
 		"Your sovereignty:": "你的主权：",
 		"apps": "款应用",
 		"mAxI.cloud has a strict no-log policy. Those are your private apps with full admin privileges.": "mAxI.cloud 严格执行无日志政策。这些是你专属的私有应用，拥有完整的管理员权限。",
-		"mAxI.cloud provides the best Cloud and AI apps, all setup, secured, configured and maintained.": "mAxI.cloud 提供最优秀的云应用和 AI 应用，全部已安装、加固、配置并持续维护。"
+		"mAxI.cloud provides the best Cloud and AI apps, all setup, secured, configured and maintained.": "mAxI.cloud 提供最优秀的云应用和 AI 应用，全部已安装、加固、配置并持续维护。",
+		"Torrent apps are disabled.": "Torrent 应用已禁用。",
+		"Change it in settings.": "请在设置中更改。"
 	},
 	"permissions": {
 		"DESCRIPTION": "描述",
