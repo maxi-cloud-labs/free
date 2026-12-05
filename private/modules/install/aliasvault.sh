@@ -9,7 +9,7 @@ FILE=aliasvault-${VERSION}.tar.gz
 B=/home/ai/build/$MODULE
 cd /home/ai/build
 WGET https://github.com/aliasvault/aliasvault/archive/refs/tags/${VERSION}.tar.gz $FILE
-WGET https://dot.net/v1/dotnet-install.sh
+wget https://dot.net/v1/dotnet-install.sh
 rm -rf $B
 mkdir $B
 tar -xzf $FILE -C $B --strip-components=1
