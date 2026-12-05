@@ -1,3 +1,4 @@
+#!/usr/bin/env php
 <?php
 function store($p, $o) {
 	file_put_contents($p, str_replace("\\\\", "\\", str_replace("    ", "\t", json_encode($o, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE))) . "\n");
