@@ -132,6 +132,8 @@ async save() {
 				if (this.cards[i]["bHardware"])
 					this.modules[module]["permissions"].push("hardware");
 			}
+			if (this.cards[i]["suspendable"])
+				this.modules[module]["noSuspend"] = this.cards[i]["bNoSuspend"];
 		}
 	}
 	const ret = await this.httpClient.post("/_app_/auth/module/controls", JSON.stringify(this.modules), {headers:{"content-type": "application/json"}}).toPromise();
@@ -172,6 +174,9 @@ async getData(force = false) {
 				value["bLocal"] ||= value["permissions"][i] == "local";
 				value["bHardware"] ||= value["permissions"][i] == "hardware";
 			}
+			// Hibernation (stopped) or container (suspended) when idle, unless noSuspend: a module doing background work
+			value["suspendable"] = value["hibernation"] === true || value["container"] !== undefined;
+			value["bNoSuspend"] = this.modules[key]?.noSuspend ?? value["noSuspend"] ?? false;
 			value["hits"] = this.stats?.[key]?.hits ?? 0;
 			this.cards.push(value);
 			this.updatePerm_(value);
