@@ -3,6 +3,9 @@
 MODULE=$(basename "$0" .sh)
 VERSION=$(jq -r .version "$(dirname "$0")/../$MODULE.json" 2> /dev/null)
 DIR=/usr/local/modules/$MODULE
+# No "Do you want to continue? [Y/n]" when corepack downloads the yarn/pnpm of packageManager:
+# once a module ran "corepack enable", every later yarn/pnpm call goes through corepack
+export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
 WGET() {
 	NAME=${2:-$(basename "$1")}
