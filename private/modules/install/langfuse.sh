@@ -13,7 +13,9 @@ rm -rf $B
 mkdir $B
 tar -xzf $FILE -C $B --strip-components=1
 apt-get -y install build-essential
+# CARGO_BUILD_JOBS, turbo --concurrency=1 and a 4G heap: the parallel web + worker builds exhausted the 8G of the Pi5 (hang, watchdog reboot)
 export RUSTUP_HOME=/home/ai/build/cache/rustup CARGO_HOME=/home/ai/build/cache/cargo
+export CARGO_BUILD_JOBS=2
 if [ ! -x $CARGO_HOME/bin/rustup ]; then
 	curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none --no-modify-path || exit 1
 fi
@@ -27,8 +29,8 @@ PNPM=$P/node_modules/.bin/pnpm
 $PNPM install --frozen-lockfile || exit 1
 node ./packages/shared/clickhouse/scripts/prepare-migrations.mjs materialize ./packages/shared/clickhouse/migrations || exit 1
 rm -f web/src/middleware.ts
-DOCKER_BUILD=1 pnpm_config_verify_deps_before_run=false NEXT_TELEMETRY_DISABLED=1 NEXT_MANUAL_SIG_HANDLE=true CI=true NODE_OPTIONS=--max-old-space-size=6144 \
-	$PNPM exec turbo run build --filter=web... --filter=worker... || exit 1
+DOCKER_BUILD=1 pnpm_config_verify_deps_before_run=false NEXT_TELEMETRY_DISABLED=1 NEXT_MANUAL_SIG_HANDLE=true CI=true NODE_OPTIONS=--max-old-space-size=4096 \
+	$PNPM exec turbo run build --concurrency=1 --filter=web... --filter=worker... || exit 1
 find web/.next/standalone -type f -name '*.nft.json' -delete
 
 rm -rf $DIR
