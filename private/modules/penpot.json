@@ -30,6 +30,7 @@
 		"localPort": 9531,
 		"permissions": [
 			"user"
-		]
+		],
+		"separateSquashfs": true
 	}
 }
