@@ -20,10 +20,13 @@ cardsOrig;
 filteredCards;
 searchTerm: string = "";
 sortProperty: string = "title";
-sortDirection = { title:"asc", name:"asc", category:"asc", hits:"asc", bDisabed:"asc", bPublic:"asc", buser:"asc" };
+sortDirection = { title:"asc", name:"asc", category:"asc", hits:"asc", bDisabled:"asc", bPublic:"asc", bUser:"asc", bNoSuspend:"asc" };
 dResetSave: boolean = true;
 stats;
 localAllModules;
+info = null;
+infoEl = null;
+hoverDevice = window.matchMedia("(hover: hover)").matches;
 
 constructor(public global: Global, private cdr: ChangeDetectorRef, private httpClient: HttpClient, private route: ActivatedRoute) {
 	this.route.queryParams.subscribe((params) => {
@@ -65,6 +68,51 @@ private lastCtrlFPressTimestamp: number = 0;
 			this.global.presentToast("Type Ctrl-F a second time for the browser search");
 		}
 	}
+	if (event.key === "Escape")
+		this.closeInfo();
+}
+
+// Keep the overlay while clicking (sorting) the hovered header
+@HostListener("document:click", ["$event"]) documentClick(event:Event) {
+	if (!this.infoEl?.contains(event.target as Node))
+		this.closeInfo();
+}
+
+@HostListener("window:scroll") @HostListener("window:resize") closeInfo() {
+	this.info = null;
+	this.infoEl = null;
+}
+
+// Info overlay is fixed (the table container clips), placed below the icon or above when no room
+showInfo(event:Event, card, text = "") {
+	const el = event.currentTarget as HTMLElement;
+	const r = el.getBoundingClientRect();
+	const w = Math.min(card ? 320 : 256, window.innerWidth - 16);
+	const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+	const below = r.bottom + 200 < window.innerHeight;
+	this.info = { card:card, text:text, w:w, x:x, top:below ? r.bottom + 8 : null, bottom:below ? null : window.innerHeight - r.top + 8 };
+	this.infoEl = el;
+}
+
+// Touch: tap toggles and must not sort the column. Mouse: hover shows, header click sorts
+clickInfo(event:Event, card, text = "") {
+	if (this.hoverDevice && !card)
+		return;
+	event.stopPropagation();
+	if (this.infoEl === event.currentTarget && !this.hoverDevice)
+		this.closeInfo();
+	else
+		this.showInfo(event, card, text);
+}
+
+hoverInfo(event:Event, card, text = "") {
+	if (this.hoverDevice)
+		this.showInfo(event, card, text);
+}
+
+leaveInfo() {
+	if (this.hoverDevice)
+		this.closeInfo();
 }
 
 compare(i, j) {
@@ -231,6 +279,8 @@ sortCards() {
 	this.filteredCards.sort((a, b) => {
 		if (this.sortProperty == "hits")
 			return (a["hits"] - b["hits"]) * (this.sortDirection[this.sortProperty] === "asc" ? 1 : -1);
+		else if (this.sortProperty == "bNoSuspend")
+			return ((b["bNoSuspend"] ? 1 : 0) - (a["bNoSuspend"] ? 1 : 0) || (b["suspendable"] ? 1 : 0) - (a["suspendable"] ? 1 : 0)) * (this.sortDirection[this.sortProperty] === "asc" ? 1 : -1);
 		else if (this.sortProperty == "bDisabled" || this.sortProperty == "bPublic" || this.sortProperty == "bUser") {
 			let cD, cP, cU;
 			if (this.sortProperty == "bDisabled") {
