@@ -74,6 +74,8 @@ compare(i, j) {
 		return false;}
 	if (this.cards[i]["bUser"] != this.cardsOrig[j]["bUser"]) {
 		return false;}
+	if (this.cards[i]["bNoSuspend"] != this.cardsOrig[j]["bNoSuspend"]) {
+		return false;}
 	return true;
 }
 
@@ -132,7 +134,7 @@ async save() {
 			}
 		}
 	}
-	const ret = await this.httpClient.post("/_app_/auth/module/permissions", JSON.stringify(this.modules), {headers:{"content-type": "application/json"}}).toPromise();
+	const ret = await this.httpClient.post("/_app_/auth/module/controls", JSON.stringify(this.modules), {headers:{"content-type": "application/json"}}).toPromise();
 	this.global.consolelog(2, "Auth modules-permissions: ", ret);
 	this.dResetSave = true;
 	await this.global.modulesDataPrepare();

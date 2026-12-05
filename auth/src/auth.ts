@@ -409,7 +409,7 @@ function extraEndpoints(): BetterAuthPlugin {
 				return new Response(readFileSync(modulesPath, "utf-8"), { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
 			}),
 
-			modulesPermissions: createAuthEndpoint("/module/permissions", {
+			modulesControls: createAuthEndpoint("/module/controls", {
 				method: "POST",
 				use: [sensitiveSessionMiddleware]
 			}, async(ctx) => {
