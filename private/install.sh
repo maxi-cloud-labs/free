@@ -158,6 +158,9 @@ installModule() {
 }
 
 installModulesByType() {
+	echo "################################"
+	echo "InstallType: $1"
+	echo "################################"
 	for NAME in $INSTALL_LIST; do
 		TYPE=`jq -r .installMethod $PP/modules/$NAME`
 		if [ "$TYPE" = "$1" ]; then
@@ -186,30 +189,15 @@ tar -xpf pcpp-1.30.tar.gz
 cd pcpp-1.30
 python3 setup.py install
 
-echo "################################"
-echo "installModules: apt"
-echo "################################"
 apt-get -y install libpam-fscrypt mosquitto procmail
 installModulesByType "apt"
 
-echo "################################"
-echo "installModules: apt-source"
-echo "################################"
 installModulesByType "apt-source"
 
-echo "################################"
-echo "installModules: deb"
-echo "################################"
 installModulesByType "deb"
 
-echo "################################"
-echo "installModules: install"
-echo "################################"
 installModulesByType "install"
 
-echo "################################"
-echo "installModules: download"
-echo "################################"
 installModulesByType "download"
 
 echo "################################"
@@ -247,24 +235,12 @@ make
 cp cc2538-prog /usr/local/bin/
 cd ../..
 
-echo "################################"
-echo "installModules: npm"
-echo "################################"
 installModulesByType "npm"
 
-echo "################################"
-echo "installModules: pip"
-echo "################################"
 installModulesByType "pip"
 
-echo "################################"
-echo "installModules: clone"
-echo "################################"
 installModulesByType "clone"
 
-echo "################################"
-echo "installModules: All"
-echo "################################"
 #for NAME in $INSTALL_LIST; do
 #	installModule ${NAME%.json}
 #done
