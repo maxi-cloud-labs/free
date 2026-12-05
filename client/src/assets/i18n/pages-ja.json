@@ -113,6 +113,22 @@
 		"Torrent apps are disabled.": "Torrent アプリは無効になっています。",
 		"Change it in settings.": "設定で変更してください。"
 	},
+	"controls": {
+		"DESCRIPTION": "説明",
+		"DISABLED": "無効",
+		"Find modules...": "モジュールを検索...",
+		"Grant access from local network for all modules (safe and recommended)": "すべてのモジュールでローカルネットワークからのアクセスを許可 (安全・推奨)",
+		"HITS": "アクセス数",
+		"OPEN SOURCE": "オープンソース",
+		"PUBLIC": "公開",
+		"Controls": "コントロール",
+		"ROLE\nUSER": "ロール\nユーザー",
+		"Reset": "リセット",
+		"Role Admin has permission for all modules (immutable)": "管理者ロールはすべてのモジュールの権限を持ちます (変更不可)",
+		"SETUP\nIN PROGRESS": "セットアップ\n実行中",
+		"Save": "保存",
+		"TITLE": "タイトル"
+	},
 	"delete": {
 		"Cloud Name": "クラウド名",
 		"Delete Cloud": "クラウドを削除",
@@ -234,22 +250,6 @@
 		"mAxI.cloud provides the best Cloud and AI apps, all setup, secured, configured and maintained.": "mAxI.cloud は最高のクラウドアプリと AI アプリを、インストール・保護・設定・メンテナンス済みでお届けします。",
 		"Torrent apps are disabled.": "Torrent アプリは無効になっています。",
 		"Change it in settings.": "設定で変更してください。"
-	},
-	"permissions": {
-		"DESCRIPTION": "説明",
-		"DISABLED": "無効",
-		"Find modules...": "モジュールを検索...",
-		"Grant access from local network for all modules (safe and recommended)": "すべてのモジュールでローカルネットワークからのアクセスを許可 (安全・推奨)",
-		"HITS": "アクセス数",
-		"OPEN SOURCE": "オープンソース",
-		"PUBLIC": "公開",
-		"Permissions": "権限",
-		"ROLE\nUSER": "ロール\nユーザー",
-		"Reset": "リセット",
-		"Role Admin has permission for all modules (immutable)": "管理者ロールはすべてのモジュールの権限を持ちます (変更不可)",
-		"SETUP\nIN PROGRESS": "セットアップ\n実行中",
-		"Save": "保存",
-		"TITLE": "タイトル"
 	},
 	"pricing": {
 		" / month": " / 月",

@@ -113,6 +113,22 @@
 		"Torrent apps are disabled.": "Les applications torrent sont désactivées.",
 		"Change it in settings.": "Changez-le dans les paramètres."
 	},
+	"controls": {
+		"DESCRIPTION": "DESCRIPTION",
+		"DISABLED": "DÉSACTIVÉ",
+		"Find modules...": "Rechercher des modules...",
+		"Grant access from local network for all modules (safe and recommended)": "Donner accès venant du réseau local pour tous les modules (sûr et recommandé)",
+		"HITS": "TÉL.",
+		"OPEN SOURCE": "OPEN SOURCE",
+		"PUBLIC": "PUBLIC",
+		"Controls": "Contrôles",
+		"ROLE\nUSER": "RÔLE\nUTILISATEUR",
+		"Reset": "Réinitialiser",
+		"Role Admin has permission for all modules (immutable)": "Le rôle administrateur a la permission pour tous les modules (pas modifiable)",
+		"SETUP\nIN PROGRESS": "INSTALLATION\nEN COURS",
+		"Save": "Enregistrer",
+		"TITLE": "TITRE"
+	},
 	"delete": {
 		"Cloud Name": "Nom du Cloud",
 		"Delete Cloud": "Supprimer le Cloud",
@@ -234,22 +250,6 @@
 		"mAxI.cloud provides the best Cloud and AI apps, all setup, secured, configured and maintained.": "mAxI.cloud propose les meilleures applications cloud et IA, toutes installées, sécurisées, configurées et maintenues.",
 		"Torrent apps are disabled.": "Les applications torrent sont désactivées.",
 		"Change it in settings.": "Changez-le dans les paramètres."
-	},
-	"permissions": {
-		"DESCRIPTION": "DESCRIPTION",
-		"DISABLED": "DÉSACTIVÉ",
-		"Find modules...": "Rechercher des modules...",
-		"Grant access from local network for all modules (safe and recommended)": "Donner accès venant du réseau local pour tous les modules (sûr et recommandé)",
-		"HITS": "TÉL.",
-		"OPEN SOURCE": "OPEN SOURCE",
-		"PUBLIC": "PUBLIC",
-		"Permissions": "Permissions",
-		"ROLE\nUSER": "RÔLE\nUTILISATEUR",
-		"Reset": "Réinitialiser",
-		"Role Admin has permission for all modules (immutable)": "Le rôle administrateur a la permission pour tous les modules (pas modifiable)",
-		"SETUP\nIN PROGRESS": "INSTALLATION\nEN COURS",
-		"Save": "Enregistrer",
-		"TITLE": "TITRE"
 	},
 	"pricing": {
 		" / month": " / mois",

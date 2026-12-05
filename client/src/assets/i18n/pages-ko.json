@@ -113,6 +113,22 @@
 		"Torrent apps are disabled.": "토렌트 앱이 비활성화되어 있습니다.",
 		"Change it in settings.": "설정에서 변경하세요."
 	},
+	"controls": {
+		"DESCRIPTION": "설명",
+		"DISABLED": "사용 안 함",
+		"Find modules...": "모듈 찾기...",
+		"Grant access from local network for all modules (safe and recommended)": "모든 모듈에 로컬 네트워크 접근 허용 (안전, 권장)",
+		"HITS": "조회수",
+		"OPEN SOURCE": "오픈 소스",
+		"PUBLIC": "공개",
+		"Controls": "컨트롤",
+		"ROLE\nUSER": "역할\n사용자",
+		"Reset": "초기화",
+		"Role Admin has permission for all modules (immutable)": "관리자 역할은 모든 모듈에 대한 권한을 가집니다 (변경 불가)",
+		"SETUP\nIN PROGRESS": "설정\n진행 중",
+		"Save": "저장",
+		"TITLE": "제목"
+	},
 	"delete": {
 		"Cloud Name": "클라우드 이름",
 		"Delete Cloud": "클라우드 삭제",
@@ -234,22 +250,6 @@
 		"mAxI.cloud provides the best Cloud and AI apps, all setup, secured, configured and maintained.": "mAxI.cloud는 최고의 클라우드 및 AI 앱을 설치, 보안, 구성, 유지 관리까지 모두 마친 상태로 제공합니다.",
 		"Torrent apps are disabled.": "토렌트 앱이 비활성화되어 있습니다.",
 		"Change it in settings.": "설정에서 변경하세요."
-	},
-	"permissions": {
-		"DESCRIPTION": "설명",
-		"DISABLED": "사용 안 함",
-		"Find modules...": "모듈 찾기...",
-		"Grant access from local network for all modules (safe and recommended)": "모든 모듈에 로컬 네트워크 접근 허용 (안전, 권장)",
-		"HITS": "조회수",
-		"OPEN SOURCE": "오픈 소스",
-		"PUBLIC": "공개",
-		"Permissions": "권한",
-		"ROLE\nUSER": "역할\n사용자",
-		"Reset": "초기화",
-		"Role Admin has permission for all modules (immutable)": "관리자 역할은 모든 모듈에 대한 권한을 가집니다 (변경 불가)",
-		"SETUP\nIN PROGRESS": "설정\n진행 중",
-		"Save": "저장",
-		"TITLE": "제목"
 	},
 	"pricing": {
 		" / month": " / 월",

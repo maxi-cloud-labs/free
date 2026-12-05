@@ -4,12 +4,12 @@ import { Global } from '../env';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
-	selector: 'app-permissions',
-	templateUrl: './permissions.page.html',
+	selector: 'app-controls',
+	templateUrl: './controls.page.html',
 	standalone: false
 })
 
-export class Permissions {
+export class Controls {
 L(st) { return this.global.mytranslate(st); }
 LMT(st) { return this.global.mytranslateMT(st); }
 LMD(st) { return this.global.mytranslateMD(st); }
@@ -39,10 +39,10 @@ constructor(public global: Global, private cdr: ChangeDetectorRef, private httpC
 		if (event === "modules")
 			this.getData();
 	});
-	const data1 = localStorage.getItem("sortPropertyPermissions");
+	const data1 = localStorage.getItem("sortPropertyControls");
 	if (data1)
 		this.sortProperty = data1;
-	const data2 = localStorage.getItem("sortDirectionPermissions");
+	const data2 = localStorage.getItem("sortDirectionControls");
 	if (data2)
 		this.sortDirection = JSON.parse(data2);
 	this.getData();
@@ -246,8 +246,8 @@ toggleSortDirection(p) {
 	this.sortProperty = p;
 	this.sortDirection[this.sortProperty] = this.sortDirection[this.sortProperty] === "asc" ? "desc" : "asc";
 	this.sortCards();
-	localStorage.setItem("sortPropertyPermissions", this.sortProperty);
-	localStorage.setItem("sortDirectionPermissions", JSON.stringify(this.sortDirection));
+	localStorage.setItem("sortPropertyControls", this.sortProperty);
+	localStorage.setItem("sortDirectionControls", JSON.stringify(this.sortDirection));
 }
 
 }

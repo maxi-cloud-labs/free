@@ -1,6 +1,6 @@
 <div class="min-h-screen bg-slate-950 text-white">
 	<div class="mx-auto flex min-h-screen min-w-0 max-w-[1600px] flex-col">
-		<app-modernbar #modernbar [title]="L('Permissions')"></app-modernbar>
+		<app-modernbar #modernbar [title]="L('Controls')"></app-modernbar>
 		<div class="flex flex-wrap items-start gap-3 mx-4 mt-4 sm:mx-6 lg:mx-8">
 			<div class="ml-4 relative">
 				<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -14,7 +14,7 @@
 			<div class="min-w-0 flex-1"></div>
 			<a href="https://docs.maxi.cloud/#/permissions" target="_blank"><button class="min-h-10 shrink-0 focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70 inline-flex items-center gap-2 px-4 py-2 border-1 border-white/10 rounded-lg text-sm font-medium text-white/80 hover:bg-white/5 transition-colors cursor-pointer disabled:bg-white/10 disabled:cursor-default disabled:text-white/50">
 				<ion-icon name="information-circle-outline" class="w-6 h-6"></ion-icon>
-				<span style="text-align:left">{{L("Permissions")}}</span>
+				<span style="text-align:left">{{L("Controls")}}</span>
 			</button></a>
 			<button (click)="getData()" [disabled]="dResetSave" class="min-h-10 shrink-0 focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70 inline-flex items-center gap-2 px-4 py-2 border-1 border-white/10 rounded-lg text-sm font-medium text-white/80 hover:bg-white/5 transition-colors cursor-pointer disabled:bg-white/10 disabled:cursor-default disabled:text-white/50">
 				<ion-icon name="refresh-outline" class="w-6 h-6"></ion-icon>

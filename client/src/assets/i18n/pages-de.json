@@ -113,6 +113,22 @@
 		"Torrent apps are disabled.": "Torrent-Apps sind deaktiviert.",
 		"Change it in settings.": "Ändern Sie dies in den Einstellungen."
 	},
+	"controls": {
+		"DESCRIPTION": "BESCHREIBUNG",
+		"DISABLED": "DEAKTIVIERT",
+		"Find modules...": "Module suchen...",
+		"Grant access from local network for all modules (safe and recommended)": "Zugriff aus dem lokalen Netz für alle Module erlauben (sicher und empfohlen)",
+		"HITS": "AUFRUFE",
+		"OPEN SOURCE": "OPEN SOURCE",
+		"PUBLIC": "ÖFFENTLICH",
+		"Controls": "Steuerung",
+		"ROLE\nUSER": "ROLLE\nNUTZER",
+		"Reset": "Zurücksetzen",
+		"Role Admin has permission for all modules (immutable)": "Die Rolle Admin hat Zugriff auf alle Module (fest)",
+		"SETUP\nIN PROGRESS": "SETUP\nLÄUFT",
+		"Save": "Speichern",
+		"TITLE": "TITEL"
+	},
 	"delete": {
 		"Cloud Name": "Cloud-Name",
 		"Delete Cloud": "Cloud löschen",
@@ -234,22 +250,6 @@
 		"mAxI.cloud provides the best Cloud and AI apps, all setup, secured, configured and maintained.": "mAxI.cloud bietet die besten Cloud- und KI-Apps – eingerichtet, gesichert, konfiguriert und gewartet.",
 		"Torrent apps are disabled.": "Torrent-Apps sind deaktiviert.",
 		"Change it in settings.": "Ändern Sie dies in den Einstellungen."
-	},
-	"permissions": {
-		"DESCRIPTION": "BESCHREIBUNG",
-		"DISABLED": "DEAKTIVIERT",
-		"Find modules...": "Module suchen...",
-		"Grant access from local network for all modules (safe and recommended)": "Zugriff aus dem lokalen Netz für alle Module erlauben (sicher und empfohlen)",
-		"HITS": "AUFRUFE",
-		"OPEN SOURCE": "OPEN SOURCE",
-		"PUBLIC": "ÖFFENTLICH",
-		"Permissions": "Berechtigungen",
-		"ROLE\nUSER": "ROLLE\nNUTZER",
-		"Reset": "Zurücksetzen",
-		"Role Admin has permission for all modules (immutable)": "Die Rolle Admin hat Zugriff auf alle Module (fest)",
-		"SETUP\nIN PROGRESS": "SETUP\nLÄUFT",
-		"Save": "Speichern",
-		"TITLE": "TITEL"
 	},
 	"pricing": {
 		" / month": " / Monat",

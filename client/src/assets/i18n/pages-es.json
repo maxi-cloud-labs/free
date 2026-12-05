@@ -113,6 +113,22 @@
 		"Torrent apps are disabled.": "Las aplicaciones torrent están desactivadas.",
 		"Change it in settings.": "Cámbielo en la configuración."
 	},
+	"controls": {
+		"DESCRIPTION": "DESCRIPCIÓN",
+		"DISABLED": "DESACTIVADO",
+		"Find modules...": "Buscar módulos...",
+		"Grant access from local network for all modules (safe and recommended)": "Permitir el acceso desde la red local a todos los módulos (seguro y recomendado)",
+		"HITS": "VISITAS",
+		"OPEN SOURCE": "CÓDIGO ABIERTO",
+		"PUBLIC": "PÚBLICO",
+		"Controls": "Controles",
+		"ROLE\nUSER": "ROL\nUSUARIO",
+		"Reset": "Restablecer",
+		"Role Admin has permission for all modules (immutable)": "El rol Admin tiene permiso en todos los módulos (fijo)",
+		"SETUP\nIN PROGRESS": "CONFIGURACIÓN\nEN CURSO",
+		"Save": "Guardar",
+		"TITLE": "TÍTULO"
+	},
 	"delete": {
 		"Cloud Name": "Nombre de la nube",
 		"Delete Cloud": "Eliminar nube",
@@ -234,22 +250,6 @@
 		"mAxI.cloud provides the best Cloud and AI apps, all setup, secured, configured and maintained.": "mAxI.cloud ofrece las mejores apps de cloud e IA, instaladas, protegidas, configuradas y mantenidas.",
 		"Torrent apps are disabled.": "Las aplicaciones torrent están desactivadas.",
 		"Change it in settings.": "Cámbielo en la configuración."
-	},
-	"permissions": {
-		"DESCRIPTION": "DESCRIPCIÓN",
-		"DISABLED": "DESACTIVADO",
-		"Find modules...": "Buscar módulos...",
-		"Grant access from local network for all modules (safe and recommended)": "Permitir el acceso desde la red local a todos los módulos (seguro y recomendado)",
-		"HITS": "VISITAS",
-		"OPEN SOURCE": "CÓDIGO ABIERTO",
-		"PUBLIC": "PÚBLICO",
-		"Permissions": "Permisos",
-		"ROLE\nUSER": "ROL\nUSUARIO",
-		"Reset": "Restablecer",
-		"Role Admin has permission for all modules (immutable)": "El rol Admin tiene permiso en todos los módulos (fijo)",
-		"SETUP\nIN PROGRESS": "CONFIGURACIÓN\nEN CURSO",
-		"Save": "Guardar",
-		"TITLE": "TÍTULO"
 	},
 	"pricing": {
 		" / month": " / mes",

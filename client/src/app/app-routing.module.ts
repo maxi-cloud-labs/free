@@ -32,6 +32,11 @@ const routes: Routes = [
 		loadChildren: () => import('./classic/classic.module').then( m => m.ClassicModule)
 	},
 	{
+		path: 'controls',
+		canActivate: [Global],
+		loadChildren: () => import('./controls/controls.module').then( m => m.ControlsModule)
+	},
+	{
 		path: 'delete',
 		loadChildren: () => import('./delete/delete.module').then( m => m.DeleteModule)
 	},
@@ -65,11 +70,6 @@ const routes: Routes = [
 	{
 		path: 'login',
 		loadChildren: () => import('./login/login.module').then( m => m.LoginModule)
-	},
-	{
-		path: 'permissions',
-		canActivate: [Global],
-		loadChildren: () => import('./permissions/permissions.module').then( m => m.PermissionsModule)
 	},
 	{
 		path: 'pricing',

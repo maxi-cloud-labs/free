@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { Permissions } from './permissions.page';
+import { Controls } from './controls.page';
 
 const routes: Routes = [{
 	path: '',
-	component: Permissions
+	component: Controls
 }];
 
 @NgModule({
@@ -12,4 +12,4 @@ const routes: Routes = [{
 	exports: [RouterModule],
 })
 
-export class PermissionsRoutingModule {}
+export class ControlsRoutingModule {}

@@ -113,6 +113,22 @@
 		"Torrent apps are disabled.": "Torrent 应用已禁用。",
 		"Change it in settings.": "请在设置中更改。"
 	},
+	"controls": {
+		"DESCRIPTION": "描述",
+		"DISABLED": "已停用",
+		"Find modules...": "查找模块...",
+		"Grant access from local network for all modules (safe and recommended)": "允许所有模块从局域网访问（安全且推荐）",
+		"HITS": "访问量",
+		"OPEN SOURCE": "开源",
+		"PUBLIC": "公开",
+		"Controls": "控制",
+		"ROLE\nUSER": "角色\n用户",
+		"Reset": "重置",
+		"Role Admin has permission for all modules (immutable)": "管理员角色拥有所有模块的权限（不可更改）",
+		"SETUP\nIN PROGRESS": "设置\n进行中",
+		"Save": "保存",
+		"TITLE": "名称"
+	},
 	"delete": {
 		"Cloud Name": "云名称",
 		"Delete Cloud": "删除云",
@@ -234,22 +250,6 @@
 		"mAxI.cloud provides the best Cloud and AI apps, all setup, secured, configured and maintained.": "mAxI.cloud 提供最优秀的云应用和 AI 应用，全部已安装、加固、配置并持续维护。",
 		"Torrent apps are disabled.": "Torrent 应用已禁用。",
 		"Change it in settings.": "请在设置中更改。"
-	},
-	"permissions": {
-		"DESCRIPTION": "描述",
-		"DISABLED": "已停用",
-		"Find modules...": "查找模块...",
-		"Grant access from local network for all modules (safe and recommended)": "允许所有模块从局域网访问（安全且推荐）",
-		"HITS": "访问量",
-		"OPEN SOURCE": "开源",
-		"PUBLIC": "公开",
-		"Permissions": "权限",
-		"ROLE\nUSER": "角色\n用户",
-		"Reset": "重置",
-		"Role Admin has permission for all modules (immutable)": "管理员角色拥有所有模块的权限（不可更改）",
-		"SETUP\nIN PROGRESS": "设置\n进行中",
-		"Save": "保存",
-		"TITLE": "名称"
 	},
 	"pricing": {
 		" / month": " / 月",

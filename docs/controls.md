@@ -1,6 +1,6 @@
-This page documents the modules permissions architecture.
+This page documents the apps controls.
 
-Most of the modules have web interfaces which are eventually exposed through the Apache2 server of your personal **mAxI.cloud**.
+Most of the apps have web interfaces which are eventually exposed through the Apache2 server of your personal **mAxI.cloud**.
 
 Your **mAxI.cloud** users can have the role of admin or the role of user. As a reminder, the very first user, which username is the cloud name, has obviously the role of admin role. It can't be deleted. It has also extra privileges, including access to restricted modules (web terminal, server administration, ssh...).
 

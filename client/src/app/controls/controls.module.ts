@@ -3,8 +3,8 @@ import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
 import { ComponentsModule } from '../components/components.module';
-import { PermissionsRoutingModule } from './permissions-routing.module';
-import { Permissions } from './permissions.page';
+import { ControlsRoutingModule } from './controls-routing.module';
+import { Controls } from './controls.page';
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
@@ -14,9 +14,9 @@ import { FormsModule } from '@angular/forms';
 		FormsModule,
 		TranslateModule,
 		ComponentsModule,
-		PermissionsRoutingModule
+		ControlsRoutingModule
 	],
-	declarations: [Permissions]
+	declarations: [Controls]
 })
 
-export class PermissionsModule {}
+export class ControlsModule {}

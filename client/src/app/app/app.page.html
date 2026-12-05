@@ -95,7 +95,7 @@
 							<div>
 								<div class="mb-1 text-white/50">{{L("Access")}}</div>
 								<span *ngIf="!card.enabled" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord('_disabled_')">{{L("Disabled")}}</span>
-								<a *ngIf="card.enabled" routerLink="/permissions" [queryParams]="{ search:card.module }" class="flex flex-wrap gap-1 cursor-pointer"><span *ngFor="let pm of card.permissions" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord(pm)">{{LG(global.permissions(pm))}}</span></a>
+								<a *ngIf="card.enabled" routerLink="/controls" [queryParams]="{ search:card.module }" class="flex flex-wrap gap-1 cursor-pointer"><span *ngFor="let pm of card.permissions" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord(pm)">{{LG(global.permissions(pm))}}</span></a>
 							</div>
 							<div *ngIf="card.notReady != 0">
 								<div class="mb-1 text-white/50">{{L("Setup")}}</div>
