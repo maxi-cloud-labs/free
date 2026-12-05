@@ -102,8 +102,11 @@ if [ -f "/home/ai/cache.tbz2" ]; then
 	apt-get -y install lbzip2
 	tar -I lbzip2 -xpf /home/ai/cache.tbz2 -C /home/ai/build
 	mv /home/ai/build/cache/apt-archives/* /var/cache/apt/archives/
-	mkdir -p /home/ai/.cache/pip/
-	mv /home/ai/build/cache/pip/* /home/ai/.cache/pip/
+	rm -rf /home/ai/.cache/pip
+	mkdir -p /home/ai/.cache
+	mv /home/ai/build/cache/pip /home/ai/.cache/pip
+	rm -rf /home/ai/.npm
+	mv /home/ai/build/cache/npm /home/ai/.npm
 	rm -f /home/ai/cache.tbz2
 fi
 

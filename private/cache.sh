@@ -68,10 +68,7 @@ if [ "$ERROR" = "1" ]; then
 	exit 1
 fi
 
-cp /tmp/2/home/ai/build/cache/download/* build/cache/download/ 2> /dev/null
-cp /tmp/2/home/ai/build/cache/apt-archives/* build/cache/apt-archives/ 2> /dev/null
-cp /tmp/2/var/cache/apt/archives/*.deb build/cache/apt-archives/ 2> /dev/null
-cp -a /tmp/2/home/ai/.cache/pip/* build/cache/pip/ 2> /dev/null
+echo "Deal manually with download, apt-archives, pip and npm if needed. Press enter to continue and create tarball"
 
 mv $PP/../build/cache.tbz2 $PP/../build/cache.tbz2.bak
 echo "Creation of cache.tbz2"
