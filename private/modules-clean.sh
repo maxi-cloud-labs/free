@@ -38,7 +38,8 @@ for D in "$@"; do
 	S=0
 	# Source maps and node_modules documentation, tests, CI files
 	S=$((S + $(clean "$D" -type f -name "*.map")))
-	S=$((S + $(clean "$D" -type f -path "*/node_modules/*" \( -iname "*.md" -o -iname "*.markdown" -o -iname "CHANGELOG*" -o -iname "HISTORY*" \))))
+	# CHANGELOG/HISTORY only as documents: HISTORY* also matched code (history.js of the history package, blueprintjs icons)
+	S=$((S + $(clean "$D" -type f -path "*/node_modules/*" \( -iname "*.md" -o -iname "*.markdown" -o -iname "CHANGELOG" -o -iname "CHANGELOG.txt" -o -iname "HISTORY" -o -iname "HISTORY.txt" -o -iname "HISTORY.rst" \))))
 	S=$((S + $(clean "$D" -type d -path "*/node_modules/*" \( -name __tests__ -o -name .github -o -name coverage \) -prune)))
 	# Native addons of other platforms (prebuilds/<platform>, esbuild/swc/... platform packages)
 	S=$((S + $(clean "$D" -type d -path "*/node_modules/*/prebuilds/*" ! -name "linux-arm64*" -prune)))
