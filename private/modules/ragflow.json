@@ -4,7 +4,7 @@
 	"title": "AI Document Retrieval",
 	"category": "AI Generative",
 	"version": "v1.0.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"database": "MySQL",
@@ -31,6 +31,7 @@
 		"localPort": 9556,
 		"permissions": [
 			"user"
-		]
+		],
+		"separateSquashfs": true
 	}
 }
