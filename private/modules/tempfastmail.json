@@ -1,0 +1,38 @@
+{
+	"module": "tempfastmail",
+	"name": "TempFastMail",
+	"title": "Disposable Email",
+	"category": "Utils",
+	"version": "0d269a1",
+	"installMethod": "clone",
+	"web": true,
+	"recommended": false,
+	"database": "SQLite",
+	"github": "kasteckis/TempFastMail",
+	"description": "A self-hosted disposable email inbox that receives messages and shows them for a limited time.",
+	"hero": "a paper envelope dissolving into sparks after a short glowing countdown, a clean inbox shimmering beside it. quick, light, private",
+	"keywords": [
+		"disposable",
+		"email",
+		"inbox",
+		"mail",
+		"privacy",
+		"spam",
+		"temporary"
+	],
+	"proprietary": [
+		"Temp Mail",
+		"Guerrilla Mail",
+		"10MinuteMail"
+	],
+	"default": {
+		"addLineInDirectory": "FallbackResource /index.php",
+		"enabled": true,
+		"followSymLinks": true,
+		"localPort": 9606,
+		"path": "/usr/local/modules/tempfastmail/public",
+		"permissions": [
+			"user"
+		]
+	}
+}
