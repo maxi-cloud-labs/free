@@ -4,7 +4,7 @@
 	"title": "Conferencing",
 	"category": "Collaboration",
 	"version": "",
-	"installMethod": "?",
+	"installMethod": "apt-source",
 	"web": true,
 	"recommended": true,
 	"database": "",
