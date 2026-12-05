@@ -7,7 +7,7 @@ FILE=phpBB-${V}.zip
 cd /home/ai/build
 WGET https://download.phpbb.com/pub/release/$(echo $V | cut -d. -f1,2)/${V}/$FILE
 rm -rf $DIR /tmp/phpbb
-unzip -q -d /tmp/phpbb $FILE
+unzip -o -q -d /tmp/phpbb $FILE
 mv /tmp/phpbb/phpBB3 $DIR
 rm -rf /tmp/phpbb
 cd $DIR
