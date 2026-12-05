@@ -4,7 +4,7 @@
 	"title": "AI Knowledge Search",
 	"category": "AI Generative",
 	"version": "v5.1.1",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"database": "PostgreSQL",
@@ -31,6 +31,7 @@
 		"localPort": 9517,
 		"permissions": [
 			"user"
-		]
+		],
+		"separateSquashfs": true
 	}
 }
