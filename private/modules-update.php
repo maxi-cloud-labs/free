@@ -50,24 +50,24 @@ foreach ($files as $file) {
 	$data = file_get_contents($fullPath);
 	$module = json_decode($data, true);
 	if ($module === null) {
-		echo "$fullPath has an error\n";
+		printf("%s has an error\n", $fullPath);
 		exit;
 	}
 	$name = $module["module"];
-	echo $name . ", ";
+	printf("%s, ", $name);
 	if (!file_exists($modulesPath . "/icons/" . $name . ".png"))
-		echo "\n\nIcon for " . $name . " doesn't exist\n\n";
+		printf("\n\nIcon for %s doesn't exist\n\n", $name);
 	if (isset($module["default"]["setup"]) && !file_exists($modulesPath . "/reset/" . $name . ".sh")) {
-		echo "\n\nReset for " . $name . " doesn't exist but has default.setup property\n\n";
+		printf("\n\nReset for %s doesn't exist but has default.setup property\n\n", $name);
 		exit;
 	}
 	if (isset($module["default"]["setup"]) && !isset($module["default"]["setupDependencies"])) {
-		echo "\n\ndefault.SetupDependencies for " . $name . " doesn't exist but has default.setup property\n\n";
+		printf("\n\ndefault.SetupDependencies for %s doesn't exist but has default.setup property\n\n", $name);
 		exit;
 	}
 	if ($module["web"] === true) {
 		if (isset($modulesLocalPort[$module["default"]["localPort"]])) {
-			echo "\nProblem localPort " . $module["default"]["localPort"] . " for " . $name . "\n\n";
+			printf("\nProblem localPort %s for %s\n\n", $module["default"]["localPort"], $name);
 			exit;
 		}
 		$modulesLocalPort[$module["default"]["localPort"]] = true;
@@ -86,9 +86,9 @@ foreach ($files as $file) {
 		array_push($modulesContainer, $name);
 	if (isset($module["default"]["separateSquashfs"])) {
 		if (!isset($module["default"]["hibernation"]) && !isset($module["default"]["container"]))
-			echo "\nERROR: $name has separateSquashfs but is not hibernated or containerized\n";
+			printf("\nERROR: %s has separateSquashfs but is not hibernated or containerized\n", $name);
 		else if (!isset($module["default"]["services"]))
-			echo "\nERROR: $name has separateSquashfs but has no service\n";
+			printf("\nERROR: %s has separateSquashfs but has no service\n", $name);
 	}
 	if (!isset($modulesStatus[$module["installMethod"]]))
 		$modulesStatus[$module["installMethod"]] = array();
@@ -123,12 +123,12 @@ foreach ($files as $file) {
 	$modulesMarkdown[$count] = str_replace("0.0k", "", $modulesMarkdown[$count]);
 	$count++;
 }
-echo "\n\nSTATS: Install (" . count($modulesInstall) . "), Setup (" . count($modulesSetup) . "), Reset (" . count($modulesReset) . "), SeparateSquashfs (" . count($modulesSeparateSquashfs) . "), Hibernation (" . count($modulesHibernation) . "), Container (" . count($modulesContainer) . "), Total (" . $count . ", " . $starsTotal . " ⭐)\n";
-echo "###########################";
+printf("\n\nSTATS: Install (%d), Setup (%d), Reset (%d), SeparateSquashfs (%d), Hibernation (%d), Container (%d), Total (%d, %d ⭐)\n", count($modulesInstall), count($modulesSetup), count($modulesReset), count($modulesSeparateSquashfs), count($modulesHibernation), count($modulesContainer), $count, $starsTotal);
+printf("###########################");
 ksort($modulesStatus);
 foreach ($modulesStatus as $k => $v)
 	printf("\n%s (%d): %s\n", $k, count($v), implode(" ", $v));
-echo "###########################\n";
+printf("###########################\n");
 store(__DIR__ . "/../client/src/assets/modulesmeta.json", $modulesMeta);
 storeC(__DIR__ . "/../client/src/assets/modulesmeta.json.br", $modulesMeta);
 store(__DIR__ . "/../client/src/assets/modulesdefault.json", $modulesDefault);

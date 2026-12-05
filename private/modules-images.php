@@ -24,16 +24,16 @@ function moduleImageGH($module, $force) {
 	if (!curl_errno($ch)) {
 		$data = json_decode($response, true);
 		if (isset($data["errors"])) {
-			echo "GraphQL Error:\n";
+			printf("GraphQL Error:\n");
 			print_r($data["errors"]);
 		} else if (isset($data["data"]["repository"]["openGraphImageUrl"])) {
 			$ogImageUrl = $data["data"]["repository"]["openGraphImageUrl"];
 			$ret = __DIR__ . "/../build/images/gh/" . $name . ".png";
 			if (strpos($ogImageUrl, "://opengraph.githubassets.com") === false && !file_exists($ret)) {
 				system("wget -q -O " . $ret . " " . $ogImageUrl);
-				echo "\r\033[K" . $name . ": " . $ogImageUrl . "\n";
+				printf("\r\033[K%s: %s\n", $name, $ogImageUrl);
 			} else
-				echo "\r\033[K" . $name;
+				printf("\r\033[K%s", $name);
 		}
 	}
 	curl_close($ch);
@@ -244,9 +244,9 @@ function generateImageCloudflare($model, $data, $kind, $div) {
 		$ret = json_decode($result["response"], true);
 		$outputFile = $data[$kind]["output"];
 		file_put_contents($outputFile, base64_decode($ret["result"]["image"]));
-		echo "" . $data["module"] . ": " . $outputFile . "\n";
+		printf("%s: %s\n", $data["module"], $outputFile);
 	} else
-		echo "Cloudflare API Error (Status Code " . $result["status"] . "): " . $result["response"] . "\n";
+		printf("Cloudflare API Error (Status Code %s): %s\n", $result["status"], $result["response"]);
 }
 
 function generateCodex($command) {
@@ -265,28 +265,28 @@ function generateCodex($command) {
 		foreach ($read as $stream) {
 			while (($line = fgets($stream)) !== false) {
 				if ($stream === $pipes[2]) {
-					echo "[stderr] $line";
+					printf("[stderr] %s", $line);
 					continue;
 				}
 				$event = json_decode($line, true);
 				if (!$event) {
-					echo $line;
+					printf("%s", $line);
 					continue;
 				}
 				$type = $event["type"] ?? "";
 				if ($type === "item.completed") {
 					$item = $event["item"] ?? [];
-					echo "[Codex] " . ($item["text"] ?? $item["type"] ?? "Item completed") . "\n";
+					printf("[Codex] %s\n", $item["text"] ?? $item["type"] ?? "Item completed");
 				} elseif ($type === "turn.completed") {
 					$usage = $event["usage"] ?? [];
 					$input = $usage["input_tokens"] ?? 0;
 					$cached = $usage["cached_input_tokens"] ?? 0;
 					$output = $usage["output_tokens"] ?? 0;
-					echo "[Codex] Completed. Tokens: input=$input (cached=$cached), output=$output, total=" . ($input + $output) . "\n";
+					printf("[Codex] Completed. Tokens: input=%d (cached=%d), output=%d, total=%d\n", $input, $cached, $output, $input + $output);
 				} elseif ($type === "turn.failed" || $type === "error")
-					echo "[Codex] ERROR: $line";
+					printf("[Codex] ERROR: %s", $line);
 				elseif ($type === "turn.started") {
-					//echo "[Codex] Working...\n";
+					//printf("[Codex] Working...\n");
 				}
 			}
 		}
@@ -295,7 +295,7 @@ function generateCodex($command) {
 			break;
 	}
 	foreach ([$pipes[1], $pipes[2]] as $pipe) {
-		echo stream_get_contents($pipe);
+		printf("%s", stream_get_contents($pipe));
 		fclose($pipe);
 	}
 	proc_close($process);
@@ -304,14 +304,14 @@ function generateCodex($command) {
 function generateImageCodex($data, $kind) {
 	$prompt = "Generate a jpg image with aspect ratio " . $data[$kind]["ratio"] . " (" . $data[$kind]["width"] . "x" . $data[$kind]["height"] . "), quality 80 and save it to " . $data[$kind]["output"] .  ". " . $data[$kind]["prompt"];
 	$command = "codex exec --cd " . __DIR__ . " --sandbox workspace-write --json " . escapeshellarg($prompt);
-	echo "Generating " . $kind . ": " . $data["name"] . "\n";
+	printf("Generating %s: %s\n", $kind, $data["name"]);
 	generateCodex($command);
 }
 
 function generateIconCodex($module, $path) {
 	$prompt = "Generate a png icon image with aspect ratio 1:1 (512x512), fully transparent with only black RGB(0,0,0) color, and save it to " . $path . ". It should be a simple generic icon depicting a software project name \"" . $module["name"] . "\" which description is: " . $module["description"];
 	$command = "codex exec --cd " . __DIR__ . " --sandbox workspace-write --json " . escapeshellarg($prompt);
-	echo "Generating icon: " . $module["name"] . "\n";
+	printf("Generating icon: %s\n", $module["name"]);
 	generateCodex($command);
 }
 
@@ -335,7 +335,7 @@ function generateImageAIHorde($data, $kind) {
 		$ret = json_decode($result["response"], true);
 		$requestId = $ret["id"];
 		$statusUrl = "https://aihorde.net/api/v2/generate/status/" . $requestId;
-		echo "requestId: " . $requestId . "\n";
+		printf("requestId: %s\n", $requestId);
 		$isDone = false;
 		$maxAttempts = 30;
 		$attempt = 0;
@@ -347,7 +347,7 @@ function generateImageAIHorde($data, $kind) {
 				$statusResponse = json_decode($statusResult["response"], true);
 				if (isset($statusResponse["done"]) && $statusResponse["done"] === true) {
 					$isDone = true;
-					echo "Generation complete!\n";
+					printf("Generation complete!\n");
 					if (!empty($statusResponse["generations"])) {
 						$generation = $statusResponse["generations"][0];
 						$imgData = $generation["img"];
@@ -356,17 +356,17 @@ function generateImageAIHorde($data, $kind) {
 							file_put_contents($outputFile, file_get_contents($imgData));
 						else
 							file_put_contents($outputFile, base64_decode($imgData));
-						echo "" . $data["module"] . ": " . $outputFile . "\n";
+						printf("%s: %s\n", $data["module"], $outputFile);
 					} else {
-						echo "Job marked as done, but no image generations data was found.\n";
+						printf("Job marked as done, but no image generations data was found.\n");
 					}
 					break;
 				}
 			}
-			echo "Still processing... Attempt $attempt\n";
+			printf("Still processing... Attempt %d\n", $attempt);
 		}
 	} else {
-		echo "API Error (Status Code " . $result["status"] . "): " . $result["response"];
+		printf("API Error (Status Code %s): %s", $result["status"], $result["response"]);
 	}
 }
 
@@ -469,14 +469,14 @@ function generateImageLocal($model, $data, $kind, $div) {
 
 	$result = curl("http://127.0.0.1:8188/prompt", ["Content-Type: application/json"], "POST", json_encode(["prompt" => $wf]));
 	if ($result["status"] !== 200 || !$result["response"]) {
-		echo "Queue failed: " . print_r($result, true) . "\n";
+		printf("Queue failed: %s\n", print_r($result, true));
 		return;
 	}
 	$pid = json_decode($result["response"], true)["prompt_id"];
-	echo "\nLocally queued: $pid (" . $kind . ": " . $data["name"] . ")\n";
+	printf("\nLocally queued: %s (%s: %s)\n", $pid, $kind, $data["name"]);
 	$count = 0;
 	while (true) {
-		echo "\r\033[KIteration " . ($count++ * 5) . "s";
+		printf("\r\033[KIteration %ds", $count++ * 5);
 		$result = curl("http://127.0.0.1:8188/history/" . $pid, NULL, "GET", NULL);
 		if ($result["status"] === 200 && $result["response"]) {
 			$ret = json_decode($result["response"], true);
@@ -484,7 +484,7 @@ function generateImageLocal($model, $data, $kind, $div) {
 				foreach (($ret[$pid]["outputs"] ?? []) as $node) {
 					foreach (($node["images"] ?? []) as $img) {
 						rename("/home/gregoire/ComfyUI/output/" . $img["filename"], $outputFile);
-						echo "\n" . $data["module"] . ": " . $outputFile . " (". ($count * 5) . "s)\n";
+						printf("\n%s: %s (%ds)\n", $data["module"], $outputFile, $count * 5);
 					}
 				}
 				break;
@@ -591,8 +591,8 @@ function generateBackground($seed) {
 	unlink("/tmp/background.jpg");
 }
 
-//echo "Creating background images\n";
-//echo generateBackground(0);
+//printf("Creating background images\n");
+//printf("%s", generateBackground(0));
 
-echo "\n";
+printf("\n");
 ?>

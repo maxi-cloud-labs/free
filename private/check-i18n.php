@@ -7,7 +7,7 @@ function storeWithSlash($p, $o) {
 	file_put_contents($p, str_replace("    ", "\t", json_encode($o, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) . "\n");
 }
 
-echo "/work/ai.maxi/client/src/assets/i18n/pages-en.json: Extracting strings\n";
+printf("/work/ai.maxi/client/src/assets/i18n/pages-en.json: Extracting strings\n");
 $dir = "/work/ai.maxi/client/src";
 $results = [];
 $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, RecursiveDirectoryIterator::SKIP_DOTS));
@@ -30,9 +30,9 @@ foreach ($results as &$strings)
 	ksort($strings);
 unset($strings);
 store("/work/ai.maxi/client/src/assets/i18n/pages-en.json", $results);
-echo "####################################\n";
+printf("####################################\n");
 
-echo "/work/ai.maxi/app/i18n/app-en.json: Extracting strings\n";
+printf("/work/ai.maxi/app/i18n/app-en.json: Extracting strings\n");
 $dir = "/work/ai.maxi/app";
 $results = [];
 $results["app"] = [];
@@ -48,12 +48,12 @@ foreach ($files as $file) {
 }
 ksort($results["app"]);
 storeWithSlash("/work/ai.maxi/app/i18n/app-en.json", $results);
-echo "####################################\n";
+printf("####################################\n");
 
 function checkLanguage_($lg, $dir, $withSlash) {
 	foreach (glob("$dir/*-en.json") as $enFile) {
 		$lgFile = substr($enFile, 0, -8) . "-" . $lg . ".json";
-		echo $lgFile . ": Cleaning\n";
+		printf("%s: Cleaning\n", $lgFile);
 		$enData = json_decode(file_get_contents($enFile), true);
 		$lgData = json_decode(file_get_contents($lgFile), true);
 		foreach ($enData as $enPageKey => $enPageValue)
@@ -69,11 +69,11 @@ function checkLanguage_($lg, $dir, $withSlash) {
 		foreach ($enData as $enPageKey => $enPageValue)
 			foreach ($enPageValue as $enStringKey => $enStringValue)
 				if ($enStringValue == "")
-					echo "No value for {$enPageKey}: {$enStringKey}\n";
+					printf("No value for %s: %s\n", $enPageKey, $enStringKey);
 		foreach ($lgData as $lgPageKey => $lgPageValue)
 			foreach ($lgPageValue as $lgStringKey => $lgStringValue)
-				echo "Not used {$lgPageKey}: {$lgStringKey}\n";
-		echo "####################################\n";
+				printf("Not used %s: %s\n", $lgPageKey, $lgStringKey);
+		printf("####################################\n");
 	}
 }
 

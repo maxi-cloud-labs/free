@@ -24,12 +24,12 @@ foreach ($files as $file) {
 	unset($module["default"]);
 	if (count($csv) == 0) {
 		$nbCol = count($module);
-		echo "" . $nbCol . " columns\n";
+		printf("%d columns\n", $nbCol);
 		$names = array_keys($module);
 		array_push($csv, implode(";", $names));
 	}
 	if (count($module) != $nbCol) {
-		echo "\nProblem " . $file . " doesn't have the right number of columns (" . $nbCol . ")\n";
+		printf("\nProblem %s doesn't have the right number of columns (%d)\n", $file, $nbCol);
 		exit;
 	}
 	array_push($csv, implode(";", array_values($module)));
@@ -42,7 +42,7 @@ exec("libreoffice " . $csvPath);
 $data = file_get_contents($csvPath);
 $modules = explode("\n", $data);
 $names = explode(";", $modules[0]);
-echo "" . count($names) . " columns\n";
+printf("%d columns\n", count($names));
 for ($i = 1; $i < count($modules); $i++) {
 	if (strlen($modules[$i]) == 0)
 		continue;
