@@ -6,5 +6,5 @@ apt-get -y install binaryen
 cd /home/ai/build
 mkdir binaryen
 cd binaryen
-WGET https://raw.githubusercontent.com/extism/js-pdk/main/install.sh
+wget https://raw.githubusercontent.com/extism/js-pdk/main/install.sh
 bash install.sh
