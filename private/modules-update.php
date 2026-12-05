@@ -20,9 +20,57 @@ function storeC($p, $o) {
 	}
 }
 
+// Cache GitHub metadata as CSV: header row is "key" followed by every column seen
+function cacheGithubSerialize($path, $array) {
+	$columns = [];
+	foreach ($array as $subArray)
+		foreach (array_keys($subArray) as $colKey)
+			$columns[$colKey] = true;
+	$headers = array_keys($columns);
+	$fp = fopen($path, "w");
+	if ($fp === false)
+		return;
+	fputcsv($fp, array_merge(["key"], $headers), ",", "\"", "");
+	foreach ($array as $rowKey => $subArray) {
+		$row = [$rowKey];
+		foreach ($headers as $colKey)
+			$row[] = $subArray[$colKey] ?? "";
+		fputcsv($fp, $row, ",", "\"", "");
+	}
+	fclose($fp);
+}
+
+function cacheGithubUnSerialize($path) {
+	$array = [];
+	$fp = @fopen($path, "r");
+	if ($fp === false)
+		return $array;
+	$headers = fgetcsv($fp, null, ",", "\"", "");
+	if ($headers === false) {
+		fclose($fp);
+		return $array;
+	}
+	while (($row = fgetcsv($fp, null, ",", "\"", "")) !== false) {
+		if ($row === [null])
+			continue;
+		$key = $row[0];
+		$array[$key] = [];
+		for ($i = 1; $i < count($headers); $i++)
+			$array[$key][$headers[$i]] = $row[$i] ?? "";
+		if (isset($array[$key]["githubStars"]))
+			$array[$key]["githubStars"] = intval($array[$key]["githubStars"]);
+	}
+	fclose($fp);
+	return $array;
+}
+
 if (PHP_SAPI !== "cli")
 	exit;
-$bypassGithub = $argc == 2 && $argv[1] == "-n";
+$refreshGithub = $argc == 2 && $argv[1] == "-r";
+if (!file_exists(__DIR__ . "/../build/github.csv"))
+	$refreshGithub = true;
+if (!$refreshGithub)
+	$cacheGithub = cacheGithubUnSerialize(__DIR__ . "/../build/github.csv");
 $pathkey = __DIR__ . "/password-githubkey.txt";
 $githubAPIKey = file_get_contents($pathkey);
 $modulesPath = __DIR__ . "/modules";
@@ -93,7 +141,8 @@ foreach ($files as $file) {
 	if (!isset($modulesStatus[$module["installMethod"]]))
 		$modulesStatus[$module["installMethod"]] = array();
 	array_push($modulesStatus[$module["installMethod"]], $name);
-	if (!$bypassGithub && $module["github"] != "") {
+	if ($module["github"] != "")
+		if ($refreshGithub) {
 		$headers = array("Accept: application/json", "Authorization: Bearer " . $githubAPIKey, "X-GitHub-Api-Version: 2022-11-28", "User-Agent: X");
 		$ch = curl_init("https://api.github.com/repos/" . $module["github"]);
 		curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
@@ -106,6 +155,16 @@ foreach ($files as $file) {
 		$module["githubLicense"] = $github["license"]["name"] ?? "";
 		$module["githubDescription"] = $github["description"] ?? "";
 		$module["githubLanguage"] = $github["language"] ?? "";
+			$cacheGithub[$name]["githubStars"] = intval($github["stargazers_count"] ?? 0);
+			$cacheGithub[$name]["githubLicense"] = $github["license"]["name"] ?? "";
+			$cacheGithub[$name]["githubDescription"] = $github["description"] ?? "";
+			$cacheGithub[$name]["githubLanguage"] = $github["language"] ?? "";
+		} else {
+			$module["githubStars"] = intval($cacheGithub[$name]["githubStars"]);
+			$starsTotal += intval($module["githubStars"]);
+			$module["githubLicense"] = $cacheGithub[$name]["githubLicense"];
+			$module["githubDescription"] = $cacheGithub[$name]["githubDescription"];
+			$module["githubLanguage"] = $cacheGithub[$name]["githubLanguage"];
 	}
 	$modulesDefault[$name] = $module["default"];
 	if ($module["web"] == true)
@@ -123,6 +182,8 @@ foreach ($files as $file) {
 	$modulesMarkdown[$count] = str_replace("0.0k", "", $modulesMarkdown[$count]);
 	$count++;
 }
+if ($refreshGithub)
+	cacheGithubSerialize(__DIR__ . "/../build/github.csv", $cacheGithub);
 printf("\n\nSTATS: Install (%d), Setup (%d), Reset (%d), SeparateSquashfs (%d), Hibernation (%d), Container (%d), Total (%d, %d ⭐)\n", count($modulesInstall), count($modulesSetup), count($modulesReset), count($modulesSeparateSquashfs), count($modulesHibernation), count($modulesContainer), $count, $starsTotal);
 printf("###########################");
 ksort($modulesStatus);
