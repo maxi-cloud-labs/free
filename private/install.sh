@@ -26,7 +26,7 @@ tar -xjpf a.tbz2
 rm a.tbz2
 build/screen -RD
 
-private/install.sh 2>&1 | tee log
+private/install.sh 2>&1 | tr -d "\000" | tee log
 EOF
 
 helper() {
