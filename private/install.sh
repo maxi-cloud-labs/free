@@ -126,7 +126,7 @@ apt-get -y install liboath-dev libinput-dev libboost-dev libboost-system-dev lib
 MM=$PP/modules
 INSTALL_LIST=`find $MM -name "*.json" -printf "%f\n" | sort`
 INSTALL_TOTAL=`echo "$INSTALL_LIST" | wc -l`
-INSTALL_COUNT=0
+INSTALL_COUNT=1
 # The tree of a clone module at the revision of its json (CLONE of modules-install-helper.sh), when clone.tbz2 doesn't have it
 clone() {
 	echo "Clone $1"
@@ -164,7 +164,7 @@ installModule() {
 
 installModulesByType() {
 	echo "################################"
-	echo "InstallType: $1"
+	echo "Install:Type $1"
 	echo "################################"
 	for NAME in $INSTALL_LIST; do
 		TYPE=`jq -r .installMethod $PP/modules/$NAME`
@@ -181,7 +181,7 @@ installModulesList() {
 }
 
 echo "################################"
-echo "installModules: Early"
+echo "Install:Modules Early"
 echo "################################"
 installModulesList "mysql postfix python node"
 
@@ -204,6 +204,21 @@ installModulesByType "deb"
 installModulesByType "install"
 
 installModulesByType "download"
+
+echo "################################"
+echo "Instal:Catch all"
+echo "################################"
+for NAME in $INSTALL_LIST; do
+	TYPE=`jq -r .installMethod $PP/modules/$NAME`
+	if [ "$TYPE" = "?" ]; then
+		echo "################################"
+		echo "Install: Not doing $1 ($INSTALL_COUNT / $INSTALL_TOTAL)"
+		echo "################################"
+		INSTALL_COUNT=$((INSTALL_COUNT + 1))
+	else
+		installModule ${NAME%.json}
+	fi
+done
 
 echo "################################"
 echo "devmem2"
