@@ -4,7 +4,7 @@
 	"title": "Project Planning",
 	"category": "Collaboration",
 	"version": "v1.4.3",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"database": "PostgreSQL",
