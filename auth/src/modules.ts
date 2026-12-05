@@ -234,11 +234,20 @@ export function modulesIdleWatch() {
 			return;
 		idleRunning = true;
 		const modulesDefault = jsonRead(modulesDefaultPath) ?? {};
-		const all = Object.values(modulesDefault) as any[];
-		if (all.some((m) => m?.hibernation === true))
-			await run("sudo", [HIBERNATION, "-S", "300"]);
-		if (all.some((m) => has(m, "container")))
-			await run("sudo", [CONTAINER, "-S", "300"]);
+		const modules = jsonRead(modulesPath) ?? {};
+		// noSuspend: a module doing background work (federation, monitoring, consumer, ...) is never stopped or suspended when
+		// idle. Chosen by the user (_modules_.json), default of the json otherwise
+		const suspendable = (fn: (elModule) => boolean) => Object.keys(modulesDefault).filter((name) => {
+			const elModule = modulesDefault[name];
+			const noSuspend = has(modules[name], "noSuspend") ? modules[name].noSuspend : elModule?.noSuspend;
+			return fn(elModule) && noSuspend !== true;
+		});
+		const hibernating = suspendable((m) => m?.hibernation === true);
+		if (hibernating.length > 0)
+			await run("sudo", [HIBERNATION, "-S", "300", ...hibernating]);
+		const containerized = suspendable((m) => has(m, "container"));
+		if (containerized.length > 0)
+			await run("sudo", [CONTAINER, "-S", "300", ...containerized]);
 		idleRunning = false;
 	}, 60 * 1000);
 }

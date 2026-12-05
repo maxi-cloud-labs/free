@@ -428,6 +428,9 @@ function extraEndpoints(): BetterAuthPlugin {
 								modules[key] = {};
 							modules[key].permissions = value["permissions"];
 						}
+						// User choice for a hibernation or container module, read by modulesIdleWatch
+						if (typeof value?.["noSuspend"] === "boolean")
+							modules[key].noSuspend = value["noSuspend"];
 					});
 					writeFileSync(modulesPath, JSON.stringify(modules, null, "\t"), "utf-8");
 					ret = { status:"success" };

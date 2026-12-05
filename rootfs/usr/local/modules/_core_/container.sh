@@ -15,7 +15,7 @@ OS_MASKED="hardware-app rpi-eeprom-update openipmi smartmontools NetworkManager 
 
 helper() {
 echo "*******************************************************"
-echo "Usage for container [-c -h -i -l -p -r -s -S seconds -w] [-u cloudname] module"
+echo "Usage for container [-c -h -i -l -p -r -s -w] [-u cloudname] module | -S seconds [module...]"
 echo "c:	Create"
 echo "h:	Print this usage and exit"
 echo "i:	Init"
@@ -23,7 +23,7 @@ echo "l:	List the VMs and their state (running, suspended, stopped)"
 echo "p:	Power off properly: stop the app, sync the disk"
 echo "r:	Resume"
 echo "s:	Suspend"
-echo "S n:	Suspend every running VM idle for more than seconds"
+echo "S n:	Suspend every running VM idle for more than seconds (only the modules given, if any: better-auth leaves out noSuspend)"
 echo "u c:	Use with cloudname. The module _os_ is then the cloud VM itself"
 echo "w:	Wake: start or resume if not running"
 exit 0
@@ -428,8 +428,10 @@ if [ $ACTION = "autosuspend" ]; then
 		exit 1
 	fi
 	cloudNet
+	ONLY="$*"
 	"$0" -l | while read -r M STATE; do
 		[ "$STATE" = "running" ] || continue
+		[ -z "$ONLY" ] || case " $ONLY " in *" $M "*) ;; *) continue;; esac
 		LOG="/var/log/apache2/module-$M.log"
 		[ -f "$LOG" ] && [ $(($(date +%s) - $(stat -c %Y "$LOG"))) -lt "$IDLE" ] && continue
 		ID=$(jq -r --arg m "$M" '.[$m].container.id' /usr/local/modules/_core_/web/assets/modulesdefault.json)

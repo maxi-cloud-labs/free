@@ -9,10 +9,10 @@ MODULES=/usr/local/modules/_core_/web/assets/modulesdefault.json
 
 helper() {
 echo "*******************************************************"
-echo "Usage for hibernation [-h -s -S seconds -w] module"
+echo "Usage for hibernation [-h -s -w] module | -S seconds [module...]"
 echo "h:	Print this usage and exit"
 echo "s:	Stop"
-echo "S n:	Stop running service idle for more than seconds"
+echo "S n:	Stop running service idle for more than seconds (only the modules given, if any: better-auth leaves out noSuspend)"
 echo "w:	Wake"
 exit 0
 }
@@ -49,8 +49,10 @@ MODULE=$1
 # The services stay enabled: the 503 of Apache2 wakes them up (starting.php → { "a":"wake" } → better-auth → hibernation.sh -w)
 if [ $ACTION = "autosuspend" ]; then
 	case "$IDLE" in ""|*[!0-9]*) echo "Bad seconds"; exit 1;; esac
+	ONLY="$*"
 	for M in $(jq -r 'to_entries[] | select(.value.hibernation == true) | .key' $MODULES); do
 		hibernating "$M" || continue
+		[ -z "$ONLY" ] || case " $ONLY " in *" $M "*) ;; *) continue;; esac
 		ACTIVE=0
 		for SV in $(services "$M"); do
 			systemctl is-active -q "$SV.service" && ACTIVE=1

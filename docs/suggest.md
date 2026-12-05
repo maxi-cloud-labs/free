@@ -81,6 +81,7 @@ Each module is described by an exhaustive json config file. All the top-level pr
 		"indexes": "A boolean if Apache2 Indexes directive should be added or removed.",
 		"localPort": "The local port of the Apache2 module virtual host, unique among all modules (9400 and above).",
 		"multiViews": "A boolean if Apache2 MultiViews directive should be added or removed.",
+		"noSuspend": "A boolean to indicate if suspension for hibernation and container is denied by user (not recommended).",
 		"path": "The DocumentRoot of the Apache2 module virtual host (default: /usr/local/modules/module).",
 		"permissions": [
 			"The permissions of the module ('user', 'public' or 'hardware')."
