@@ -149,8 +149,8 @@ function macroModule(name: string, _core_, elModule, elModule2, grantLocal: bool
 				const path_ = elReverseProxy?.path;
 				const path2_ = typeof elReverseProxy?.path2 === "string" ? elReverseProxy.path2 : path_;
 				const reversePort = num(elReverseProxy?.port);
-				// 10.<cloud ID / 256>.<cloud ID % 256>.<container.id>: the VM of the module (container.sh)
-				const localhost = containerized ? "10." + Math.floor(num(_core_.info.cloudID) / 256) + "." + (num(_core_.info.cloudID) % 256) + "." + num(elModule.container.id) : "localhost";
+				// 10.<maxi ID / 256>.<maxi ID % 256>.<container.id>: the VM of the module (container.sh)
+				const localhost = containerized ? "10." + Math.floor(num(_core_.info.maxiID) / 256) + "." + (num(_core_.info.maxiID) % 256) + "." + num(elModule.container.id) : "localhost";
 				if (type_ === "http") {
 					m += "\tProxyPass " + path_ + " http://" + localhost + ":" + reversePort + path2_ + (containerized || hibernation ? " connectiontimeout=2 retry=0 disablereuse=On" : "") + "\n";
 					m += "\tProxyPassReverse " + path_ + " http://" + localhost + ":" + reversePort + path2_ + "\n";
