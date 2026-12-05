@@ -243,11 +243,6 @@ installModulesByType "pip"
 
 installModulesByType "clone"
 
-#for NAME in $INSTALL_LIST; do
-#	installModule ${NAME%.json}
-#done
-installModulesList "umtpresponder"
-
 echo "################################"
 echo "Services"
 echo "################################"
