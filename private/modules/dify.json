@@ -4,7 +4,7 @@
 	"title": "AI Workflow Builder",
 	"category": "AI Agentic",
 	"version": "1.19.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"database": "PostgreSQL",
@@ -31,6 +31,7 @@
 		"localPort": 9429,
 		"permissions": [
 			"user"
-		]
+		],
+		"separateSquashfs": true
 	}
 }
