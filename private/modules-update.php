@@ -144,18 +144,18 @@ foreach ($files as $file) {
 	array_push($modulesStatus[$module["installMethod"]], $name);
 	if ($module["github"] != "")
 		if ($refreshGithub) {
-		$headers = array("Accept: application/json", "Authorization: Bearer " . $githubAPIKey, "X-GitHub-Api-Version: 2022-11-28", "User-Agent: X");
-		$ch = curl_init("https://api.github.com/repos/" . $module["github"]);
-		curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-		$resp = curl_exec($ch);
-		curl_close($ch);
-		$github = json_decode($resp, true);
-		$starsTotal += intval($github["stargazers_count"]);
-		$module["githubStars"] = intval($github["stargazers_count"] ?? 0);
-		$module["githubLicense"] = $github["license"]["name"] ?? "";
-		$module["githubDescription"] = $github["description"] ?? "";
-		$module["githubLanguage"] = $github["language"] ?? "";
+			$headers = array("Accept: application/json", "Authorization: Bearer " . $githubAPIKey, "X-GitHub-Api-Version: 2022-11-28", "User-Agent: X");
+			$ch = curl_init("https://api.github.com/repos/" . $module["github"]);
+			curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+			curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+			$resp = curl_exec($ch);
+			curl_close($ch);
+			$github = json_decode($resp, true);
+			$starsTotal += intval($github["stargazers_count"]);
+			$module["githubStars"] = intval($github["stargazers_count"] ?? 0);
+			$module["githubLicense"] = $github["license"]["name"] ?? "";
+			$module["githubDescription"] = $github["description"] ?? "";
+			$module["githubLanguage"] = $github["language"] ?? "";
 			$cacheGithub[$name]["githubStars"] = intval($github["stargazers_count"] ?? 0);
 			$cacheGithub[$name]["githubLicense"] = $github["license"]["name"] ?? "";
 			$cacheGithub[$name]["githubDescription"] = $github["description"] ?? "";
@@ -166,7 +166,7 @@ foreach ($files as $file) {
 			$module["githubLicense"] = $cacheGithub[$name]["githubLicense"];
 			$module["githubDescription"] = $cacheGithub[$name]["githubDescription"];
 			$module["githubLanguage"] = $cacheGithub[$name]["githubLanguage"];
-	}
+		}
 	$modulesDefault[$name] = $module["default"];
 	if ($module["web"] == true)
 		$modulesDefault[$name]["web"] = true;
