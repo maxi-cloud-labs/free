@@ -4,7 +4,7 @@
 	"title": "File Automation",
 	"category": "Utils",
 	"version": "",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
 	"database": "",
