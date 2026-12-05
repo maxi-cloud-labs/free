@@ -190,7 +190,7 @@ async reviewSubmit() {
 	const data = {
 		method: "put",
 		module,
-		cloud: this.global.session?._core_?.info?.name ?? "",
+		name: this.global.session?._core_?.info?.name ?? "",
 		author: this.global.session?.user?.name || this.global.session?.user?.username || "",
 		rating: this.reviewRating,
 		text
