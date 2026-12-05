@@ -102,6 +102,8 @@ if [ -f "/home/ai/cache.tbz2" ]; then
 	apt-get -y install lbzip2
 	tar -I lbzip2 -xpf /home/ai/cache.tbz2 -C /home/ai/build
 	mv /home/ai/build/cache/apt-archives/* /var/cache/apt/archives/
+	mkdir -p /home/ai/.cache/pip/
+	mv /home/ai/build/cache/pip/* /home/ai/.cache/pip/
 	rm -f /home/ai/cache.tbz2
 fi
 
@@ -297,7 +299,6 @@ rm -f /etc/udev/rules.d/99-rpi-keyboard.rules
 rm -f /etc/systemd/system/multi-user.target.wants/nginx.service
 rm -f /etc/systemd/system/multi-user.target.wants/named.service
 rm -f /etc/systemd/system/multi-user.target.wants/sshswitch.service
-mv /var/cache/apt/archives/* /home/ai/build/cache/apt-archives/
 rm -rf /root /lost+found /usr/local/games /opt/containerd /opt/pigpio
 rm -rf /var/lib/bluetooth /var/lib/docker /var/lib/raspberrypi /var/lib/NetworkManager /var/cache-admin
 mkdir /var/cache-admin /var/log/_core_ /var/log/zigbee2mqtt /var/log/triliumnotes
