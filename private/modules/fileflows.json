@@ -31,6 +31,25 @@
 		"localPort": 9447,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8207,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8207,
+				"path": "/_blazor"
+			}
+		],
+		"services": [
+			"fileflows"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }

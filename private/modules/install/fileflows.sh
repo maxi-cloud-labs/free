@@ -19,4 +19,6 @@ for D in Data Logs Plugins Templates Temp ManuallyAdded; do
 	rm -rf $D
 	ln -sf /disk/admin/modules/fileflows/$D $D
 done
+# The server deletes the upgrade scripts at each start (read-only here): not shipped
+rm -f server-upgrade.bat server-upgrade.sh run-agent.bat run-server.bat
 [ -f $DIR/Server/FileFlows.Server.dll ] && [ -x $DIR/dotnet/dotnet ] || exit 1
