@@ -2,35 +2,35 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for burn [-d disk -e -f -h -r -s -z]"
+echo "Usage for burn [-d disk -e -f -h -i -r -z]"
 echo "d disk:	set /dev/disk[1-2] (sda or mmcblk0p)"
 echo "e:	Extract image"
-echo "f:	Use final image"
+echo "f:	Use full image"
 echo "h:	Print this usage and exit"
+echo "i:	Copy all modules img"
 echo "r:	Resize disk"
-echo "s:	Don't copy all modules img"
 echo "z:	Force if disk size is not the usual"
 exit 0
 }
 
 DISK=/dev/sda
-POSTNAME=""
+FULL=""
 EXTRACT=0
-COPY_IMG=1
+COPY_IMG=0
 FORCE=0
 RESIZE=0
-while getopts d:efhrsz opt; do
+while getopts bd:efhrz opt; do
 	case "$opt" in
 		d) DISK="/dev/${OPTARG}";FORCE=1;;
 		e) EXTRACT=1;RESIZE=1;;
-		f) POSTNAME="-final";;
+		f) FULL="-full";;
 		h) helper;;
+		i) COPY_IMG=1;;
 		r) RESIZE=1;;
-		s) COPY_IMG=0;;
 		z) FORCE=1;;
 	esac
 done
-IMG=../build/img/maxicloud-arm64${POSTNAME}.img
+IMG=../build/img/maxi${FULL}-arm64.img
 
 if [ "m`id -u`" != "m0" ]; then
 	echo "You need to be root"
@@ -60,7 +60,7 @@ else
 	OFF=${DISK}
 fi
 echo 3 > /proc/sys/vm/drop_caches
-dd if=${IMG} of=${OFF} bs=31M status=progress
+dd if=${IMG} of=${OFF} bs=16M oflag=direct status=progress
 sync
 umount ${DISK}*
 umount ${DISK}*
@@ -74,8 +74,10 @@ fi
 if [ $COPY_IMG = 1 ]; then
 	mount ${DISK}2 /tmp/2
 	for F in `ls ../build/download/`; do
-		echo "Copying $F"
-		cp ../build/download/$F /tmp/2/fs/img/${F}
+		if [ $F != "_os_.img" ]; then
+			echo "Copying $F"
+			cp ../build/download/$F /tmp/2/fs/img/${F}
+		fi
 	done
 	sync
 	umount ${DISK}*

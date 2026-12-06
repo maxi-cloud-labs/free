@@ -2,10 +2,14 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for firmware [-c -d disk -f -h -l NB -r -z]"
-echo "c:	Clean build"
+echo "Usage for firmware [-a -b app -c -C -d disk -f -F -h -l NB -r -z]"
+echo "a:	Clean _os*_.img and all downloads"
+echo "b app:	Clean app image in download"
+echo "c:	Clean _os_.img"
+echo "C:	Clean _osfull_.img"
 echo "d disk:	set /dev/disk[1-2] (sda or mmcblk0p)"
-echo "f:	Create final binaries"
+echo "f:	Create modules images"
+echo "F:	Create modules images and full image"
 echo "h:	Print this usage and exit"
 echo "l:	Set loop number"
 echo "r:	Compress to the maximum"
@@ -15,16 +19,20 @@ exit 0
 
 DISK=/dev/sda
 LOSETUP=/dev/loop5
-POSTNAME=""
 FINAL=0
 CLEAN=0
 FORCE=0
 COMPRESSION=3
-while getopts cd:fhl:rz opt; do
+FULL=0
+while getopts ab:cCd:fFhl:rz opt; do
 	case "$opt" in
+		a) CLEAN=3;;
+		b) CLEAN=${OPTARG};;
 		c) CLEAN=1;;
+		C) CLEAN=2;;
 		d) DISK="/dev/${OPTARG}";;
-		f) POSTNAME="-final";FINAL=1;COMPRESSION=22;;
+		f) FULL=1;;
+		F) FULL=2;;
 		h) helper;;
 		l) LOSETUP=/dev/loop${OPTARG};;
 		r) COMPRESSION=22;;
@@ -40,6 +48,8 @@ cd `dirname $0`
 echo "Current directory is now `pwd`"
 PP=`pwd`/..
 TMP_IMG=${PP}/build/tmp
+IMG=${PP}/build/img
+DOWNLOAD=${IMG}/download
 
 umount ${DISK}*
 umount ${DISK}*
@@ -58,19 +68,38 @@ DATESTART=`date +%s`
 
 umount ${DISK}*
 umount ${DISK}*
-rm -f ${PP}/build/img/partition1.zip
+rm -f ${IMG}/partition1.zip
 mount ${DISK}1 /tmp/1
 mount ${DISK}2 /tmp/2
 cd /tmp/1
-zip -q -r ${PP}/build/img/partition1.zip ./bcm2712-rpi-5-b.dtb ./bcm2712-rpi-cm5-cm5io.dtb ./cmdline.txt ./config.txt ./kernel_2712.img ./overlays/overlay_map.dtb ./overlays/bcm2712d0.dtbo ./overlays/dwc2.dtbo ./overlays/dongle.dtbo ./overlays/st7735s.dtbo ./overlays/buttons.dtbo ./overlays/leds.dtbo ./overlays/uart0-pi5.dtbo ./overlays/uart2-pi5.dtbo ./Image ./mydonglecd.dtb
+zip -q -r ${IMG}/partition1.zip ./bcm2712-rpi-5-b.dtb ./bcm2712-rpi-cm5-cm5io.dtb ./cmdline.txt ./config.txt ./kernel_2712.img ./overlays/overlay_map.dtb ./overlays/bcm2712d0.dtbo ./overlays/dwc2.dtbo ./overlays/dongle.dtbo ./overlays/st7735s.dtbo ./overlays/buttons.dtbo ./overlays/leds.dtbo ./overlays/uart0-pi5.dtbo ./overlays/uart2-pi5.dtbo ./Image ./mydonglecd.dtb
 cd ${PP}
 ROOTFS=/tmp/2
-if [ $CLEAN = 1 ]; then
-	rm -f ${TMP_IMG}/_os${POSTNAME}_.img
+if [ "$CLEAN" = "1" ]; then
+	rm -f ${TMP_IMG}/_os_.img
+	rm -f ${IMG}/maxi-arm64.img
+elif [ "$CLEAN" = "2" ]; then
+	rm -f ${TMP_IMG}/_osfull_.img
+	rm -f ${IMG}/maxi-full-arm64.img
+elif [ "$CLEAN" = "3" ]; then
+	rm -f ${TMP_IMG}/_os*_.img
+	rm -f ${IMG}/maxi*-arm64.img
+	rm -rf ${DOWNLOAD}/
+elif [ "$CLEAN" != "0" ]; then
+	rm -f ${DOWNLOAD}/*${CLEAN}*
 fi
 mkdir -p ${TMP_IMG}
-if [ -f ${TMP_IMG}/_os${POSTNAME}_.img ]; then
-	echo "No creation as ${TMP_IMG}/_os${POSTNAME}_.img already exists"
+mkdir -p ${IMG}
+mkdir -p ${DOWNLOAD}
+NEED=0
+if [ ! -f ${TMP_IMG}/_os_.img ]; then
+	NEED=1
+fi
+if [ $FULL = 2 -a ! -f ${TMP_IMG}/_osfull_.img ]; then
+	NEED=1
+fi
+if [ $NEED = 0 ]; then
+	echo "No rebuild"
 else
 	if [ ! -f ${PP}/client/src/assets/modulesmeta.json -o $(find ${PP}/private/modules -type f -printf '%T@ %p\n' | sort -n | tail -1 | cut -d " " -f2-) -nt ${PP}/client/src/assets/modulesmeta.json ]; then
 		php ${PP}/private/modules-update.php
@@ -137,137 +166,120 @@ else
 	rm -rf ${PP}/login/web
 	rm -rf ${ROOTFS}/home/admin.default
 	cp -a ${ROOTFS}/disk/admin ${ROOTFS}/home/admin.default
+
+create() {
 	grep -v -e '^#' -e '^$' ${PP}/private/squashfs-exclude.txt > /tmp/squashfs-exclude.txt
-	LIST=$(jq -r 'to_entries[] | select(.value.separateSquashfs == true) | .key' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesdefault.json)
-	for MODULE in ${LIST}; do
-		echo usr/local/modules/${MODULE} >> /tmp/squashfs-exclude.txt
-	done
-	sed -i -e 's|#LABEL=rootfs  /disk|LABEL=rootfs  /disk|' ${ROOTFS}/etc/fstab
-	echo "######## WARNING ########"
-	echo "${ROOTFS}/etc/fstab has been modified. It will be reverted once squashfs is finished"
-	cd ${ROOTFS}
-	DATESTARTS=`date +%s`
-	mksquashfs . ${TMP_IMG}/_os${POSTNAME}_.img -comp zstd -Xcompression-level $COMPRESSION -b 256K -noappend -wildcards -ef /tmp/squashfs-exclude.txt
-	DATEFINISHS=`date +%s`
-	DELTAS=$((DATEFINISHS - DATESTARTS))
-	echo "Squashfs done in $((DELTAS / 60))m $((DELTAS % 60))s"
-	# <module>-<version>.img (version file-name safe in modulesdefault.json) and its sha256: both go to
-	# https://maxi.cloud/download/ for the devices without the image (img.sh -d)
-	for MODULE in ${LIST}; do
-		NAME=${MODULE}-$(jq -r --arg m ${MODULE} '.[$m].version' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesdefault.json)
-		for F in ${TMP_IMG}/${MODULE}-*.img; do
-			[ -f "$F" ] && [ "$F" != ${TMP_IMG}/${NAME}.img ] && rm -f "$F"
+	if [ "m$1" = "mfull" ]; then
+		LIST=""
+	else
+		LIST=$(jq -r 'to_entries[] | select(.value.separateSquashfs == true) | .key' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesdefault.json)
+	fi
+	if [ ! -f ${TMP_IMG}/_os${1}_.img ]; then
+		for MODULE in ${LIST}; do
+			echo usr/local/modules/${MODULE} >> /tmp/squashfs-exclude.txt
 		done
-		if [ ! -f ${TMP_IMG}/${NAME}.img ]; then
-			mkdir -p /tmp/_stage/usr/local/modules/${MODULE}
-			mount --bind ${ROOTFS}/usr/local/modules/${MODULE} /tmp/_stage/usr/local/modules/${MODULE}
-			mksquashfs /tmp/_stage ${TMP_IMG}/${NAME}.img -comp zstd -Xcompression-level $COMPRESSION -b 256K -noappend
-			umount /tmp/_stage/usr/local/modules/${MODULE}
-			rmdir /tmp/_stage/usr/local/modules/${MODULE}
-		fi
-		[ ${TMP_IMG}/${NAME}.img.sha256 -nt ${TMP_IMG}/${NAME}.img ] || (cd ${TMP_IMG} && sha256sum ${NAME}.img) > ${TMP_IMG}/${NAME}.img.sha256
-	done
+		sed -i -e 's|#LABEL=rootfs  /disk|LABEL=rootfs  /disk|' ${ROOTFS}/etc/fstab
+		echo "######## WARNING ########"
+		echo "${ROOTFS}/etc/fstab has been modified. It will be reverted once squashfs is finished"
+		cd ${ROOTFS}
+		DATESTARTS=`date +%s`
+		mksquashfs . ${TMP_IMG}/_os${1}_.img -comp zstd -Xcompression-level $COMPRESSION -b 256K -noappend -wildcards -ef /tmp/squashfs-exclude.txt
+		sed -i -e 's|LABEL=rootfs  /disk|#LABEL=rootfs  /disk|' ${ROOTFS}/etc/fstab
+		rm -f /tmp/squashfs-exclude.txt
+		DATEFINISHS=`date +%s`
+		DELTAS=$((DATEFINISHS - DATESTARTS))
+		echo "Squashfs done in $((DELTAS / 60))m $((DELTAS % 60))s"
+	fi
+	if [ $FULL -gt 0 ]; then
+		# <module>-<version>.img (version file-name safe in modulesdefault.json) and its sha256: both go to
+		# https://maxi.cloud/download/ for the devices without the image (img.sh -d)
+		for MODULE in ${LIST}; do
+			NAME=${MODULE}-$(jq -r --arg m ${MODULE} '.[$m].version' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesdefault.json)
+			for F in ${DOWNLOAD}/${MODULE}-*.img; do
+				[ -f "$F" ] && [ "$F" != ${DOWNLOAD}/${NAME}.img ] && rm -f "$F"
+			done
+			if [ ! -f ${DOWNLOAD}/${NAME}.img ] || [ ${ROOTFS}/usr/local/modules/${MODULE} -nt ${DOWNLOAD}/${NAME}.img ]; then
+				mkdir -p /tmp/_stage/usr/local/modules/${MODULE}
+				mount --bind ${ROOTFS}/usr/local/modules/${MODULE} /tmp/_stage/usr/local/modules/${MODULE}
+				mksquashfs /tmp/_stage ${DOWNLOAD}/${NAME}.img -comp zstd -Xcompression-level $COMPRESSION -b 256K -noappend
+				umount /tmp/_stage/usr/local/modules/${MODULE}
+				rmdir /tmp/_stage/usr/local/modules/${MODULE}
+			fi
+			[ ${DOWNLOAD}/${NAME}.img.sha256 -nt ${DOWNLOAD}/${NAME}.img ] || (cd ${DOWNLOAD} && sha256sum ${NAME}.img) > ${DOWNLOAD}/${NAME}.img.sha256
+		done
+	fi
 	cd ${PP}
-	sed -i -e 's|LABEL=rootfs  /disk|#LABEL=rootfs  /disk|' ${ROOTFS}/etc/fstab
-	rm -f /tmp/squashfs-exclude.txt
+}
+
+	create ""
+	if [ $FULL = 2 ]; then
+		create "full"
+	fi
 fi
 sync
 umount ${DISK}*
 umount ${DISK}*
 
-if [ $FINAL = 1 ]; then
-	SIZEOS=$(du -b ${TMP_IMG} | cut -f1)
-else
-	SIZEOS=$(du -b ${TMP_IMG}/_os${POSTNAME}_.img | cut -f1)
-fi
-echo "Squashfs Size: $((SIZEOS / 1024 / 1024)) MiB = $((SIZEOS / 1024 / 1024 / 1024)) GiB"
-SIZE=$(((SIZEOS + (1024 + 128 + 4) * 1024 * 1024) / 1024 / 1024 / 4))
-echo "Img Size: $((SIZE * 4)) MiB = $((SIZE * 4 / 1024)) GiB"
-IMG=${PP}/build/img/maxicloud-arm64${POSTNAME}.img
-rm -f ${IMG}
-fallocate -l $((SIZE * 4 * 1024 * 1024)) ${IMG}
-dd if=${PP}/build/img/sdcard-bootdelay1-m-s of=${IMG} bs=$((1024 * 1024)) conv=notrunc
-losetup --show ${LOSETUP} ${IMG}
-sfdisk -f ${LOSETUP} << EOF
+image() {
+	SIZEOS=$(du -b ${TMP_IMG}/_os${1}_.img | cut -f1)
+	echo "Squashfs Size: $((SIZEOS / 1024 / 1024)) MiB = $((SIZEOS / 1024 / 1024 / 1024)) GiB"
+	SIZE=$(((SIZEOS + (1024 + 128 + 4) * 1024 * 1024) / 1024 / 1024 / 4))
+	echo "Img Size: $((SIZE * 4)) MiB = $((SIZE * 4 / 1024)) GiB"
+	IMGF=${IMG}/maxi${1}-arm64.img
+	fallocate -l $((SIZE * 4 * 1024 * 1024)) ${IMGF}
+	dd if=${IMG}/sdcard-bootdelay1-m-s of=${IMGF} bs=$((1024 * 1024)) conv=notrunc
+	losetup --show ${LOSETUP} ${IMGF}
+	sfdisk -f ${LOSETUP} << EOF
 8192,262144,c
 270336,
 EOF
-echo -n '\061' | dd of=${IMG} bs=1 seek=25599 conv=notrunc
-sync
-partprobe ${LOSETUP}
-sync
-losetup -d ${LOSETUP}
-sync
-sync
-losetup --partscan --show --direct-io=on ${LOSETUP} ${IMG}
-if [ $? != 0 ]; then
-	echo "ERROR losetup"
-	exit 1
-fi
-mkfs.fat -F 32 ${LOSETUP}p1
-fatlabel ${LOSETUP}p1 bootfs
-mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 ${LOSETUP}p2
-e2label ${LOSETUP}p2 rootfs
-sync
-umount ${LOSETUP}*
-umount ${LOSETUP}*
-mount ${LOSETUP}p1 /tmp/1
-unzip -q -d /tmp/1/ ${PP}/build/img/partition1.zip
-cp ${PP}/build/img/initramfs_2712 /tmp/1
-mount ${LOSETUP}p2 /tmp/2
-rm -rf /tmp/2/lost+found/
-mkdir -p /tmp/2/fs/upper/ /tmp/2/fs/lower/ /tmp/2/fs/overlay/ /tmp/2/fs/work/ /tmp/2/fs/img/
-DATESTARTS=`date +%s`
-if [ $FINAL = 1 ]; then
-	LIST=$(ls ${TMP_IMG})
-	for FILE in ${LIST}; do
-		dd if=${TMP_IMG}/${FILE} of=/tmp/2/fs/img/${FILE} bs=16M oflag=direct status=progress
-	done
-else
-	dd if=${TMP_IMG}/_os${POSTNAME}_.img of=/tmp/2/fs/img/_os${POSTNAME}_.img bs=16M oflag=direct status=progress
-fi
-sync
-sync
-DATEFINISHS=`date +%s`
-DELTAS=$((DATEFINISHS - DATESTARTS))
-echo "Copy done in $((DELTAS / 60))m $((DELTAS % 60))s"
-umount ${LOSETUP}*
-umount ${LOSETUP}*
-e2fsck -f -p ${LOSETUP}p2
-mount ${LOSETUP}p2 /tmp/2
-rm -rf /tmp/2/lost+found
-umount ${LOSETUP}*
-umount ${LOSETUP}*
-e2fsck -f -p ${LOSETUP}p2
-sync
-losetup -d ${LOSETUP}
+	echo -n '\061' | dd of=${IMGF} bs=1 seek=25599 conv=notrunc
+	sync
+	partprobe ${LOSETUP}
+	sync
+	losetup -d ${LOSETUP}
+	sync
+	sync
+	losetup --partscan --show --direct-io=on ${LOSETUP} ${IMGF}
+	if [ $? != 0 ]; then
+		echo "ERROR losetup"
+		exit 1
+	fi
+	mkfs.fat -F 32 ${LOSETUP}p1
+	fatlabel ${LOSETUP}p1 bootfs
+	mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 ${LOSETUP}p2
+	e2label ${LOSETUP}p2 rootfs
+	sync
+	umount ${LOSETUP}*
+	umount ${LOSETUP}*
+	mount ${LOSETUP}p1 /tmp/1
+	unzip -q -d /tmp/1/ ${IMG}/partition1.zip
+	cp ${IMG}/initramfs_2712 /tmp/1
+	mount ${LOSETUP}p2 /tmp/2
+	rm -rf /tmp/2/lost+found/
+	mkdir -p /tmp/2/fs/upper/ /tmp/2/fs/lower/ /tmp/2/fs/overlay/ /tmp/2/fs/work/ /tmp/2/fs/img/
+	DATESTARTS=`date +%s`
+	dd if=${TMP_IMG}/_os${1}_.img of=/tmp/2/fs/img/_os${1}_.img bs=16M oflag=direct status=progress
+	sync
+	sync
+	DATEFINISHS=`date +%s`
+	DELTAS=$((DATEFINISHS - DATESTARTS))
+	echo "Copy done in $((DELTAS / 60))m $((DELTAS % 60))s"
+	umount ${LOSETUP}*
+	umount ${LOSETUP}*
+	e2fsck -f -p ${LOSETUP}p2
+	mount ${LOSETUP}p2 /tmp/2
+	rm -rf /tmp/2/lost+found
+	umount ${LOSETUP}*
+	umount ${LOSETUP}*
+	e2fsck -f -p ${LOSETUP}p2
+	sync
+	losetup -d ${LOSETUP}
+}
 
-if [ $FINAL = 1 ]; then
-	cd ${PP}/client
-	ionic build --prod
-	cd ${PP}
-	echo "*******************************************************"
-	echo -n "\e[34m"
-	echo "cd ${PP}/client"
-	echo "tar -cjpf a.tbz2 app && scp a.tbz2 gregoire@server:/home/gregoire/ && rm -f a.tbz2"
-	echo "cd ${PP}/private/img"
-	echo "scp maxicloud-arm64-final.img gregoire@server:/home/gregoire"
-	echo -n "\e[m"
-	echo "*******************************************************"
-	echo -n "\e[31m"
-	cat <<EOF
-cd /var/www/maxi
-rm -rf app && tar -xjpf ~/a.tbz2 && rm ~/a.tbz2
-
-RELEASE=`date +'%Y-%m-%m'`
-mv ~/maxicloud-arm64-final.img /var/www/maxi/releases/maxicloud-arm64-\$RELEASE.img
-touch -t \${RELEASE//\-/}1048 /var/www/maxi/releases/maxicloud-arm64-\$RELEASE.img
-ln -sf maxicloud-arm64-\$RELEASE.img /var/www/maxi/releases/maxicloud-arm64-latest.img
-chown -R www-data:www-data /var/www/
-echo -n "\$RELEASE" > /var/www/maxi/master/version
-EOF
-	echo -n "\e[m"
-	echo "*******************************************************"
+image ""
+if [ $FULL = 2 ]; then
+	image "-full"
 fi
 
 DATEFINISH=`date +%s`
