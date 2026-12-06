@@ -21,6 +21,9 @@ PNPM=$P/node_modules/.bin/pnpm
 # turbo runs the pnpm of PATH
 export PATH=$P/node_modules/.bin:$PATH TURBO_TELEMETRY_DISABLED=1
 touch apps/web/.env
+# The tracing root of the standalone output is the repository (next takes the outermost lockfile otherwise)
+sed -i "s|^  output: \"standalone\",|  output: \"standalone\",\n  outputFileTracingRoot: \"$B\",|; s|^  turbopack: {},|  turbopack: { root: \"$B\" },|" apps/web/next.config.mjs
+grep -q "outputFileTracingRoot" apps/web/next.config.mjs || exit 1
 $PNPM install --ignore-scripts --frozen-lockfile || exit 1
 $PNPM build --filter=@formbricks/database || exit 1
 # The env validation of the build requires these three (never connected to)
@@ -32,6 +35,19 @@ find apps/web/.next/standalone -type f -name '*.nft.json' -delete
 rm -rf $DIR
 mkdir -p $DIR/apps/web/.next $DIR/packages/database $DIR/node_modules
 cp -a apps/web/.next/standalone/. $DIR/
+# The standalone tree is relative to the tracing root next detects: a lockfile above the repository (as in /home/ai on the Pi5)
+# nests the app as <path from that root>/apps/web: bring it to the top
+S=$(find $DIR -path "*/apps/web/server.js" -not -path "*/node_modules/*" | head -n 1)
+S=${S%/apps/web/server.js}
+if [ -n "$S" ] && [ "$S" != "$DIR" ]; then
+	cp -a $S/. $DIR/
+	rm -rf "$DIR/$(echo ${S#$DIR/} | cut -d / -f 1)"
+	# The aliases of turbopack (.next/node_modules/<package>-<hash>) are relative links to the nested node_modules
+	find $DIR/apps/web/.next/node_modules -type l | while read -r F; do
+		T=$(readlink "$F")
+		ln -sfn "$(realpath -m --relative-to="$(dirname "$F")" "$DIR/node_modules/${T##*/node_modules/}")" "$F"
+	done
+fi
 cp -a apps/web/.next/static $DIR/apps/web/.next/
 cp -a apps/web/public apps/web/next.config.mjs apps/web/package.json $DIR/apps/web/
 cp -a apps/web/scripts/docker/next-start.sh $DIR/start.sh
@@ -50,4 +66,6 @@ rm -rf $B
 rm -rf $DIR/apps/web/uploads $DIR/apps/web/saml-connection
 ln -sf /disk/admin/modules/formbricks/uploads $DIR/apps/web/uploads
 ln -sf /disk/admin/modules/formbricks/saml-connection $DIR/apps/web/saml-connection
+# The migration runner copies each migration into packages/database/migrations before prisma applies it
+ln -sf /disk/admin/modules/formbricks/migrations $DIR/packages/database/migrations
 [ -f $DIR/apps/web/server.js ] && [ -f $DIR/packages/database/dist/scripts/apply-migrations.js ] || exit 1
