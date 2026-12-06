@@ -1,0 +1,22 @@
+[Unit]
+Description=AppFlowy admin console
+After=network.target postgresql.service redis-server.service minio.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/local/modules/appflowy/admin
+EnvironmentFile=/disk/admin/modules/appflowy/env
+Environment=ADMIN_FRONTEND_PORT=8226 RUST_LOG=warn
+ExecStart=/usr/local/modules/appflowy/bin/admin_frontend
+
+[Install]
+WantedBy=multi-user.target

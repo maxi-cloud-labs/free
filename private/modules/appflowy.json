@@ -31,6 +31,49 @@
 		"localPort": 9409,
 		"permissions": [
 			"user"
-		]
+		],
+		"addConfigBegin": "AliasMatch ^/index\\.html$ /disk/admin/modules/appflowy/index.html\n\t<Directory /disk/admin/modules/appflowy>\n\t\t<Files index.html>\n\t\t\tRequire AppModulePermission user\n\t\t</Files>\n\t</Directory>",
+		"addLineInDirectory": "RewriteEngine On\n\t\tRewriteBase /\n\t\tRewriteRule ^$ /index.html [L]\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteCond %{REQUEST_FILENAME} !-d\n\t\tRewriteRule . /index.html [L]",
+		"config": true,
+		"hibernation": true,
+		"path": "/usr/local/modules/appflowy/web",
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8225,
+				"path": "/gotrue/",
+				"path2": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8224,
+				"path": "/ws"
+			},
+			{
+				"type": "http",
+				"port": 8224,
+				"path": "/api"
+			},
+			{
+				"type": "http",
+				"port": 8226,
+				"path": "/console"
+			}
+		],
+		"services": [
+			"appflowygotrue",
+			"appflowy",
+			"appflowyworker",
+			"appflowyadmin"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql",
+			"redis",
+			"minio",
+			"postfix"
+		],
+		"setupRoot": true
 	}
 }

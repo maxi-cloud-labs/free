@@ -1,0 +1,22 @@
+[Unit]
+Description=AppFlowy auth (gotrue)
+After=network.target postgresql.service redis-server.service minio.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/local/modules/appflowy/gotrue
+EnvironmentFile=/disk/admin/modules/appflowy/env.gotrue
+Environment=PORT=8225 GOTRUE_API_HOST=127.0.0.1
+ExecStart=/usr/local/modules/appflowy/bin/gotrue
+
+[Install]
+WantedBy=multi-user.target
