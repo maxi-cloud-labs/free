@@ -13,6 +13,8 @@ SECRET=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 64)
 
 systemctl stop sharry.service
 # PostgreSQL: the flyway scripts of sharry for mysql use MariaDB syntax (DROP COLUMN IF EXISTS) that MySQL 8 rejects
+# The password of postgres (md5 for local connections once the postgresql module is set up)
+export PGPASSWORD=$(jq -r ".password // empty" /disk/admin/modules/_config_/postgresql.json 2> /dev/null)
 su postgres -c "psql" << EOF
 DROP DATABASE IF EXISTS sharrydb;
 DROP USER IF EXISTS sharryuser;
