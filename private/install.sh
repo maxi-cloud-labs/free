@@ -31,16 +31,19 @@ EOF
 
 helper() {
 echo "*******************************************************"
-echo "Usage for install [-h -p]"
+echo "Usage for install [-h -n -p]"
 echo "h:	Print this usage and exit"
+echo "n:	keep all build files"
 echo "p:	Do production image"
 exit 0
 }
 
 PROD=0
-while getopts hp opt; do
+CLEAN=1
+while getopts hnp opt; do
 	case "$opt" in
 		h) helper;;
+		n) CLEAN=0;;
 		p) PROD=1;;
 	esac
 done
@@ -133,6 +136,28 @@ clone() {
 	(. "$PP/modules-install-helper.sh" > /dev/null; CLONE "$(jq -r .github "$PP/modules/$1.json")" "$(jq -r .version "$PP/modules/$1.json")" "$1")
 }
 
+# Removes the build tree and the clone of an installed module (cache.tbz2 keeps the clone, clone() fetches it again).
+# Symlinks of the module into them are retargeted into the module; a tree still linked from the module is kept
+cleanBuild() {
+	D=/usr/local/modules/$1
+	for T in /home/ai/build/$1 /home/ai/build/cache/clone/$1; do
+		[ -d "$T" ] && [ ! -L "$T" ] || continue
+		if [ -d "$D" ]; then
+			find "$D" -type l -lname "$T/*" | while read -r L; do
+				R=$D/$(readlink "$L" | cut -c $((${#T} + 2))-)
+				[ -e "$R" ] && ln -sfn "$R" "$L"
+			done
+		fi
+		L=$(find "$D" /usr/local/bin -type l -lname "$T/*" 2> /dev/null | head -n 1)
+		if [ -n "$L" ]; then
+			echo "WARNING: $T kept, linked from $L"
+		else
+			echo "Remove $T ($(du -sh "$T" | cut -f 1))"
+			rm -rf "$T"
+		fi
+	done
+}
+
 installModule() {
 	if [ -z $1 ]; then
 		return
@@ -151,11 +176,14 @@ installModule() {
 		fi
 		if [ -f $PP/modules/install/$1.sh ]; then
 			PP=$PP $PP/modules/install/$1.sh
+			if [ -d /usr/local/modules/$1 ]; then
+				$PP/modules-clean.sh /usr/local/modules/$1
+			fi
+			if [ $CLEAN = 1 ]; then
+				cleanBuild $1
+			fi
 		else
 			echo "File $1.sh doesn't exist"
-		fi
-		if [ -d /usr/local/modules/1 ]; then
-			private/modules-clean.sh /usr/local/modules/$1
 		fi
 		touch /home/ai/build/_modulesInstalled/$1
 		DATEFINISHM=`date +%s`
