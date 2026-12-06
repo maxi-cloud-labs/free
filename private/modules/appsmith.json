@@ -31,6 +31,49 @@
 		"localPort": 9410,
 		"permissions": [
 			"user"
-		]
+		],
+		"addLineInDirectory": "RewriteEngine On\n\t\tRewriteBase /\n\t\tRewriteRule ^index\\.html$ - [L]\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteCond %{REQUEST_FILENAME} !-d\n\t\tRewriteRule . /index.html [L]",
+		"config": true,
+		"hibernation": true,
+		"path": "/usr/local/modules/appsmith/editor",
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8227,
+				"path": "/api/"
+			},
+			{
+				"type": "http",
+				"port": 8227,
+				"path": "/oauth2/"
+			},
+			{
+				"type": "http",
+				"port": 8227,
+				"path": "/login/"
+			},
+			{
+				"type": "ws",
+				"port": 8228,
+				"path": "/rts/"
+			},
+			{
+				"type": "http",
+				"port": 8228,
+				"path": "/rts/"
+			}
+		],
+		"services": [
+			"appsmith",
+			"appsmithrts"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"mongodb",
+			"redis",
+			"postfix"
+		],
+		"setupRoot": true
 	}
 }
