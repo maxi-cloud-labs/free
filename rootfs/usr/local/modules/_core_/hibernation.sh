@@ -53,6 +53,8 @@ if [ $ACTION = "autosuspend" ]; then
 	for M in $(jq -r 'to_entries[] | select(.value.hibernation == true) | .key' $MODULES); do
 		hibernating "$M" || continue
 		[ -z "$ONLY" ] || case " $ONLY " in *" $M "*) ;; *) continue;; esac
+		# Its reset starts and uses the services for minutes (migrations, admin), before any request in its log
+		pgrep -f "/_core_/reset/$M\.sh" > /dev/null && continue
 		ACTIVE=0
 		for SV in $(services "$M"); do
 			systemctl is-active -q "$SV.service" && ACTIVE=1
