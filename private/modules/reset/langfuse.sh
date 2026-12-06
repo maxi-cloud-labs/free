@@ -18,6 +18,8 @@ D=/disk/admin/modules/langfuse
 L=/usr/local/modules/langfuse
 
 systemctl stop langfuse.service langfuseworker.service
+# The password of postgres (md5 for local connections once the postgresql module is set up)
+export PGPASSWORD=$(jq -r ".password // empty" /disk/admin/modules/_config_/postgresql.json 2> /dev/null)
 su postgres -c "psql" << EOF
 DROP DATABASE IF EXISTS langfusedb;
 DROP USER IF EXISTS langfuseuser;
