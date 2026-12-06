@@ -1,0 +1,21 @@
+[Unit]
+Description=RAGFlow ingestor
+After=network.target mysql.service redis-server.service minio.service ragflowes.service ragflownats.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/local/modules/ragflow
+Environment=MALLOC_ARENA_MAX=2
+ExecStart=/usr/local/modules/ragflow/bin/ragflow_server --ingestor
+
+[Install]
+WantedBy=multi-user.target

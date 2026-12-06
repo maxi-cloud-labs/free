@@ -49,6 +49,8 @@ cd $B
 cp -a bin/ragflow_server $DIR/bin/
 [ -f bin/ragflow-cli ] && cp -a bin/ragflow-cli $DIR/bin/
 cp -a conf $DIR/
+# Rendered from docker/service_conf.yaml.template by the reset (read from conf/ of the working directory, $DIR)
+ln -sf /disk/admin/modules/ragflow/service_conf.yaml $DIR/conf/service_conf.yaml
 cp -a internal/agent/templates $DIR/internal/agent/
 cp -a internal/ingestion/knowledge_compile/templates $DIR/internal/ingestion/knowledge_compile/
 cp -a web/dist $DIR/web/

@@ -32,6 +32,38 @@
 		"permissions": [
 			"user"
 		],
-		"separateSquashfs": true
+		"separateSquashfs": true,
+		"addLineInDirectory": "RewriteEngine On\n\t\tRewriteBase /\n\t\tRewriteRule ^index\\.html$ - [L]\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteCond %{REQUEST_FILENAME} !-d\n\t\tRewriteRule . /index.html [L]",
+		"config": true,
+		"hibernation": true,
+		"path": "/usr/local/modules/ragflow/web/dist",
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 9381,
+				"path": "/api/v1/admin"
+			},
+			{
+				"type": "http",
+				"port": 9380,
+				"path": "/api/v1"
+			}
+		],
+		"services": [
+			"ragflowes",
+			"ragflownats",
+			"ragflow",
+			"ragflowadmin",
+			"ragflowsyncer",
+			"ragflowingestor"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"mysql",
+			"redis",
+			"minio"
+		],
+		"setupRoot": true
 	}
 }

@@ -1,0 +1,21 @@
+[Unit]
+Description=RAGFlow: NATS JetStream (ingestion queue)
+After=network.target 
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/disk/admin/modules/ragflow
+Environment=GOMAXPROCS=2
+ExecStart=/usr/sbin/nats-server -a 127.0.0.1 -p 4222 -js -sd /disk/admin/modules/ragflow/nats
+
+[Install]
+WantedBy=multi-user.target
