@@ -1,0 +1,21 @@
+[Unit]
+Description=VoiceStudio
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/local/modules/voicestudio/app
+Environment=PYTHONPATH=/usr/local/modules/voicestudio/app/backend OMNIVOICE_SERVER_MODE=1 OMNIVOICE_DATA_DIR=/disk/admin/modules/voicestudio/data HF_HOME=/disk/admin/modules/voicestudio/hf PYTHONDONTWRITEBYTECODE=1 MALLOC_ARENA_MAX=2
+ExecStart=/usr/local/modules/voicestudio/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8221 --log-level warning
+
+[Install]
+WantedBy=multi-user.target

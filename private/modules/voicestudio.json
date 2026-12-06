@@ -35,6 +35,23 @@
 		"reset": true,
 		"separateSquashfs": true,
 		"setup": true,
-		"setupDependencies": []
+		"setupDependencies": [],
+		"hibernation": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8221,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8221,
+				"path": "/ws"
+			}
+		],
+		"services": [
+			"voicestudio"
+		],
+		"setupRoot": true
 	}
 }
