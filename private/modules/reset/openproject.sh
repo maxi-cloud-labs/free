@@ -14,6 +14,8 @@ DBPASSP=$(pwgen -s 16 1)
 D=/disk/admin/modules/openproject
 
 systemctl stop openproject.service openprojectworker.service
+# The password of postgres (md5 for local connections once the postgresql module is set up)
+export PGPASSWORD=$(jq -r ".password // empty" /disk/admin/modules/_config_/postgresql.json 2> /dev/null)
 su postgres -c "psql" << EOF
 DROP DATABASE IF EXISTS openprojectdb;
 DROP USER IF EXISTS openprojectuser;
