@@ -14,7 +14,7 @@ jitsi-meet-web-config jitsi-meet/cert-choice select Generate a new self-signed c
 jitsi-meet-web-config jitsi-meet/jaas-choice boolean false
 jitsi-meet-prosody jitsi-meet-prosody/turn-secret string placeholder
 EOF2
-DEBIAN_FRONTEND=noninteractive apt-get -y install --no-install-recommends jitsi-meet-web jitsi-meet-web-config jitsi-meet-prosody jicofo jitsi-videobridge2 prosody || exit 1
+DEBIAN_FRONTEND=noninteractive apt-get -y install --no-install-recommends jitsi-meet-web jitsi-meet-web-config jitsi-meet-prosody jicofo jitsi-videobridge2 prosody lua-unbound || exit 1
 # Apache2 serves /usr/share/jitsi-meet (the reset): no site in nginx (sites-available kept as reference of the rewrites/proxies)
 rm -f /etc/nginx/sites-enabled/jitsimeet.localhost.conf
 for SV in jicofo jitsi-videobridge2 prosody; do

@@ -35,6 +35,32 @@
 		"reset": true,
 		"setup": true,
 		"setupDependencies": [],
-		"setupRoot": true
+		"setupRoot": true,
+		"addConfigBegin": "Alias /config.js /etc/jitsi/meet/jitsimeet.localhost-config.js\n\t<Location /config.js>\n\t\tRequire AppModulePermission user\n\t</Location>\n\tAlias /external_api.js /usr/share/jitsi-meet/libs/external_api.min.js\n\tRewriteEngine On\n\tRewriteRule ^/([a-zA-Z0-9]+)$ /index.html [PT]",
+		"addLineInDirectory": "Options +Includes\n\t\tAddOutputFilter Includes html",
+		"followSymLinks": true,
+		"path": "/usr/share/jitsi-meet",
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 5280,
+				"path": "/http-bind"
+			},
+			{
+				"type": "ws",
+				"port": 5280,
+				"path": "/xmpp-websocket"
+			},
+			{
+				"type": "ws",
+				"port": 8222,
+				"path": "/colibri-ws/"
+			}
+		],
+		"services": [
+			"prosody",
+			"jicofo",
+			"jitsi-videobridge2"
+		]
 	}
 }
