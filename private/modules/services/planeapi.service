@@ -1,0 +1,22 @@
+[Unit]
+Description=Plane API
+After=network.target postgresql.service redis-server.service minio.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/local/modules/plane/api
+EnvironmentFile=/disk/admin/modules/plane/env
+Environment=PYTHONDONTWRITEBYTECODE=1 MALLOC_ARENA_MAX=2
+ExecStart=/usr/local/modules/plane/api/venv/bin/gunicorn -w 1 -k uvicorn.workers.UvicornWorker plane.asgi:application --bind 127.0.0.1:8209 --max-requests 1200 --max-requests-jitter 1000
+
+[Install]
+WantedBy=multi-user.target

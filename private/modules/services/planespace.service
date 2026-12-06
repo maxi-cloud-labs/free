@@ -1,0 +1,21 @@
+[Unit]
+Description=Plane spaces (public pages)
+After=network.target planeapi.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/local/modules/plane/space
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=8210
+ExecStart=/usr/local/modules/plane/space/node_modules/.bin/react-router-serve ./build/server/index.js
+
+[Install]
+WantedBy=multi-user.target

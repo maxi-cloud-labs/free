@@ -1,0 +1,22 @@
+[Unit]
+Description=Plane scheduler
+After=network.target postgresql.service redis-server.service minio.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/local/modules/plane/api
+EnvironmentFile=/disk/admin/modules/plane/env
+Environment=PYTHONDONTWRITEBYTECODE=1 MALLOC_ARENA_MAX=2
+ExecStart=/usr/local/modules/plane/api/venv/bin/celery -A plane beat -l warning -s /disk/admin/modules/plane/celerybeat-schedule
+
+[Install]
+WantedBy=multi-user.target

@@ -31,6 +31,63 @@
 		"localPort": 9542,
 		"permissions": [
 			"user"
-		]
+		],
+		"addConfigBegin": "Alias /god-mode /usr/local/modules/plane/god-mode\n\t<Directory /usr/local/modules/plane/god-mode>\n\t\tRewriteEngine On\n\t\tRewriteBase /god-mode/\n\t\tRewriteRule ^index\\.html$ - [L]\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteRule . /god-mode/index.html [L]\n\t\tRequire AppModulePermission user\n\t</Directory>\n\tRedirectMatch 301 ^/god-mode$ /god-mode/",
+		"addLineInDirectory": "RewriteEngine On\n\t\tRewriteBase /\n\t\tRewriteRule ^index\\.html$ - [L]\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteCond %{REQUEST_FILENAME} !-d\n\t\tRewriteRule . /index.html [L]",
+		"config": true,
+		"path": "/usr/local/modules/plane/web",
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8209,
+				"path": "/api/"
+			},
+			{
+				"type": "http",
+				"port": 8209,
+				"path": "/auth/"
+			},
+			{
+				"type": "http",
+				"port": 8209,
+				"path": "/static/"
+			},
+			{
+				"type": "http",
+				"port": 8210,
+				"path": "/spaces"
+			},
+			{
+				"type": "ws",
+				"port": 8211,
+				"path": "/live"
+			},
+			{
+				"type": "http",
+				"port": 8211,
+				"path": "/live"
+			},
+			{
+				"type": "http",
+				"port": 9000,
+				"path": "/plane-uploads/"
+			}
+		],
+		"services": [
+			"planeapi",
+			"planeworker",
+			"planebeat",
+			"planespace",
+			"planelive"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql",
+			"redis",
+			"minio",
+			"postfix"
+		],
+		"setupRoot": true
 	}
 }

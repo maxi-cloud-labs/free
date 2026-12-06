@@ -31,9 +31,10 @@ rm -rf $DIR
 mkdir -p $DIR
 cp -a apps/web/build/client $DIR/web
 cp -a apps/admin/build/client $DIR/god-mode
-$PNPM --filter space deploy --legacy --prod $DIR/space || exit 1
+# hoisted: the server bundles import packages that pnpm keeps out of the top node_modules (tslib, debug)
+$PNPM --filter space deploy --legacy --prod --config.node-linker=hoisted $DIR/space || exit 1
 cp -a apps/space/build $DIR/space/
-$PNPM --filter live deploy --legacy --prod $DIR/live || exit 1
+$PNPM --filter live deploy --legacy --prod --config.node-linker=hoisted $DIR/live || exit 1
 cp -a apps/live/dist $DIR/live/
 find $DIR/space/node_modules $DIR/live/node_modules \( -name esbuild -o -name tsgolint \) -type f -delete 2> /dev/null
 
@@ -48,5 +49,8 @@ rm -rf $B
 # The static files of django (whitenoise) are collected here, read-only at runtime (the entrypoint collects at each start)
 (cd $DIR/api && DJANGO_SETTINGS_MODULE=plane.settings.production SECRET_KEY=$(openssl rand -hex 32) DATABASE_URL=postgresql://plane:plane@localhost/plane \
 	REDIS_URL=redis://localhost:6379/ venv/bin/python manage.py collectstatic --noinput > /dev/null) || exit 1
+# The production settings log to plane/logs (created by collectstatic above)
+rm -rf $DIR/api/plane/logs
+ln -sf /disk/admin/modules/plane/logs $DIR/api/plane/logs
 [ -f $DIR/web/index.html ] && [ -f $DIR/god-mode/index.html ] && [ -f $DIR/space/build/server/index.js ] && [ -f $DIR/live/dist/start.mjs ] && \
 	[ -x $DIR/api/venv/bin/gunicorn ] || exit 1

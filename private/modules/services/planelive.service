@@ -1,0 +1,22 @@
+[Unit]
+Description=Plane live (collaborative editing)
+After=network.target redis-server.service planeapi.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/local/modules/plane/live
+EnvironmentFile=/disk/admin/modules/plane/env.live
+Environment=NODE_ENV=production PORT=8211
+ExecStart=/usr/local/bin/node .
+
+[Install]
+WantedBy=multi-user.target
