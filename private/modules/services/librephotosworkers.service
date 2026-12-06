@@ -1,0 +1,23 @@
+[Unit]
+Description=LibrePhotos background jobs
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/local/modules/librephotos/app
+EnvironmentFile=/disk/admin/modules/librephotos/env
+Environment=PYTHONUNBUFFERED=TRUE OPENBLAS_CORETYPE=ARMV8 OPENBLAS_NUM_THREADS=1 OPENBLAS_MAIN_FREE=1 MALLOC_ARENA_MAX=2 ORT_DISABLE_TELEMETRY=1
+
+ExecStart=/usr/local/modules/librephotos/venv/bin/python manage.py run_workers
+
+[Install]
+WantedBy=multi-user.target

@@ -30,6 +30,22 @@
 		"localPort": 9481,
 		"permissions": [
 			"user"
-		]
+		],
+		"config": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8212,
+				"path": "/"
+			}
+		],
+		"services": [
+			"librephotos",
+			"librephotosworkers"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
