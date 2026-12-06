@@ -16,6 +16,8 @@ D=/disk/admin/modules/nocobase
 
 systemctl stop nocobase.service
 # PostgreSQL: mysql2 3.26 refuses caching_sha2_password over TCP without TLS (no RSA key retrieval)
+# The password of postgres (md5 for local connections once the postgresql module is set up)
+export PGPASSWORD=$(jq -r ".password // empty" /disk/admin/modules/_config_/postgresql.json 2> /dev/null)
 su postgres -c "psql" << EOF
 DROP DATABASE IF EXISTS nocobasedb;
 DROP USER IF EXISTS nocobaseuser;
