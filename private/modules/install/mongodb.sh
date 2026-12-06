@@ -7,5 +7,7 @@ echo "deb [arch=arm64 signed-by=/etc/apt/keyrings/mongodb.gpg] https://repo.mong
 apt-get update
 apt-get -y install mongodb-org
 sed -i -e "s|^  dbPath:.*|  dbPath: /disk/admin/modules/mongodb|" /etc/mongod.conf
-echo "security.authorization: enabled" >> /etc/mongod.conf
+# Once (a second key is a YAML error that stops mongod), as a block the replica set of appsmith can extend (keyFile)
+sed -i "/^security.authorization: enabled$/d" /etc/mongod.conf
+grep -q "^security:" /etc/mongod.conf || printf "security:\n  authorization: enabled\n" >> /etc/mongod.conf
 rm -f /usr/lib/systemd/system/mongod.service

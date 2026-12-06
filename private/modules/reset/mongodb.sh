@@ -11,6 +11,11 @@ PASSWORD=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 12 1)
 systemctl stop mongodb.service
 rm -rf /disk/admin/modules/mongodb
 mkdir /disk/admin/modules/mongodb
+# A one-node replica set rs0 (transactions and change streams: appsmith), added after the admin is created: the bootstrap
+# below runs without it (no key file, no replication)
+C=/etc/mongod.conf
+sed -i -e "/^security.authorization: enabled$/d" -e "/^  keyFile: /d" -e "/^replication:$/,/^  replSetName: /d" $C
+grep -q "^security:" $C || printf "security:\n  authorization: enabled\n" >> $C
 mongod --fork --logpath /var/log/mongodb/mongod.log --config /etc/mongod.conf --bind_ip 127.0.0.1 --noauth > /tmp/reset-mongodb-${DATE}.log 2>&1
 TIMEOUT=10
 echo "10 seconds to watch MongoDB starting..."
@@ -52,8 +57,20 @@ done
 echo "Done"
 rm -f /tmp/mongodb-27017.sock /var/log/mongodb/mongod.log
 chown -R mongodb:mongodb /disk/admin/modules/mongodb /var/log/mongodb
+# The key file of the members (required with authorization), out of the data folder
+K=/etc/mongodb.key
+openssl rand -base64 756 > $K
+chown mongodb:mongodb $K
+chmod 400 $K
+sed -i "/^security:/a\\  keyFile: $K" $C
+printf "replication:\n  replSetName: rs0\n" >> $C
 systemctl start mongodb.service
 systemctl enable mongodb.service
+for I in $(seq 30); do
+	mongosh --quiet --host 127.0.0.1 -u admin -p "$PASSWORD" --authenticationDatabase admin --eval "db.adminCommand('ping').ok" 2> /dev/null | grep -q 1 && break
+	sleep 1
+done
+mongosh --quiet --host 127.0.0.1 -u admin -p "$PASSWORD" --authenticationDatabase admin --eval "rs.initiate({_id: 'rs0', members: [{_id: 0, host: '127.0.0.1:27017'}]}).ok" > /dev/null
 echo "{\"username\":\"admin\", \"password\":\"${PASSWORD}\"}" > /disk/admin/modules/_config_/mongodb.json
 chown admin:admin /disk/admin/modules/_config_/mongodb.json
 {
