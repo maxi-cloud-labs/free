@@ -13,6 +13,8 @@ DBPASSP=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/," 12 1)
 SECRET=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 64)
 
 systemctl stop khoj.service
+# The password of postgres (md5 for local connections once the postgresql module is set up)
+export PGPASSWORD=$(jq -r ".password // empty" /disk/admin/modules/_config_/postgresql.json 2> /dev/null)
 su postgres -c "psql" << EOF
 DROP DATABASE IF EXISTS khojdb;
 DROP USER IF EXISTS khojuser;
