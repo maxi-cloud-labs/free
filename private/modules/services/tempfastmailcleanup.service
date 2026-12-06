@@ -1,0 +1,8 @@
+[Unit]
+Description=TempFastMail: deletes the emails and inboxes older than DELETE_EMAILS_AND_INBOXES_OLDER_THAN_HOURS
+
+[Service]
+Type=oneshot
+User=www-data
+WorkingDirectory=/usr/local/modules/tempfastmail
+ExecStart=/usr/bin/php bin/console app:delete-old-emails --no-interaction

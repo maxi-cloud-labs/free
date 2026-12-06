@@ -33,6 +33,13 @@
 		"path": "/usr/local/modules/tempfastmail/public",
 		"permissions": [
 			"user"
-		]
+		],
+		"config": true,
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [
+			"postfix"
+		],
+		"setupRoot": true
 	}
 }

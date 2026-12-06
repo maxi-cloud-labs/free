@@ -1,0 +1,54 @@
+#!/usr/bin/python3 -I
+# Postfix pipe (service tempfastmail of master.cf, written by reset/tempfastmail.sh): receive-email SENDER RECIPIENT < message.
+# The message becomes the JSON of POST /api/email (what the Cloudflare worker of the project sends), handed to Symfony by
+# receive-email.php without Apache (the module vhost wants a login from 127.0.0.1).
+# Exit codes for postfix: 0 delivered, 67 unknown address/bad message (bounce), 75 temporary failure (retry)
+import email
+import email.policy
+import email.utils
+import html
+import json
+import os
+import subprocess
+import sys
+
+if len(sys.argv) != 3:
+	sys.exit(64)
+SENDER, RECIPIENT = sys.argv[1].lower(), sys.argv[2].lower()
+# The size limit of postfix applies before; read bytes, as a mail may not be valid UTF-8
+msg = email.message_from_binary_file(sys.stdin.buffer, policy=email.policy.default)
+
+def addresses(header):
+	return [a for _, a in email.utils.getaddresses(msg.get_all(header, [])) if a]
+
+body = msg.get_body(preferencelist=("html", "plain"))
+content = ""
+if body is not None:
+	try:
+		content = body.get_content()
+	except (LookupError, KeyError):
+		content = body.get_payload(decode=True).decode("utf-8", "replace")
+	if body.get_content_type() == "text/plain":
+		content = "<pre style=\"white-space: pre-wrap\">" + html.escape(content) + "</pre>"
+fromName, fromAddress = email.utils.parseaddr(str(msg.get("From", "")))
+data = {
+	# An empty envelope sender (bounces) fails the Email constraint of the DTO
+	"real_from": SENDER or fromAddress or "mailer-daemon@localhost",
+	"real_to": RECIPIENT,
+	"subject": str(msg.get("Subject", "")),
+	"from_name": fromName or None,
+	"from_address": fromAddress or None,
+	"to_multiple": addresses("To") + addresses("Cc"),
+	"bcc_multiple": [],
+	"html": content,
+	"metadata": {
+		"message_id": str(msg.get("Message-ID", "")),
+		"date": str(msg.get("Date", "")),
+		"attachments": [p.get_filename() for p in msg.iter_attachments() if p.get_filename()],
+	},
+}
+r = subprocess.run(["php", os.path.join(os.path.dirname(os.path.abspath(__file__)), "receive-email.php")],
+	input=json.dumps(data).encode(), capture_output=True)
+if r.returncode != 0:
+	sys.stderr.write(r.stdout.decode(errors="replace")[-500:] + r.stderr.decode(errors="replace")[-500:])
+sys.exit(r.returncode)
