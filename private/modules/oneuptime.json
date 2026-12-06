@@ -4,10 +4,10 @@
 	"title": "Observability Suite",
 	"category": "Server",
 	"version": "18.3.0",
-	"installMethod": "?",
+	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"database": "",
+	"database": "PostgreSQL",
 	"github": "OneUptime/oneuptime",
 	"description": "An all-in-one observability platform for uptime checks, incidents, alerts, and service status.",
 	"hero": "a vigilant lighthouse beaming a green pulse over stormy server seas. heroic, protective, ever-watchful",
@@ -31,6 +31,32 @@
 		"localPort": 9516,
 		"permissions": [
 			"user"
-		]
+		],
+		"separateSquashfs": true,
+		"config": true,
+		"hibernation": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8220,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8220,
+				"path": "/socket.io"
+			}
+		],
+		"services": [
+			"oneuptime"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql",
+			"redis",
+			"clickhouse"
+		],
+		"setupRoot": true
 	}
 }

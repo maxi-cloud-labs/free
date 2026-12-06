@@ -1,0 +1,22 @@
+[Unit]
+Description=OneUptime
+After=network.target postgresql.service redis-server.service clickhouse.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/src/app
+EnvironmentFile=/disk/admin/modules/oneuptime/env
+Environment=NODE_ENV=production PRODUCTION=true PORT=8220 NODE_OPTIONS=--max-old-space-size=1024 MALLOC_ARENA_MAX=2
+ExecStart=/usr/local/bin/node --no-node-snapshot --require ../Common/Server/Utils/TsNode/PrecompiledSourceMaps.js Index.js
+
+[Install]
+WantedBy=multi-user.target
