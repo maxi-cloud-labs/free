@@ -1,0 +1,22 @@
+[Unit]
+Description=Onyx backend
+After=network.target postgresql.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/local/modules/onyx/backend
+EnvironmentFile=/disk/admin/modules/onyx/env
+Environment=PYTHONPATH=/usr/local/modules/onyx/backend HF_HOME=/usr/local/modules/onyx/cache/huggingface TIKTOKEN_CACHE_DIR=/usr/local/modules/onyx/cache/tiktoken HF_HUB_OFFLINE=1 LD_PRELOAD=libjemalloc.so.2 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/local/modules/onyx/venv/bin/uvicorn onyx.main:app --host 127.0.0.1 --port 8206
+
+[Install]
+WantedBy=multi-user.target

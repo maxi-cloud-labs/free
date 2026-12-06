@@ -32,6 +32,37 @@
 		"permissions": [
 			"user"
 		],
-		"separateSquashfs": true
+		"separateSquashfs": true,
+		"config": true,
+		"hibernation": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8206,
+				"path": "/api/",
+				"path2": "/"
+			},
+			{
+				"type": "http",
+				"port": 8206,
+				"path": "/openapi.json"
+			},
+			{
+				"type": "http",
+				"port": 8219,
+				"path": "/"
+			}
+		],
+		"services": [
+			"onyx",
+			"onyxweb"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql",
+			"postfix"
+		],
+		"setupRoot": true
 	}
 }
