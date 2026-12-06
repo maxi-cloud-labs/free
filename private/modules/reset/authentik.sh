@@ -15,6 +15,8 @@ D=/disk/admin/modules/authentik
 PORT=8189
 
 systemctl stop authentik.service
+# The password of postgres (md5 for local connections once the postgresql module is set up)
+export PGPASSWORD=$(jq -r ".password // empty" /disk/admin/modules/_config_/postgresql.json 2> /dev/null)
 su postgres -c "psql" << EOF
 DROP DATABASE IF EXISTS authentikdb;
 DROP USER IF EXISTS authentikuser;
