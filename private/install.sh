@@ -154,6 +154,9 @@ installModule() {
 		else
 			echo "File $1.sh doesn't exist"
 		fi
+		if [ -d /usr/local/modules/1 ]; then
+			private/modules-clean.sh /usr/local/modules/$1
+		fi
 		touch /home/ai/build/_modulesInstalled/$1
 		DATEFINISHM=`date +%s`
 		DELTAM=$((DATEFINISHM - DATESTARTM))
