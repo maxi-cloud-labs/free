@@ -14,6 +14,8 @@ D=/disk/admin/modules/outline
 PORT=8187
 
 systemctl stop outline.service
+# The password of postgres (md5 for local connections once the postgresql module is set up)
+export PGPASSWORD=$(jq -r ".password // empty" /disk/admin/modules/_config_/postgresql.json 2> /dev/null)
 su postgres -c "psql" << EOF
 DROP DATABASE IF EXISTS outlinedb;
 DROP USER IF EXISTS outlineuser;
