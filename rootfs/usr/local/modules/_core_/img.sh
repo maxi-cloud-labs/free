@@ -57,6 +57,11 @@ done
 shift $((OPTIND -1))
 MODULE=$1
 case "$MODULE" in *[!a-z0-9_]*) echo "Bad module"; exit 1;; esac
+# Without _os_.img the initramfs booted _osfull_.img, which holds every module: nothing to mount or download
+if [ $ACTION != "nothing" ] && [ ! -f "$IMG/_os_.img" ]; then
+	echo "Full OS: every module is in _osfull_.img"
+	exit 0
+fi
 
 if [ $ACTION = "mount" ]; then
 	if [ -n "$MODULE" ]; then

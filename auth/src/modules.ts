@@ -264,7 +264,8 @@ export async function moduleWake(name) {
 	// Two wakes at once would recreate the tap under the VM just started, or download the image twice
 	modulesWaking.add(name);
 	// No image (firmware without it, new version): download it first, starting.php shows the progress
-	const imgMissing = elModule.separateSquashfs === true && !existsSync(imgPath + name + "-" + elModule.version + ".img");
+	// Without _os_.img the initramfs booted _osfull_.img, which holds every module
+	const imgMissing = elModule.separateSquashfs === true && existsSync(imgPath + "_os_.img") && !existsSync(imgPath + name + "-" + elModule.version + ".img");
 	if (!imgMissing || await run("sudo", [IMG, "-d", name]) == 0)
 		await run("sudo", [elModule.hibernation === true ? HIBERNATION : CONTAINER, "-w", name]);
 	modulesWaking.delete(name);

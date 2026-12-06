@@ -7,8 +7,9 @@ if ($module != "" && ($_SERVER["REDIRECT_STATUS"] ?? "") == "503")
 	exec("echo " . escapeshellarg(json_encode(["a" => "wake", "module" => $module])) . " | timeout 3 websocat -1 ws://localhost:8094 > /dev/null 2>&1");
 
 // Image of a separateSquashfs module not on the disk yet: better-auth downloads it on the wake (img.sh -d), progress from its state
+// Without _os_.img the initramfs booted _osfull_.img, which holds every module: nothing to download
 $download = false;
-if ($module != "") {
+if ($module != "" && file_exists("/disk/fs/img/_os_.img")) {
 	$modulesDefault = json_decode(@file_get_contents("/usr/local/modules/_core_/web/assets/modulesdefault.json"), true);
 	$elModule = $modulesDefault[$module] ?? [];
 	if (($elModule["separateSquashfs"] ?? false) === true) {

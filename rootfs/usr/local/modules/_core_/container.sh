@@ -407,8 +407,12 @@ motor() {
 		MEM=$V
 		RUN=$(jq -r --arg m "$MODULE" '.[$m].container.run // empty' "$MODULES")
 		[ -n "$RUN" ] || { echo "No container.run for $MODULE"; exit 1; }
-		# The OS first: it is above the module in the overlay
-		IMAGES="$IMG/_os_.img $IMG/$MODULE-$(jq -r --arg m "$MODULE" '.[$m].version' "$MODULES").img"
+		# The OS first: it is above the module in the overlay. _osfull_.img (no _os_.img, as the initramfs) holds the module
+		if [ -f "$IMG/_os_.img" ]; then
+			IMAGES="$IMG/_os_.img $IMG/$MODULE-$(jq -r --arg m "$MODULE" '.[$m].version' "$MODULES").img"
+		else
+			IMAGES="$IMG/_osfull_.img"
+		fi
 	fi
 	for I in $IMAGES; do
 		[ -f "$I" ] || { echo "No image $I"; exit 1; }
