@@ -1,0 +1,22 @@
+[Unit]
+Description=Dify worker
+After=network.target postgresql.service redis-server.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/local/modules/dify/api
+EnvironmentFile=/disk/admin/modules/dify/env
+Environment=MALLOC_ARENA_MAX=2 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/local/modules/dify/api/.venv/bin/celery -A celery_entrypoint.celery worker -P gevent -c 1 --loglevel WARNING -Q api_token,dataset,dataset_summary,priority_dataset,priority_pipeline,pipeline,mail,human_input_delivery,human_input_contact_sync,ops_trace_v2,app_deletion,app_rbac,plugin,workflow_storage,conversation,workflow,schedule_poller,schedule_executor,triggered_workflow_dispatcher,trigger_refresh_publisher,trigger_refresh_executor,retention,workflow_based_app_execution,knowledge_fs_lifecycle
+
+[Install]
+WantedBy=multi-user.target

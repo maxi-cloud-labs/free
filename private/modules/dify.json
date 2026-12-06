@@ -32,6 +32,76 @@
 		"permissions": [
 			"user"
 		],
-		"separateSquashfs": true
+		"separateSquashfs": true,
+		"config": true,
+		"hibernation": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8215,
+				"path": "/console/api"
+			},
+			{
+				"type": "http",
+				"port": 8215,
+				"path": "/api"
+			},
+			{
+				"type": "http",
+				"port": 8215,
+				"path": "/v1"
+			},
+			{
+				"type": "http",
+				"port": 8215,
+				"path": "/openapi"
+			},
+			{
+				"type": "http",
+				"port": 8215,
+				"path": "/files"
+			},
+			{
+				"type": "http",
+				"port": 8215,
+				"path": "/mcp"
+			},
+			{
+				"type": "http",
+				"port": 8215,
+				"path": "/triggers"
+			},
+			{
+				"type": "http",
+				"port": 8215,
+				"path": "/callbacks"
+			},
+			{
+				"type": "http",
+				"port": 8217,
+				"path": "/e/"
+			},
+			{
+				"type": "http",
+				"port": 8216,
+				"path": "/"
+			}
+		],
+		"services": [
+			"difyapi",
+			"difyworker",
+			"difybeat",
+			"difyweb",
+			"difyplugin",
+			"difysandbox"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql",
+			"redis",
+			"postfix"
+		],
+		"setupRoot": true
 	}
 }

@@ -38,6 +38,8 @@ cp -a web/.next/standalone/. $DIR/web/
 cp -a web/.next/static $DIR/web/web/.next/
 cp -a web/public $DIR/web/web/
 cp -a web/docker/entrypoint.sh $DIR/web/entrypoint.sh
+# Run by the service: the NEXT_PUBLIC_* of the environment, then the server of this layout (/app/targets/next of the image)
+sed -i "s|exec node /app/targets/next/web/server.js|exec node $DIR/web/web/server.js|; s|exec node /app/targets/vinext/server.js|exit 1|" $DIR/web/entrypoint.sh
 find $DIR/web -type f -name '*.nft.json' -delete
 
 # api: the venv built at its final path (uv writes absolute paths in it)
@@ -54,6 +56,8 @@ CLONE langgenius/dify-plugin-daemon $PLUGIN_DAEMON dify-plugin-daemon || exit 1
 cp -a /home/ai/build/cache/clone/dify-plugin-daemon $B-plugin
 (cd $B-plugin && /usr/local/bin/go build -trimpath -ldflags "-s -w -X 'github.com/langgenius/dify-plugin-daemon/pkg/manifest.VersionX=$PLUGIN_DAEMON'" \
 	-o $DIR/bin/plugin-daemon cmd/server/main.go) || exit 1
+# Its database migrations (CMD of docker/local.dockerfile: commandline migrate, then the server)
+(cd $B-plugin && /usr/local/bin/go build -trimpath -ldflags "-s -w" -o $DIR/bin/plugin-commandline ./cmd/commandline/) || exit 1
 $UV venv --python /usr/bin/python3 $DIR/plugin/venv || exit 1
 $UV pip install --python $DIR/plugin/venv/bin/python dify_plugin uv || exit 1
 TIKTOKEN_CACHE_DIR=$DIR/plugin/tiktoken $DIR/plugin/venv/bin/python -c "import tiktoken; [tiktoken.get_encoding(e) for e in ['o200k_base', 'cl100k_base', 'p50k_base', 'r50k_base', 'p50k_edit', 'gpt2']]" || exit 1
