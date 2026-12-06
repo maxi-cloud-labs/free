@@ -15,6 +15,8 @@ A=/usr/local/modules/aliasvault
 SERVICES="aliasvault.service aliasvaultadmin.service aliasvaultsmtp.service aliasvaulttaskrunner.service"
 
 systemctl stop $SERVICES
+# The password of postgres (md5 for local connections once the postgresql module is set up)
+export PGPASSWORD=$(jq -r ".password // empty" /disk/admin/modules/_config_/postgresql.json 2> /dev/null)
 su postgres -c "psql" << EOF
 DROP DATABASE IF EXISTS aliasvaultdb;
 DROP USER IF EXISTS aliasvaultuser;
