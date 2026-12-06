@@ -16,6 +16,8 @@ PORT=8199
 
 systemctl stop tooljet.service tooljetpostgrest.service
 # The application database and the "ToolJet database" (PostgREST); the user makes a role per workspace in the latter
+# The password of postgres (md5 for local connections once the postgresql module is set up)
+export PGPASSWORD=$(jq -r ".password // empty" /disk/admin/modules/_config_/postgresql.json 2> /dev/null)
 su postgres -c "psql" << EOF
 DROP DATABASE IF EXISTS tooljetdb;
 DROP DATABASE IF EXISTS tooljetuserdb;
