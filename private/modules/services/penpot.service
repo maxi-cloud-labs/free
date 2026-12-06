@@ -1,0 +1,22 @@
+[Unit]
+Description=Penpot backend
+After=network.target postgresql.service redis-server.service minio.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/local/modules/penpot/backend
+EnvironmentFile=/disk/admin/modules/penpot/env
+Environment=JAVA_HOME=/usr/lib/jvm/java-25-openjdk-arm64 MALLOC_ARENA_MAX=2
+ExecStart=/bin/bash run.sh
+
+[Install]
+WantedBy=multi-user.target

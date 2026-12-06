@@ -8,7 +8,8 @@
 # - frontend: $DIR/frontend, static (Apache2 as the nginx of Dockerfile.frontend: /api, /ws/notifications to the backend)
 # - exporter (PDF/PNG exports, playwright on the apt chromium): $DIR/exporter
 # PostgreSQL, Redis. Assets in /disk/admin/modules/penpot (PENPOT_OBJECTS_STORAGE_FS_DIRECTORY)
-apt-get -y install openjdk-25-jdk-headless postgresql redis-server chromium rlwrap
+# python3-tabulate: backend/manage.py (create-profile of the reset)
+apt-get -y install openjdk-25-jdk-headless postgresql redis-server chromium rlwrap python3-tabulate
 FILE=penpot-${VERSION}.tar.gz
 B=/home/ai/build/$MODULE
 T=/home/ai/build/cache/penpot-tools
