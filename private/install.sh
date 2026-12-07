@@ -288,9 +288,9 @@ echo "Instal:Catch all"
 echo "################################"
 for NAME in $INSTALL_LIST; do
 	TYPE=`jq -r .installMethod $PP/modules/$NAME`
-	if [ "$TYPE" = "?" ]; then
+	if [ "$TYPE" = "none" ]; then
 		echo "################################"
-		echo "Install: Not doing $1 ($INSTALL_COUNT / $INSTALL_TOTAL)"
+		echo "Install: Not doing ${NAME%.json} ($INSTALL_COUNT / $INSTALL_TOTAL)"
 		echo "################################"
 		INSTALL_COUNT=$((INSTALL_COUNT + 1))
 	else
