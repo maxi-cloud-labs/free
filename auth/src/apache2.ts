@@ -46,8 +46,9 @@ function fillServer(tabN: number, name: string, elModule, elModule2, fqdn: strin
 
 function rewrite_(st: string, port: number): string {
 	const port_ = port > 0 ? ":" + port : "";
+	// The vhost of the module's own port is plain http, even when asked from https://<ip>
 	return "\tRewriteCond %{HTTP_HOST} ^(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})(:\\d+)?$\n" +
-		"\tRewriteRule ^/m/" + st + "(/.*)? %{REQUEST_SCHEME}://%1" + port_ + "$1 [NC,L]\n";
+		"\tRewriteRule ^/m/" + st + "(/.*)? " + (port > 0 ? "http" : "%{REQUEST_SCHEME}") + "://%1" + port_ + "$1 [NC,L]\n";
 }
 
 function rewrite(name: string, elModule, elModule2, port: number): string {
@@ -191,7 +192,7 @@ function macroModule(name: string, _core_, elModule, elModule2, grantLocal: bool
 		// Module shown in an iframe of the client site: replace the backend's "deny" framing headers
 		// X-Frame-Options can't allow another origin, so only CSP frame-ancestors is kept
 		if (elModule?.frameable === true) {
-			const ancestors = fqdn.map((f) => `https://${f}`).join(" ") + " http://" + _core_.ipLocal + " http://" + _core_.ipExtern;
+			const ancestors = fqdn.map((f) => `https://${f}`).join(" ") + " http://" + _core_.ipLocal + " https://" + _core_.ipLocal + " http://" + _core_.ipExtern;
 			m += "\tHeader always unset X-Frame-Options\n\tHeader unset X-Frame-Options\n";
 			m += "\tHeader edit Content-Security-Policy-Report-Only \"frame-ancestors 'none'\" \"frame-ancestors " + ancestors + "\"\n";
 			m += "\tHeader edit Content-Security-Policy \"frame-ancestors 'none'\" \"frame-ancestors " + ancestors + "\"\n";

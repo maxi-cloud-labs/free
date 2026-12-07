@@ -125,15 +125,17 @@ function getTrustedOrigins(): string[] {
 		origins.push(domain, "*." + domain);
 	const ip = _core_.ipLocal;
 	if (ip)
-		origins.push("http://" + ip, "http://" + ip + ":*");
+		origins.push("http://" + ip, "http://" + ip + ":*", "https://" + ip, "https://" + ip + ":*");
 	return origins;
 }
 
 export async function getIPExtern() {
 	try {
-		let response = await fetch("https://maxi.cloud/master/ip.json");
-		if (!response.ok)
-			response = await fetch("https://api.ipify.org?format=json");
+		// A local only cloud doesn't talk to maxi.cloud
+		const ipify = "https://api.ipify.org?format=json";
+		let response = await fetch(_core_?.info?.localOnly === true ? ipify : "https://maxi.cloud/master/ip.json");
+		if (!response.ok && _core_?.info?.localOnly !== true)
+			response = await fetch(ipify);
 		if (response.ok) {
 			const data = await response.json();
 			return data["ip"];

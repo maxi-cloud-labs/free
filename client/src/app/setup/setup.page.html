@@ -26,6 +26,14 @@
 							<ion-icon name="bluetooth-outline" class="shrink-0 w-6 h-6"></ion-icon>
 							{{L(ble.connectedBLE == 2 ? "Connected" : ble.connectedBLE == 1 ? "Connecting" : "Connect via Bluetooth")}}
 						</button>
+						<div class="flex items-start" *ngIf="isIP && server == ''">
+							<div class="flex items-center h-5">
+								<input id="localOnly1" type="checkbox" [checked]="localOnly" (change)="toggleLocalOnly($event)" class="w-4 h-4 shrink-0 accent-white text-red-400 focus:border-white/50 border-white/10 rounded">
+							</div>
+							<div class="ml-3 text-sm">
+								<label for="localOnly1" class="text-white/80">{{L("Only local usage without maxi.cloud")}}</label>
+							</div>
+						</div>
 						<div>
 							<label for="name1" class="block text-sm font-medium text-white/80">{{L("Primary Cloud URL")}}</label>
 							<label for="name1" class="block text-sm font-normal text-white/50 mb-2 italic">{{L("We recommend your full name (aka. johndoe)")}}</label>

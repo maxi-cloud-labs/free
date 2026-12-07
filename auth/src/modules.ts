@@ -1,10 +1,10 @@
-import { mkdirSync, writeFileSync, copyFileSync, existsSync } from "fs";
+import { mkdirSync, writeFileSync, existsSync, readFileSync } from "fs";
 import { execFile, spawn } from "child_process";
-import { pbkdf2Sync } from "crypto";
+import { pbkdf2Sync, X509Certificate } from "crypto";
 import { watch } from "chokidar";
 import { buildApache2Conf, buildApache2ConfBeforeSetup } from "./apache2";
 import { appSend, broadcast } from "./websocket";
-import { adminPath, frpPath, webPath, jsonRead, jsonWrite, has, num, children, printArray } from "./common";
+import { adminPath, frpPath, webPath, jsonRead, jsonWrite, has, num, children, printArray, localIPs } from "./common";
 
 //Define
 const PERFORMANCE = true;
@@ -102,8 +102,24 @@ function fqdnInit(elCore): string[] {
 	return fqdn;
 }
 
+// Local only cloud (no maxi.cloud, so no Let's Encrypt): self-signed certificate of the board's IPs, created again (by root through
+// reset.sh) when an IP isn't in it anymore (DHCP) or it expires within 30 days. Returns false if it couldn't be created
+async function selfCertificate(): Promise<boolean> {
+	const ips = localIPs();
+	if (ips.length == 0)
+		return false;
+	try {
+		const cert = new X509Certificate(readFileSync(adminPath + "letsencrypt/fullchain.pem"));
+		if (ips.every((ip) => cert.checkIP(ip) !== undefined) && new Date(cert.validTo).getTime() > Date.now() + 30 * 24 * 3600 * 1000)
+			return true;
+	} catch (e) {}
+	return await run("sudo", [RESET, "-c", "1"]) == 0;
+}
+
 async function modulesWorkApache2(elCore, modulesDefault, modules, fqdn: string[]) {
 	mkdirSync(adminPath + "apache2", { recursive:true, mode:0o775 });
+	if (elCore?.info?.localOnly === true)
+		await selfCertificate();
 	if (modules?.apache2?.overwrite === true)
 		console.log("Apache2: No creation of main.conf");
 	else
@@ -155,8 +171,8 @@ async function modulesWork(elCore, modulesDefault, modules, fqdn: string[]) {
 	for (const [name, elModule] of Object.entries<any>(modulesDefault ?? {})) {
 		if (name === "apache2")
 			await modulesWorkApache2(elCore, modulesDefault, modules, fqdn);
-		else if (name === "frp" && typeof elCore?.server === "string" && elCore.server != "")
-			// The cloud VM is reached directly: frp.service is enabled in the image, stop it
+		else if (name === "frp" && ((typeof elCore?.server === "string" && elCore.server != "") || elCore?.info?.localOnly === true))
+			// The cloud VM is reached directly, a local only cloud has no frp token: frp.service is enabled in the image, stop it
 			await serviceAction("frp.service", "StopUnit");
 		else if (name === "frp") {
 			mkdirSync(adminPath + "frp", { recursive:true, mode:0o775 });
@@ -397,9 +413,10 @@ export async function modulesSetup1(elSetup1, doSetup2: boolean) {
 			if (typeof fullchain === "string" && fullchain.length > 0 && typeof privkey === "string" && privkey.length > 0) {
 				writeFileSync(adminPath + "letsencrypt/fullchain.pem", fullchain, "utf-8");
 				writeFileSync(adminPath + "letsencrypt/privkey.pem", privkey, { encoding:"utf-8", mode:0o600 });
-			} else {
-				copyFileSync("/usr/local/modules/apache2/self-fullchain.pem", adminPath + "letsencrypt/fullchain.pem");
-				copyFileSync("/usr/local/modules/apache2/self-privkey.pem", adminPath + "letsencrypt/privkey.pem");
+			} else if (elCore.info?.localOnly !== true || !await selfCertificate()) {
+				// The image's certificate (same key on every board, root only) as last resort, also while the Wi-Fi is
+				// reconnecting (no IP yet): modulesWorkApache2 creates the self-signed one once there is an IP
+				await run("sudo", [RESET, "-c", "0"]);
 			}
 		} catch (e) {
 			console.error("modules.ts: letsencrypt", e);

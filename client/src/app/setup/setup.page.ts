@@ -37,6 +37,9 @@ ssids = null;
 production = false;
 modalWaitMsg = "";
 server = "";
+// Page opened as https://<ip>: setup without maxi.cloud possible (no frp, no Let's Encrypt certificate)
+isIP = /^(\d{1,3}\.){3}\d{1,3}$|^\[/.test(window.location.hostname);
+localOnly = false;
 
 constructor(public global: Global, private router: Router, private httpClient: HttpClient, private cdr: ChangeDetectorRef, private fb: FormBuilder, public ble: BleService) {
 	global.refreshUI.subscribe(event => {
@@ -92,8 +95,9 @@ async handleBleMessage(data) {
 		if (data.success === 1) {
 			this.progress = false;
 			this.cdr.detectChanges();
-			await this.global.presentAlert("Success!", "Your hardware is setting up!", "You will need to login at https://" + this.name1.value + ".maxi.cloud");
-			document.location.href = "https://" + this.name1.value + ".maxi.cloud";
+			const url = this.localOnly ? "https://" + window.location.host : "https://" + this.name1.value + ".maxi.cloud";
+			await this.global.presentAlert("Success!", "Your hardware is setting up!", "You will need to login at " + url);
+			document.location.href = url;
 		} else {
 			this.errorSt = "An error occured, please try again.";
 			this.progress = false;
@@ -205,6 +209,18 @@ get password2Confirm() { return this.formPassword.get("password2Confirm"); }
 get ssid3() { return this.formWiFi.get("ssid3"); }
 get password3() { return this.formWiFi.get("password3"); }
 
+// The domain fields only make sense with maxi.cloud
+toggleLocalOnly(event) {
+	this.localOnly = event.target.checked;
+	for (const control of [this.name1, this.shortname1, this.domain1, this.terms1])
+		if (this.localOnly)
+			control.disable();
+		else
+			control.enable();
+	this.errorSt = null;
+	this.cdr.detectChanges();
+}
+
 show_Domain() {
 	this.showDomain = true;
 	this.showPassword = false;
@@ -215,6 +231,8 @@ show_Domain() {
 }
 
 async doDomain() {
+	if (this.localOnly)
+		return this.show_Password();
 	this.progress = true;
 	this.errorSt = null;
 	const ret = await this.httpClient.post(this.global.SERVERURL + "/master/setup-check-cloud.json", "name=" + encodeURIComponent(this.name1.value) + "&shortname=" + encodeURIComponent(this.shortname1.value) + "&domain=" + encodeURIComponent(this.domain1.value), { headers:{ "content-type":"application/x-www-form-urlencoded" } }).toPromise();
@@ -249,6 +267,8 @@ show_Password() {
 }
 
 async doPassword() {
+	if (this.localOnly)
+		return this.show_WiFi();
 	this.progress = true;
 	this.errorSt = null;
 	const ret = await this.httpClient.post(this.global.SERVERURL + "/master/setup-check-email.json", "email=" + encodeURIComponent(this.email2.value), { headers:{ "content-type":"application/x-www-form-urlencoded" } }).toPromise();
@@ -286,17 +306,19 @@ async doWiFi() {
 	this.errorSt = null;
 	let ret1 = { fullChain:"", privateKey:"" };
 	let ret2 = { ai:{ keys: { _server_:"" } }, frp:{}, info:{ maxiID:0 }, postfix:{} };
-	this.modalWaitMsg = "Retrieval of the https certificate:\nThis can take up to 30 seconds.";
-	await this.modalWait.present();
-	try {
-		ret1 = await this.getCertificateRemote(this.production, this.global.developer, this.name1.value, this.shortname1.value, this.domain1.value);
-		this.global.consolelog(2, "SETUP: Certificate", ret1);
-		this.modalWaitMsg = "The https certificate has been acquired.\nSending to hardware now...";
-	} catch(e) {}
-	try {
-		ret2 = await this.httpClient.post(this.global.SERVERURL + "/master/setup-create-cloud.json", "name=" + encodeURIComponent(this.name1.value) + "&shortname=" + encodeURIComponent(this.shortname1.value) + "&domain=" + encodeURIComponent(this.domain1.value) + "&email=" + encodeURIComponent(this.email2.value) + (this.cloudip != "" ? "&cloudip=" + encodeURIComponent(this.cloudip) : ""), { headers:{ "content-type":"application/x-www-form-urlencoded" } }).toPromise() as any;
-		this.global.consolelog(2, "Master final", ret2);
-	} catch(e) {}
+	if (!this.localOnly) {
+		this.modalWaitMsg = "Retrieval of the https certificate:\nThis can take up to 30 seconds.";
+		await this.modalWait.present();
+		try {
+			ret1 = await this.getCertificateRemote(this.production, this.global.developer, this.name1.value, this.shortname1.value, this.domain1.value);
+			this.global.consolelog(2, "SETUP: Certificate", ret1);
+			this.modalWaitMsg = "The https certificate has been acquired.\nSending to hardware now...";
+		} catch(e) {}
+		try {
+			ret2 = await this.httpClient.post(this.global.SERVERURL + "/master/setup-create-cloud.json", "name=" + encodeURIComponent(this.name1.value) + "&shortname=" + encodeURIComponent(this.shortname1.value) + "&domain=" + encodeURIComponent(this.domain1.value) + "&email=" + encodeURIComponent(this.email2.value) + (this.server != "" ? "&server=" + encodeURIComponent(this.server) : ""), { headers:{ "content-type":"application/x-www-form-urlencoded" } }).toPromise() as any;
+			this.global.consolelog(2, "Master final", ret2);
+		} catch(e) {}
+	}
 	const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 	const data = {
 		a:"setup1",
@@ -333,11 +355,12 @@ async doWiFi() {
 			},
 			info: {
 				maxiID: ret2.info.maxiID,
-				domain: this.domain1.value,
+				domain: this.localOnly ? "" : this.domain1.value,
 				language: navigator.language.startsWith("fr") ? "fr" : "en",
-				name: this.name1.value,
+				localOnly: this.localOnly,
+				name: this.localOnly ? "local" : this.name1.value,
 				setup: "none",
-				shortname: this.shortname1.value
+				shortname: this.localOnly ? "local" : this.shortname1.value
 			},
 			ipExtern: "",
 			ipLocal: "",
@@ -348,8 +371,8 @@ async doWiFi() {
 				includeTorrent: true,
 				grantLocalPermission: true,
 				newUserNeedsApproval: true,
-				signInNotification: true,
-				updateRemoteIP: true
+				signInNotification: !this.localOnly,
+				updateRemoteIP: !this.localOnly
 			},
 			server: this.server != "" ? this.server : ""
 		},

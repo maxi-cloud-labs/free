@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { readFileSync, writeFileSync } from "fs";
+import { networkInterfaces } from "os";
 
 //Variables
 const production = process.env.PRODUCTION === "true";
@@ -9,6 +10,16 @@ export const webPath = production ? "/usr/local/modules/_core_/web/" : "../clien
 export const appSocketPath = adminPath + "betterauth/app.sock";
 
 //Functions
+// Every LAN IPv4 of the board (ethernet, Wi-Fi), not the 169.254.0.1 of the VM taps
+export function localIPs(): string[] {
+	const ips: string[] = [];
+	for (const addresses of Object.values(networkInterfaces()))
+		for (const address of addresses ?? [])
+			if (address.family === "IPv4" && !address.internal && !address.address.startsWith("169.254.") && !ips.includes(address.address))
+				ips.push(address.address);
+	return ips;
+}
+
 export function jsonRead(path: string) {
 	try {
 		return JSON.parse(readFileSync(path, "utf-8"));
