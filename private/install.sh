@@ -16,7 +16,7 @@ nmcli connection modify preconfigured ipv4.dns "8.8.8.8 8.8.4.4"
 nmcli connection modify preconfigured ipv4.ignore-auto-dns yes
 nmcli connection modify preconfigured ipv6.dns "2001:4860:4860::8888"
 nmcli connection modify preconfigured ipv6.ignore-auto-dns yes
-nmcli connection down preconfigured && nmcli connection up preconfigured
+nmcli connection reload
 
 exit
 
