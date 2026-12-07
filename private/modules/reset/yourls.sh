@@ -35,7 +35,8 @@ sed -i -e "s|define( 'YOURLS_DB_PASS',.*|define( 'YOURLS_DB_PASS', '${DBPASSM}' 
 sed -i -e "s|define( 'YOURLS_DB_NAME',.*|define( 'YOURLS_DB_NAME', '$dbname' );|" /disk/admin/modules/yourls/config.php
 sed -i -e "s|define( 'YOURLS_SITE',.*|define( 'YOURLS_SITE', '$site' );|" /disk/admin/modules/yourls/config.php
 sed -i -e "s|define( 'YOURLS_COOKIEKEY',.*|define( 'YOURLS_COOKIEKEY', '$SALT' );|" /disk/admin/modules/yourls/config.php
-sed -i -e "s|	'username' => 'password',.*|	'${CLOUDNAME}' => '${PASSWD}',|" /disk/admin/modules/yourls/config.php
+# Sample indentation changed from a tab to spaces in 1.10, so match any leading whitespace
+sed -i -e "s|^[[:space:]]*'username' => 'password',.*|	'${CLOUDNAME}' => '${PASSWD}',|" /disk/admin/modules/yourls/config.php
 
 cd /usr/local/modules/yourls
 cat > /tmp/yourls.php << EOF

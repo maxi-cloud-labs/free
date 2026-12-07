@@ -7,7 +7,7 @@
 # in $DIR/bin, gotrue (AppFlowy fork, go) in $DIR/bin/gotrue with its migrations, AppFlowy-Web (static) in $DIR/web.
 # PostgreSQL + pgvector, Redis, the S3 of the minio module. Version: AppFlowy-Cloud tag
 WEB=0.22.0
-apt-get -y install build-essential protobuf-compiler lld clang pkg-config libssl-dev postgresql-17-pgvector redis-server
+apt-get -y install build-essential protobuf-compiler libprotobuf-dev lld clang pkg-config libssl-dev postgresql-17-pgvector redis-server
 [ -x /usr/local/bin/go ] || "$(dirname "$0")/golang.sh" || exit 1
 FILE=appflowy-cloud-${VERSION}.tar.gz
 B=/home/ai/build/$MODULE

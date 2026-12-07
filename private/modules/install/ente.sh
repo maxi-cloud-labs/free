@@ -19,6 +19,9 @@ apt-get -y install -t trixie-backports libstd-rust-dev-wasm32
 npm ci
 # -Z build-std (smaller wasm) needs a nightly rust: plain stable build for cast
 sed -i 's/ --no-pack -- -Z build-std=panic_abort,std/ --no-pack/' packages/wasm/cast/package.json
+# Without the nightly build-std, rust emits reference types that the wasm-bindgen of the lock can't process
+# ("failed to find the __wbindgen_externref_table_dealloc function"): plain wasm (mvp)
+export RUSTFLAGS="-C target-cpu=mvp"
 
 echo "*********************"
 echo auth

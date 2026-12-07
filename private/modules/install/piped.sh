@@ -19,7 +19,8 @@ CLONE TeamPiped/Piped-Backend HEAD pipedbackend
 cd /home/ai/build/cache/clone/pipedbackend
 sync
 echo 3 > /proc/sys/vm/drop_caches
-./gradlew shadowJar
+# JDK 21 of the java module: the gradle of the project can't read the class files of JDK 25 ("major version 69")
+JAVA_HOME=/usr/lib/jvm/java-21-openjdk-arm64 ./gradlew shadowJar || exit 1
 cp build/libs/piped-1.0-all.jar $DIR/pipedbackend/build/libs/
 
 CLONE TeamPiped/piped-proxy HEAD pipedproxy

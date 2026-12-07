@@ -4,6 +4,8 @@
 
 apt-get -y install fonts-open-sans libevent-dev libevent-extra-2.1-7t64 libevent-openssl-2.1-7t64 libreadline-dev librsvg2-bin libyaml-dev
 cd /home/ai/build/cache/clone/invidious
+# src/invidious.cr reads the commit and its date with git at compile time (the clone has no .git): a one-commit repository
+[ -d .git ] || { git init -q && git add -A && git -c user.name=maxi -c user.email=maxi@localhost commit -q -m "$VERSION"; }
 sync
 echo 3 > /proc/sys/vm/drop_caches
 make
