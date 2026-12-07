@@ -400,7 +400,12 @@ motor() {
 		VCPU=1
 		MEM=2048
 		RUN=""
-		IMAGES="$IMG/_os_.img"
+		# The server may only have _osfull_.img (run.sh -i mounts it)
+		if [ -f "$IMG/_os_.img" ]; then
+			IMAGES="$IMG/_os_.img"
+		else
+			IMAGES="$IMG/_osfull_.img"
+		fi
 	else
 		VCPU=1
 		containerNum ram
