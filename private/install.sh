@@ -176,6 +176,12 @@ installModule() {
 		fi
 		if [ -f $PP/modules/install/$1.sh ]; then
 			PP=$PP $PP/modules/install/$1.sh
+			STATUS=$?
+			# The failures of the night, in the log and listed together (an install script ends with || exit 1 on its checks)
+			if [ $STATUS != 0 ]; then
+				echo "Install failed: $1 (exit $STATUS)"
+				echo "$1" >> /home/ai/build/_modulesFailed
+			fi
 			if [ -d /usr/local/modules/$1 ]; then
 				$PP/modules-clean.sh /usr/local/modules/$1
 			fi
