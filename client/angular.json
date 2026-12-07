@@ -39,7 +39,8 @@
               }
             ],
             "styles": [ "src/global.scss", "node_modules/ngx-toastr/toastr.css" ],
-            "scripts": []
+            "scripts": [],
+            "externalDependencies": ["assets/*"]
           },
           "configurations": {
             "production": {

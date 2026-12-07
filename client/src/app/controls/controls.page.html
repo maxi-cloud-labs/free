@@ -84,7 +84,7 @@
 			@if (info.card) {
 			<div class="flex gap-3">
 				<span class="relative shrink-0 w-20 aspect-[3/4] rounded-md overflow-hidden border-1 border-white/10 bg-modernsecond">
-					<img [src]="'/assets/modulesimages/' + info.card.module + '.poster.jpg'" alt="" class="absolute inset-0 w-full h-full object-cover" (error)="$any($event.target).style.display = 'none'">
+					<img [src]="'assets/modulesimages/' + info.card.module + '.poster.jpg'" alt="" class="absolute inset-0 w-full h-full object-cover" (error)="$any($event.target).style.display = 'none'">
 				</span>
 				<span class="min-w-0">
 					<span class="block font-bold leading-tight">{{info.card.name}}</span>

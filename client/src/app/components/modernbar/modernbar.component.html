@@ -4,7 +4,7 @@
 			<div class="flex items-center gap-2">
 				<a (click)="showSidebar = false" class="mr-auto flex shrink-0 items-end cursor-pointer leading-none">
 					<span class="text-2xl sm:text-4xl font-extrabold text-white">m</span><span class="text-2xl sm:text-4xl font-extrabold text-red-600">A</span><span class="text-2xl sm:text-4xl font-extrabold text-white">x</span><span class="text-2xl sm:text-4xl font-extrabold text-red-600 font-[monospace]">I</span><span class="text-2xl sm:text-4xl font-extrabold text-white">.</span>
-					<span class="inline-block bg-[url('/assets/images/logo-cloud2.png')] bg-size-[55px_30px] bg-top-right bg-no-repeat pr-2 text-xl sm:pr-4 sm:text-3xl font-extrabold text-red-600">C<span class="text-xs">loud</span></span>
+					<span class="inline-block bg-[url('assets/images/logo-cloud2.png')] bg-size-[55px_30px] bg-top-right bg-no-repeat pr-2 text-xl sm:pr-4 sm:text-3xl font-extrabold text-red-600">C<span class="text-xs">loud</span></span>
 				</a>
 				<button (click)="showSidebar = false" class="ml-2 rounded-md hover:bg-white/10 transition-colors cursor-pointer">
 					<ion-icon name="close-circle-outline" class="w-5 h-5 text-white/60"></ion-icon>
@@ -29,7 +29,7 @@
 			<div class="ml-2 flex flex-col rounded-lg border-1 border-white/10" [class]="global.settings.tags.length > 0 ? '' : 'hidden'">
 				<div class="overflow-y-auto max-h-50">
 					<a  *ngFor="let card of cards; let dd = index;" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/85 group" [href]="card.link" (click)="global.openModuleClick($event, card.module)" target="_blank" rel="noopener">
-						<img class="w-5 h-5 shrink-0 object-contain" [src]="'/assets/modulesicons/' + card.module + '.png'" alt="">
+						<img class="w-5 h-5 shrink-0 object-contain" [src]="'assets/modulesicons/' + card.module + '.png'" alt="">
 						<span>{{card["title"]}}</span>
 					</a>
 				</div>
@@ -169,14 +169,14 @@
 <!-- Logo -->
 	<a routerLink="/" title="Home" class="flex shrink-0 items-end cursor-pointer leading-none focus:outline-none">
 		<span class="text-2xl sm:text-4xl font-extrabold text-white">m</span><span class="text-2xl sm:text-4xl font-extrabold text-red-600">A</span><span class="text-2xl sm:text-4xl font-extrabold text-white">x</span><span class="text-2xl sm:text-4xl font-extrabold text-red-600 font-[monospace]">I</span><span class="text-2xl sm:text-4xl font-extrabold text-white">.</span>
-		<span class="inline-block bg-[url('/assets/images/logo-cloud2.png')] bg-size-[55px_30px] bg-top-right bg-no-repeat pr-2 text-xl sm:pr-4 sm:text-3xl font-extrabold text-red-600">C<span class="text-xs">loud</span></span>
+		<span class="inline-block bg-[url('assets/images/logo-cloud2.png')] bg-size-[55px_30px] bg-top-right bg-no-repeat pr-2 text-xl sm:pr-4 sm:text-3xl font-extrabold text-red-600">C<span class="text-xs">loud</span></span>
 	</a>
 	<span class="hidden 2xl:block text-sm font-bold text-white leading-relaxed px-2">{{LG("Your")}} <span class="text-red-600">{{LG("cloud")}}</span>, {{LG("your")}} <span class="text-red-600">{{LG("AI")}}</span><br>{{LG("your")}} <span class="text-red-600">{{LG("sovereignty")}}</span></span>
 	<div class="flex-1"></div>
 <!-- Categories -->
 	<div (window:keydown.escape)="showMenuCategories = false">
 		<button type="button" class="flex h-11 w-11 items-center justify-center rounded-xl bg-modernsecond hover:bg-modernthird cursor-pointer" (click)="showMenuCategories = !showMenuCategories">
-			<div class="rounded-xl bg-modernsecond text-white placeholder-gray-400 border-1 border-gray-700 focus:outline-none focus-visible:border-2 focus-visible:border-white/70 focus:bg-modernthird focus:border-1 focus:border-gray-400 transition-colors p-2"><div class="w-6 h-6" [class]="global.colorWord3(categoriesTitle)" style="mask:url(/assets/images/categories.png) center / contain no-repeat"></div></div>
+			<div class="rounded-xl bg-modernsecond text-white placeholder-gray-400 border-1 border-gray-700 focus:outline-none focus-visible:border-2 focus-visible:border-white/70 focus:bg-modernthird focus:border-1 focus:border-gray-400 transition-colors p-2"><div class="w-6 h-6" [class]="global.colorWord3(categoriesTitle)" style="mask:url(assets/images/categories.png) center / contain no-repeat"></div></div>
 		</button>
 		<ng-container *ngIf="showMenuCategories">
 			<div class="fixed inset-0 z-40" (click)="showMenuCategories = false"></div>
@@ -192,12 +192,12 @@
 				<div *ngFor="let supset of CategoriesOrgO" class="flex flex-col" [class]="categoriesTitle == supset.name ? 'bg-modernthird' : ''">
 					<a routerLink="/" [queryParams]="{ category:supset.name }" class="hover:bg-modernthird px-4 py-3">
 						<div class="flex items-center gap-2">
-							<div class="w-6 h-6" [class]="global.colorWord3(supset.name)" [style]="'mask:url(/assets/images/category-' + supset.name.toLowerCase().replace(' ', '_') + '.png) center / contain no-repeat'"></div>
+							<div class="w-6 h-6" [class]="global.colorWord3(supset.name)" [style]="'mask:url(assets/images/category-' + supset.name.toLowerCase().replace(' ', '_') + '.png) center / contain no-repeat'"></div>
 							<span class="text-lg font-bold" [class]="global.colorWord(supset.name, false)">{{LG(supset.name)}}</span>
 						</div>
 						<div class="flex flex-col gap-1 pl-7">
 							<div *ngFor="let category of supset.categories" class="flex items-center gap-2 text-sm cursor-pointer">
-								<div class="w-6 h-6" [class]="global.colorWord3(category)" [style]="'mask:url(/assets/images/category-' + category.toLowerCase().replace(' ', '_') + '.png) center / contain no-repeat'"></div>
+								<div class="w-6 h-6" [class]="global.colorWord3(category)" [style]="'mask:url(assets/images/category-' + category.toLowerCase().replace(' ', '_') + '.png) center / contain no-repeat'"></div>
 								<span class="text-lg font-bold" [class]="global.colorWord(category, false)">{{LG(category)}}</span>
 							</div>
 						</div>
@@ -220,7 +220,7 @@
 					<li *ngFor="let card of searchedCards">
 						<a class="group flex items-center gap-3 rounded-xl p-2 hover:bg-white/10 focus-visible:bg-white/10 transition-colors cursor-pointer" routerLink="/app" [queryParams]="{ name:card.module }">
 							<span class="relative shrink-0 w-12 aspect-[3/4] rounded-md overflow-hidden border-1 border-white/10 bg-modernsecond">
-								<img [src]="'/assets/modulesimages/' + card.module + '.poster.jpg'" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover" (error)="$any($event.target).style.display = 'none'">
+								<img [src]="'assets/modulesimages/' + card.module + '.poster.jpg'" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover" (error)="$any($event.target).style.display = 'none'">
 							</span>
 							<span class="min-w-0">
 								<span class="block font-bold leading-tight truncate">{{card.name}}</span>

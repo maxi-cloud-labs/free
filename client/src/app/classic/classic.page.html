@@ -74,7 +74,7 @@
 									<div class="flex-1"></div>
 									<div class="ml-3 flex flex-col items-end">
 										<a class="w-16 h-16 rounded-lg flex items-center justify-center" [href]="global.openCModuleHref(card.module)" [target]="global.openCModuleTarget(card.module)" (click)="global.openCModuleClick($event, card.module, this);" title="">
-											<div class="w-14 h-14" [class]="global.colorWord3(card.category)" [style]="'mask:url(/assets/modulesicons/' + card.module + '.png) center / contain no-repeat'"></div>
+											<div class="w-14 h-14" [class]="global.colorWord3(card.category)" [style]="'mask:url(assets/modulesicons/' + card.module + '.png) center / contain no-repeat'"></div>
 										</a>
 									</div>
 								</div>
@@ -167,7 +167,7 @@
 			<br>
 			<div class="mx-5 mb-5"><table class="w-full">
 				<tr><td colspan="3">
-					<a class="w-16 h-16 rounded-lg flex items-center justify-center float-left mr-3" [href]="global.openCModuleHref(cards[cardIdCur].module)" [target]="global.openCModuleTarget(cards[cardIdCur].module)" (click)="global.openCModuleClick($event, cards[cardIdCur].module);" title=""><div class="w-14 h-14 cursor-pointer" [class]="global.colorWord3(cards[cardIdCur].category)" [style]="'mask:url(/assets/modulesicons/' + cards[cardIdCur].module + '.png) center / contain no-repeat'"></div></a>
+					<a class="w-16 h-16 rounded-lg flex items-center justify-center float-left mr-3" [href]="global.openCModuleHref(cards[cardIdCur].module)" [target]="global.openCModuleTarget(cards[cardIdCur].module)" (click)="global.openCModuleClick($event, cards[cardIdCur].module);" title=""><div class="w-14 h-14 cursor-pointer" [class]="global.colorWord3(cards[cardIdCur].category)" [style]="'mask:url(assets/modulesicons/' + cards[cardIdCur].module + '.png) center / contain no-repeat'"></div></a>
 					<a [href]="global.openCModuleHref(cards[cardIdCur].module)" [target]="global.openCModuleTarget(cards[cardIdCur].module)" (click)="global.openCModuleClick($event, cards[cardIdCur].module);" title=""><span class="text-3xl">{{LMT(cards[cardIdCur].title)}}</span><br>{{cards[cardIdCur].name}}</a>
 				</td></tr>
 				<tr><td colspan="3" class="h-2"></td></tr>
@@ -235,7 +235,7 @@
 			<br>
 			<div class="mx-5 mb-5"><table class="w-full">
 				<tr><td colspan="3">
-					<a class="w-16 h-16 rounded-lg flex items-center justify-center float-left mr-3" [href]="global.openCModuleHref(cards[cardIdCur].module)" [target]="global.openCModuleTarget(cards[cardIdCur].module)" (click)="global.openCModuleClick($event, cards[cardIdCur].module);" title=""><div class="w-14 h-14 cursor-pointer" [class]="global.colorWord3(cards[cardIdCur].category)" [style]="'mask:url(/assets/modulesicons/' + cards[cardIdCur].module + '.png) center / contain no-repeat'"></div></a>
+					<a class="w-16 h-16 rounded-lg flex items-center justify-center float-left mr-3" [href]="global.openCModuleHref(cards[cardIdCur].module)" [target]="global.openCModuleTarget(cards[cardIdCur].module)" (click)="global.openCModuleClick($event, cards[cardIdCur].module);" title=""><div class="w-14 h-14 cursor-pointer" [class]="global.colorWord3(cards[cardIdCur].category)" [style]="'mask:url(assets/modulesicons/' + cards[cardIdCur].module + '.png) center / contain no-repeat'"></div></a>
 					<a [href]="global.openCModuleHref(cards[cardIdCur].module)" [target]="global.openCModuleTarget(cards[cardIdCur].module)" (click)="global.openCModuleClick($event, cards[cardIdCur].module);" title=""><span class="text-3xl">{{LMT(cards[cardIdCur].title)}}</span><br>{{cards[cardIdCur].name}}</a>
 				</td></tr>
 				<tr><td colspan="3" class="h-2"></td></tr>
