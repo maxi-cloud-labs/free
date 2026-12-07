@@ -31,19 +31,19 @@ EOF
 
 helper() {
 echo "*******************************************************"
-echo "Usage for install [-h -n -p]"
+echo "Usage for install [-c -h -p]"
+echo "c:	Clean all build files"
 echo "h:	Print this usage and exit"
-echo "n:	keep all build files"
 echo "p:	Do production image"
 exit 0
 }
 
 PROD=0
-CLEAN=1
-while getopts hnp opt; do
+CLEANBUILD=1
+while getopts chp opt; do
 	case "$opt" in
+		c) CLEANBUILD=1;;
 		h) helper;;
-		n) CLEAN=0;;
 		p) PROD=1;;
 	esac
 done
@@ -179,7 +179,7 @@ installModule() {
 			if [ -d /usr/local/modules/$1 ]; then
 				$PP/modules-clean.sh /usr/local/modules/$1
 			fi
-			if [ $CLEAN = 1 ]; then
+			if [ $CLEANBUILD = 1 ]; then
 				cleanBuild $1
 			fi
 		else
