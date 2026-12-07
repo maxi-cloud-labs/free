@@ -91,6 +91,7 @@ $modulesSeparateSquashfs = array();
 $modulesHibernation = array();
 $modulesContainer = array();
 $modulesStatus = array();
+$errorMsg = array();
 $count = 0;
 foreach ($files as $file) {
     $fullPath = $modulesPath . "/" . $file;
@@ -105,22 +106,15 @@ foreach ($files as $file) {
 	$name = $module["module"];
 	printf("%s, ", $name);
 	if (!file_exists($modulesPath . "/icons/" . $name . ".png"))
-		printf("\n\nIcon for %s doesn't exist\n\n", $name);
-	if (isset($module["default"]["setup"]) && !file_exists($modulesPath . "/reset/" . $name . ".sh")) {
-		printf("\n\nReset for %s doesn't exist but has default.setup property\n\n", $name);
-		exit;
-	}
-	if (isset($module["default"]["setup"]) && !isset($module["default"]["setupDependencies"])) {
-		printf("\n\ndefault.SetupDependencies for %s doesn't exist but has default.setup property\n\n", $name);
-		exit;
-	}
-	if ($module["web"] === true) {
-		if (isset($modulesLocalPort[$module["default"]["localPort"]])) {
-			printf("\nProblem localPort %s for %s\n\n", $module["default"]["localPort"], $name);
-			exit;
-		}
-		$modulesLocalPort[$module["default"]["localPort"]] = true;
-	}
+		$errorMsg[] = sprintf("Error icon: %s\n", $name);
+	if (!file_exists($modulesPath . "/images/" . $name . ".backdrop.jpg"))
+		$errorMsg[] = sprintf("Error backdrop: %s\n", $name);
+	if (!file_exists($modulesPath . "/images/" . $name . ".poster.jpg"))
+		$errorMsg[] = sprintf("Error poster: %s\n", $name);
+	if (isset($module["default"]["setup"]) && !file_exists($modulesPath . "/reset/" . $name . ".sh"))
+		$errorMsg[] = sprintf("Error reset: %s\n", $name);
+	if (isset($module["default"]["setup"]) && !isset($module["default"]["setupDependencies"]))
+		$errorMsg[] = sprintf("Error setup: %s\n", $name);
 	if (file_exists($modulesPath . "/install/" . $name . ".sh"))
 		array_push($modulesInstall, $name);
 	if (isset($module["default"]["setup"]))
@@ -135,9 +129,9 @@ foreach ($files as $file) {
 		array_push($modulesContainer, $name);
 	if (isset($module["default"]["separateSquashfs"])) {
 		if (!isset($module["default"]["hibernation"]) && !isset($module["default"]["container"]))
-			printf("\nERROR: %s has separateSquashfs but is not hibernated or containerized\n", $name);
+			$errorMsg[] = sprintf("Error separateSquashfs1: %s\n", $name);
 		else if (!isset($module["default"]["services"]))
-			printf("\nERROR: %s has separateSquashfs but has no service\n", $name);
+			$errorMsg[] = sprintf("Error separateSquashfs2: %s\n", $name);
 	}
 	if (!isset($modulesStatus[$module["installMethod"]]))
 		$modulesStatus[$module["installMethod"]] = array();
@@ -206,4 +200,5 @@ if (!is_dir(__DIR__ . "/../build"))
 	mkdir(__DIR__ . "/../build");
 file_put_contents(__DIR__ . "/../build/README-modules.md", $modulesMarkdownHeader . implode("\n", $modulesMarkdown) . $modulesMarkdownFooter);
 system("cp " . __DIR__ . "/modules/reset/* " . __DIR__ . "/../rootfs/usr/local/modules/_core_/reset/");
+printf("%s\n", trim(implode("", $errorMsg)));
 ?>
