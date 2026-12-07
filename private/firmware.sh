@@ -77,13 +77,10 @@ cd ${PP}
 ROOTFS=/tmp/2
 if [ "$CLEAN" = "1" ]; then
 	rm -f ${TMP_IMG}/_os_.img
-	rm -f ${IMG}/maxi-arm64.img
 elif [ "$CLEAN" = "2" ]; then
 	rm -f ${TMP_IMG}/_osfull_.img
-	rm -f ${IMG}/maxi-full-arm64.img
 elif [ "$CLEAN" = "3" ]; then
 	rm -f ${TMP_IMG}/_os*_.img
-	rm -f ${IMG}/maxi*-arm64.img
 	rm -rf ${DOWNLOAD}/
 elif [ "$CLEAN" != "0" ]; then
 	rm -f ${DOWNLOAD}/*${CLEAN}*
@@ -225,7 +222,8 @@ image() {
 	echo "Squashfs Size: $((SIZEOS / 1024 / 1024)) MiB = $((SIZEOS / 1024 / 1024 / 1024)) GiB"
 	SIZE=$(((SIZEOS + (1024 + 128 + 4) * 1024 * 1024) / 1024 / 1024 / 4))
 	echo "Img Size: $((SIZE * 4)) MiB = $((SIZE * 4 / 1024)) GiB"
-	IMGF=${IMG}/maxi${1}-arm64.img
+	IMGF=${IMG}/maxi${1:+"-$1"}-arm64.img
+	rm -f ${IMGF}
 	fallocate -l $((SIZE * 4 * 1024 * 1024)) ${IMGF}
 	dd if=${IMG}/sdcard-bootdelay1-m-s of=${IMGF} bs=$((1024 * 1024)) conv=notrunc
 	losetup --show ${LOSETUP} ${IMGF}
@@ -279,7 +277,7 @@ EOF
 
 image ""
 if [ $FULL = 2 ]; then
-	image "-full"
+	image "full"
 fi
 
 DATEFINISH=`date +%s`
