@@ -126,6 +126,28 @@ apt-get -y install jq rsync
 apt-get -y install evtest qrencode dos2unix lrzsz libpam-oath oathtool cryptsetup-bin lsof hdparm screen figlet toilet composer network-manager bind9 acl telnet netcat-openbsd socat pamtester expect rsyslog ninja-build node-typescript
 apt-get -y install liboath-dev libinput-dev libboost-dev libboost-system-dev libboost-thread-dev libboost-filesystem-dev libcurl4-openssl-dev libssl-dev libbluetooth-dev libturbojpeg0-dev libldap-dev libsasl2-dev apache2-dev libpam0g-dev libnm-dev libjwt-dev libsystemd-dev libdb-dev libprotobuf32 libjpeg62-turbo-dev
 
+echo "################################"
+echo "Build swap"
+echo "################################"
+# The builds of dify/langfuse (Turbopack, rust, 4 node workers) go past the RAM of the Pi5: without swap the kernel thrashes,
+# the board hangs and the watchdog reboots it. The zram is off during the build: its compressed pages are RAM outside the
+# memory cgroup of the install scripts. The swap file is removed in Cleanup, zram comes back at the next boot
+SWAPFILE=/swapfile-build
+SWAPSIZE=16G
+swapoff -a
+rm -f $SWAPFILE
+fallocate -l $SWAPSIZE $SWAPFILE && chmod 600 $SWAPFILE && mkswap $SWAPFILE > /dev/null && swapon $SWAPFILE
+swapon --show
+# Each install script runs in a scope with all the RAM but MEMRESERVE (services, sshd, screen): an install out of memory
+# is killed alone by the kernel (exit 137, listed in _modulesFailed) instead of hanging the board
+MEMRESERVE=1572864
+RUN=
+if [ -d /run/systemd/system ]; then
+	MEMMAX=$(($(awk '/^MemTotal:/ {print $2}' /proc/meminfo) - MEMRESERVE))K
+	RUN="systemd-run --scope --quiet --collect -p MemoryMax=$MEMMAX -p OOMPolicy=kill"
+	echo "Install scripts limited to $MEMMAX of RAM"
+fi
+
 MM=$PP/modules
 INSTALL_LIST=`find $MM -name "*.json" -printf "%f\n" | sort`
 INSTALL_TOTAL=`echo "$INSTALL_LIST" | wc -l`
@@ -171,14 +193,29 @@ installModule() {
 		echo "Install: $1 ($INSTALL_COUNT / $INSTALL_TOTAL)"
 		echo "################################"
 		DATESTARTM=`date +%s`
+		# Started but neither installed nor failed: the board died during it in a previous run, don't loop on it after a reboot
+		if [ -f /home/ai/build/_modulesStarted/$1 ]; then
+			echo "Install failed: $1 (the previous run died during it)"
+			echo "$1" >> /home/ai/build/_modulesFailed
+			touch /home/ai/build/_modulesInstalled/$1
+			rm -f /home/ai/build/_modulesStarted/$1
+			INSTALL_COUNT=$((INSTALL_COUNT + 1))
+			return
+		fi
+		mkdir -p /home/ai/build/_modulesStarted
+		touch /home/ai/build/_modulesStarted/$1
+		sync
 		if [ "$(jq -r .installMethod $PP/modules/$1.json)" = "clone" ]; then
 			clone $1
 		fi
 		if [ -f $PP/modules/install/$1.sh ]; then
-			PP=$PP $PP/modules/install/$1.sh
+			PP=$PP $RUN $PP/modules/install/$1.sh
 			STATUS=$?
 			# The failures of the night, in the log and listed together (an install script ends with || exit 1 on its checks)
-			if [ $STATUS != 0 ]; then
+			if [ $STATUS = 137 ]; then
+				echo "Install failed: $1 (killed, out of memory)"
+				echo "$1" >> /home/ai/build/_modulesFailed
+			elif [ $STATUS != 0 ]; then
 				echo "Install failed: $1 (exit $STATUS)"
 				echo "$1" >> /home/ai/build/_modulesFailed
 			fi
@@ -192,6 +229,7 @@ installModule() {
 			echo "File $1.sh doesn't exist"
 		fi
 		touch /home/ai/build/_modulesInstalled/$1
+		rm -f /home/ai/build/_modulesStarted/$1
 		DATEFINISHM=`date +%s`
 		DELTAM=$((DATEFINISHM - DATESTARTM))
 		echo "Duration: $1 in $((DELTAM / 60))m $((DELTAM % 60))s ($INSTALL_COUNT / $INSTALL_TOTAL)"
@@ -342,6 +380,8 @@ EOF
 echo "################################"
 echo "Cleanup"
 echo "################################"
+swapoff $SWAPFILE
+rm -f $SWAPFILE
 apt-get -y purge python3-rpi-lgpio rpicam-apps-core rpicam-apps-lite
 apt-get -y autoremove
 rm -rf /lib/modules/6.18.50*
