@@ -237,21 +237,6 @@ installModulesByType "install"
 installModulesByType "download"
 
 echo "################################"
-echo "Instal:Catch all"
-echo "################################"
-for NAME in $INSTALL_LIST; do
-	TYPE=`jq -r .installMethod $PP/modules/$NAME`
-	if [ "$TYPE" = "?" ]; then
-		echo "################################"
-		echo "Install: Not doing $1 ($INSTALL_COUNT / $INSTALL_TOTAL)"
-		echo "################################"
-		INSTALL_COUNT=$((INSTALL_COUNT + 1))
-	else
-		installModule ${NAME%.json}
-	fi
-done
-
-echo "################################"
 echo "devmem2"
 echo "################################"
 cd /home/ai/build
@@ -291,6 +276,21 @@ installModulesByType "npm"
 installModulesByType "pip"
 
 installModulesByType "clone"
+
+echo "################################"
+echo "Instal:Catch all"
+echo "################################"
+for NAME in $INSTALL_LIST; do
+	TYPE=`jq -r .installMethod $PP/modules/$NAME`
+	if [ "$TYPE" = "?" ]; then
+		echo "################################"
+		echo "Install: Not doing $1 ($INSTALL_COUNT / $INSTALL_TOTAL)"
+		echo "################################"
+		INSTALL_COUNT=$((INSTALL_COUNT + 1))
+	else
+		installModule ${NAME%.json}
+	fi
+done
 
 echo "################################"
 echo "Services"
