@@ -5,7 +5,7 @@
 				<div class="text-center mb-8 flex flex-wrap items-center justify-center gap-2">
 					<ion-icon src="assets/images/1-circle.svg" class="text-red-400 w-6 h-6"></ion-icon> <span class="text-sm font-medium text-red-400">{{L("Domain")}}</span>
 					<ion-icon src="assets/images/2-circle.svg" class="text-white/50 w-6 h-6 ml-4"></ion-icon> <span class="text-sm font-medium text-white/50">{{L("Password")}}</span>
-					<ion-icon src="assets/images/3-circle.svg" class="text-white/50 w-6 h-6 ml-4" *ngIf="cloudip == ''"></ion-icon> <span class="text-sm font-medium text-white/50" *ngIf="cloudip == ''">{{L("Wi-Fi")}}</span>
+					<ion-icon src="assets/images/3-circle.svg" class="text-white/50 w-6 h-6 ml-4" *ngIf="server == ''"></ion-icon> <span class="text-sm font-medium text-white/50" *ngIf="server == ''">{{L("Wi-Fi")}}</span>
 				</div>
 				<div class="bg-modernsecond rounded-2xl shadow-2xl border-1 border-white/10 p-5 sm:p-8">
 					<div class="text-center mb-8 flex items-center flex-col gap-3">
@@ -22,7 +22,7 @@
 						<p class="text-white/60">{{L("Connect to your hardware and set it up")}}</p>
 					</div>
 					<form [formGroup]="formDomain" (ngSubmit)="doDomain();" class="space-y-6">
-						<button type="button" (click)="connectToggle()" class="min-h-10 shrink-0 focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70 w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent rounded-xl text-sm font-semibold text-slate-950 focus:outline-none focus:border-2 focus:border-offset-2 focus:border-offset-modernsecond focus:border-white/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200" [class]="ble.connectedBLE == 2 ? 'bg-emerald-700 text-white' : ble.connectedBLE == 1 ? 'bg-modernthird text-white' : 'bg-white text-slate-950'" *ngIf="ble.connectedWS != 2 && cloudip == ''">
+						<button type="button" (click)="connectToggle()" class="min-h-10 shrink-0 focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70 w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent rounded-xl text-sm font-semibold text-slate-950 focus:outline-none focus:border-2 focus:border-offset-2 focus:border-offset-modernsecond focus:border-white/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200" [class]="ble.connectedBLE == 2 ? 'bg-emerald-700 text-white' : ble.connectedBLE == 1 ? 'bg-modernthird text-white' : 'bg-white text-slate-950'" *ngIf="ble.connectedWS != 2 && server == ''">
 							<ion-icon name="bluetooth-outline" class="shrink-0 w-6 h-6"></ion-icon>
 							{{L(ble.connectedBLE == 2 ? "Connected" : ble.connectedBLE == 1 ? "Connecting" : "Connect via Bluetooth")}}
 						</button>
@@ -229,7 +229,7 @@
 								{{L("Password must match")}}
 							</div>
 							}
-							<div class="flex items-center gap-1 text-emerald-400 text-sm mt-2" *ngIf="cloudip == ''">
+							<div class="flex items-center gap-1 text-emerald-400 text-sm mt-2" *ngIf="server == ''">
 								<ion-icon name="information-circle-outline" class="text-emerald-400 w-5 h-5"></ion-icon>
 								{{L("This password goes directly to the hardware without transiting via the Internet")}}
 							</div>
@@ -248,7 +248,7 @@
 							{{L("Please wait...")}}
 							} @else {
 							<ion-icon name="arrow-forward-outline" class="shrink-0 w-6 h-6"></ion-icon>
-							{{cloudip == "" ? L("Finish") : L("Next")}}
+							{{server == "" ? L("Finish") : L("Next")}}
 							}
 						</button>
 					</form>
@@ -325,7 +325,7 @@
 								{{L("Must be at least 8 characters")}}
 							</div>
 							}
-							<div class="flex items-center gap-1 text-emerald-400 text-sm mt-2" *ngIf="cloudip == ''">
+							<div class="flex items-center gap-1 text-emerald-400 text-sm mt-2" *ngIf="server == ''">
 								<ion-icon name="information-circle-outline" class="text-emerald-400 w-5 h-5"></ion-icon>
 								{{L("This password goes directly to the hardware without transiting via the Internet")}}
 							</div>

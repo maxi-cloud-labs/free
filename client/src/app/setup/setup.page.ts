@@ -36,7 +36,7 @@ errorSt = null;
 ssids = null;
 production = false;
 modalWaitMsg = "";
-cloudip = "";
+server = "";
 
 constructor(public global: Global, private router: Router, private httpClient: HttpClient, private cdr: ChangeDetectorRef, private fb: FormBuilder, public ble: BleService) {
 	global.refreshUI.subscribe(event => {
@@ -70,8 +70,8 @@ constructor(public global: Global, private router: Router, private httpClient: H
 	const params = new URLSearchParams(window.location.search);
 	if (params.has("cert") || params.has("certificate"))
 		this.production = true;
-	if (params.has("cloudip"))
-		this.cloudip = params.get("cloudip");
+	if (params.has("server"))
+		this.server = params.get("server");
 }
 
 async ngOnInit() {
@@ -139,7 +139,7 @@ passwordStrengthPercentage(password) {
 }
 
 checkFormDomain = () => {
-	if (this.cloudip != "")
+	if (this.server != "")
 		return null;
 	if (this.ble.connectedBLE != 2 && this.ble.connectedWS != 2 && this.formDomain?.controls?.terms1?.value)
 		this.errorSt = "You need to connect to your hardware";
@@ -256,7 +256,7 @@ async doPassword() {
 	if (ret["status"] !== "success")
 		this.errorSt = this.email2.value + " is already in use. <a href='https://maxi.cloud/delete' target='_blank' class='underline'>Delete</a> first if needed.";
 	else {
-		if (this.cloudip != "")
+		if (this.server != "")
 			this.doWiFi();
 		else
 			this.show_WiFi();
@@ -351,7 +351,7 @@ async doWiFi() {
 				signInNotification: true,
 				updateRemoteIP: true
 			},
-			server: this.cloudip != "" ? this.cloudip : ""
+			server: this.server != "" ? this.server : ""
 		},
 		letsencrypt: {
 			fullchain: ret1.fullChain,
@@ -359,7 +359,7 @@ async doWiFi() {
 		}
 	};
 	this.global.consolelog(2, "SETUP: Sending to hardware:", data);
-	if (this.cloudip != "") {
+	if (this.server != "") {
 		// Answers once the cloud VM has booted and received setup1: can take minutes
 		this.modalWaitMsg = "Creation of your cloud:\nThis can take up to a minute.";
 		let ret3 = null;
