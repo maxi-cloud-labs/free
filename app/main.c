@@ -85,7 +85,7 @@ int main(int argc, char *argv[]) {
 	}
 	logInit(daemon);
 #endif
-	PRINTF("Version:%s\n", APP_VERSION);
+	PRINTF("Version: %s\n", APP_VERSION);
 	stateDefault();
 	stateLoad_(stateArgPos < 0 ? NULL : argv[stateArgPos]);
 	if (forceRotation != -1)

@@ -143,6 +143,7 @@ else
 	echo "Updating web"
 	rm -rf ${PP}/client/web
 	cd ${PP}/client
+	echo "export const VERSION = '`cat ../rootfs/usr/local/modules/_core_/version.txt`';" > src/app/version.ts
 	ionic --prod build
 	rm -rf ${ROOTFS}/usr/local/modules/_core_/web
 	cp -a ${PP}/client/web ${ROOTFS}/usr/local/modules/_core_

@@ -13,6 +13,7 @@ rootfs/usr/local/modules/_core_/reset/
 client/.angular/
 client/node_modules/
 client/web/
+client/src/app/version.ts
 client/src/assets/js/app.js
 client/src/assets/i18n/keywords-en.json
 client/src/assets/i18n/modules-en.json
