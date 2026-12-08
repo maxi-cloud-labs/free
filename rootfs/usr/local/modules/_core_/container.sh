@@ -58,16 +58,15 @@ status() {
 	fi
 }
 
-# Addresses of a cloud: 10.<maxi ID / 256>.<maxi ID % 256>.x, .1 the "cloud" itself,
-# .<container.id> (2 to 254) the VMs of its modules. The maxi ID comes from server.maxi.cloud (setup-create-cloud.json)
+# IP: 10.<CLOUD_ID / 256>.<CLOUD_ID % 256>.<container.id> (.1 for _os_, 2...254 for modules)
 cloudNet() {
 	if [ -n "$CLOUD" ]; then
-		read -r MAXI_ID REST < "/var/virtualization/cloud/$CLOUD/haproxy"
+		read -r CLOUD_ID REST < "/var/virtualization/cloud/$CLOUD/haproxy"
 	else
-		MAXI_ID=$(jq -r ".info.maxiID" /disk/admin/modules/_config_/_core_.json 2>/dev/null)
+		CLOUD_ID=$(jq -r ".info.maxiID" /disk/admin/modules/_config_/_core_.json 2>/dev/null)
 	fi
-	case "$MAXI_ID" in ""|*[!0-9]*) echo "No maxi ID"; exit 1;; esac
-	NET="10.$((MAXI_ID / 256)).$((MAXI_ID % 256))"
+	case "$CLOUD_ID" in ""|*[!0-9]*) echo "No maxi ID"; exit 1;; esac
+	NET="10.$((CLOUD_ID / 256)).$((CLOUD_ID % 256))"
 }
 
 # A number of the property container of the module (default of private/modules/<module>.json): id, ram (MiB), storage (MiB)
@@ -88,8 +87,8 @@ tapUp() {
 		CONTAINER_ID=$V
 		[ "$CONTAINER_ID" -ge 2 ] && [ "$CONTAINER_ID" -le 254 ] || { echo "container.id of $MODULE not in 2-254"; exit 1; }
 	fi
-	TAP_DEV="fc${MAXI_ID}-${CONTAINER_ID}"
-	VM_IP="$NET.$CONTAINER_ID"
+	TAP_DEV="fc${CLOUD_ID}-${CONTAINER_ID}"
+	CONTAINER_IP="$NET.$CONTAINER_ID"
 	ip link del "$TAP_DEV" 2>/dev/null || true
 	if [ "$ENGINE" = "gvisor" ]; then
 		# runsc takes the interface of a network namespace: a veth whose host end has the name of the tap, eth0 in the namespace
@@ -104,8 +103,8 @@ tapUp() {
 	else
 		ip tuntap add dev "$TAP_DEV" mode tap
 	fi
-	# The same MAC at each creation: a resumed VM (snapshot, checkpoint) still has the one of its gateway in its ARP cache
-	ip link set dev "$TAP_DEV" address "$(printf '02:fc:%02x:%02x:%02x:01' $((MAXI_ID / 256)) $((MAXI_ID % 256)) "$CONTAINER_ID")"
+	# Same MAC at each creation: a resumed VM (snapshot, checkpoint) still has the one of its gateway in its ARP cache
+	ip link set dev "$TAP_DEV" address "$(printf '02:fc:%02x:%02x:%02x:01' $((CLOUD_ID / 256)) $((CLOUD_ID % 256)) "$CONTAINER_ID")"
 	sysctl -qw "net.ipv6.conf.$TAP_DEV.disable_ipv6=1"
 	ip addr add 169.254.0.1/32 dev "$TAP_DEV"
 	ip link set dev "$TAP_DEV" up

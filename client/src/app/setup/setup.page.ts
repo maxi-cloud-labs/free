@@ -305,7 +305,7 @@ async doWiFi() {
 	this.progress = true;
 	this.errorSt = null;
 	let ret1 = { fullChain:"", privateKey:"" };
-	let ret2 = { ai:{ keys: { _server_:"" } }, frp:{}, info:{ maxiID:0 }, postfix:{} };
+	let ret2 = { ai:{ keys: { _server_:"" } }, frp:{}, info:{ cloudID:0 }, postfix:{} };
 	if (!this.localOnly) {
 		this.modalWaitMsg = "Retrieval of the https certificate:\nThis can take up to 30 seconds.";
 		await this.modalWait.present();
@@ -354,7 +354,7 @@ async doWiFi() {
 				}
 			},
 			info: {
-				maxiID: ret2.info.maxiID,
+				cloudID: ret2.info.cloudID,
 				domain: this.localOnly ? "" : this.domain1.value,
 				language: navigator.language.startsWith("fr") ? "fr" : "en",
 				localOnly: this.localOnly,
