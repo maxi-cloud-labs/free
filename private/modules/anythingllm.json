@@ -54,6 +54,37 @@
 		],
 		"setup": true,
 		"setupDependencies": [],
-		"setupRoot": true
+		"setupRoot": true,
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/",
+					"form": "form",
+					"arg1": "input[type=password]",
+					"arg2": "",
+					"arg3": "button[type=submit]",
+					"val1": 2,
+					"val2": 4
+				},
+				{
+					"url": "/login",
+					"form": "form",
+					"arg1": "input[type=password]",
+					"arg2": "",
+					"arg3": "button[type=submit]",
+					"val1": 2,
+					"val2": 4
+				}
+			],
+			"post": [
+				{
+					"url": "/api/request-token",
+					"arg1": "password",
+					"arg2": "",
+					"val1": 2,
+					"val2": 4
+				}
+			]
+		}
 	}
 }

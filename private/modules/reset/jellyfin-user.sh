@@ -7,29 +7,12 @@ fi
 
 echo "#Create user jellyfin##################"
 PORT=8096
-URL="http://localhost:$PORT"
-TIMEOUT=20
-while [ $TIMEOUT -gt 0 ]; do
-	sleep 3
-	TIMEOUT=$((TIMEOUT - 1))
-	[ $TIMEOUT -eq 0 ] && echo "Timeout port waiting for jellyfin" && exit
-	nc -z localhost $PORT 2> /dev/null
-	if [ $? = 0 ]; then
-		break
-	fi
-done
-TIMEOUT=20
-while [ $TIMEOUT -gt 0 ]; do
-	sleep 3
-	TIMEOUT=$((TIMEOUT - 1))
-	[ $TIMEOUT -eq 0 ] && echo "Timeout api waiting for jellyfin" && exit
-	response=`curl -sS -X POST "$URL/Startup/Configuration" -H "Content-Type: application/json" -d '{"UICulture":"en-US", "MetadataCountryCode":"US", "PreferredMetadataLanguage":"en"}'`
-	if [ $? = 0 ]; then
-		echo $response | grep -q -e "Please wait." -e "Please try again shortly."
-		if [ $? = 1 ]; then
-			break
-		fi
-	fi
+URL="http://127.0.0.1:$PORT"
+# Ready when the public info answers in JSON (before, the port answers HTML "server is starting" pages)
+for I in $(seq 120); do
+	curl -sf "$URL/System/Info/Public" 2> /dev/null | jq -e ".Version" > /dev/null 2>&1 && break
+	[ $I -eq 120 ] && echo "Timeout waiting for jellyfin" && exit
+	sleep 2
 done
 echo "Doing jellyfin user"
 

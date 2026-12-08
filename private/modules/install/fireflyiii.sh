@@ -16,3 +16,5 @@ mv bootstrap/cache bootstrap/cache.bak
 ln -sf /disk/admin/modules/fireflyiii/storage
 ln -sf /disk/admin/modules/fireflyiii/bootstrapcache bootstrap/cache
 ln -sf /disk/admin/modules/fireflyiii/env .env
+# public/.htaccess starts with "Allow from all" (Apache 2.2), not allowed by the AllowOverride of the module: 500
+sed -i -e '/^Allow from all/d' public/.htaccess

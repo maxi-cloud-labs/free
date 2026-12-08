@@ -45,6 +45,39 @@
 		],
 		"setup": true,
 		"setupDependencies": [],
-		"setupRoot": true
+		"setupRoot": true,
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/",
+					"form": "body",
+					"arg1": "input[type=password]",
+					"arg2": "",
+					"arg3": "button[type=button]",
+					"val1": 2,
+					"val2": 4
+				},
+				{
+					"url": "/login",
+					"form": "body",
+					"arg1": "input[type=password]",
+					"arg2": "",
+					"arg3": "button[type=button]",
+					"val1": 2,
+					"val2": 4
+				}
+			],
+			"post": [
+				{
+					"url": "/account/login",
+					"arg1": "password",
+					"arg2": "",
+					"val1": 2,
+					"val2": 4
+				}
+			]
+		},
+		"config": true,
+		"addConfigBegin": "Header edit Content-Security-Policy \"script-src 'self'\" \"script-src 'self' 'unsafe-inline'\""
 	}
 }

@@ -26,13 +26,14 @@ instrumentation:
           otlp:
             endpoint: localhost:4317
   metrics:
-    enabled: true
-    readers:
-      pull:
-        exporter:
-          prometheus:
-            host: "127.0.0.1"
-            port: 8113
+    enabled: false
+
+pprof:
+  enabled: false
+
+# The port of the module (8113 was the prometheus exporter of the metrics, the UI on the default 0.0.0.0:8080)
+apiserver:
+  address: 127.0.0.1:8113
 
 web:
   enabled: true
@@ -60,6 +61,12 @@ alertmanager:
 EOF
 systemctl start signoz.service
 systemctl enable signoz.service
+# First user (admin of a new organization), as the signup page does
+for I in $(seq 60); do
+	curl -sf -o /dev/null http://127.0.0.1:8113/api/v1/health && break
+	sleep 5
+done
+curl -s -o /dev/null -w "signoz register %{http_code}\n" -X POST -H "Content-Type: application/json" -d "{\"name\":\"${CLOUDNAME}\",\"orgDisplayName\":\"${CLOUDNAME}\",\"email\":\"${EMAIL}\",\"password\":\"${PASSWD}\"}" http://127.0.0.1:8113/api/v1/register
 echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\"}" > /disk/admin/modules/_config_/signoz.json
 
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 .sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094

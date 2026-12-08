@@ -13,7 +13,8 @@ StandardOutput=inherit
 StandardError=inherit
 RestartSec=5s
 User=admin
-ExecStart=/usr/local/bin/pnpm run start
+# next directly: "pnpm run" (pnpm 12 of packageManager) first reinstalls node_modules, read-only: Permission denied
+ExecStart=/usr/local/bin/node /usr/local/modules/lobechat/node_modules/next/dist/bin/next start -p 3210
 WorkingDirectory=/usr/local/modules/lobechat
 
 [Install]

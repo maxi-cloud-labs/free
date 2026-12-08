@@ -14,8 +14,10 @@ StandardOutput=inherit
 StandardError=inherit
 RestartSec=5s
 User=admin
-ExecStart=/usr/local/modules/immich/app/machine-learning/venv/bin/
-WorkingDirectory=/disk/admin/modules/immich
+# python -m immich_ml starts gunicorn by "python -m gunicorn" (the python of PATH: the venv)
+Environment=PATH=/usr/local/modules/immich/app/machine-learning/venv/bin:/usr/local/bin:/usr/bin:/bin IMMICH_HOST=127.0.0.1 IMMICH_PORT=3003 MACHINE_LEARNING_CACHE_FOLDER=/disk/admin/modules/immich/model-cache MACHINE_LEARNING_WORKERS=1
+ExecStart=/usr/local/modules/immich/app/machine-learning/venv/bin/python -m immich_ml
+WorkingDirectory=/usr/local/modules/immich/app/machine-learning
 
 [Install]
 WantedBy=multi-user.target

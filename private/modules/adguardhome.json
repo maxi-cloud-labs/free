@@ -45,6 +45,28 @@
 		],
 		"setup": true,
 		"setupDependencies": [],
-		"setupRoot": true
+		"setupRoot": true,
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/login.html",
+					"form": "form",
+					"arg1": "input[type=text]",
+					"arg2": "input[type=password]",
+					"arg3": "button[type=submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/control/login",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		}
 	}
 }

@@ -47,6 +47,9 @@
 			}
 		],
 		"separateSquashfs": true,
+		"services": [
+			"lobechat"
+		],
 		"setup": true,
 		"setupDependencies": [
 			"redis",

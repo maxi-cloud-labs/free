@@ -7,7 +7,7 @@
 	"installMethod": "download",
 	"web": true,
 	"recommended": false,
-	"database": "SQLite",
+	"database": "MySQL",
 	"github": "monicahq/monica",
 	"description": "A personal relationship manager for contacts, life events, interactions, and reminders.",
 	"hero": "a warm glowing contact book with portraits of friends and family reaching out with thin golden threads. heartfelt, nostalgic, caring",
@@ -38,6 +38,28 @@
 		"reset": true,
 		"setup": true,
 		"setupDependencies": [],
-		"setupRoot": true
+		"setupRoot": true,
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/login",
+					"form": "form[method=POST]",
+					"arg1": "input[name=email]",
+					"arg2": "input[name=password]",
+					"arg3": "button[type=submit]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/login",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		}
 	}
 }

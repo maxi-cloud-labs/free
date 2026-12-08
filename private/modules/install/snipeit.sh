@@ -19,3 +19,5 @@ ln -sf /disk/admin/modules/snipeit/storage
 ln -sf /disk/admin/modules/snipeit/uploads public/uploads
 ln -sf /disk/admin/modules/snipeit/bootstrapcache bootstrap/cache
 ln -sf /disk/admin/modules/snipeit/env .env
+# Access control of web.config (IIS) in public/.htaccess: Require is not allowed by the AllowOverride of the module (500)
+sed -i -e '/^# DENY ACCESS TO IIS CONFIG FILE/,/^# Apache 2.4+/d' -e '/^<IfModule authz_core_module>/,/^<\/IfModule>/d' public/.htaccess

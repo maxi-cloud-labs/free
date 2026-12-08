@@ -30,7 +30,7 @@ EOF
 unset PGPASSWORD
 
 rm -rf /disk/admin/modules/immich
-mkdir -p /disk/admin/modules/immich/upload
+mkdir -p /disk/admin/modules/immich/upload /disk/admin/modules/immich/model-cache
 
 cat > /disk/admin/modules/immich/env << EOF
 DB_PASSWORD=${DBPASSP}

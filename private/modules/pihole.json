@@ -42,6 +42,7 @@
 		"services": [],
 		"setup": true,
 		"setupDependencies": [],
-		"setupRoot": true
+		"setupRoot": true,
+		"addConfigBegin": "# FTL serves only its webserver.domain (pi.hole) and IP host names: 403 otherwise\n\tProxyPreserveHost Off"
 	}
 }

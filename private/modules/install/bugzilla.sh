@@ -6,6 +6,11 @@ apt-get -y install libcgi-pm-perl libemail-mime-perl libemail-sender-perl libema
 rm -rf $DIR
 mkdir -p $DIR
 rsync -a --exclude .git --exclude t /home/ai/build/cache/clone/bugzilla/ $DIR/
+# checksetup.pl of the reset creates the missing .htaccess of t/ and xt/ (HT_DEFAULT_DENY): it dies on the read-only tree
+for D in t xt; do
+	mkdir -p $DIR/$D
+	printf "# nothing in this directory is retrievable unless overridden by an .htaccess\n# in a subdirectory\n<IfModule mod_version.c>\n  <IfVersion < 2.4>\n    Deny from all\n  </IfVersion>\n  <IfVersion >= 2.4>\n    Require all denied\n  </IfVersion>\n</IfModule>\n<IfModule !mod_version.c>\n    Deny from all\n</IfModule>\n" > $DIR/$D/.htaccess
+done
 cd $DIR
 ln -sf /disk/admin/modules/bugzilla/data
 ln -sf /disk/admin/modules/bugzilla/localconfig

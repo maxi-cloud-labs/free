@@ -49,7 +49,8 @@ export PATH=$APP/machine-learning/venv/bin:$PATHOLD
 echo "PATH new: $PATH python: `python --version`"
 pip3 install uv
 cd machine-learning
-uv sync --no-install-project --no-install-workspace --extra cpu --no-cache --active --link-mode=copy
+# The venv of the module (--active needs VIRTUAL_ENV, unset here: uv installed into ./.venv of the build tree)
+UV_PROJECT_ENVIRONMENT=$APP/machine-learning/venv uv sync --no-install-project --no-install-workspace --extra cpu --no-cache --link-mode=copy || exit 1
 cd ..
 PATH=$PATHOLD
 export PATH=$PATHOLD

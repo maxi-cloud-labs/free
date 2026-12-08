@@ -1,0 +1,22 @@
+[Unit]
+Description=OmniVoice
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+# Gradio web UI (no "serve" command); models downloaded on first start into HF_HOME; --no-asr: no Whisper large (RAM)
+Environment=HF_HOME=/disk/admin/modules/omnivoice/hf GRADIO_ANALYTICS_ENABLED=False
+ExecStart=/usr/local/modules/omnivoice/bin/omnivoice-demo --ip 127.0.0.1 --port 8880 --device cpu --no-asr
+WorkingDirectory=/disk/admin/modules/omnivoice
+
+[Install]
+WantedBy=multi-user.target
