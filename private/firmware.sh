@@ -85,16 +85,19 @@ elif [ "$CLEAN" = "3" ]; then
 elif [ "$CLEAN" != "0" ]; then
 	rm -f ${DOWNLOAD}/*${CLEAN}*
 fi
-mkdir -p ${TMP_IMG}
-mkdir -p ${IMG}
-mkdir -p ${DOWNLOAD}
 NEED=0
 if [ ! -f ${TMP_IMG}/_os_.img ]; then
+	NEED=1
+fi
+if [ $FULL = 1 -a ! -d ${DOWNLOAD} ]; then
 	NEED=1
 fi
 if [ $FULL = 2 -a ! -f ${TMP_IMG}/_osfull_.img ]; then
 	NEED=1
 fi
+mkdir -p ${TMP_IMG}
+mkdir -p ${IMG}
+mkdir -p ${DOWNLOAD}
 if [ $NEED = 0 ]; then
 	echo "No rebuild"
 else
@@ -212,7 +215,7 @@ create() {
 	cd ${PP}
 }
 
-	create "" "$([ $FULL = 1 ] && echo 'download')"
+	create "" "$([ $FULL -gt 0 ] && echo 'download')"
 	if [ $FULL = 2 ]; then
 		create "full"
 	fi
