@@ -21,9 +21,9 @@
 		"temporary"
 	],
 	"proprietary": [
-		"Temp Mail",
+		"10MinuteMail",
 		"Guerrilla Mail",
-		"10MinuteMail"
+		"Temp Mail"
 	],
 	"default": {
 		"addLineInDirectory": "FallbackResource /index.php",
