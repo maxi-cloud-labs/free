@@ -37,6 +37,7 @@
 				"path": "/"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"transform"
 		],

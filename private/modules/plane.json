@@ -74,6 +74,7 @@
 				"path": "/plane-uploads/"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"planeapi",
 			"planeworker",

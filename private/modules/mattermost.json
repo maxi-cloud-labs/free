@@ -45,6 +45,7 @@
 				"path": "/api/v4/websocket"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"mattermost"
 		],

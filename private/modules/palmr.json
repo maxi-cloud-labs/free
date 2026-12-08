@@ -42,6 +42,7 @@
 				"path": "/"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"palmr",
 			"palmrweb"

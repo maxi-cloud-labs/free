@@ -70,6 +70,7 @@
 				"path": "/"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"openclaw"
 		],

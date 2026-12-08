@@ -54,6 +54,7 @@
 				"path": "/admin/_blazor"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"aliasvault",
 			"aliasvaultadmin",

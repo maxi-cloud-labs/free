@@ -46,6 +46,7 @@
 				"path": "/socket.io"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"affine"
 		],

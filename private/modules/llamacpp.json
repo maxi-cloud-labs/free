@@ -43,6 +43,7 @@
 				"path": "/"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"llamacpp"
 		],
