@@ -45,9 +45,6 @@
 				"path": "/"
 			}
 		],
-		"separateSquashfs": true,
-		"services": [
-			"ollama"
-		]
+		"separateSquashfs": true
 	}
 }
