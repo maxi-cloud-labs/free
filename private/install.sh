@@ -39,7 +39,7 @@ exit 0
 }
 
 PROD=0
-CLEANBUILD=1
+CLEANBUILD=0
 while getopts chp opt; do
 	case "$opt" in
 		c) CLEANBUILD=1;;
