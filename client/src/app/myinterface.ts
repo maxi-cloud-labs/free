@@ -81,11 +81,6 @@ export const CategoriesOrg = {
 
 export const CategoriesEx = {
 	...Categories,
-	"Recommended": {
-		name: "Recommended",
-		icon: "star-outline",
-		color: "yellow"
-	},
 	"Tag": {
 		name: "Tag",
 		icon: "bookmarks-outline",
@@ -100,8 +95,6 @@ export const CategoriesEx = {
 
 export const CategoriesBar = [
 	{ separator:false, value:CategoriesEx["All"] },
-	{ separator:true },
-	{ separator:false, value:CategoriesEx["Recommended"] },
 	{ separator:true },
 	{ separator:false, value:CategoriesEx["AI Generative"] },
 	{ separator:false, value:CategoriesEx["AI Agentic"] },

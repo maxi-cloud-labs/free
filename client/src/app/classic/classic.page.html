@@ -9,6 +9,10 @@
 							<ion-icon name="aperture-outline" class="w-4 h-4"></ion-icon>
 							{{L("Details")}}
 						</button>
+						<button text="Click this button to show the modules only available in a terminal window." stepPosition="left" (click)="showWeb = !showWeb; filterCards();" class="inline-flex items-center gap-2 px-4 py-2 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-modernthird transition-colors cursor-pointer" [class]="showWeb ? 'bg-modernthird' : 'bg-modernsecond'" [style]="showWeb ? 'bx-shadow:inset 0 2px 4px rgba(0, 0, 0, 0.2);' : ''" *ngIf="global.session?.user?.role !== 'user'">
+							<ion-icon name="globe-outline" class="w-4 h-4"></ion-icon>
+							<span class="whitespace-pre-wrap">{{L("Web modules")}}</span>
+						</button>
 						<button joyrideStep="anchor3" title="Terminal Modules" text="Click this button to show the modules only available in a terminal window." stepPosition="left" (click)="showTerminal = !showTerminal; filterCards();" class="inline-flex items-center gap-2 px-4 py-2 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-modernthird transition-colors cursor-pointer" [class]="showTerminal ? 'bg-modernthird' : 'bg-modernsecond'" [style]="showTerminal ? 'bx-shadow:inset 0 2px 4px rgba(0, 0, 0, 0.2);' : ''" *ngIf="global.session?.user?.role !== 'user'">
 							<ion-icon name="terminal-outline" class="w-4 h-4"></ion-icon>
 							<span class="whitespace-pre-wrap">{{L("Terminal modules")}}</span>
@@ -54,7 +58,7 @@
 					<div class="m-3" *ngIf="category == 'Torrent' && global.torrentDisabled()">{{L("Torrent apps are disabled.")}} <a *ngIf="global.session?.user?.role == 'admin'" routerLink="/settings" class="underline underline-offset-4 hover:text-white cursor-pointer">{{L("Change it in settings.")}}</a></div>
 					<div class="m-3" *ngIf="category == 'Tag' && filteredCards.length == 0">{{L("There is no tagged module. Use the icon")}} <ion-icon name="bookmark-outline" class="w-4 h-4"></ion-icon> {{L("to tag your prefered modules.")}}</div>
 		 			<div joyrideStep="anchor2" title="Modules" text="These are all available modules." stepPosition="top" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" *ngIf="presentation == 'cards'">
-						<div class="rounded-xl border border-white/10 p-3 shadow-lg flex flex-col text-white transition duration-300 hover:border-white/75" *ngFor="let card of filteredCards; let cc = index;" [class]="card.web != true ? 'bg-modernthird' : 'bg-modernsecond'">
+						<div class="rounded-xl bg-modernsecond border border-white/10 p-3 shadow-lg flex flex-col text-white transition duration-300 hover:border-white/75" *ngFor="let card of filteredCards; let cc = index;">
 							<div class="flex flex-col">
 								<div class="min-w-full flex items-center">
 									<p class="text-sm font-bold text-white">
@@ -63,7 +67,8 @@
 									</p>
 									<div class="flex-1"></div>
 									<span class="text-sm mr-2" *ngIf="showDetails">{{L("Nº")}}{{cc + 1}}</span>
-									<ion-icon [name]="card?.tag ? 'bookmarks-outline' : 'bookmark-outline'" class="w-5 h-5 mr-2 cursor-pointer" (click)="tag(card.module)" [class]="card?.tag ? '' : 'text-gray-400'" *ngIf="card.web"></ion-icon>
+									<ion-icon [name]="card?.tag ? 'bookmarks-outline' : 'bookmark-outline'" class="w-5 h-5 mr-2 cursor-pointer" (click)="tag(card.module)" [class]="card?.tag ? '' : 'text-gray-400'"></ion-icon>
+									<ion-icon name="terminal-outline" class="w-5 h-5 mr-2 cursor-pointer text-gray-400" *ngIf="!card.web"></ion-icon>
 									<ion-icon name="cloud-offline-outline" class="w-5 h-5 text-red-600 mr-2" *ngIf="card.web && (!card.enabled || card.notReady != 0)"></ion-icon>
 									<a routerLink="/controls" class="cursor-pointer"><ion-icon [name]="card.permissions[0] == '_public_' ? 'lock-open-outline' : 'lock-closed-outline'" class="w-5 h-5 mr-2" [class]="global.colorWord(card.permissions[0], false)" *ngIf="card.web && (card.enabled && card.notReady == 0)"></ion-icon></a>
 									<ion-icon name="settings-outline" (click)="settings(card.module)" class="w-6 h-6 mr-2 cursor-pointer" *ngIf="card.config || card.reset"></ion-icon>

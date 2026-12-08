@@ -32,6 +32,7 @@ sortDirection = { title:"asc", name:"asc", category:"asc" };
 category: string = "All";
 presentation: string = "cards";
 showDetails: boolean = false;
+showWeb: boolean = true;
 showTerminal: boolean = false;
 CategoriesBar = CategoriesBar;
 
@@ -98,6 +99,8 @@ validation(input, isFinalized, tokens, keywords) {
 
 filterCards() {
 	this.filteredCards = this.cards.filter(card => {
+		if (this.showWeb == false && card.web == true)
+			return false;
 		if (this.showTerminal == false && card.web == false)
 			return false;
 		if (this.category == "All")
