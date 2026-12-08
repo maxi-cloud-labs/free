@@ -68,7 +68,37 @@ if [ "$ERROR" = "1" ]; then
 	exit 1
 fi
 
-echo "Deal manually with download, apt-archives, pip and npm if needed. Press enter to continue and create tarball"
+HOMEAI=/tmp/2/home/ai
+if [ -d $HOMEAI ]; then
+	echo "################################"
+	echo "Cache pip: `du -sh $PP/../build/cache/pip`"
+	echo "Disk pip: `du -sh $HOMEAI/.cache/pip`"
+	echo " rm -rf $PP/../build/cache/pip"
+	echo " cp -a $HOMEAI/.cache/pip $PP/../build/cache/pip"
+	echo "################################"
+	echo "Cache npm: `du -sh $PP/../build/cache/npm`"
+	echo "Disk npm: `du -sh $HOMEAI/.npm`"
+	echo " rm -rf $PP/../build/cache/npm"
+	echo " cp -a $HOMEAI/.npm $PP/../build/cache/npm"
+	echo "################################"
+	echo "Need copy download:"
+	while read F; do
+		echo " cp $HOMEAI/build/cache/download/$F $PP/../build/cache/download/"
+	done < $HOMEAI/build/cache/download/.wget-downloaded
+	echo "################################"
+	ls $PP/../build/cache/download > /tmp/a
+	echo "Not needed anymore download:"
+	for F in `grep -Fxvf $HOMEAI/build/cache/download/.wget-used /tmp/a | xargs`; do echo " rm $PP/../build/cache/download/$F"; done
+	rm -f /tmp/a
+	echo "################################"
+	echo "Need copy apt:"
+	ls $PP/../build/cache/apt-archives/ > /tmp/a
+	ls /tmp/2/var/cache/apt/archives/ > /tmp/b
+	for F in `grep -Fxvf /tmp/a /tmp/b | xargs`; do if [ "$F" != "partial" ]; then echo " cp /tmp/2/var/cache/apt/archives/$F $PP/../build/cache/apt-archives/"; fi; done
+	rm -f /tmp/a /tmp/b
+fi
+echo "\nDeal manually with download, apt-archives, pip and npm if needed. Press enter to continue and create tarball"
+read l
 
 mv $PP/../build/cache.tbz2 $PP/../build/cache.tbz2.bak
 echo "Creation of cache.tbz2"
