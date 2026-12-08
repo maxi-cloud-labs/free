@@ -33,7 +33,7 @@
 			"id": 2,
 			"ram": 1024,
 			"storage": 1024,
-			"run": "OLLAMA_HOST=0.0.0.0:11434 /usr/local/modules/ollama/ollama serve"
+			"run": "OLLAMA_HOST=0.0.0.0:11434 /usr/local/modules/ollama/bin/ollama serve"
 		},
 		"enabled": true,
 		"localPort": 9513,
