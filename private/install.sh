@@ -152,7 +152,7 @@ MM=$PP/modules
 INSTALL_LIST=`find $MM -name "*.json" -printf "%f\n" | sort`
 INSTALL_TOTAL=`echo "$INSTALL_LIST" | wc -l`
 INSTALL_COUNT=1
-# The tree of a clone module at the revision of its json (CLONE of modules-install-helper.sh), when clone.tbz2 doesn't have it
+# The tree of a clone module at the revision of its json (CLONE of modules-install-helper.sh), when cache.tbz2 doesn't have it
 clone() {
 	echo "Clone $1"
 	(. "$PP/modules-install-helper.sh" > /dev/null; CLONE "$(jq -r .github "$PP/modules/$1.json")" "$(jq -r .version "$PP/modules/$1.json")" "$1")
