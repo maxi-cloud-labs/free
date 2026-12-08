@@ -283,13 +283,12 @@ EOF
 	losetup -d ${LOSETUP}
 }
 
-if [ $FULL = 2 ]; then
-	image "full"
-	echo "rm -f ${TMP_IMG}/_osfull_.img"
-else
-	image ""
-	rm -f ${TMP_IMG}/_os_.img
-fi
+image "$([ $FULL = 2 ] && echo 'full')"
+rm -rf ${TMP_IMG}/
+#To access _os*_.img:
+#mount -o loop,offset=138412032 build/img/maxi-full-arm64.img /tmp/2
+#cp /tmp/2/fs/img/_os*_.img ...
+#umount /tmp/2
 
 DATEFINISH=`date +%s`
 DELTA=$((DATEFINISH - DATESTART))
