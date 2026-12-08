@@ -167,10 +167,13 @@ else
 
 create() {
 	grep -v -e '^#' -e '^$' ${PP}/private/squashfs-exclude.txt > /tmp/squashfs-exclude.txt
-	if [ "m$1" = "mfull" ]; then
-		LIST=""
-	else
-		LIST=$(jq -r 'to_entries[] | select(.value.separateSquashfs == true) | .key' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesdefault.json)
+	LIST=""
+	if [ "$1" != "full" ]; then
+		for MODULEJSON in `ls ${PP}/private/modules | grep .json`; do
+			if jq -e '.default.separateSquashfs' "${PP}/private/modules/${MODULEJSON}" 2>&1 > /dev/null; then
+				LIST="$LIST ${MODULEJSON%.json}"
+			fi
+		done
 	fi
 	if [ ! -f ${TMP_IMG}/_os${1}_.img ]; then
 		for MODULE in ${LIST}; do
@@ -188,7 +191,7 @@ create() {
 		DELTAS=$((DATEFINISHS - DATESTARTS))
 		echo "Squashfs done in $((DELTAS / 60))m $((DELTAS % 60))s"
 	fi
-	if [ $FULL -gt 0 ]; then
+	if [ "$2" = "download" ]; then
 		# <module>-<version>.img (version file-name safe in modulesdefault.json) and its sha256: both go to
 		# https://maxi.cloud/download/ for the devices without the image (img.sh -d)
 		for MODULE in ${LIST}; do
@@ -209,7 +212,7 @@ create() {
 	cd ${PP}
 }
 
-	create ""
+	create "" "$([ $FULL = 1 ] && echo 'download')"
 	if [ $FULL = 2 ]; then
 		create "full"
 	fi
