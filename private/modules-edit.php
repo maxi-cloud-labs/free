@@ -19,6 +19,9 @@ foreach ($files as $file) {
 	$module = json_decode($data, true);
 	$module["keywords"] = implode(",", $module["keywords"]);
 	$module["proprietary"] = implode(",", $module["proprietary"]);
+	$module["separateSquashfs"] = isset($module["default"]["separateSquashfs"]);
+	$module["hibernation"] = isset($module["default"]["hibernation"]);
+	$module["container"] = isset($module["default"]["container"]);
 	$module["reverseProxy"] = isset($module["default"]["reverseProxy"]) ? "1" : "";
 	$module["services"] = implode(",", $module["default"]["services"] ?? array());
 	$modulesDefault[$module["module"]] = $module["default"];
@@ -54,6 +57,9 @@ for ($i = 1; $i < count($modules); $i++) {
 	$out["recommended"] = $out["recommended"] === "1";
 	$out["web"] = $out["web"] === "1";
 	$out["default"] = $modulesDefault[$m[0]];
+	unset($out["separateSquashfs"]);
+	unset($out["hibernation"]);
+	unset($out["container"]);
 	unset($out["reverseProxy"]);
 	unset($out["services"]);
 	$out["keywords"] = explode(",", $out["keywords"]);
