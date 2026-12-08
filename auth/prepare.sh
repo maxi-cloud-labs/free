@@ -2,7 +2,8 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for run [-c -d -h -i]"
+echo "Usage for run [-b -c -d -h -i]"
+echo "b:	build on PC"
 echo "c:	Clean on PC"
 echo "d:	Light clean on PC"
 echo "h:	Print this usage and exit"
@@ -10,10 +11,12 @@ echo "i:	Install during install"
 exit 0
 }
 
+BUILD=0
 CLEAN=0
 INSTALL=0
-while getopts cdhi opt; do
+while getopts bcdhi opt; do
 	case "$opt" in
+		b) BUILD=1;;
 		c) CLEAN=1;;
 		d) CLEAN=2;;
 		h) helper;;
@@ -37,6 +40,13 @@ if [ $INSTALL = 1 ]; then
 	rm -rf /usr/local/modules/betterauth
 	cp -a betterauth /usr/local/modules
 	cp -a node_modules /usr/local/modules/betterauth
+elif [ $BUILD = 1 ]; then
+	#On PC only
+	npm install --dangerously-allow-all-scripts
+	ENVOLD=`cat .env`
+	sed -i -e 's/PRODUCTION=false/PRODUCTION=true/' .env
+	npm run build
+	echo -n $ENVOLD > .env
 elif [ $CLEAN = 1 ]; then
 	#On PC only
 	echo "{}" > ../rootfs/disk/admin/modules/_config_/_core_.json
