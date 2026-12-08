@@ -283,9 +283,11 @@ EOF
 }
 
 image ""
+rm -f ${TMP_IMG}/_os_.img
 if [ $FULL = 2 ]; then
 	image "full"
 fi
+echo "rm -f ${TMP_IMG}/_osfull_.img"
 
 DATEFINISH=`date +%s`
 DELTA=$((DATEFINISH - DATESTART))
