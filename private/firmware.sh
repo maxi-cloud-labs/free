@@ -215,9 +215,10 @@ create() {
 	cd ${PP}
 }
 
-	create "" "$([ $FULL -gt 0 ] && echo 'download')"
 	if [ $FULL = 2 ]; then
 		create "full"
+	else
+		create "" "$([ $FULL -gt 0 ] && echo 'download')"
 	fi
 fi
 sync
@@ -282,12 +283,13 @@ EOF
 	losetup -d ${LOSETUP}
 }
 
-image ""
-rm -f ${TMP_IMG}/_os_.img
 if [ $FULL = 2 ]; then
 	image "full"
+	echo "rm -f ${TMP_IMG}/_osfull_.img"
+else
+	image ""
+	rm -f ${TMP_IMG}/_os_.img
 fi
-echo "rm -f ${TMP_IMG}/_osfull_.img"
 
 DATEFINISH=`date +%s`
 DELTA=$((DATEFINISH - DATESTART))
