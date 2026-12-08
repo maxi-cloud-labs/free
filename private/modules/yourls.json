@@ -6,7 +6,6 @@
 	"version": "1.10.6",
 	"installMethod": "clone",
 	"web": true,
-	"recommended": false,
 	"database": "MySQL",
 	"github": "YOURLS/YOURLS",
 	"description": "A self-hosted URL shortening service with custom links, click statistics, and link management.",

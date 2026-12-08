@@ -6,7 +6,6 @@
 	"version": "v3.2.1",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "PostgreSQL",
 	"github": "plausible/analytics",
 	"description": "A privacy-focused web analytics service with lightweight tracking, traffic reports, and conversion goals.",

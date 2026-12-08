@@ -6,7 +6,6 @@
 	"version": "",
 	"installMethod": "download",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "meilisearch/meilisearch",
 	"description": "A fast, typo-tolerant search engine for full-text and AI-assisted searches in applications.",

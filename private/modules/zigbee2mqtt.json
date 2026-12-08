@@ -6,7 +6,6 @@
 	"version": "2.5.1",
 	"installMethod": "npm",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "Koenkk/zigbee2mqtt",
 	"description": "A Zigbee-to-MQTT bridge for connecting smart-home devices without proprietary hubs.",

@@ -6,7 +6,6 @@
 	"version": "2026.11.26",
 	"installMethod": "download",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "jmbannon/ytdl-sub",
 	"description": "An automated subscription downloader for archiving YouTube channels and playlists with media metadata.",

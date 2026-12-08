@@ -6,7 +6,6 @@
 	"version": "v0.21.0",
 	"installMethod": "download",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "getzola/zola",
 	"description": "A fast static website generator with templates, Markdown content, and built-in site tools.",

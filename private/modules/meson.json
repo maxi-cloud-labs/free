@@ -6,7 +6,6 @@
 	"version": "1.7.0",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "mesonbuild/meson",
 	"description": "A fast cross-platform build system for configuring and compiling software.",

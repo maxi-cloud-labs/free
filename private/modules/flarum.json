@@ -6,7 +6,6 @@
 	"version": "v2.0.0",
 	"installMethod": "clone",
 	"web": true,
-	"recommended": false,
 	"database": "MySQL",
 	"github": "flarum/flarum",
 	"description": "A streamlined discussion forum platform for building and moderating online communities.",

@@ -6,7 +6,6 @@
 	"version": "5.4.2",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "podman-container-tools/podman",
 	"description": "A daemonless container engine for building, running, and managing OCI containers and pods with rootless support.",

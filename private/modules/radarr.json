@@ -6,7 +6,6 @@
 	"version": "v7.0.3.10918",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "Radarr/Radarr",
 	"description": "An automated movie collection manager for monitoring releases, downloads, and library organization.",

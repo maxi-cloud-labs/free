@@ -6,7 +6,6 @@
 	"version": "2.47.3",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "git/git",
 	"description": "A distributed version control system for tracking code changes and collaborating on software projects.",

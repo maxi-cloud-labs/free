@@ -6,7 +6,6 @@
 	"version": "1.6.22",
 	"installMethod": "apt",
 	"web": true,
-	"recommended": true,
 	"database": "SQLite",
 	"github": "roundcube/roundcubemail",
 	"description": "A browser-based email client for reading, composing, and organizing IMAP mailboxes.",

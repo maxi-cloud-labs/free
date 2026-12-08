@@ -6,7 +6,6 @@
 	"version": "version/2026.8.5",
 	"installMethod": "download",
 	"web": true,
-	"recommended": true,
 	"database": "PostgreSQL",
 	"github": "goauthentik/authentik",
 	"description": "An identity provider for centralized authentication, single sign-on, and access management across applications.",

@@ -6,7 +6,6 @@
 	"version": "v3.1.0.5799",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "Prowlarr/Prowlarr",
 	"description": "A centralized indexer manager for configuring Usenet and torrent sources across media apps.",

@@ -6,7 +6,6 @@
 	"version": "1.7.0",
 	"installMethod": "clone",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "LibrePhotos/librephotos",
 	"description": "A private photo management service for organizing albums, recognizing faces, and searching pictures.",

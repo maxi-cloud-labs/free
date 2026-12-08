@@ -6,7 +6,6 @@
 	"version": "v3.20.256-lts",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "PostgreSQL",
 	"github": "ToolJet/ToolJet",
 	"description": "An AI-assisted internal application builder for assembling dashboards, business tools, and connected workflows.",

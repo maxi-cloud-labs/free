@@ -6,7 +6,6 @@
 	"version": "v0.32.0",
 	"installMethod": "clone",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "TabbyML/tabby",
 	"description": "A self-hosted AI coding assistant for code completions, developer chat, and programming help.",

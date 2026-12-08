@@ -6,7 +6,6 @@
 	"version": "4.7.3",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "PostgreSQL",
 	"github": "formbricks/formbricks",
 	"description": "A survey and feedback platform for creating forms, collecting responses, and analyzing user insights.",

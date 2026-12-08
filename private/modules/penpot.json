@@ -6,7 +6,6 @@
 	"version": "2.13.3",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "PostgreSQL",
 	"github": "penpot/penpot",
 	"description": "A collaborative interface design platform for UI mockups, prototypes, and developer handoff.",

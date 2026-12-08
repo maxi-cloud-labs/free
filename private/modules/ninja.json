@@ -6,7 +6,6 @@
 	"version": "1.12.1",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "ninja-build/ninja",
 	"description": "A lightweight build executor focused on fast, incremental software compilation.",

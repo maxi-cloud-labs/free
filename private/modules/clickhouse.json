@@ -6,7 +6,6 @@
 	"version": "26.8.53.10",
 	"installMethod": "apt-source",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "ClickHouse/ClickHouse",
 	"description": "A column-oriented database for fast analytical queries over large volumes of events and logs.",

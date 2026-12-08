@@ -6,7 +6,6 @@
 	"version": "v2.6.0",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "MongoDB",
 	"github": "appsmithorg/appsmith",
 	"description": "A low-code application builder for creating internal dashboards and admin panels connected to databases and APIs.",

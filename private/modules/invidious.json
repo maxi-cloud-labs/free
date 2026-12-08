@@ -6,7 +6,6 @@
 	"version": "v2.20261114.0",
 	"installMethod": "clone",
 	"web": true,
-	"recommended": true,
 	"database": "PostgreSQL",
 	"github": "iv-org/invidious",
 	"description": "A privacy-focused alternative YouTube interface for browsing and watching videos with less tracking.",

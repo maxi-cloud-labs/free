@@ -6,7 +6,6 @@
 	"version": "v2.10.0",
 	"installMethod": "clone",
 	"web": true,
-	"recommended": false,
 	"database": "MySQL",
 	"github": "projectsend/projectsend",
 	"description": "A private client file portal for uploading, organizing, and distributing shared documents.",

@@ -6,7 +6,6 @@
 	"version": "3.10.13",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "",
 	"description": "An SMTP mail transfer server for routing, sending, and delivering email messages.",

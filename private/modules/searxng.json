@@ -6,7 +6,6 @@
 	"version": "21ec6283",
 	"installMethod": "clone",
 	"web": true,
-	"recommended": true,
 	"database": "",
 	"github": "searxng/searxng",
 	"description": "A privacy-focused metasearch engine for combining results from multiple search providers.",

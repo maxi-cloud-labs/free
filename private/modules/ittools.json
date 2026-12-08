@@ -6,7 +6,6 @@
 	"version": "v2024.10.22-7ca5933",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "",
 	"github": "CorentinTh/it-tools",
 	"description": "A collection of browser-based developer utilities for formatting, encoding, converting, and generating data.",

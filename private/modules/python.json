@@ -6,7 +6,6 @@
 	"version": "3.13.18",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "python/cpython",
 	"description": "A versatile programming language for automation, web services, data processing, and AI.",

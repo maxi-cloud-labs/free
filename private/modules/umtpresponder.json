@@ -6,7 +6,6 @@
 	"version": "umtprd-1.8.1",
 	"installMethod": "clone",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "viveris/uMTP-Responder",
 	"description": "A lightweight Linux USB MTP responder for transferring files to connected devices.",

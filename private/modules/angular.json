@@ -6,7 +6,6 @@
 	"version": "20.3.9",
 	"installMethod": "npm",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "angular/angular",
 	"description": "A TypeScript web application framework for interactive websites and single-page applications.",

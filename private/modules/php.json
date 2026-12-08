@@ -6,7 +6,6 @@
 	"version": "8.4",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "php/php-src",
 	"description": "A server-side scripting language for creating dynamic websites and web applications.",

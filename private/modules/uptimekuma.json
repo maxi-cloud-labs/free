@@ -6,7 +6,6 @@
 	"version": "2.0.2",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "louislam/uptime-kuma",
 	"description": "A self-hosted uptime monitor with service checks, downtime alerts, and public status pages.",

@@ -6,7 +6,6 @@
 	"version": "v1.0.0-rc.52",
 	"installMethod": "clone",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "QuantumNous/new-api",
 	"description": "A centralized AI model gateway for routing and translating requests across different LLM providers.",

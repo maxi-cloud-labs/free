@@ -6,7 +6,6 @@
 	"version": "1.42.10",
 	"installMethod": "pip",
 	"web": true,
-	"recommended": false,
 	"database": "PostgreSQL",
 	"github": "khoj-ai/khoj",
 	"description": "A personal AI assistant for searching notes, researching questions, and automating tasks with connected knowledge.",

@@ -6,7 +6,6 @@
 	"version": "14.2.0",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "gcc-mirror/gcc",
 	"description": "A compiler collection for C, C++, and other programming languages.",

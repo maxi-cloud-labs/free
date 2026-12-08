@@ -6,7 +6,6 @@
 	"version": "0.3.5",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "google/fscrypt",
 	"description": "A Linux filesystem encryption manager for protecting files and directories at rest.",

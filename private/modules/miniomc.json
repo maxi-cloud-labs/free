@@ -6,7 +6,6 @@
 	"version": "RELEASE.2025-08-13T08-35-41Z",
 	"installMethod": "clone",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "minio/mc",
 	"description": "A command-line manager for browsing, copying, and administering S3-compatible object storage.",

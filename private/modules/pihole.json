@@ -6,7 +6,6 @@
 	"version": "v6.6",
 	"installMethod": "clone",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "pi-hole/pi-hole",
 	"description": "A network-wide DNS filtering service for blocking ads, trackers, and unwanted domains.",

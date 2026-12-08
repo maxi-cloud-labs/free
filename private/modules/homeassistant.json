@@ -6,7 +6,6 @@
 	"version": "2025.10.3",
 	"installMethod": "pip",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "home-assistant/core",
 	"description": "A private home automation hub for controlling smart devices, routines, and connected sensors.",

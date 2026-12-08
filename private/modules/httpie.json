@@ -6,7 +6,6 @@
 	"version": "3.2.4",
 	"installMethod": "deb",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "httpie/cli",
 	"description": "A friendly command-line HTTP client for API requests, JSON responses, and testing endpoints.",

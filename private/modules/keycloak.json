@@ -6,7 +6,6 @@
 	"version": "26.8.2",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "MySQL",
 	"github": "keycloak/keycloak",
 	"description": "An identity and access management server with single sign-on, identity federation, and role-based authorization.",

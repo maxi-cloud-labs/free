@@ -6,7 +6,6 @@
 	"version": "21.0.9",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "openjdk/jdk",
 	"description": "An object-oriented programming language and runtime for cross-platform applications.",

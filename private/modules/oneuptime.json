@@ -6,7 +6,6 @@
 	"version": "18.3.0",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "PostgreSQL",
 	"github": "OneUptime/oneuptime",
 	"description": "An all-in-one observability platform for uptime checks, incidents, alerts, and service status.",

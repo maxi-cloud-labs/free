@@ -6,7 +6,6 @@
 	"version": "v3.1.6.5079",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "Lidarr/Lidarr",
 	"description": "An automated music collection manager for tracking artists, releases, and downloads.",

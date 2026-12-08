@@ -6,7 +6,6 @@
 	"version": "release-2.29.0",
 	"installMethod": "clone",
 	"web": true,
-	"recommended": false,
 	"database": "MySQL",
 	"github": "mantisbt/mantisbt",
 	"description": "A web-based bug tracking system for software issues, defect reports, and project teams.",

@@ -6,7 +6,6 @@
 	"version": "0.131.0",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "gohugoio/hugo",
 	"description": "A fast static website generator for blogs, documentation, and content-driven sites.",

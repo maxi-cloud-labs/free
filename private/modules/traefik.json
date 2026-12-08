@@ -6,7 +6,6 @@
 	"version": "v3.7.18",
 	"installMethod": "download",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "traefik/traefik",
 	"description": "An application reverse proxy with automatic service discovery, traffic routing, and container integration.",

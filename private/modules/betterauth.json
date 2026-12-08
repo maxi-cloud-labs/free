@@ -6,7 +6,6 @@
 	"version": "1.3.27",
 	"installMethod": "npm",
 	"web": false,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "better-auth/better-auth",
 	"description": "A TypeScript authentication framework for user sign-in, sessions, and account security.",

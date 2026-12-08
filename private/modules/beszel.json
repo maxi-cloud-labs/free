@@ -6,7 +6,6 @@
 	"version": "v0.21.1",
 	"installMethod": "download",
 	"web": true,
-	"recommended": true,
 	"database": "SQLite",
 	"github": "henrygd/beszel",
 	"description": "A lightweight server monitoring dashboard with resource history, container statistics, and alerts.",

@@ -6,7 +6,6 @@
 	"version": "v0.65.3",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "MySQL",
 	"github": "metabase/metabase",
 	"description": "A business intelligence platform for querying databases, exploring data, and sharing reports and dashboards.",

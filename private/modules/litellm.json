@@ -6,7 +6,6 @@
 	"version": "1.81.15",
 	"installMethod": "pip",
 	"web": true,
-	"recommended": false,
 	"database": "PostgreSQL",
 	"github": "BerriAI/litellm",
 	"description": "A unified LLM API gateway for routing model requests, monitoring costs, and applying guardrails.",

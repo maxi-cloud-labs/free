@@ -25,7 +25,6 @@ Each module is described by an exhaustive json config file. All the top-level pr
 	"version": "The installed version of the module, usually the latest release or tag on the GitHub repository, or a short commit hash.",
 	"installMethod": "The main installation method of the module ('apt', 'apt (source)', 'deb', 'wget', 'tar', 'clone', 'npm', 'pip', '?').",
 	"web": "A boolean if the module has a web interface. If true, default.localPort is mandatory.",
-	"recommended": "A boolean if the module is a 'recommended' module.",
 	"database": "The database used by the module ('SQLite', 'MySQL', 'PostgreSQL', 'MongoDB', 'BoltDB'), or an empty string.",
 	"github": "The GitHub repository as 'owner/repo' (not a URL), or an empty string if there is none or if it's shared with another module.",
 	"description": "A one-sentence description of the module, ending with a period (translated).",

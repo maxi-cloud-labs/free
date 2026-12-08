@@ -6,7 +6,6 @@
 	"version": "v2026.11.09",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "MySQL",
 	"github": "huginn/huginn",
 	"description": "An event automation platform with agents for monitoring services, transforming data, and triggering actions.",

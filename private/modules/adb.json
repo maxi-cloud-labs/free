@@ -6,7 +6,6 @@
 	"version": "34.0.5",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "",
 	"description": "A command-line bridge for Android device debugging, application installation, and file transfer.",

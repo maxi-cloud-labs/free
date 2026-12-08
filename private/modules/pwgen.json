@@ -6,7 +6,6 @@
 	"version": "2.08",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "tytso/pwgen",
 	"description": "A command-line generator for random, memorable, and secure passwords.",

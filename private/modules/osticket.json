@@ -6,7 +6,6 @@
 	"version": "v1.18.4",
 	"installMethod": "clone",
 	"web": true,
-	"recommended": false,
 	"database": "MySQL",
 	"github": "osTicket/osTicket",
 	"description": "A help desk ticketing system for organizing customer requests and support conversations.",

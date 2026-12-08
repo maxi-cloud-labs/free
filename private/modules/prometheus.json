@@ -6,7 +6,6 @@
 	"version": "2.53.3",
 	"installMethod": "apt",
 	"web": true,
-	"recommended": false,
 	"database": "",
 	"github": "prometheus/prometheus",
 	"description": "A metrics monitoring system with time-series storage, a query language, and alerting rules.",

@@ -6,7 +6,6 @@
 	"version": "20261123.2",
 	"installMethod": "download",
 	"web": false,
-	"recommended": true,
 	"database": "",
 	"github": "gvisor/gvisor",
 	"description": "A container sandbox runtime with an application kernel that isolates workloads from the host system.",

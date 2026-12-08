@@ -6,7 +6,6 @@
 	"version": "4.1.18",
 	"installMethod": "npm",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "tailwindlabs/tailwindcss",
 	"description": "A utility-first CSS framework for styling responsive websites and interfaces with reusable classes.",

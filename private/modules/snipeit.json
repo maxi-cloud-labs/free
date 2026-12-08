@@ -6,7 +6,6 @@
 	"version": "v8.8.3",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "MySQL",
 	"github": "grokability/snipe-it",
 	"description": "An IT asset management system for tracking hardware, software licenses, assignments, and equipment history.",

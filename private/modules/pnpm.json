@@ -6,7 +6,6 @@
 	"version": "10.26.0",
 	"installMethod": "npm",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "pnpm/pnpm",
 	"description": "A fast, space-efficient JavaScript package manager for projects and monorepos.",

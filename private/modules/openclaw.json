@@ -6,7 +6,6 @@
 	"version": "2026.2.6-3",
 	"installMethod": "npm",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "openclaw/openclaw",
 	"description": "A personal AI assistant platform for taking actions, using tools, and automating everyday tasks.",

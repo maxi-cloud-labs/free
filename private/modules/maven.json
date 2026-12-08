@@ -6,7 +6,6 @@
 	"version": "3.9.9",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "apache/maven",
 	"description": "A Java project build and dependency management tool based on reusable project configurations.",

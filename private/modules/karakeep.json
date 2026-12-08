@@ -6,7 +6,6 @@
 	"version": "v0.26.0",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "karakeep-app/karakeep",
 	"description": "A bookmark manager for saving links, notes, and images with AI tags and full-text search.",

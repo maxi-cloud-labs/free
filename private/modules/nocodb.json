@@ -6,7 +6,6 @@
 	"version": "2026.06.1",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "nocodb/nocodb",
 	"description": "A spreadsheet-style database platform for organizing records, building forms, and sharing structured data.",

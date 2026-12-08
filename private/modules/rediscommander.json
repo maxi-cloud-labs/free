@@ -6,7 +6,6 @@
 	"version": "0.9.0",
 	"installMethod": "npm",
 	"web": true,
-	"recommended": false,
 	"database": "",
 	"github": "joeferner/redis-commander",
 	"description": "A browser-based Redis dashboard for viewing, editing, and managing keys and stored data.",

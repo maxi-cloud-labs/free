@@ -6,7 +6,6 @@
 	"version": "5.1.4",
 	"installMethod": "deb",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "qbittorrent/qBittorrent",
 	"description": "A full-featured BitTorrent client for downloading, organizing, and remotely managing torrents.",

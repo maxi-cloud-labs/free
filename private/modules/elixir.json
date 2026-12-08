@@ -6,7 +6,6 @@
 	"version": "1.18.3",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "elixir-lang/elixir",
 	"description": "A functional programming language for concurrent, scalable, and fault-tolerant applications.",

@@ -6,7 +6,6 @@
 	"version": "26.11.0",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "usememos/memos",
 	"description": "A lightweight personal note-taking service with Markdown, tags, search, and a chronological journal.",

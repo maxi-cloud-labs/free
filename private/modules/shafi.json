@@ -6,7 +6,6 @@
 	"version": "e55e339f",
 	"installMethod": "clone",
 	"web": true,
-	"recommended": false,
 	"database": "",
 	"github": "dealfonso/shafi",
 	"description": "A private self-hosted file transfer service for sharing downloads through simple links.",

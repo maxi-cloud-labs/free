@@ -6,7 +6,6 @@
 	"version": "1.9.3",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "caronc/apprise",
 	"description": "A unified notification service for sending alerts across messaging, email, and push platforms.",

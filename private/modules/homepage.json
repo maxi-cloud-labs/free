@@ -6,7 +6,6 @@
 	"version": "v2.8.0",
 	"installMethod": "download",
 	"web": true,
-	"recommended": true,
 	"database": "",
 	"github": "gethomepage/homepage",
 	"description": "A customizable service dashboard with application links, status widgets, and container integrations.",

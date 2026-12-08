@@ -6,7 +6,6 @@
 	"version": "6ac2c28",
 	"installMethod": "clone",
 	"web": true,
-	"recommended": false,
 	"database": "PostgreSQL",
 	"github": "TeamPiped/Piped",
 	"description": "An alternative YouTube frontend for privacy-conscious video browsing and ad-free playback.",

@@ -6,7 +6,6 @@
 	"version": "",
 	"installMethod": "clone",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "Privex/postfix-parser",
 	"description": "A mail log parser for inspecting Postfix message delivery, errors, and SMTP activity.",

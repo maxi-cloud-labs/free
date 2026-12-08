@@ -6,7 +6,6 @@
 	"version": "v26.09.3",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "MySQL",
 	"github": "BookStackApp/BookStack",
 	"description": "A team documentation platform for organizing shared knowledge into books, chapters, and searchable pages.",

@@ -6,7 +6,6 @@
 	"version": "8.0.46",
 	"installMethod": "deb",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "mysql/mysql-server",
 	"description": "A relational SQL database server for storing application data and processing transactions.",

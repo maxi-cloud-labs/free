@@ -6,7 +6,6 @@
 	"version": "1.26.3",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "nginx/nginx",
 	"description": "A high-performance web server and reverse proxy for hosting sites and balancing traffic.",

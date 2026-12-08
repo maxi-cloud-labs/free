@@ -6,7 +6,6 @@
 	"version": "1.6.0",
 	"installMethod": "pip",
 	"web": true,
-	"recommended": false,
 	"database": "",
 	"github": "Sanster/IOPaint",
 	"description": "An AI-powered image inpainting editor for removing objects, fixing defects, and replacing image content.",

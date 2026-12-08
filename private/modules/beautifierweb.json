@@ -6,7 +6,6 @@
 	"version": "4b9bb028",
 	"installMethod": "clone",
 	"web": true,
-	"recommended": false,
 	"database": "",
 	"github": "beautifier/beautifier.io",
 	"description": "An online editor for beautifying and formatting JavaScript, HTML, and CSS code.",

@@ -6,7 +6,6 @@
 	"version": "v2.26.2",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "advplyr/audiobookshelf",
 	"description": "A personal server for streaming audiobooks and podcasts with synchronized listening progress.",

@@ -6,7 +6,6 @@
 	"version": "19.0",
 	"installMethod": "apt",
 	"web": false,
-	"recommended": false,
 	"database": "",
 	"github": "llvm/llvm-project",
 	"description": "A C-family compiler frontend for C, C++, and Objective-C using LLVM.",

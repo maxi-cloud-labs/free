@@ -6,7 +6,6 @@
 	"version": "2.1.7",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "SQLite",
 	"github": "syncthing/syncthing",
 	"description": "A private peer-to-peer file synchronization service for keeping folders consistent across devices.",

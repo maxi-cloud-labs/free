@@ -6,7 +6,6 @@
 	"version": "v1.12.0",
 	"installMethod": "download",
 	"web": true,
-	"recommended": false,
 	"database": "PostgreSQL",
 	"github": "outline/outline",
 	"description": "A collaborative knowledge base for writing, organizing, and searching team documentation and internal guides.",
