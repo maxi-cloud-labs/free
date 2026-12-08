@@ -127,11 +127,20 @@ foreach ($files as $file) {
 		array_push($modulesHibernation, $name);
 	if (isset($module["default"]["container"]))
 		array_push($modulesContainer, $name);
+	if (isset($module["default"]["services"]) && !file_exists($modulesPath . "/reset/" . $name . ".sh")) {
+		if ($name != "_core_" && $name != "frp" && $name != "betterauthstudio" && $name != "webssh2")
+		$errorMsg[] = sprintf("Error service/reset: %s\n", $name);
+	}
+	if (isset($module["default"]["hibernate"]) && !isset($module["default"]["services"]))
+		$errorMsg[] = sprintf("Error hibernate: %s\n", $name);
 	if (isset($module["default"]["separateSquashfs"])) {
-		if (!isset($module["default"]["hibernation"]) && !isset($module["default"]["container"]))
-			$errorMsg[] = sprintf("Error separateSquashfs1: %s\n", $name);
-		else if (!isset($module["default"]["services"]))
-			$errorMsg[] = sprintf("Error separateSquashfs2: %s\n", $name);
+		$ok = 0;
+		if (isset($module["default"]["container"]) || isset($module["default"]["hibernate"]))
+			$ok = 1;
+		else if (isset($module["default"]["services"]) && file_exists($modulesPath . "/reset/" . $name . ".sh"))
+			$ok = 1;
+		if ($ok != 1)
+			$errorMsg[] = sprintf("Error separateSquashfs: %s\n", $name);
 	}
 	if (!isset($modulesStatus[$module["installMethod"]]))
 		$modulesStatus[$module["installMethod"]] = array();
@@ -200,5 +209,6 @@ if (!is_dir(__DIR__ . "/../build"))
 	mkdir(__DIR__ . "/../build");
 file_put_contents(__DIR__ . "/../build/README-modules.md", $modulesMarkdownHeader . implode("\n", $modulesMarkdown) . $modulesMarkdownFooter);
 system("cp " . __DIR__ . "/modules/reset/* " . __DIR__ . "/../rootfs/usr/local/modules/_core_/reset/");
+sort($errorMsg);	
 printf("%s\n", trim(implode("", $errorMsg)));
 ?>
