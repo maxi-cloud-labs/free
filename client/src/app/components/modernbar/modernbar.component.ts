@@ -20,6 +20,7 @@ private documentClickListener: (() => void) | null = null;
 cards = this.global.modulesData;
 category: string = "All";
 showUserMenu = false;
+showDemoMenu = false;
 searchedCards = [];
 searchedGithubStars;
 CategoriesOrgO = Object.values(CategoriesOrg);
@@ -38,6 +39,7 @@ constructor(public global: Global, private cdr: ChangeDetectorRef, private route
 			this.showSidebar = false;
 			this.showMenuCategories = false;
 			this.showUserMenu = false;
+			this.showDemoMenu = false;
 			this.searchCards();
 			this.cdr.markForCheck();
 		}

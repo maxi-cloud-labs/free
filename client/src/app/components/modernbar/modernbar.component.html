@@ -161,7 +161,7 @@
 		</nav>
 	</div>
 </aside>
-<header (window:keydown.escape)="showSidebar = false; showUserMenu = false" class="relative flex flex-wrap items-center gap-2 sm:gap-3 px-4 py-4 text-white sm:px-6 lg:flex-nowrap lg:px-8">
+<header (window:keydown.escape)="showSidebar = false; showUserMenu = false; showDemoMenu = false" class="relative flex flex-wrap items-center gap-2 sm:gap-3 px-4 py-4 text-white sm:px-6 lg:flex-nowrap lg:px-8">
 	<button type="button" (click)="showSidebar = !showSidebar" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-modernsecond transition-colors hover:bg-modernthird cursor-pointer">
 		<ion-icon name="menu-outline" class="w-6 h-6 text-white"></ion-icon>
 	</button>
@@ -298,18 +298,60 @@
 			</div>
 			}
 		</div>
-		<div class="flex flex-row gap-4" *ngIf="global.demo">
-			<button (click)="global.logoutRedirect();" class="w-12 h-12 bg-modernsecond rounded-xl flex items-center justify-center cursor-pointer">
+		<!-- Demo menu begin -->
+		<div class="relative flex flex-row gap-2 sm:gap-3" *ngIf="global.demo">
+			<button type="button" (click)="global.logoutRedirect();" title="{{LG('Log in')}}" aria-label="Log in" class="h-11 min-w-11 px-3 bg-modernsecond hover:bg-modernthird rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer">
 				<ion-icon name="log-in-outline" class="h-6 w-6"></ion-icon>
+				<span class="hidden md:inline text-sm font-medium">{{LG("Log in")}}</span>
 			</button>
-			<a routerLink="/free" class="w-12 h-12 bg-green-700 rounded-xl flex items-center justify-center cursor-pointer">
-				<ion-icon name="gift-outline" class="h-6 w-6"></ion-icon>
-<!--				<span class="text-sm font-medium text-white">{{LG("Free")}}</span>-->
-			</a>
-			<a routerLink="/pricing" class="w-12 h-12 bg-modernsecond rounded-xl flex items-center justify-center cursor-pointer">
-				<ion-icon name="cash-outline" class="h-6 w-6"></ion-icon>
-			</a>
+			<button type="button" (click)="showDemoMenu = !showDemoMenu" [attr.aria-expanded]="showDemoMenu" aria-label="Get started" class="h-11 min-w-11 px-3 rounded-xl flex items-center justify-center gap-2 bg-red-700 shadow-lg shadow-red-600/30 hover:brightness-110 transition cursor-pointer">
+				<ion-icon name="rocket-outline" class="h-6 w-6"></ion-icon>
+				<span class="hidden sm:inline text-sm font-bold whitespace-nowrap">{{LG("Get started")}}</span>
+				<ion-icon name="chevron-down-outline" class="hidden sm:block h-4 w-4 text-white/70 transition-transform" [class.rotate-180]="showDemoMenu"></ion-icon>
+			</button>
+			@if (showDemoMenu) {
+			<div class="fixed inset-0 z-40" (click)="showDemoMenu = false"></div>
+			<div class="absolute top-full right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] max-h-[75dvh] overflow-y-auto rounded-2xl bg-modernsecond shadow-2xl border-1 border-white/50 z-50">
+				<div class="p-2 flex flex-col gap-1">
+					<a routerLink="/free" class="flex items-center gap-3 rounded-xl p-3 hover:bg-white/10 transition-colors cursor-pointer">
+						<span class="w-10 h-10 shrink-0 rounded-xl bg-green-700 flex items-center justify-center"><ion-icon name="sparkles-outline" class="h-5 w-5"></ion-icon></span>
+						<span class="min-w-0">
+							<span class="block text-sm font-bold text-white">{{LG("Free")}}</span>
+							<span class="block text-xs text-white/60">{{LG("Start with zero commitment")}}</span>
+						</span>
+					</a>
+					<a routerLink="/buy" class="flex items-center gap-3 rounded-xl p-3 hover:bg-white/10 transition-colors cursor-pointer">
+						<span class="w-10 h-10 shrink-0 rounded-xl bg-red-600 flex items-center justify-center"><ion-icon name="cart-outline" class="h-5 w-5"></ion-icon></span>
+						<span class="min-w-0">
+							<span class="block text-sm font-bold text-white">{{LG("Buy")}}</span>
+							<span class="block text-xs text-white/60">{{LG("Get back your sovereignty")}}</span>
+						</span>
+					</a>
+					<a routerLink="/pricing" class="flex items-center gap-3 rounded-xl p-3 hover:bg-white/10 transition-colors cursor-pointer">
+						<span class="w-10 h-10 shrink-0 rounded-xl bg-modernthird flex items-center justify-center"><ion-icon name="pricetags-outline" class="h-5 w-5"></ion-icon></span>
+						<span class="min-w-0">
+							<span class="block text-sm font-bold text-white">{{LG("Pricing")}}</span>
+							<span class="block text-xs text-white/60">{{LG("Compare all options")}}</span>
+						</span>
+					</a>
+					<a routerLink="/about" class="flex items-center gap-3 rounded-xl p-3 hover:bg-white/10 transition-colors cursor-pointer">
+						<span class="w-10 h-10 shrink-0 rounded-xl bg-modernthird flex items-center justify-center"><ion-icon name="hand-left-outline" class="h-5 w-5"></ion-icon></span>
+						<span class="min-w-0">
+							<span class="block text-sm font-bold text-white">{{LG("Commitments")}}</span>
+							<span class="block text-xs text-white/60">{{LG("Why Open Source?")}}</span>
+						</span>
+					</a>
+				</div>
+				<div class="border-t border-white/10 px-8 py-4 flex items-center">
+					<ion-icon name="language-outline" class="h-4 w-4"></ion-icon>
+					<select [value]="global.settings.lang" (change)="global.changeLanguage($any($event.target).value); showDemoMenu = false" class="ml-2 text-sm cursor-pointer bg-transparent text-white focus:outline-none">
+						<option *ngFor="let lang of global.languages" [value]="lang.code" [lang]="lang.code" [selected]="lang.code == global.settings.lang" class="bg-modernsecond text-white">{{lang.name}}</option>
+					</select>
+				</div>
+			</div>
+			}
 		</div>
+		<!-- Demo menu end -->
 	</div>
 </header>
 <!--
