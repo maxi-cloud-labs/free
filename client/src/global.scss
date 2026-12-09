@@ -47,7 +47,7 @@ ion-modal {
 	background-color: var(--color-red-700) !important;
 }
 
-// Timezone world map in settings
+// Timezone world map in settings page
 .timezone-picker polygon {
 	fill: var(--color-slate-700);
 	stroke: var(--color-slate-500);
@@ -58,4 +58,69 @@ ion-modal {
 .timezone-picker polygon.selected, .timezone-picker polygon:hover {
 	fill: var(--color-red-400);
 	stroke: var(--color-red-400);
+}
+
+// Ionic alerts (presentAlert/presentQuestion in env.ts)
+ion-alert.modern-alert {
+	--background: var(--color-modernsecond);
+	--backdrop-opacity: 0.6;
+	--max-width: min(28rem, 92vw);
+	@apply text-white;
+}
+
+ion-alert.modern-alert .alert-wrapper {
+	@apply rounded-2xl border border-white/10 shadow-2xl;
+}
+
+ion-alert.modern-alert .alert-head {
+	@apply px-5 pt-5 pb-2 text-left;
+}
+
+ion-alert.modern-alert .alert-title {
+	@apply text-lg font-semibold text-white;
+}
+
+ion-alert.modern-alert .alert-sub-title {
+	@apply mt-1 text-sm font-medium text-white/70;
+}
+
+ion-alert.modern-alert .alert-message {
+	@apply px-5 pb-4 text-left text-sm text-white/80;
+}
+
+ion-alert.modern-alert .alert-checkbox-group {
+	@apply border-none;
+}
+
+ion-alert.modern-alert .alert-tappable {
+	@apply cursor-pointer;
+}
+
+ion-alert.modern-alert .alert-checkbox-label {
+	@apply text-sm text-white/80;
+}
+
+ion-alert.modern-alert .alert-checkbox-icon {
+	@apply border-white/40;
+}
+
+ion-alert.modern-alert [aria-checked="true"] .alert-checkbox-icon {
+	@apply border-modernthird bg-modernthird;
+}
+
+ion-alert.modern-alert .alert-button-group {
+	@apply justify-end gap-2 border-none px-5 pt-2 pb-5;
+}
+
+ion-alert.modern-alert button.alert-button {
+	@apply m-0 min-w-20 flex-none cursor-pointer rounded-lg border-none bg-modernthird px-4 py-2 text-sm font-medium normal-case text-white transition-colors hover:bg-modernthird/80;
+}
+
+// md mode right-aligns the label, leaving an empty area on the left
+ion-alert.modern-alert .alert-button-inner {
+	@apply justify-center;
+}
+
+ion-alert.modern-alert button.alert-button.secondary {
+	@apply bg-white/10 hover:bg-white/20;
 }

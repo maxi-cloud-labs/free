@@ -227,7 +227,7 @@ async presentQuestion(hd, st, msg, key:string = "") {
 	let checked = false;
 	let yesClicked = false;
 	const question = await this.alertCtrl.create({
-		cssClass: "white-space-pre-wrap",
+		cssClass: "modern-alert white-space-pre-wrap",
 		header: hd,
 		subHeader: st,
 		message: msg,
@@ -380,7 +380,7 @@ async presentAlert(hd, st, msg, key:string = "") {
 		return;
 	let checked = false;
 	const alert = await this.alertCtrl.create({
-		cssClass: "basic-alert",
+		cssClass: "modern-alert basic-alert",
 		header: hd,
 		subHeader: st,
 		message: msg,
