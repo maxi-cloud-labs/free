@@ -26,6 +26,37 @@
 		"Microsoft OneNote"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/",
+					"form": "form",
+					"arg1": "input[autocomplete=username]",
+					"arg2": "input[type=password]",
+					"arg3": "button[type=submit]",
+					"val1": 0,
+					"val2": 2
+				},
+				{
+					"url": "/auth",
+					"form": "form",
+					"arg1": "input[autocomplete=username]",
+					"arg2": "input[type=password]",
+					"arg3": "button[type=submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/memos.api.AuthService/SignIn",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
 		"config": true,
 		"enabled": true,
 		"localPort": 9497,

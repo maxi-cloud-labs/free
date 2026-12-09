@@ -6,8 +6,10 @@ if [ "$(id -u)" != "0" ]; then
 fi
 
 echo "#Reset memos##################"
-CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
-PASSWD=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 12 1)
+# Autologin: the sign in is binary protobuf (length before each string), so the replacements keep the placeholders lengths,
+# 14 for _app_username_ and 29 for the password token
+USERNAME=maxicloudadmin
+PASSWD=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 29 1)
 
 systemctl stop memos.service
 rm -rf /disk/admin/modules/memos
@@ -21,14 +23,14 @@ cat > /disk/admin/modules/memos/config/instance.json << EOF
 		{ "name": "instance/settings/GENERAL", "generalSetting": { "disallowUserRegistration": true } }
 	],
 	"users": [
-		{ "name": "users/${CLOUDNAME}", "username": "${CLOUDNAME}", "role": "ADMIN", "password": "\${file:/disk/admin/modules/memos/password}" }
+		{ "name": "users/${USERNAME}", "username": "${USERNAME}", "role": "ADMIN", "password": "\${file:/disk/admin/modules/memos/password}" }
 	],
 	"lifecycle": [
-		{ "resource": "users/${CLOUDNAME}", "preventDestroy": true, "writeOnlyVersion": 1 }
+		{ "resource": "users/${USERNAME}", "preventDestroy": true, "writeOnlyVersion": 1 }
 	]
 }
 EOF
-echo "{\"username\":\"${CLOUDNAME}\", \"password\":\"${PASSWD}\"}" > /disk/admin/modules/_config_/memos.json
+echo "{\"username\":\"${USERNAME}\", \"password\":\"${PASSWD}\"}" > /disk/admin/modules/_config_/memos.json
 chown admin:admin /disk/admin/modules/_config_/memos.json
 chown -R admin:admin /disk/admin/modules/memos
 systemctl start memos.service
