@@ -5,21 +5,31 @@
 			<div class="flex-1 flex flex-col overflow-x-auto">
 				<div>
 					<div class="flex gap-3 mt-4">
+						<div joyrideStep="anchor4" title="Filter" text="Filter to find a specific module." stepPosition="right" class="relative">
+							<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+								<ion-icon name="search-outline" class="w-5 h-5"></ion-icon>
+							</div>
+							<input type="text" [(ngModel)]="searchTerm" #searchTermE (input)="filterCards(true)" placeholder="{{LG('Find modules...')}}" class="w-full pl-10 pr-4 py-2 border border--gray-300 text--gray-500 rounded-lg focus:outline-none focus:border-2 focus:border--blue-600 focus:border-transparent transition-colors">
+						</div>
+						<button (click)="searchTerm = ''; filterCards()" class="hidden items-center gap-2 px-4 py-2 border border--gray-300 rounded-lg text-sm font-medium text--gray-700 hover:bg--gray-200 transition-colors cursor-pointer" [class]="searchTerm != '' ? 'inline-flex' : ''">
+							<ion-icon name="refresh-outline" class="w-4 h-4"></ion-icon>
+						</button>
+						<div class="flex-1"></div>
 						<button (click)="showDetails = !showDetails;" class="inline-flex items-center gap-2 px-4 py-2 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-modernthird transition-colors cursor-pointer" [class]="showDetails ? 'bg-modernthird' : 'bg-modernsecond'" [style]="showDetails ? 'bx-shadow:inset 0 2px 4px rgba(0, 0, 0, 0.2);' : ''">
 							<ion-icon name="aperture-outline" class="w-4 h-4"></ion-icon>
 							{{L("Details")}}
 						</button>
-						<button text="Click this button to show the modules only available in a terminal window." stepPosition="left" (click)="showWeb = !showWeb; filterCards();" class="inline-flex items-center gap-2 px-4 py-2 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-modernthird transition-colors cursor-pointer" [class]="showWeb ? 'bg-modernthird' : 'bg-modernsecond'" [style]="showWeb ? 'bx-shadow:inset 0 2px 4px rgba(0, 0, 0, 0.2);' : ''" *ngIf="global.session?.user?.role !== 'user'">
+						<button (click)="showWeb = !showWeb; filterCards();" class="inline-flex items-center gap-2 px-4 py-2 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-modernthird transition-colors cursor-pointer" [class]="showWeb ? 'bg-modernthird' : 'bg-modernsecond'" [style]="showWeb ? 'bx-shadow:inset 0 2px 4px rgba(0, 0, 0, 0.2);' : ''" *ngIf="global.session?.user?.role !== 'user'">
 							<ion-icon name="globe-outline" class="w-4 h-4"></ion-icon>
-							<span class="whitespace-pre-wrap">{{L("Web modules")}}</span>
+							<span class="whitespace-pre-wrap">{{L("Web")}}</span>
 						</button>
-						<button joyrideStep="anchor3" title="Terminal Modules" text="Click this button to show the modules only available in a terminal window." stepPosition="left" (click)="showTerminal = !showTerminal; filterCards();" class="inline-flex items-center gap-2 px-4 py-2 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-modernthird transition-colors cursor-pointer" [class]="showTerminal ? 'bg-modernthird' : 'bg-modernsecond'" [style]="showTerminal ? 'bx-shadow:inset 0 2px 4px rgba(0, 0, 0, 0.2);' : ''" *ngIf="global.session?.user?.role !== 'user'">
+						<button joyrideStep="anchor3" title="Terminal" text="Click this button to show the apps only available in a terminal window." stepPosition="left" (click)="showTerminal = !showTerminal; filterCards();" class="inline-flex items-center gap-2 px-4 py-2 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-modernthird transition-colors cursor-pointer" [class]="showTerminal ? 'bg-modernthird' : 'bg-modernsecond'" [style]="showTerminal ? 'bx-shadow:inset 0 2px 4px rgba(0, 0, 0, 0.2);' : ''" *ngIf="global.session?.user?.role !== 'user'">
 							<ion-icon name="terminal-outline" class="w-4 h-4"></ion-icon>
-							<span class="whitespace-pre-wrap">{{L("Terminal modules")}}</span>
+							<span class="whitespace-pre-wrap">{{L("Terminal")}}</span>
 						</button>
 					</div>
 					<div class="flex gap-3 mt-4 items-center">
-						<div joyrideStep="anchor5" title="Categories" text="Filter the modules by category." stepPosition="bottom" class="flex rounded-lg border border-white/10 bg-modernsecond p-1">
+						<div joyrideStep="anchor5" title="Categories" text="Filter the app by category." stepPosition="bottom" class="flex rounded-lg border border-white/10 bg-modernsecond p-1">
 							<div class="flex" *ngFor="let cat of CategoriesBar;">
 								<label class="relative flex flex-col cursor-pointer items-center justify-center rounded-md px-3 py-1.5 transition-all duration-300" *ngIf="!cat.separator">
 									<input type="radio" name="category" [(ngModel)]="category" value="{{LG(cat.value.name)}}" class="peer sr-only" (click)="filterCategory(cat);"/>
@@ -33,7 +43,7 @@
 							</div>
 						</div>
 						<div class="flex-1"></div>
-						<div joyrideStep="anchor6" title="Presentation" text="List the modules by card or in a table." stepPosition="bottom" class="rounded-lg border border-white/10 bg-modernsecond p-1 hidden lg:flex">
+						<div joyrideStep="anchor6" title="Presentation" text="List the app by card or in a table." stepPosition="bottom" class="rounded-lg border border-white/10 bg-modernsecond p-1 hidden lg:flex">
 							<label class="relative flex flex-col cursor-pointer items-center justify-center rounded-md px-3 py-1.5 transition-all duration-300">
 								<input type="radio" name="presentation" [(ngModel)]="presentation" value="cards" class="peer sr-only" checked/>
 								<span class="absolute inset-0 z-0 rounded-md bg-modernthird opacity-0 transition-all duration-300 peer-checked:opacity-100"></span>

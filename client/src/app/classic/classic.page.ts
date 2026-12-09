@@ -22,6 +22,7 @@ LMT(st) { return this.global.mytranslateMT(st); }
 LMD(st) { return this.global.mytranslateMD(st); }
 @ViewChild("modalModuleInfo") modalModuleInfo: IonModal;
 @ViewChild("modalModuleSettings") modalModuleSettings: IonModal;
+searchTerm: string = "";
 cardIdCur = 0;
 cardConfig;
 cards = this.global.modulesData;
@@ -97,7 +98,55 @@ validation(input, isFinalized, tokens, keywords) {
 	});
 }
 
-filterCards() {
+filterCards(typing = false) {
+	const input = this.searchTerm.toLowerCase();
+	if (!input.trim()) {
+		this.filteredCards = this.cards.filter(card => {
+			if (this.showTerminal == false && card.web == false)
+				return false;
+			if (this.category == "All")
+				return true;
+			else if (this.category == "Recommended")
+				return card.recommended;
+			else if (this.category == "Tag")
+				return this.global.settings.tags.includes(card.module);
+			else
+				return card.category.includes(this.category);
+		});
+	} else {
+		const isFinalized = input.endsWith(" ");
+		const tokens = [...input.toLowerCase().matchAll(/"([^"]+)"|(\S+)/g)].map(m => m[1] || m[2]);
+		let retAtLeastOnceTerminal = false;
+		let retAtLeastOnceCategory = false;
+		this.filteredCards = this.cards.filter(card => {
+			const ret = this.validation(input, isFinalized, tokens, card.hayStack);
+			if (ret) {
+				if (this.showTerminal == false && card.web == false)
+					retAtLeastOnceTerminal = true;
+				if (this.category != "All")
+					retAtLeastOnceCategory = true;
+			}
+			if (this.showTerminal == false && card.web == false)
+				return false;
+			if (this.category == "All")
+				return ret;
+			else if (this.category == "Recommended")
+				return ret && card.recommended;
+			else if (this.category == "Tag")
+				return ret && this.global.settings.tags.includes(card.module);
+			else
+				return ret && card.category.includes(this.category);
+		});
+		if (typing && this.filteredCards.length == 0 && (retAtLeastOnceTerminal || retAtLeastOnceCategory)) {
+			if (retAtLeastOnceTerminal)
+				this.showTerminal = true;
+			if (retAtLeastOnceCategory)
+				this.category = "All";
+			this.filterCards();
+			return;
+		}
+	}
+/*
 	this.filteredCards = this.cards.filter(card => {
 		if (this.showWeb == false && card.web == true)
 			return false;
@@ -112,6 +161,7 @@ filterCards() {
 		else
 			return card.category.includes(this.category);
 	});
+*/
 	this.filteredGithubStars = Object.values(this.filteredCards).reduce((sum, card) => { return sum + (card["githubStars"] ?? 0); }, 0);
 	this.sortCards();
 }
