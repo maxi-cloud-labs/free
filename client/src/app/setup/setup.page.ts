@@ -216,10 +216,10 @@ get password2Confirm() { return this.formPassword.get("password2Confirm"); }
 get ssid3() { return this.formWiFi.get("ssid3"); }
 get password3() { return this.formWiFi.get("password3"); }
 
-// The domain fields only make sense with maxi.cloud
+// The domain fields only make sense with maxi.cloud; terms must still be agreed
 toggleLocalOnly(event) {
 	this.localOnly = event.target.checked;
-	for (const control of [this.name1, this.shortname1, this.domain1, this.terms1])
+	for (const control of [this.name1, this.shortname1, this.domain1])
 		if (this.localOnly)
 			control.disable();
 		else
