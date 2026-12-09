@@ -292,7 +292,12 @@ async function setupOne(i: number, total: number, name: string, root: number, mo
 	const p = Math.min(99, Math.max(1, Math.floor(i * 100 / total)));
 	logicSetup(name, p);
 	broadcast({ a:"status", progress:p, module:name, state:"start" });
-	await run("sudo", [RESET, "-u", String(root), name]);
+	// A failed reset is not done: tried again at the next setup, and not hidden behind a module that depends on it
+	if (await run("sudo", [RESET, "-u", String(root), name]) != 0) {
+		console.log("Setup " + name + ": failed");
+		broadcast({ a:"status", module:name, state:"error" });
+		return;
+	}
 	modules[name] = { ...modules[name], setupDone:true };
 	jsonWrite(modules, modulesPath);
 	if (PERFORMANCE)
