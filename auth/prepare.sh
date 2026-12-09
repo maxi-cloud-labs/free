@@ -46,7 +46,7 @@ elif [ $BUILD = 1 ]; then
 	ENVOLD=`cat .env`
 	sed -i -e 's/PRODUCTION=false/PRODUCTION=true/' .env
 	npm run build
-	echo -n $ENVOLD > .env
+	echo $ENVOLD > .env
 elif [ $CLEAN = 1 ]; then
 	#On PC only
 	echo "{}" > ../rootfs/disk/admin/modules/_config_/_core_.json
