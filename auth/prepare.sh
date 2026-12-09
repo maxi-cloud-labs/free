@@ -3,7 +3,7 @@
 helper() {
 echo "*******************************************************"
 echo "Usage for run [-b -c -d -h -i]"
-echo "b:	build on PC"
+echo "b:	Build on PC"
 echo "c:	Clean on PC"
 echo "d:	Light clean on PC"
 echo "h:	Print this usage and exit"
