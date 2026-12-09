@@ -93,6 +93,15 @@ async function serviceStates(names: string[]): Promise<number[]> {
 	return lines.map((l) => l === "active" ? 1 : 0);
 }
 
+// Modules with at least one of their units active (or unknown, a failed systemctl)
+async function modulesActive(names: string[], units: (name: string) => string[]): Promise<string[]> {
+	const pairs = names.flatMap((name) => units(name).filter((u) => typeof u === "string").map((u) => [name, u]));
+	if (pairs.length == 0)
+		return [];
+	const states = await serviceStates(pairs.map(([, u]) => u));
+	return [...new Set(pairs.filter((_, i) => states[i] != 0).map(([name]) => name))];
+}
+
 function fqdnInit(elCore): string[] {
 	const elCoreAll = elCore?.info;
 	const fqdn = [elCoreAll?.name + "." + MAIN_DOMAIN, elCoreAll?.shortname + "." + SHORT_DOMAIN];
@@ -258,12 +267,16 @@ export function modulesIdleWatch() {
 			const noSuspend = has(modules[name], "noSuspend") ? modules[name].noSuspend : elModule?.noSuspend;
 			return fn(elModule) && noSuspend !== true;
 		});
-		const hibernating = suspendable((m) => m?.hibernation === true);
+		// Only the modules running something: no sudo (3 journal lines each) every minute when all are already stopped
+		const hibernating = await modulesActive(suspendable((m) => m?.hibernation === true), (name) => children(modulesDefault[name]?.services));
 		if (hibernating.length > 0)
 			await run("sudo", [HIBERNATION, "-S", "300", ...hibernating]);
+		// In the _os_ container of scenario B the VMs (fc-<module>) are units of the host: container.sh asks it
 		const containerized = suspendable((m) => has(m, "container"));
-		if (containerized.length > 0)
-			await run("sudo", [CONTAINER, "-S", "300", ...containerized]);
+		const remote = existsSync("/run/maxi-agent.sock") || /\bserver_run\b/.test(readFileSync("/proc/cmdline", "utf8"));
+		const running = remote ? containerized : await modulesActive(containerized, (name) => ["fc-" + name]);
+		if (running.length > 0)
+			await run("sudo", [CONTAINER, "-S", "300", ...running]);
 		idleRunning = false;
 	}, 60 * 1000);
 }

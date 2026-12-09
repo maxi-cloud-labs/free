@@ -81,5 +81,11 @@ export function websocketInit() {
 	});
 	wss.on("error", (e) => console.error("websocket.ts: " + e.message));
 	wss.on("listening", () => console.log("websocket.ts: OK"));
+	// Apache2 (Timeout 300) and frp close a proxied websocket without traffic: a browser idle for 5 minutes missed the end of a reset
+	setInterval(() => {
+		for (const client of webClients)
+			if (client.readyState === WebSocket.OPEN)
+				client.ping();
+	}, 60 * 1000);
 	appSocketInit();
 }

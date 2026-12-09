@@ -2,6 +2,7 @@ var Module;
 var thisble;
 var initDone = false;
 var socket = null;
+var socketWanted = false;
 var appDeveloper = false;
 
 function console_log(level, ...st) {
@@ -83,9 +84,21 @@ function appServerReceiveHtml(data, doB64) {
 	Module._free(ptr);
 }
 
+// Reconnect when the server or a proxy closes the socket, not after appConnectToggle(false)
+function socketLost(s) {
+	if (socket !== s)
+		return;
+	socket = null;
+	if (thisble) thisble.connectedWS = 0;
+	appCommunicationStatus(0);
+	if (socketWanted)
+		setTimeout(() => { if (socketWanted) appConnectToggle(true); }, 5000);
+}
+
 function appConnectToggle(onoff) {
 	if (typeof onoff == "undefined")
 		onoff = socket == null;
+	socketWanted = onoff;
 	if (!onoff && socket != null) {
 		socket.close();
 		socket = null;
@@ -104,17 +117,14 @@ function appConnectToggle(onoff) {
 			if (thisble) thisble.connectedWS = 2;
 			if (thisble) thisble.communicationEvent.next({ msg:"connection" });
 		}
+		const s = socket;
 		socket.onerror = (e) => {
 			console_log(1, "Socket onerror " + JSON.stringify(e));
-			socket = null;
-			if (thisble) thisble.connectedWS = 0;
-			appCommunicationStatus(0);
+			socketLost(s);
 		}
 		socket.onclose = (e) => {
 			console_log(1, "Socket onclose");
-			socket = null;
-			if (thisble) thisble.connectedWS = 0;
-			appCommunicationStatus(0);
+			socketLost(s);
 		}
 		socket.onmessage = (msg) => {
 			if (thisble)

@@ -305,7 +305,7 @@ async openModuleClick(event, identifier:number|string) {
 				this.presentToast("The setup for the module '" + this.modulesData[id].name + "' has started. You will be notified of completion.", "info", {}, true);
 				this.modulesData[id].notReady = 3;
 				this.refreshUI.next("refresh");
-				this.moduleReset_(this.modulesData[id].module);
+				this.moduleReset_(id);
 			}
 		}
 	}
@@ -366,7 +366,7 @@ async openCModuleClick(event, identifier:number|string, t = null) {
 					this.presentToast("The setup for the module '" + this.modulesData[id].name + "' has started. You will be notified of completion.", "info", {}, true);
 					this.modulesData[id].notReady = 3;
 					this.refreshUI.next("refresh");
-					this.moduleReset_(this.modulesData[id].module);
+					this.moduleReset_(id);
 				}
 			}
 		}
@@ -374,8 +374,19 @@ async openCModuleClick(event, identifier:number|string, t = null) {
 }
 
 async moduleReset_(id) {
-	const data = { module:this.modulesData[id].module };
-	this.httpClient.post("/_app_/auth/module/reset", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise().then(ret => { this.consolelog(2, "Auth module-reset: ", ret); });
+	const module = this.modulesData[id].module;
+	const data = { module };
+	const ret = await this.httpClient.post("/_app_/auth/module/reset", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise();
+	this.consolelog(2, "Auth module-reset: ", ret);
+	if (this.modulesData[id].notReady == 0)
+		return;
+	if (ret?.["status"] == "success")
+		this.statusRefresh({ module, state:"finish" });
+	else if (ret?.["status"] == "error") {
+		this.modulesData[id].notReady = 2;
+		this.presentToast("The setup of the module '" + this.modulesData[id].name + "' failed.", "error");
+		this.refreshUI.next("refresh");
+	}
 }
 
 async moduleReset(id) {
@@ -383,7 +394,7 @@ async moduleReset(id) {
 		if (await this.presentQuestion("Reset \"" + this.modulesData[id].title + "\" (" + this.modulesData[id].name + ")", "WARNING! All data will be lost", "This is your last chance. All data of this app will be erased and won't be recoverable. Are you absolutely sure to reset this module?")) {
 			this.presentToast("The module '" + this.modulesData[id].name + "' is being resetted. You will be notified of completion.", "info", {}, true);
 			this.modulesData[id]["notReady"] = 1;
-			this.moduleReset(this.modulesData[id].module);
+			this.moduleReset_(id);
 		}
 }
 
