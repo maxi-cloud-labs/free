@@ -209,14 +209,14 @@ EOF
 				[ $i -gt 50 ] && { echo "Firecracker not ready"; exit 1; }
 				sleep 0.1
 			done
-			curl --unix-socket "$SOCKET" -X PUT "http://localhost/snapshot/load" -H "Content-Type: application/json" -d "{ \"snapshot_path\":\"$DIR/firecracker.snapshot\", \"mem_file_path\":\"$DIR/firecracker.ram\", \"enable_diff_snapshots\": false }"
-			curl --unix-socket "$SOCKET" -X PATCH "http://localhost/vm" -H "Content-Type: application/json" -d "{ \"state\":\"Resumed\" }"
+			curl -sS --unix-socket "$SOCKET" -X PUT "http://localhost/snapshot/load" -H "Content-Type: application/json" -d "{ \"snapshot_path\":\"$DIR/firecracker.snapshot\", \"mem_file_path\":\"$DIR/firecracker.ram\", \"enable_diff_snapshots\": false }"
+			curl -sS --unix-socket "$SOCKET" -X PATCH "http://localhost/vm" -H "Content-Type: application/json" -d "{ \"state\":\"Resumed\" }"
 			# Once resumed, the disk moves on: an old snapshot loaded later would corrupt it
 			rm -f "$DIR/firecracker.snapshot" "$DIR/firecracker.ram"
 			;;
 		suspend)
-			curl --unix-socket "$SOCKET" -X PATCH "http://localhost/vm" -H "Content-Type: application/json" -d "{ \"state\":\"Paused\" }"
-			curl --unix-socket "$SOCKET" -X PUT "http://localhost/snapshot/create" -H "Content-Type: application/json" -d "{ \"snapshot_type\": \"Full\", \"snapshot_path\":\"$DIR/firecracker.snapshot\", \"mem_file_path\":\"$DIR/firecracker.ram\" }"
+			curl -sS --unix-socket "$SOCKET" -X PATCH "http://localhost/vm" -H "Content-Type: application/json" -d "{ \"state\":\"Paused\" }"
+			curl -sS --unix-socket "$SOCKET" -X PUT "http://localhost/snapshot/create" -H "Content-Type: application/json" -d "{ \"snapshot_type\": \"Full\", \"snapshot_path\":\"$DIR/firecracker.snapshot\", \"mem_file_path\":\"$DIR/firecracker.ram\" }"
 			chmod 600 "$DIR/firecracker.ram"
 			systemctl stop "$UNIT"
 			rm -f "$SOCKET"
