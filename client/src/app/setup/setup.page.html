@@ -311,8 +311,10 @@
 							</div>
 							}
 							@if (ssids) {
-							<div class="flex items-center gap-1 text-emerald-400 text-sm mt-2">
-								{{ssids}}
+							<div class="flex flex-wrap items-center gap-x-1 text-emerald-400 text-sm mt-2">
+								@for (net of ssids; track $index; let last = $last) {
+								<span><a href="#" (click)="$event.preventDefault(); selectSsid(net.ssid)" class="underline underline-offset-4 hover:text-emerald-300 cursor-pointer">{{net.ssid}}</a> ({{net.strength}}%){{last ? "" : ","}}</span>
+								}
 							</div>
 							}
 						</div>

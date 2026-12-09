@@ -104,7 +104,14 @@ async handleBleMessage(data) {
 			this.cdr.detectChanges();
 		}
 	} else if (data.ssids)
-		this.ssids = data.ssids.map(net => `${net.ssid} (${net.strength}%)`).join(", ");
+		this.ssids = data.ssids;
+}
+
+// Pre-fill the SSID field from a scanned network
+selectSsid(ssid) {
+	this.ssid3.setValue(ssid);
+	this.ssid3.markAsTouched();
+	this.ssid3E.nativeElement.focus();
 }
 
 handleBlur(event, element) {
