@@ -394,6 +394,8 @@ rm -rf /var/lib/bluetooth /var/lib/docker /var/lib/raspberrypi /var/lib/NetworkM
 mkdir /var/cache-admin /var/log/_core_ /var/log/zigbee2mqtt /var/log/triliumnotes
 chown admin:admin /var/cache-admin /var/log/_core_ /var/log/zigbee2mqtt /var/log/triliumnotes /var/log/invidious
 chmod 755 /var/log/apache2
+journalctl --rotate
+journalctl --vacuum-time=1s
 
 echo "################################"
 echo "Finish install"
@@ -406,8 +408,6 @@ DELTA=$((DATEFINISH - DATESTART))
 echo "Duration: $((DELTA / 3600))h $(((DELTA % 3600) / 60))m $((DELTA % 60))s"
 
 if [ $PROD = 1 ]; then
-	journalctl --rotate
-	journalctl --vacuum-time=1s
 	sed -i -e 's|ai:[^:]*:|ai:*:|' /etc/shadow
 	sed -i -e 's|ai:[^:]*:|ai:*:|' /etc/shadow-
 	rm -rf /home/ai
