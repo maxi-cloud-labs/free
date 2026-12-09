@@ -110,9 +110,15 @@ if [ ! -f "$PP/reset/$NAME.sh" ]; then
 	echo "#Doing nothing for $NAME##################"
 else
 	export RESET_SYNC=1
+	START=$(date +%s)
 	if [ "$USER" = "1" ]; then
 		"$PP/reset/$NAME.sh"
 	else
 		su admin -c "$PP/reset/$NAME.sh"
 	fi
+	RET=$?
+	# QA/dev: time of each reset (dependencies on their own line), only when the file exists (touch it to enable)
+	LOG=/var/log/_core_/reset.csv
+	[ -f "$LOG" ] && echo "$(date -Iseconds);$NAME;$(jq -r --arg m "$NAME" '.[$m].version // ""' "$PP/web/assets/modulesmeta.json");$(($(date +%s) - START));$RET" >> "$LOG"
+	exit $RET
 fi
