@@ -46,7 +46,7 @@ async init() {
 }
 
 checkname1(group: FormGroup) {
-	return /[a-z0-9]{5,20}$/i.test(group.value) ? null : {"invalid": true};
+	return /[a-z0-9]{4,20}$/i.test(group.value) ? null : {"invalid": true};
 }
 
 get name1() { return this.formDelete.get("name1"); }
