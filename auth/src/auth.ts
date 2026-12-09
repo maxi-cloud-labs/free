@@ -40,37 +40,26 @@ const RESET = "/usr/local/modules/_core_/reset.sh";
 const execFileAsync = promisify(execFile);
 
 //Functions
-function isContainer() {
-	try {
-		const output = execSync("systemd-detect-virt -c", {
-			encoding: "utf8",
-			stdio: ["ignore", "pipe", "ignore"]
-		}).trim();
-
-		return output === "lxc";
-	} catch (err) {
-		return false;
-	}
-}
-
 async function initCloud() {
 	console.log("auth.ts: initCloud");
 	let needSave = false;
 	if (_core_.hardware === undefined)
 		_core_.hardware = { model:"" };
 	if (_core_?.hardware?.model == "") {
+		// needSave only once the model is set: a model left empty would rewrite _core_.json at each call,
+		// and betterauth and betterauth-studio, both watching it, would call each other forever
 		try {
-			needSave = true;
-			if (isContainer()) {
-				_core_.hardware.model = "Cloud";
-				_core_.hardware.serial = (Math.random().toString(16).substring(2) + Math.random().toString(16).substring(2)).slice(0, 16);
-			} else {
+			if (existsSync("/dev/dongle_platform/model")) {
 				_core_.hardware.model = readFileSync("/dev/dongle_platform/model", "utf-8").trimEnd();
 				_core_.hardware.serial = readFileSync("/dev/dongle_platform/serial", "utf-8").trimEnd();
+			} else {
+				_core_.hardware.model = "Server";
+				_core_.hardware.serial = (Math.random().toString(16).substring(2) + Math.random().toString(16).substring(2)).slice(0, 16);
 			}
 			const data = await fsSize();
 			_core_.hardware.disk = data.find(d => d.mount === "/disk")?.fs;
 			_core_.hardware.mem = Math.round(totalmem() / (1024 ** 3));
+			needSave = true;
 		} catch (e) {}
 	}
 	const ipLocal = getIPLocal();
