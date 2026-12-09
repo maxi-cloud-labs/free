@@ -305,8 +305,7 @@ async openModuleClick(event, identifier:number|string) {
 				this.presentToast("The setup for the module '" + this.modulesData[id].name + "' has started. You will be notified of completion.", "info", {}, true);
 				this.modulesData[id].notReady = 3;
 				this.refreshUI.next("refresh");
-				const data = { module:this.modulesData[id].module };
-				this.httpClient.post("/_app_/auth/module/reset", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise().then(ret => { this.consolelog(2, "Auth module-reset: ", ret); });
+				this.moduleReset_(this.modulesData[id].module);
 			}
 		}
 	}
@@ -367,12 +366,32 @@ async openCModuleClick(event, identifier:number|string, t = null) {
 					this.presentToast("The setup for the module '" + this.modulesData[id].name + "' has started. You will be notified of completion.", "info", {}, true);
 					this.modulesData[id].notReady = 3;
 					this.refreshUI.next("refresh");
-					const data = { module:this.modulesData[id].module };
-					this.httpClient.post("/_app_/auth/module/reset", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise().then(ret => { this.consolelog(2, "Auth module-reset: ", ret); });
+					this.moduleReset_(this.modulesData[id].module);
 				}
 			}
 		}
 	}
+}
+
+async moduleReset_(id) {
+	const data = { module:this.modulesData[id].module };
+	this.httpClient.post("/_app_/auth/module/reset", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise().then(ret => { this.consolelog(2, "Auth module-reset: ", ret); });
+}
+
+async moduleReset(id) {
+	if (await this.presentQuestion("Reset " + this.modulesData[id].name + " (" + this.modulesData[id].title + ")", "WARNING! All data will be lost", "Are you sure to reset this app?"))
+		if (await this.presentQuestion("Reset \"" + this.modulesData[id].title + "\" (" + this.modulesData[id].name + ")", "WARNING! All data will be lost", "This is your last chance. All data of this app will be erased and won't be recoverable. Are you absolutely sure to reset this module?")) {
+			this.presentToast("The module '" + this.modulesData[id].name + "' is being resetted. You will be notified of completion.", "info", {}, true);
+			this.modulesData[id]["notReady"] = 1;
+			this.moduleReset(this.modulesData[id].module);
+		}
+}
+
+async moduleRefresh(id) {
+	const data = { services:this.modulesData[id].services };
+	const ret = await this.httpClient.post("/_app_/auth/module/refresh", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise();
+	this.consolelog(2, "Auth module-refresh: ", ret);
+	this.presentToast("The service associated to the app '" + this.modulesData[id].name + "' has been restarted!", "success");
 }
 
 async presentAlert(hd, st, msg, key:string = "") {

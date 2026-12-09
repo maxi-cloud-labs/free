@@ -119,11 +119,11 @@
 							</div>
 							<div *ngIf="card.services">
 								<div class="mb-1 text-white/50">{{L("Refresh")}}</div>
-								<button type="button" (click)="moduleRefresh()" [disabled]="card.notReady != 0" class="inline-flex items-center gap-2 rounded-lg bg-yellow-600 hover:bg-yellow-700 px-4 py-2 text-sm font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"><ion-icon name="refresh-outline" class="w-5 h-5"></ion-icon>{{L("Refresh")}}</button>
+								<button type="button" (click)="global.moduleRefresh(cardIdCur)" [disabled]="card.notReady != 0" class="inline-flex items-center gap-2 rounded-lg bg-yellow-600 hover:bg-yellow-700 px-4 py-2 text-sm font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"><ion-icon name="refresh-outline" class="w-5 h-5"></ion-icon>{{L("Refresh")}}</button>
 							</div>
 							<div *ngIf="card.reset">
 								<div class="mb-1 text-white/50">{{L("Reset")}}</div>
-								<button type="button" (click)="moduleReset()" [disabled]="card.notReady != 0" class="inline-flex items-center gap-2 rounded-lg bg-red-700 hover:bg-red-600 px-4 py-2 text-sm font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"><ion-icon name="alert-circle-outline" class="w-5 h-5"></ion-icon>{{L("Reset")}}</button>
+								<button type="button" (click)="global.moduleReset(cardIdCur)" [disabled]="card.notReady != 0" class="inline-flex items-center gap-2 rounded-lg bg-red-700 hover:bg-red-600 px-4 py-2 text-sm font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"><ion-icon name="alert-circle-outline" class="w-5 h-5"></ion-icon>{{L("Reset")}}</button>
 							</div>
 						</div>
 					</aside>

@@ -119,10 +119,6 @@ cardConfigFlatten(obj, prefix: string) {
 	}
 }
 
-async moduleRefresh() {}
-
-async moduleReset() {}
-
 get relatedCards(): any[] {
 	const cur = this.cards[this.cardIdCur];
 	const out = cur ? this.cards.filter(c => c.module !== cur.module && c.category === cur.category && c.web).sort((a, b) => (b.githubStars ?? 0) - (a.githubStars ?? 0)).slice(0, 8) : [];

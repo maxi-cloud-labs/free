@@ -275,11 +275,11 @@
 				<tr *ngIf="cards[cardIdCur].services"><td colspan="3" class="h-2"></td></tr>
 				<tr *ngIf="cards[cardIdCur].services"><td colspan="3" class="h-px bg-white/10"></td></tr>
 				<tr *ngIf="cards[cardIdCur].services"><td colspan="3" class="h-2"></td></tr>
-				<tr *ngIf="cards[cardIdCur].services"><td>Refresh</td><td width="20"></td><td><button (click)="moduleRefresh()" [disabled]="cards[cardIdCur].notReady != 0" class="inline-flex items-center gap-2 px-4 py-2 bg-amber-600 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-amber-500 transition-colors cursor-pointer disabled:bg-modernthird disabled:cursor-default disabled:text-gray-400"><ion-icon name="refresh-outline" size="medium"></ion-icon>Refresh</button></td></tr>
+				<tr *ngIf="cards[cardIdCur].services"><td>Refresh</td><td width="20"></td><td><button (click)="global.moduleRefresh(cardIdCur)" [disabled]="cards[cardIdCur].notReady != 0" class="inline-flex items-center gap-2 px-4 py-2 bg-amber-600 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-amber-500 transition-colors cursor-pointer disabled:bg-modernthird disabled:cursor-default disabled:text-gray-400"><ion-icon name="refresh-outline" size="medium"></ion-icon>Refresh</button></td></tr>
 				<tr *ngIf="cards[cardIdCur].reset"><td colspan="3" class="h-2"></td></tr>
 				<tr *ngIf="cards[cardIdCur].reset"><td colspan="3" class="h-px bg-white/10"></td></tr>
 				<tr *ngIf="cards[cardIdCur].reset"><td colspan="3" class="h-2"></td></tr>
-				<tr *ngIf="cards[cardIdCur].reset"><td>Reset</td><td width="20"></td><td><button (click)="moduleReset()" [disabled]="cards[cardIdCur].notReady != 0" class="inline-flex items-center gap-2 px-4 py-2 bg-red-700 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-red-600 transition-colors cursor-pointer disabled:bg-modernthird disabled:cursor-default disabled:text-gray-400"><ion-icon name="alert-circle-outline" size="medium"></ion-icon>Reset</button></td></tr>
+				<tr *ngIf="cards[cardIdCur].reset"><td>Reset</td><td width="20"></td><td><button (click)="global.moduleReset(cardIdCur)" [disabled]="cards[cardIdCur].notReady != 0" class="inline-flex items-center gap-2 px-4 py-2 bg-red-700 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-red-600 transition-colors cursor-pointer disabled:bg-modernthird disabled:cursor-default disabled:text-gray-400"><ion-icon name="alert-circle-outline" size="medium"></ion-icon>Reset</button></td></tr>
 			</table></div>
 	</ng-template>
 </ion-modal>
