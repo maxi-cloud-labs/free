@@ -2,16 +2,14 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for firmware [-a -b app -c -C -d disk -f -F -h -l NB -r -z]"
+echo "Usage for firmware [-a -b app -d disk -f -F -h -l nb -r -z]"
 echo "a:	Clean _os*_.img and all downloads"
 echo "b app:	Clean app image in download"
-echo "c:	Clean _os_.img"
-echo "C:	Clean _osfull_.img"
 echo "d disk:	set /dev/disk[1-2] (sda or mmcblk0p)"
 echo "f:	Create modules images"
-echo "F:	Create modules images and full image"
+echo "F:	Create full image"
 echo "h:	Print this usage and exit"
-echo "l:	Set loop number"
+echo "l nb:	Set loop number"
 echo "r:	Compress to the maximum"
 echo "z:	Force if disk size is not the usual"
 exit 0
@@ -24,12 +22,10 @@ CLEAN=0
 FORCE=0
 COMPRESSION=3
 FULL=0
-while getopts ab:cCd:fFhl:rz opt; do
+while getopts ab:d:fFhl:rz opt; do
 	case "$opt" in
-		a) CLEAN=3;;
+		a) CLEAN=1;;
 		b) CLEAN=${OPTARG};;
-		c) CLEAN=1;;
-		C) CLEAN=2;;
 		d) DISK="/dev/${OPTARG}";;
 		f) FULL=1;;
 		F) FULL=2;;
@@ -44,15 +40,17 @@ if [ "m`id -u`" != "m0" ]; then
 	echo "You need to be root"
 	exit 0
 fi
+
+DATESTART=`date +%s`
 cd `dirname $0`
 echo "Current directory is now `pwd`"
 PP=`pwd`/..
-TMP_IMG=${PP}/build/tmp
+TMP_IMG=/tmp/_img
 IMG=${PP}/build/img
 DOWNLOAD=${IMG}/download
+ROOTFS=/tmp/2
 
-umount ${DISK}*
-umount ${DISK}*
+umount ${DISK}* || umount ${DISK}*
 sync
 if [ ! -b ${DISK}1 ]; then
 	echo "No /dev${DISK}1..."
@@ -64,43 +62,28 @@ if [ $FORCE = 0 -a "m`blockdev --getsize64 ${DISK}`" != "m1024209543168" ]; then
 	exit 0
 fi
 
-DATESTART=`date +%s`
-
-umount ${DISK}*
-umount ${DISK}*
-rm -f ${IMG}/partition1.zip
-mount ${DISK}1 /tmp/1
-mount ${DISK}2 /tmp/2
-cd /tmp/1
-zip -q -r ${IMG}/partition1.zip ./bcm2712-rpi-5-b.dtb ./bcm2712-rpi-cm5-cm5io.dtb ./cmdline.txt ./config.txt ./kernel_2712.img ./overlays/overlay_map.dtb ./overlays/bcm2712d0.dtbo ./overlays/dwc2.dtbo ./overlays/dongle.dtbo ./overlays/st7735s.dtbo ./overlays/buttons.dtbo ./overlays/leds.dtbo ./overlays/uart0-pi5.dtbo ./overlays/uart2-pi5.dtbo ./Image ./mydonglecd.dtb
-cd ${PP}
-ROOTFS=/tmp/2
+mkdir -p ${IMG}
+if [ $FULL = 2 ]; then
+	rm -f ${IMG}/maxi-full-arm64.img
+else
+	rm -f ${IMG}/maxi-arm64.img
+fi
+mkdir -p ${DOWNLOAD}
 if [ "$CLEAN" = "1" ]; then
-	rm -f ${TMP_IMG}/_os_.img
-elif [ "$CLEAN" = "2" ]; then
-	rm -f ${TMP_IMG}/_osfull_.img
-elif [ "$CLEAN" = "3" ]; then
-	rm -f ${TMP_IMG}/_os*_.img
-	rm -rf ${DOWNLOAD}/
+	rm -rf ${DOWNLOAD}
 elif [ "$CLEAN" != "0" ]; then
 	rm -f ${DOWNLOAD}/*${CLEAN}*
 fi
-NEED=0
-if [ ! -f ${TMP_IMG}/_os_.img ]; then
-	NEED=1
-fi
-if [ $FULL = 1 -a ! -d ${DOWNLOAD} ]; then
-	NEED=1
-fi
-if [ $FULL = 2 -a ! -f ${TMP_IMG}/_osfull_.img ]; then
-	NEED=1
-fi
+rm -rf ${TMP_IMG}
 mkdir -p ${TMP_IMG}
-mkdir -p ${IMG}
-mkdir -p ${DOWNLOAD}
-if [ $NEED = 0 ]; then
-	echo "No rebuild"
-else
+
+rm -f ${IMG}/partition1.zip
+mount ${DISK}1 /tmp/1
+cd /tmp/1
+zip -q -r ${IMG}/partition1.zip ./bcm2712-rpi-5-b.dtb ./bcm2712-rpi-cm5-cm5io.dtb ./cmdline.txt ./config.txt ./kernel_2712.img ./overlays/overlay_map.dtb ./overlays/bcm2712d0.dtbo ./overlays/dwc2.dtbo ./overlays/dongle.dtbo ./overlays/st7735s.dtbo ./overlays/buttons.dtbo ./overlays/leds.dtbo ./overlays/uart0-pi5.dtbo ./overlays/uart2-pi5.dtbo ./Image ./mydonglecd.dtb
+umount /tmp/1
+
+build() {
 	if [ ! -f ${PP}/client/src/assets/modulesmeta.json -o $(find ${PP}/private/modules -type f -printf '%T@ %p\n' | sort -n | tail -1 | cut -d " " -f2-) -nt ${PP}/client/src/assets/modulesmeta.json ]; then
 		php ${PP}/private/modules-update.php
 	else
@@ -134,7 +117,7 @@ else
 	else
 		echo "Nothing to update for pam"
 	fi
-	cp /etc/resolv.conf /tmp/2/etc/resolv.conf
+	cp /etc/resolv.conf ${ROOTFS}/etc/resolv.conf
 	if [ ! -d ${ROOTFS}/usr/local/modules/betterauth -o $(find ${PP}/auth/src/ -type f -printf '%T@ %p\n' | sort -n | tail -1 | cut -d " " -f2-) -nt ${ROOTFS}/usr/local/modules/betterauth ]; then
 		echo "Updating auth"
 		rm -rf ${ROOTFS}/home/ai/auth
@@ -167,6 +150,7 @@ else
 	rm -rf ${PP}/login/web
 	rm -rf ${ROOTFS}/home/admin.default
 	cp -a ${ROOTFS}/disk/admin ${ROOTFS}/home/admin.default
+}
 
 create() {
 	grep -v -e '^#' -e '^$' ${PP}/private/squashfs-exclude.txt > /tmp/squashfs-exclude.txt
@@ -215,23 +199,12 @@ create() {
 	cd ${PP}
 }
 
-	if [ $FULL = 2 ]; then
-		create "full"
-	else
-		create "" "$([ $FULL -gt 0 ] && echo 'download')"
-	fi
-fi
-sync
-umount ${DISK}*
-umount ${DISK}*
-
 image() {
 	SIZEOS=$(du -b ${TMP_IMG}/_os${1}_.img | cut -f1)
 	echo "Squashfs Size: $((SIZEOS / 1024 / 1024)) MiB = $((SIZEOS / 1024 / 1024 / 1024)) GiB"
 	SIZE=$(((SIZEOS + (1024 + 128 + 4) * 1024 * 1024) / 1024 / 1024 / 4))
 	echo "Img Size: $((SIZE * 4)) MiB = $((SIZE * 4 / 1024)) GiB"
 	IMGF=${IMG}/maxi${1:+"-$1"}-arm64.img
-	rm -f ${IMGF}
 	fallocate -l $((SIZE * 4 * 1024 * 1024)) ${IMGF}
 	dd if=${IMG}/sdcard-bootdelay1-m-s of=${IMGF} bs=$((1024 * 1024)) conv=notrunc
 	losetup --show ${LOSETUP} ${IMGF}
@@ -261,11 +234,11 @@ EOF
 	mount ${LOSETUP}p1 /tmp/1
 	unzip -q -d /tmp/1/ ${IMG}/partition1.zip
 	cp ${IMG}/initramfs_2712 /tmp/1
-	mount ${LOSETUP}p2 /tmp/2
-	rm -rf /tmp/2/lost+found/
-	mkdir -p /tmp/2/fs/upper/ /tmp/2/fs/lower/ /tmp/2/fs/overlay/ /tmp/2/fs/work/ /tmp/2/fs/img/
+	mount ${LOSETUP}p2 ${ROOTFS}
+	rm -rf ${ROOTFS}/lost+found/
+	mkdir -p ${ROOTFS}/fs/upper/ ${ROOTFS}/fs/lower/ ${ROOTFS}/fs/overlay/ ${ROOTFS}/fs/work/ ${ROOTFS}/fs/img/
 	DATESTARTS=`date +%s`
-	dd if=${TMP_IMG}/_os${1}_.img of=/tmp/2/fs/img/_os${1}_.img bs=16M oflag=direct status=progress
+	dd if=${TMP_IMG}/_os${1}_.img of=${ROOTFS}/fs/img/_os${1}_.img bs=16M oflag=direct status=progress
 	sync
 	sync
 	DATEFINISHS=`date +%s`
@@ -274,8 +247,8 @@ EOF
 	umount ${LOSETUP}*
 	umount ${LOSETUP}*
 	e2fsck -f -p ${LOSETUP}p2
-	mount ${LOSETUP}p2 /tmp/2
-	rm -rf /tmp/2/lost+found
+	mount ${LOSETUP}p2 ${ROOTFS}
+	rm -rf ${ROOTFS}/lost+found
 	umount ${LOSETUP}*
 	umount ${LOSETUP}*
 	e2fsck -f -p ${LOSETUP}p2
@@ -283,12 +256,18 @@ EOF
 	losetup -d ${LOSETUP}
 }
 
+mount ${DISK}2 ${ROOTFS}
+build
+create "$([ $FULL = 2 ] && echo 'full')" "$([ $FULL = 1 ] && echo 'download')"
 image "$([ $FULL = 2 ] && echo 'full')"
-rm -rf ${TMP_IMG}/
+umount ${DISK}* || umount ${DISK}*
+sync
+
+rm -rf ${TMP_IMG}
 #To access _os*_.img:
-#mount -o loop,offset=138412032 build/img/maxi-full-arm64.img /tmp/2
-#cp /tmp/2/fs/img/_os*_.img ...
-#umount /tmp/2
+#mount -o loop,offset=138412032 build/img/maxi-full-arm64.img ${ROOTFS}
+#cp ${ROOTFS}/fs/img/_os*_.img ...
+#umount ${ROOTFS}
 
 DATEFINISH=`date +%s`
 DELTA=$((DATEFINISH - DATESTART))
