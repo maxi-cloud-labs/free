@@ -131,11 +131,11 @@ foreach ($files as $file) {
 		if ($name != "_core_" && $name != "frp" && $name != "betterauthstudio" && $name != "webssh2")
 		$errorMsg[] = sprintf("Error service/reset: %s\n", $name);
 	}
-	if (isset($module["default"]["hibernate"]) && !isset($module["default"]["services"]))
-		$errorMsg[] = sprintf("Error hibernate: %s\n", $name);
+	if (isset($module["default"]["hibernation"]) && !isset($module["default"]["services"]))
+		$errorMsg[] = sprintf("Error hibernation: %s\n", $name);
 	if (isset($module["default"]["separateSquashfs"])) {
 		$ok = 0;
-		if (isset($module["default"]["container"]) || isset($module["default"]["hibernate"]))
+		if (isset($module["default"]["container"]) || isset($module["default"]["hibernation"]))
 			$ok = 1;
 		else if (isset($module["default"]["services"]) && file_exists($modulesPath . "/reset/" . $name . ".sh"))
 			$ok = 1;
