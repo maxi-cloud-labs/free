@@ -45,10 +45,10 @@ DATESTART=`date +%s`
 cd `dirname $0`
 echo "Current directory is now `pwd`"
 PP=`pwd`/..
-TMP_IMG=/tmp/_img
 IMG=${PP}/build/img
 DOWNLOAD=${IMG}/download
 ROOTFS=/tmp/2
+ROOTLOOP=/tmp/3
 
 umount ${DISK}* || umount ${DISK}*
 sync
@@ -74,13 +74,12 @@ if [ "$CLEAN" = "1" ]; then
 elif [ "$CLEAN" != "0" ]; then
 	rm -f ${DOWNLOAD}/*${CLEAN}*
 fi
-rm -rf ${TMP_IMG}
-mkdir -p ${TMP_IMG}
 
 rm -f ${IMG}/partition1.zip
 mount ${DISK}1 /tmp/1
 cd /tmp/1
 zip -q -r ${IMG}/partition1.zip ./bcm2712-rpi-5-b.dtb ./bcm2712-rpi-cm5-cm5io.dtb ./cmdline.txt ./config.txt ./kernel_2712.img ./overlays/overlay_map.dtb ./overlays/bcm2712d0.dtbo ./overlays/dwc2.dtbo ./overlays/dongle.dtbo ./overlays/st7735s.dtbo ./overlays/buttons.dtbo ./overlays/leds.dtbo ./overlays/uart0-pi5.dtbo ./overlays/uart2-pi5.dtbo ./Image ./mydonglecd.dtb
+cd ${PP}
 umount /tmp/1
 
 build() {
@@ -162,22 +161,20 @@ create() {
 			fi
 		done
 	fi
-	if [ ! -f ${TMP_IMG}/_os${1}_.img ]; then
-		for MODULE in ${LIST}; do
-			echo usr/local/modules/${MODULE} >> /tmp/squashfs-exclude.txt
-		done
-		sed -i -e 's|#LABEL=rootfs  /disk|LABEL=rootfs  /disk|' ${ROOTFS}/etc/fstab
-		echo "######## WARNING ########"
-		echo "${ROOTFS}/etc/fstab has been modified. It will be reverted once squashfs is finished"
-		cd ${ROOTFS}
-		DATESTARTS=`date +%s`
-		mksquashfs . ${TMP_IMG}/_os${1}_.img -comp zstd -Xcompression-level $COMPRESSION -b 256K -noappend -wildcards -ef /tmp/squashfs-exclude.txt
-		sed -i -e 's|LABEL=rootfs  /disk|#LABEL=rootfs  /disk|' ${ROOTFS}/etc/fstab
-		rm -f /tmp/squashfs-exclude.txt
-		DATEFINISHS=`date +%s`
-		DELTAS=$((DATEFINISHS - DATESTARTS))
-		echo "Squashfs done in $((DELTAS / 60))m $((DELTAS % 60))s"
-	fi
+	for MODULE in ${LIST}; do
+		echo usr/local/modules/${MODULE} >> /tmp/squashfs-exclude.txt
+	done
+	sed -i -e 's|#LABEL=rootfs  /disk|LABEL=rootfs  /disk|' ${ROOTFS}/etc/fstab
+	echo "######## WARNING ########"
+	echo "${ROOTFS}/etc/fstab has been modified. It will be reverted once squashfs is finished"
+	cd ${ROOTFS}
+	DATESTARTS=`date +%s`
+	mksquashfs . ${ROOTLOOP}/fs/img/_os${1}_.img -comp zstd -Xcompression-level $COMPRESSION -b 256K -noappend -wildcards -ef /tmp/squashfs-exclude.txt
+	sed -i -e 's|LABEL=rootfs  /disk|#LABEL=rootfs  /disk|' ${ROOTFS}/etc/fstab
+	rm -f /tmp/squashfs-exclude.txt
+	DATEFINISHS=`date +%s`
+	DELTAS=$((DATEFINISHS - DATESTARTS))
+	echo "Squashfs done in $((DELTAS / 60))m $((DELTAS % 60))s"
 	if [ "$2" = "download" ]; then
 		# <module>-<version>.img (version file-name safe in modulesdefault.json) and its sha256: both go to
 		# https://maxi.cloud/download/ for the devices without the image (img.sh -d)
@@ -200,12 +197,16 @@ create() {
 }
 
 image() {
-	SIZEOS=$(du -b ${TMP_IMG}/_os${1}_.img | cut -f1)
+	if [ "${1}" = "full" ]; then
+		SIZEOS=35000000000
+	else
+		SIZEOS=15000000000
+	fi
 	echo "Squashfs Size: $((SIZEOS / 1024 / 1024)) MiB = $((SIZEOS / 1024 / 1024 / 1024)) GiB"
 	SIZE=$(((SIZEOS + (1024 + 128 + 4) * 1024 * 1024) / 1024 / 1024 / 4))
 	echo "Img Size: $((SIZE * 4)) MiB = $((SIZE * 4 / 1024)) GiB"
 	IMGF=${IMG}/maxi${1:+"-$1"}-arm64.img
-	fallocate -l $((SIZE * 4 * 1024 * 1024)) ${IMGF}
+	truncate -s $((SIZE * 4 * 1024 * 1024)) ${IMGF}
 	dd if=${IMG}/sdcard-bootdelay1-m-s of=${IMGF} bs=$((1024 * 1024)) conv=notrunc
 	losetup --show ${LOSETUP} ${IMGF}
 	sfdisk -f ${LOSETUP} << EOF
@@ -234,40 +235,39 @@ EOF
 	mount ${LOSETUP}p1 /tmp/1
 	unzip -q -d /tmp/1/ ${IMG}/partition1.zip
 	cp ${IMG}/initramfs_2712 /tmp/1
-	mount ${LOSETUP}p2 ${ROOTFS}
-	rm -rf ${ROOTFS}/lost+found/
-	mkdir -p ${ROOTFS}/fs/upper/ ${ROOTFS}/fs/lower/ ${ROOTFS}/fs/overlay/ ${ROOTFS}/fs/work/ ${ROOTFS}/fs/img/
-	DATESTARTS=`date +%s`
-	dd if=${TMP_IMG}/_os${1}_.img of=${ROOTFS}/fs/img/_os${1}_.img bs=16M oflag=direct status=progress
+	mount ${LOSETUP}p2 ${ROOTLOOP}
+	rm -rf ${ROOTLOOP}/lost+found/
+	mkdir -p ${ROOTLOOP}/fs/upper/ ${ROOTLOOP}/fs/lower/ ${ROOTLOOP}/fs/overlay/ ${ROOTLOOP}/fs/work/ ${ROOTLOOP}/fs/img/
+	create $1 $2
 	sync
-	sync
-	DATEFINISHS=`date +%s`
-	DELTAS=$((DATEFINISHS - DATESTARTS))
-	echo "Copy done in $((DELTAS / 60))m $((DELTAS % 60))s"
-	umount ${LOSETUP}*
-	umount ${LOSETUP}*
+	umount ${LOSETUP}* || umount ${LOSETUP}*
 	e2fsck -f -p ${LOSETUP}p2
-	mount ${LOSETUP}p2 ${ROOTFS}
-	rm -rf ${ROOTFS}/lost+found
-	umount ${LOSETUP}*
-	umount ${LOSETUP}*
+	mount ${LOSETUP}p2 ${ROOTLOOP}
+	rm -rf ${ROOTLOOP}/lost+found
+	umount ${LOSETUP}* || umount ${LOSETUP}*
 	e2fsck -f -p ${LOSETUP}p2
+	# Shrink rootfs to its minimum + 1 GiB (4 MiB aligned), then partition 2, then the image file
+	BS=$(dumpe2fs -h ${LOSETUP}p2 2>/dev/null | awk -F: '/^Block size/ {print $2 + 0}')
+	MIN=$(resize2fs -P ${LOSETUP}p2 2>/dev/null | awk -F: '/minimum/ {print $2 + 0}')
+	FSMB=$(((MIN * BS / 1024 / 1024 + 1024 + 3) / 4 * 4))
+	resize2fs ${LOSETUP}p2 ${FSMB}M
+	echo ",$((FSMB * 2048))" | sfdisk -f -N 2 ${LOSETUP}
 	sync
 	losetup -d ${LOSETUP}
+	truncate -s $(((270336 + FSMB * 2048) * 512)) ${IMGF}
+	echo "Final img Size: $((270336 / 2048 + FSMB)) MiB"
 }
 
 mount ${DISK}2 ${ROOTFS}
 build
-create "$([ $FULL = 2 ] && echo 'full')" "$([ $FULL = 1 ] && echo 'download')"
-image "$([ $FULL = 2 ] && echo 'full')"
+image "$([ $FULL = 2 ] && echo 'full')" "$([ $FULL = 1 ] && echo 'download')"
 umount ${DISK}* || umount ${DISK}*
 sync
 
-rm -rf ${TMP_IMG}
 #To access _os*_.img:
-#mount -o loop,offset=138412032 build/img/maxi-full-arm64.img ${ROOTFS}
-#cp ${ROOTFS}/fs/img/_os*_.img ...
-#umount ${ROOTFS}
+#mount -o loop,offset=138412032 build/img/maxi-full-arm64.img /tmp/2
+#cp /tmp/2/fs/img/_os*_.img ...
+#umount /tmp/2
 
 DATEFINISH=`date +%s`
 DELTA=$((DATEFINISH - DATESTART))
