@@ -46,7 +46,7 @@ shift $((OPTIND -1))
 MODULE=$1
 
 # Stop every hibernating module idle for IDLE seconds: no request in its Apache2 log and no open connection to its reverse proxy ports
-# The services stay enabled: the 503 of Apache2 wakes them up (starting.php → { "a":"wake" } → better-auth → hibernation.sh -w)
+# The services are disabled (reset.sh: not at boot), the 503 of Apache2 wakes them up (starting.php → { "a":"wake" } → better-auth → hibernation.sh -w)
 if [ $ACTION = "autosuspend" ]; then
 	case "$IDLE" in ""|*[!0-9]*) echo "Bad seconds"; exit 1;; esac
 	ONLY="$*"
