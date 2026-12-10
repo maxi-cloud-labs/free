@@ -213,12 +213,12 @@
 						<input type="checkbox" [(ngModel)]="autoLogin" (change)="dSave = false;" class="w-4 h-4 shrink-0 accent-white text-red-400 focus:border-white/60 border-white/10 rounded">
 					</div>
 					@if (!global.session?._core_?.server) {
-					<div class="border-t border-white/10 my-6"></div>
-					<h4 class="text-md font-medium text-white mb-2">{{L("Sudo")}}</h4>
-					<div class="flex flex-wrap items-center justify-between gap-3">
-						<p class="text-sm font-medium text-white/80">{{L("Admin account has sudo rights")}}</p>
-						<input type="checkbox" [(ngModel)]="adminSudo" (change)="dSave = false;" class="w-4 h-4 shrink-0 accent-white text-red-400 focus:border-white/60 border-white/10 rounded">
-					</div>
+						<div class="border-t border-white/10 my-6"></div>
+						<h4 class="text-md font-medium text-white mb-2">{{L("Sudo")}}</h4>
+						<div class="flex flex-wrap items-center justify-between gap-3">
+							<p class="text-sm font-medium text-white/80">{{L("Admin account has sudo rights")}}</p>
+							<input type="checkbox" [(ngModel)]="adminSudo" (change)="dSave = false;" class="w-4 h-4 shrink-0 accent-white text-red-400 focus:border-white/60 border-white/10 rounded">
+						</div>
 					}
 					<div class="border-t border-white/10 my-6"></div>
 					<h4 class="text-md font-medium text-white mb-2">{{L("SSH")}}</h4>
