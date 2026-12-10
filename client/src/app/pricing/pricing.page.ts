@@ -23,8 +23,8 @@ priceFor(product: "plus" | "boost" | "home") {
 	if (product == "home")
 		return "$500.00";
 	if (product == "boost")
-		return this.billingPeriod == "year" ? "$250.00" : "$25.00";
-	return this.billingPeriod == "year" ? "$100.00" : "$10.00";
+		return this.billingPeriod == "year" ? "$250" : "$25";
+	return this.billingPeriod == "year" ? "$100" : "$10";
 }
 
 discountLabel() {
