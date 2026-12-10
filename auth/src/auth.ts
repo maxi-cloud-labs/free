@@ -190,10 +190,13 @@ function extraEndpoints(): BetterAuthPlugin {
 				// sshKeys go to their own file, the other keys are merged into _core_.json security
 				const { sshKeys, ...security } = ctx.body?.security ?? {};
 				try {
+					const cloud = JSON.parse(readFileSync(corePath, "utf-8"));
+					// Scenario server: admin never has sudo rights
+					if (typeof cloud.server === "string" && cloud.server != "")
+						delete security.adminSudo;
 					const groups = execSync("id -Gn").toString();
 					if (typeof security.adminSudo === "boolean" && groups.split(" ").includes("sudo") != security.adminSudo)
 						await execFileAsync("sudo", [RESET, "-s", security.adminSudo ? "1" : "0"]);
-					const cloud = JSON.parse(readFileSync(corePath, "utf-8"));
 					const autoLoginOld = cloud.security?.autoLogin === true;
 					const torrentOld = cloud.security?.includeTorrent !== false;
 					cloud.security = { ...cloud.security, ...security };
