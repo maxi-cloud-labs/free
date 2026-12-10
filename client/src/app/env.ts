@@ -274,7 +274,13 @@ async openModuleClick(event, identifier:number|string) {
 	let id = identifier;
 	if (typeof identifier == "string")
 		id = this.modulesDataFindId(identifier);
-	if (this.modulesData[id].notReady != 0) {
+	if (this.demo) {
+		event.preventDefault();
+		const module = this.modulesData[id].module;
+		const subdomain = this.modulesData[id].alias[0] ?? module;
+		const page = this.modulesData[id].homepage ?? "";
+		this.router.navigate(["/launch"], { queryParams: { module, subdomain, page } });
+	} else if (this.modulesData[id].notReady != 0) {
 		event.preventDefault();
 		if (this.session._core_.info.setup.startsWith("progress"))
 			this.presentToast("The setup of this module is under progress. It should be ready shortly...");
