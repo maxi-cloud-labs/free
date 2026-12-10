@@ -53,8 +53,6 @@ sidebarSearchTerm = "";
 statsIntervalId;
 statsPeriod;
 statsData;
-themeSel = "system";
-darkVal = false;
 setupUIProgress = 0;
 setupUIDesc = "";
 showTerminal: boolean = true;
@@ -81,30 +79,12 @@ constructor(public plt: Platform, private toastr: ToastrService, private router:
 	this.changeLanguage(this.translate.getBrowserLang());
 	this.AuthStatus();
 	this.getSession();
-	window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { this.themeSet(); });
-	this.themeSet();
 	this.getVisitorHash();
 }
 
 consolelog(level, ...st) {
 	if (level == 0 || this.developer)
 		console.log(...st);
-}
-
-themeSet(t = null) {
-	if (t !== null)
-		this.themeSel = t;
-	if (this.themeSel == "system")
-		this.darkVal = window.matchMedia("(prefers-color-scheme: dark)").matches;
-	else if (this.themeSel == "dark")
-		this.darkVal = true;
-	else
-		this.darkVal = false;
-	const darkCurrent = document.body.classList.contains("dark");
-	if (darkCurrent == false && this.darkVal == true)
-		document.body.classList.add("dark");
-	if (darkCurrent == true && this.darkVal == false)
-		document.body.classList.remove("dark");
 }
 
 async getVisitorHash() {
@@ -512,60 +492,60 @@ permissions(st) {
 
 colorWord(st, bckgd = true) {
 	if (st == "disabled")
-		return (bckgd ? "bg--red-100 " : "") + "text--red-800";
+		return (bckgd ? "bg-red-100 " : "") + "text-red-800";
 
 	if (st == "public")
-		return (bckgd ? "bg--green-100 " : "") + "text--green-800";
+		return (bckgd ? "bg-green-100 " : "") + "text-green-800";
 	if (st == "local")
-		return (bckgd ? "bg--yellow-100 " : "") + "text--yellow-800";
+		return (bckgd ? "bg-yellow-100 " : "") + "text-yellow-800";
 	if (st == "admin")
-		return (bckgd ? "bg--yellow-100 " : "") + "text--yellow-800";
+		return (bckgd ? "bg-yellow-100 " : "") + "text-yellow-800";
 	if (st == "user")
-		return (bckgd ? "bg--purple-100 " : "") + "text--purple-800";
+		return (bckgd ? "bg-purple-100 " : "") + "text-purple-800";
 
 	if (CategoriesEx[st])
-		return (bckgd ? "bg--" + CategoriesEx[st].color + "-100 " : "") + "text--" + CategoriesEx[st].color + "-600";
+		return (bckgd ? "bg-" + CategoriesEx[st].color + "-100 " : "") + "text-" + CategoriesEx[st].color + "-600";
 	if (CategoriesOrg[st])
-		return (bckgd ? "bg--" + CategoriesOrg[st].color + "-100 " : "") + "text--" + CategoriesOrg[st].color + "-600";
+		return (bckgd ? "bg-" + CategoriesOrg[st].color + "-100 " : "") + "text-" + CategoriesOrg[st].color + "-600";
 	if (st == "")
-		return (bckgd ? "bg--white " : "") + "text--white";
+		return (bckgd ? "bg-white " : "") + "text-white";
 /*
-bg--yellow-100 text--yellow-600
-bg--purple-100 text--purple-600
-bg--blue-100 text--blue-600
-bg--teal-100 text--teal-600
-bg--cyan-100 text--cyan-600
-bg--orange-100 text--orange-600
-bg--lime-100 text--lime-600
-bg--white text--white
+bg-yellow-100 text-yellow-600
+bg-purple-100 text-purple-600
+bg-blue-100 text-blue-600
+bg-teal-100 text-teal-600
+bg-cyan-100 text-cyan-600
+bg-orange-100 text-orange-600
+bg-lime-100 text-lime-600
+bg-white text-white
 */
-	return (bckgd ? "bg--gray-100 " : "") + "text--gray-600";
+	return (bckgd ? "bg-gray-100 " : "") + "text-gray-600";
 }
  
 colorWord3(st) {
 	if (CategoriesEx[st])
-		return "bg--" + CategoriesEx[st].color + "-600";
+		return "bg-" + CategoriesEx[st].color + "-600";
 	if (CategoriesOrg[st])
-		return "bg--" + CategoriesOrg[st].color + "-600";
+		return "bg-" + CategoriesOrg[st].color + "-600";
 /*
-bg--yellow-600
-bg--purple-600
-bg--blue-600
-bg--teal-600
-bg--cyan-600
-bg--orange-600
-bg--lime-600
+bg-yellow-600
+bg-purple-600
+bg-blue-600
+bg-teal-600
+bg-cyan-600
+bg-orange-600
+bg-lime-600
 */
-	return "bg--gray-600";
+	return "bg-gray-600";
 }
 
 colorPercent(p, limits = [ 80, 50 ]) {
 	if (p >= limits[0])
-		return "bg--red-600";
+		return "bg-red-600";
 	else if (p >= limits[1])
-		return "bg--yellow-600";
+		return "bg-yellow-600";
 	else
-		return "bg--green-600";
+		return "bg-green-600";
 }
 
 formatCount(count) {
