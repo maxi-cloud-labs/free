@@ -98,7 +98,7 @@ function _app_Insert() {
 		</a>
 	</div>
 	<div style="background-color:#090e1e; color:white; font-weight:bold; text-align:center; border:2px solid white; border-radius:15px; padding:10px;">
-		m<span style="color:#e60013">A</span>x<span style="color:#e60013">I</span>.cloud<br>
+		m<span style="color:#e60013">A</span>x<span style="color:#e60013">I</span>.<span style="color:#e60013">Cloud</span><br>
 		<button style="text-align:center; background-color:#14243c; color:white; margin-top:10px; border-radius:10px; padding:5px; cursor:pointer;" onclick="window._app_Credentials();">
 			Automatic<br>Login
 		</button>
