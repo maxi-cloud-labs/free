@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Global } from '../../env';
 
 @Component({
@@ -9,6 +9,7 @@ import { Global } from '../../env';
 
 export class FooterComponent {
 LG(st) { return this.global.mytranslateG(st); }
+@Input() PreBuyExperience = false;
 
 constructor(public global: Global) {
 }

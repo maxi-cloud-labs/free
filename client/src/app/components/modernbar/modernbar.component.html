@@ -1,3 +1,4 @@
+@if (PreBuyExperience == false) {
 <aside [class]="showSidebar ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[90vw] border-r border-white/10 bg-modernsecond text-white shadow-2xl transition-transform duration-300 ease-in-out -translate-x-full">
 	<div class="flex h-full min-h-0 flex-col">
 		<div class="h-16 flex items-center justify-between px-6 border-b border-white/10 sticky top-0 z-10">
@@ -161,11 +162,14 @@
 		</nav>
 	</div>
 </aside>
+}
 <header (window:keydown.escape)="showSidebar = false; showUserMenu = false; showDemoMenu = false" class="relative flex flex-wrap items-center gap-2 sm:gap-3 px-4 py-4 text-white sm:px-6 lg:flex-nowrap lg:px-8">
+	@if (PreBuyExperience == false) {
 	<button type="button" (click)="showSidebar = !showSidebar" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-modernsecond transition-colors hover:bg-modernthird cursor-pointer">
 		<ion-icon name="menu-outline" class="w-6 h-6 text-white"></ion-icon>
 	</button>
 	<div *ngIf="showSidebar" (click)="showSidebar = false" class="fixed inset-0 bg-black/50 z-40"></div>
+	}
 <!-- Logo -->
 	<a routerLink="/" title="Home" class="flex shrink-0 items-end cursor-pointer leading-none focus:outline-none">
 		<span class="text-2xl sm:text-4xl font-extrabold text-white">m</span><span class="text-2xl sm:text-4xl font-extrabold text-red-600">A</span><span class="text-2xl sm:text-4xl font-extrabold text-white">x</span><span class="text-2xl sm:text-4xl font-extrabold text-red-600 font-[monospace]">I</span><span class="text-2xl sm:text-4xl font-extrabold text-white">.</span>
@@ -173,6 +177,28 @@
 	</a>
 	<span class="hidden 2xl:block text-sm font-bold text-white leading-relaxed px-2">{{LG("Your")}} <span class="text-red-600">{{LG("cloud")}}</span>, {{LG("your")}} <span class="text-red-600">{{LG("AI")}}</span><br>{{LG("your")}} <span class="text-red-600">{{LG("sovereignty")}}</span></span>
 	<div class="flex-1"></div>
+	@if (PreBuyExperience) {
+	<div class="p-2 flex gap-2">
+		<a routerLink="/pricing" class="flex flex-col items-center gap-3 rounded-xl px-4 py-1 hover:bg-white/20 transition-colors cursor-pointer">
+			<span class="w-10 h-10 shrink-0 rounded-xl bg-modernthird flex items-center justify-center"><ion-icon name="pricetags-outline" class="h-5 w-5"></ion-icon></span>
+			<span class="min-w-0">
+				<span class="block text-sm font-bold text-white">{{LG("Pricing")}}</span>
+			</span>
+		</a>
+		<a routerLink="/free" class="flex flex-col items-center gap-3 rounded-xl px-4 py-1 hover:bg-white/20 transition-colors cursor-pointer">
+			<span class="w-10 h-10 shrink-0 rounded-xl bg-green-700 flex items-center justify-center"><ion-icon name="sparkles-outline" class="h-5 w-5"></ion-icon></span>
+			<span class="min-w-0">
+				<span class="block text-sm font-bold text-white">{{LG("Free")}}</span>
+			</span>
+		</a>
+		<a routerLink="/buy" class="flex flex-col items-center gap-3 rounded-xl px-4 py-1 hover:bg-white/20 transition-colors cursor-pointer">
+			<span class="w-10 h-10 shrink-0 rounded-xl bg-red-600 flex items-center justify-center"><ion-icon name="cart-outline" class="h-5 w-5"></ion-icon></span>
+			<span class="min-w-0">
+				<span class="block text-sm font-bold text-white">{{LG("Buy")}}</span>
+			</span>
+		</a>
+	</div>
+	} @else {
 <!-- Categories -->
 	<div (window:keydown.escape)="showMenuCategories = false">
 		<button type="button" class="flex h-11 w-11 items-center justify-center rounded-xl bg-modernsecond hover:bg-modernthird cursor-pointer" (click)="showMenuCategories = !showMenuCategories">
@@ -334,13 +360,29 @@
 							<span class="block text-xs text-white/60">{{LG("Compare all options")}}</span>
 						</span>
 					</a>
+<!--
 					<a routerLink="/about" class="flex items-center gap-3 rounded-xl p-3 hover:bg-white/10 transition-colors cursor-pointer">
-						<span class="w-10 h-10 shrink-0 rounded-xl bg-modernthird flex items-center justify-center"><ion-icon name="hand-left-outline" class="h-5 w-5"></ion-icon></span>
+						<span class="w-10 h-10 shrink-0 rounded-xl bg-modernthird flex items-center justify-center"><ion-icon name="information-circle-outline" class="h-5 w-5"></ion-icon></span>
 						<span class="min-w-0">
-							<span class="block text-sm font-bold text-white">{{LG("Commitments")}}</span>
-							<span class="block text-xs text-white/60">{{LG("Why Open Source?")}}</span>
+							<span class="block text-sm font-bold text-white">{{LG("About")}}</span>
+							<span class="block text-xs text-white/60">{{LG("Our commitments")}}</span>
 						</span>
 					</a>
+					<a href="https://docs.maxi.cloud" target="_blank" class="flex items-center gap-3 rounded-xl p-3 hover:bg-white/10 transition-colors cursor-pointer">
+						<span class="w-10 h-10 shrink-0 rounded-xl bg-modernthird flex items-center justify-center"><ion-icon name="book-outline" class="h-5 w-5"></ion-icon></span>
+						<span class="min-w-0">
+							<span class="block text-sm font-bold text-white">{{LG("Docs")}}</span>
+							<span class="block text-xs text-white/60">{{LG("Understand the features")}}</span>
+						</span>
+					</a>
+					<a href="https://github.com/maxi-cloud-labs/free" target="_blank" class="flex items-center gap-3 rounded-xl p-3 hover:bg-white/10 transition-colors cursor-pointer">
+						<span class="w-10 h-10 shrink-0 rounded-xl bg-modernthird flex items-center justify-center"><ion-icon name="code-slash-outline" class="h-5 w-5"></ion-icon></span>
+						<span class="min-w-0">
+							<span class="block text-sm font-bold text-white">{{LG("Code")}}</span>
+							<span class="block text-xs text-white/60">{{LG("Read the source")}}</span>
+						</span>
+					</a>
+-->
 				</div>
 				<div class="border-t border-white/10 px-8 py-4 flex items-center">
 					<ion-icon name="language-outline" class="h-4 w-4"></ion-icon>
@@ -353,6 +395,7 @@
 		</div>
 		<!-- Demo menu end -->
 	</div>
+	}
 </header>
 <!--
 <p  class="text-sm px-4 sm:px-6 lg:px-8 mb-8 font-bold rounded-lg p-1" [class]="global.colorWord(categoriesTitle, false)">{{categoriesTitle ? `${categoriesTitle}:` : ""}} {{categoriesAppCount}} {{LG("Apps")}}, {{global.formatCount(categoriesAppStars)}} ⭐</p>

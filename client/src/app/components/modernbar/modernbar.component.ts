@@ -14,6 +14,7 @@ import { Global } from '../../env';
 export class ModernbarComponent {
 LG(st) { return this.global.mytranslateG(st); }
 LMT(st) { return this.global.mytranslateMT(st); }
+@Input() PreBuyExperience = false;
 showSidebar: boolean = false;
 @ViewChild("searchTermE") searchTermE: ElementRef;
 private documentClickListener: (() => void) | null = null;
