@@ -19,23 +19,19 @@ echo "Doing jellyfin user"
 CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 PASSWD=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 12 1)
 
-response=`curl -sS -X POST "$URL/Startup/Configuration" -H "Content-Type: application/json" -d '{"UICulture":"en-US", "MetadataCountryCode":"US", "PreferredMetadataLanguage":"en"}'`
-response=`curl -sS -X GET "$URL/Startup/FirstUser"`
-data="{ \"Name\":\"${CLOUDNAME}\", \"Password\": \"${PASSWD}\" }"
-response=`curl -sS -X POST $URL/Startup/User -H "Content-Type: application/json" -d "$data"`
-response=`curl -sS -X POST "$URL/Startup/Complete"`
+# Jellyfin (10.10.7 here) reads the client only from "Authorization: MediaBrowser ...", no more X-Emby-Authorization/X-Emby-Token
+AUTH='MediaBrowser Client="Maxi", Device="Linux", DeviceId="maxi-reset", Version="1.0.0"'
+curl -sS -X POST "$URL/Startup/Configuration" -H "Content-Type: application/json" -d '{"UICulture":"en-US", "MetadataCountryCode":"US", "PreferredMetadataLanguage":"en"}'
+curl -sS -o /dev/null "$URL/Startup/FirstUser"
+jq -n --arg u "$CLOUDNAME" --arg p "$PASSWD" '{Name: $u, Password: $p}' | curl -sS -X POST "$URL/Startup/User" -H "Content-Type: application/json" -d @-
+curl -sS -X POST "$URL/Startup/Complete"
 
-data="{ \"Username\":\"${CLOUDNAME}\", \"Pw\": \"${PASSWD}\" }"
-response=`curl -sS -X POST "$URL/Users/AuthenticateByName" -H "Content-Type: application/json" -H 'X-Emby-Authorization: MediaBrowser Client="AutomatedScript", Device="Linux", DeviceId="12345", Version="1.0.0"' -d "$data"`
-token=`echo $response | jq -r ".AccessToken"`
-#echo "token: $token"
+TOKEN=$(jq -n --arg u "$CLOUDNAME" --arg p "$PASSWD" '{Username: $u, Pw: $p}' | curl -sS -X POST "$URL/Users/AuthenticateByName" -H "Content-Type: application/json" -H "Authorization: $AUTH" -d @- | jq -r ".AccessToken")
+curl -sS -X POST "$URL/Auth/Keys?App=ApiKey" -H "Authorization: $AUTH, Token=\"$TOKEN\""
+APIKEY=$(curl -sS "$URL/Auth/Keys" -H "Authorization: $AUTH, Token=\"$TOKEN\"" | jq -r ".Items[0].AccessToken // empty")
+[ -n "$APIKEY" ] || echo "jellyfin: API key creation failed"
 
-curl -sS -X POST "$URL/Auth/Keys?App=ApiKey" -H "X-Emby-Token:$token" -H "Content-Type: application/json"
-response=`curl -sS -X GET "$URL/Auth/Keys" -H "X-Emby-Token:$token"`
-#echo $reponse
-APIKEY=`echo $response | jq -r ".Items[0].AccessToken"`
-
-echo "{\"username\":\"${CLOUDNAME}\", \"password\":\"${PASSWD}\", \"apikey\":\"${APIKEY}\"}" > /disk/admin/modules/_config_/jellyfin.json
+jq -n --arg u "$CLOUDNAME" --arg p "$PASSWD" --arg k "$APIKEY" '{username: $u, password: $p, apikey: $k}' > /disk/admin/modules/_config_/jellyfin.json
 chown admin:admin /disk/admin/modules/_config_/jellyfin.json
 
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 -user.sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094
