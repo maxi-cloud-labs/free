@@ -3,7 +3,7 @@
 	"name": "pgAdmin 4",
 	"title": "PostgreSQL Viewer",
 	"category": "Database",
-	"version": "9.19",
+	"version": "9.20",
 	"installMethod": "pip",
 	"web": true,
 	"database": "PostgreSQL",

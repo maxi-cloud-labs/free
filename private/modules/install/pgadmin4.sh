@@ -4,7 +4,7 @@
 
 apt-get -y install libpq-dev
 cd /home/ai
-/home/ai/rootfs/usr/local/modules/_core_/pip.sh -f $DIR -s
+"$PIPSH" -f $DIR -s
 $DIR/bin/pip install pgadmin4==$VERSION gunicorn
 # The data (sqlite, sessions, storage, logs) lives in /disk/admin/modules/pgadmin4
 APP=$($DIR/bin/python -c "import sysconfig; print(sysconfig.get_paths()['purelib'])")/pgadmin4
