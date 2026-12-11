@@ -109,7 +109,7 @@ getInitials() {
 private lastCtrlFPressTimestamp: number = 0;
 @HostListener("document:keydown", ["$event"]) handleKeyboardEvent(event: KeyboardEvent) {
 	const isCtrlF = (event.ctrlKey || event.metaKey) && event.key === "f";
-	if (isCtrlF) {
+	if (isCtrlF && this.PreBuyExperience == false) {
 		const currentTime = Date.now();
 		const timeDifference = currentTime - this.lastCtrlFPressTimestamp;
 		if (timeDifference < 5000) {
