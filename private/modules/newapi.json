@@ -31,8 +31,17 @@
 				{
 					"url": "/",
 					"form": "form",
-					"arg1": "input[id=username]",
-					"arg2": "input[id=password]",
+					"arg1": "input[data-slot=form-control]:not([type=password])",
+					"arg2": "input[type=password]",
+					"arg3": "button[type=submit]",
+					"val1": 0,
+					"val2": 2
+				},
+				{
+					"url": "/sign-in",
+					"form": "form",
+					"arg1": "input[data-slot=form-control]:not([type=password])",
+					"arg2": "input[type=password]",
 					"arg3": "button[type=submit]",
 					"val1": 0,
 					"val2": 2
@@ -40,8 +49,8 @@
 				{
 					"url": "/login",
 					"form": "form",
-					"arg1": "input[id=username]",
-					"arg2": "input[id=password]",
+					"arg1": "input[data-slot=form-control]:not([type=password])",
+					"arg2": "input[type=password]",
 					"arg3": "button[type=submit]",
 					"val1": 0,
 					"val2": 2
@@ -59,10 +68,12 @@
 		},
 		"autoLoginNoGzip": [
 			"^/$",
+			"^/sign-in",
 			"^/login"
 		],
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9508,
 		"permissions": [
 			"user"
