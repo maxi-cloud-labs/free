@@ -23,6 +23,7 @@
 	"proprietary": [],
 	"default": {
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9567,
 		"permissions": [
 			"user"
