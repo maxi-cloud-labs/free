@@ -41,7 +41,7 @@
 			"post": [
 				{
 					"url": "/user/login",
-					"arg1": "user_name",
+					"arg1": "username",
 					"arg2": "password",
 					"val1": 0,
 					"val2": 2
@@ -53,6 +53,7 @@
 		],
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9455,
 		"permissions": [
 			"user"
