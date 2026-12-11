@@ -25,6 +25,7 @@
 		"Inoreader"
 	],
 	"default": {
+		"addConfigBegin": "AppRemoteUser user",
 		"addLineInDirectory": "AllowOverride AuthConfig FileInfo Indexes Limit",
 		"alias": [
 			"rss"
