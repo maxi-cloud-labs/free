@@ -46,6 +46,8 @@ OTP_SECRET=$(openssl rand -hex 64)
 
 cat > /disk/admin/modules/mastodon/env << EOF
 LOCAL_DOMAIN=social.${PRIMARY}
+# The module name is a host too (alias social): allowed by the host authorization of Rails
+ALTERNATE_DOMAINS=mastodon.${PRIMARY}
 SINGLE_USER_MODE=false
 SECRET_KEY_BASE=${SECRET_KEY_BASE}
 ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY=${ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY}
