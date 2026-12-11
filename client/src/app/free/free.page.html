@@ -3,77 +3,112 @@
 		<app-modernbar #modernbar [PreBuyExperience]=true></app-modernbar>
 		<main class="px-4 py-10 text-white sm:px-6 sm:py-14 lg:px-8">
 			<div class="mx-auto flex w-full max-w-7xl flex-col gap-14 sm:gap-20">
+				<!-- Header begin -->
 				<section class="text-center">
 					<p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-red-400">{{L("Baby sitter for your sovereignty")}}</p>
 					<h1 class="text-3xl font-bold tracking-tight sm:text-5xl">{{L("Free options - $0 like zero dollar")}}</h1>
 					<p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">{{L("Don't want to pay every month? Use your own hardware or the free p2p")}}</p>
+					<div class="mt-6 flex flex-wrap justify-center gap-2 text-xs font-semibold text-white/70">
+						<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">{{L("No subscription")}}</span>
+						<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">{{L("No credit card")}}</span>
+						<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">{{L("Your data stays with you")}}</span>
+					</div>
 				</section>
+				<!-- Header end -->
+
+				<!-- Offers begin -->
 				<section class="grid gap-5 lg:grid-cols-3">
-					<article class="relative flex flex-col rounded-2xl border border-white/10 bg-modernsecond p-6 shadow-2xl sm:p-8">
-						<div>
+					<article class="relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-modernsecond shadow-2xl">
+						<div class="relative aspect-video bg-gradient-to-br from-slate-700 to-slate-900">
+							<img src="assets/images/offer-mac.jpg" alt="mAxI Free (Mac)" loading="lazy" class="h-full w-full object-cover opacity-60 grayscale">
+							<span class="absolute right-4 top-4 rounded-full bg-slate-950/80 px-3 py-1 text-xs font-semibold text-white/80">{{L("Coming soon")}}</span>
+						</div>
+						<div class="flex flex-1 flex-col p-6 sm:p-8">
 							<h2 class="text-xl font-semibold">m<span class="font-bold text-red-600">A</span>x<span class="font-[monospace] font-bold text-red-600">I</span> {{L("Free")}} (Mac)</h2>
-							<p class="mt-2 min-h-12 text-sm leading-relaxed text-white/60">{{L("Use your Mac Mini")}}</p>
+							<p class="mt-2 min-h-12 text-sm leading-relaxed text-white/60">{{L("Use your Mac Mini or your Mac laptop. The same experience as the Pi5, running quietly in the background on your Apple Silicon Mac.")}}</p>
 							<p class="mt-2"><span class="text-4xl font-bold">$0</span><span class="text-white/60">{{L(" / month")}}</span></p>
-							<span class="mt-6 block rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center text-sm font-semibold text-white">{{L("Coming soon!")}}</span>
+							<span class="mt-6 block cursor-not-allowed rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center text-sm font-semibold text-white/70">{{L("Coming soon!")}}</span>
+							<p class="mt-7 text-xs font-semibold uppercase tracking-wider text-white/50">{{L("Choose your AI")}}</p>
+							<ul class="mt-3 space-y-3 text-sm text-white/75">
+								<li><label class="flex cursor-pointer gap-2"><input name="Mac" type="radio" class="mt-1 accent-red-500"><span><span class="font-semibold text-white">{{L("BYOK")}}</span> - {{L("Bring your own key from your favorite AI provider")}}</span></label></li>
+								<li><label class="flex cursor-pointer gap-2"><input name="Mac" type="radio" class="mt-1 accent-red-500" checked><span><span class="font-semibold text-white">{{L("Free AI in exchange of p2p CPU")}}</span> - {{L("Optional free fair-usage AI when you lend some of your idle CPU")}}</span></label></li>
+								<li><label class="flex cursor-pointer gap-2"><input name="Mac" type="radio" class="mt-1 accent-red-500"><span><span class="font-semibold text-white">{{L("Local AI")}}</span> - {{L("Run AI models directly on your Mac, nothing leaves your home")}}</span></label></li>
+							</ul>
 						</div>
-						<ul class="mt-7 space-y-3 text-sm text-white/75">
-							<li class="flex gap-2"><input name="Mac" type="radio">{{L("BYOK")}}</li>
-							<li class="flex gap-2"><input name="Mac" type="radio" checked>{{L("Free AI booster in exchange of p2p CPU")}}</li>
-							<li class="flex gap-2"><input name="Mac" type="radio">{{L("Local AI computing")}}</li>
-						</ul>
 					</article>
-					<article class="relative flex flex-col rounded-2xl border border-red-400/50 bg-modernsecond p-6 shadow-2xl ring-1 ring-red-400/20 sm:p-8 lg:-translate-y-8">
-						<span class="absolute right-5 top-5 rounded-full bg-red-500/15 px-3 py-1 text-xs font-semibold text-red-300">{{L("Recommended")}}</span>
-						<div>
+					<article class="relative flex flex-col overflow-hidden rounded-2xl border border-red-400/50 bg-modernsecond shadow-2xl ring-1 ring-red-400/20 lg:-translate-y-8">
+						<div class="relative aspect-video bg-gradient-to-br from-red-900 to-slate-900">
+							<img src="assets/images/offer-pi5.jpg" alt="mAxI Free (Pi5)" loading="lazy" class="h-full w-full object-cover">
+							<span class="absolute right-4 top-4 rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white shadow-lg">{{L("Recommended")}}</span>
+						</div>
+						<div class="flex flex-1 flex-col p-6 sm:p-8">
 							<h2 class="text-xl font-semibold">m<span class="font-bold text-red-600">A</span>x<span class="font-[monospace] font-bold text-red-600">I</span> {{L("Free")}} (Pi5)</h2>
-							<p class="mt-2 min-h-12 text-sm leading-relaxed text-white/60">{{L("Use your Pi5")}}</p>
+							<p class="mt-2 min-h-12 text-sm leading-relaxed text-white/60">{{L("Your Pi5, your cloud, your AI, your sovereignty.")}}</p>
 							<p class="mt-2"><span class="text-4xl font-bold">$0</span><span class="text-white/60">{{L(" / month")}}</span></p>
-							<a href="https://docs.maxi.cloud" class="mt-5 block rounded-xl bg-white px-4 py-3 text-center text-sm font-semibold text-slate-950 hover:bg-slate-200">{{L("Download now!")}}</a>
+							<a href="https://docs.maxi.cloud/#/?id=install-the-free-version" target="_blank" class="mt-6 block rounded-xl bg-white px-4 py-3 text-center text-sm font-semibold text-slate-950 hover:bg-slate-200">{{L("Download now!")}}</a>
+							<p class="mt-7 text-xs font-semibold uppercase tracking-wider text-white/50">{{L("Choose your AI")}}</p>
+							<ul class="mt-3 space-y-3 text-sm text-white/75">
+								<li><label class="flex cursor-pointer gap-2"><input name="Pi5" type="radio" class="mt-1 accent-red-500"><span><span class="font-semibold text-white">{{L("BYOK")}}</span> - {{L("Bring your own key from your favorite AI provider")}}</span></label></li>
+								<li><label class="flex cursor-pointer gap-2"><input name="Pi5" type="radio" class="mt-1 accent-red-500" checked><span><span class="font-semibold text-white">{{L("Free AI in exchange of p2p CPU")}}</span> - {{L("Optional free fair-usage AI when you lend your idle Pi5 CPU")}}</span></label></li>
+							</ul>
+							<ul class="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm text-white/75">
+								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Your data never leaves your home")}}</li>
+								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("All the apps, unlimited users")}}</li>
+								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Reachable from anywhere with your own address")}}</li>
+							</ul>
 						</div>
-						<ul class="mt-6 space-y-3 text-sm text-white/75">
-							<li class="flex gap-2"><input name="Pi5" type="radio">{{L("BYOK")}}</li>
-							<li class="flex gap-2"><input name="Pi5" type="radio" checked>{{L("Free AI booster in exchange of p2p CPU")}}</li>
-						</ul>
 					</article>
-					<article class="relative flex flex-col rounded-2xl border border-white/10 bg-modernsecond p-6 shadow-2xl ring-1 ring-red-400/20 sm:p-8">
-						<div>
-							<h2 class="text-xl font-semibold">m<span class="font-bold text-red-600">A</span>x<span class="font-[monospace] font-bold text-red-600">I</span> {{L("Free")}} (p2p)</h2>
-							<p class="mt-2 min-h-12 text-sm leading-relaxed text-white/60">{{L("No hardware needed, no credit card")}}</p>
-							<p class="mt-2"><span class="text-4xl font-bold">$0</span><span class="text-white/60">{{L(" / month")}}</span></p>
-							<a routerLink="/login" class="mt-5 block rounded-xl bg-white px-4 py-3 text-center text-sm font-semibold text-slate-950 hover:bg-slate-200">{{L("Register")}}</a>
+					<article class="relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-modernsecond shadow-2xl">
+						<div class="relative aspect-video bg-gradient-to-br from-teal-900 to-slate-900">
+							<img src="assets/images/offer-p2p.jpg" alt="mAxI Free (p2p)" loading="lazy" class="h-full w-full object-cover">
 						</div>
-						<ul class="mt-6 space-y-3 text-sm text-white/75">
-							<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Instant-access")}}</li>
-							<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Ephemeral storage")}}</li>
-							<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Some AI tokens")}}</li>
-						</ul>
+						<div class="flex flex-1 flex-col p-6 sm:p-8">
+							<h2 class="text-xl font-semibold">m<span class="font-bold text-red-600">A</span>x<span class="font-[monospace] font-bold text-red-600">I</span> {{L("Free")}} (p2p)</h2>
+							<p class="mt-2 min-h-12 text-sm leading-relaxed text-white/60">{{L("No hardware needed, no credit card. Try mAxI in a few seconds, hosted by the community.")}}</p>
+							<p class="mt-2"><span class="text-4xl font-bold">$0</span><span class="text-white/60">{{L(" / month")}}</span></p>
+							<a routerLink="/login" [queryParams]="{ signup:'' }" class="mt-6 block rounded-xl bg-white px-4 py-3 text-center text-sm font-semibold text-slate-950 hover:bg-slate-200">{{L("Register")}}</a>
+							<ul class="mt-7 space-y-3 text-sm text-white/75">
+								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Instant-access")}}</li>
+								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Ephemeral storage")}}</li>
+								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Some AI inference")}}</li>
+								<li class="flex gap-2"><span class="text-amber-300">!</span>{{L("Real email address and no VPN during registration")}}</li>
+							</ul>
+							<p class="mt-6 rounded-xl border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-relaxed text-amber-100/80">{{L("A trial: your data is not guaranteeed to be persistent when the session ends. Register with a real email address, without VPN.")}}</p>
+						</div>
 					</article>
 				</section>
+				<!-- Offers end -->
+
+				<!-- Compare begin -->
 				<section class="flex flex-col items-center">
 					<div class="mb-6 text-center">
 						<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{{L("Compare options")}}</h2>
 						<p class="mt-2 text-sm text-white/60">{{L("See what is included with each option:")}}</p>
 					</div>
-					<div class="overflow-x-auto rounded-2xl border border-white/10 bg-modernsecond max-w-3xl">
-						<table class="w-2xl min-w-[320px] border-collapse text-left text-sm">
+					<div class="w-full max-w-3xl overflow-x-auto rounded-2xl border border-white/10 bg-modernsecond">
+						<table class="w-full min-w-[480px] border-collapse text-left text-sm">
 							<thead>
 								<tr class="border-b border-white/10 text-white">
 									<th scope="col" class="p-4 font-semibold"></th>
 									<th scope="col" class="p-4 font-semibold">Mac</th>
-									<th scope="col" class="p-4 font-semibold">Pi5</th>
+									<th scope="col" class="p-4 font-semibold text-red-300">Pi5</th>
 									<th scope="col" class="p-4 font-semibold">p2p</th>
 								</tr>
 							</thead>
 							<tbody class="divide-y divide-white/10 text-white/70">
-								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("Storage")}}</th><td class="p-4">Yours</td><td class="p-4">Yours</td><td class="p-4">Not persistent</td></tr>
-								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("CPU")}}</th><td class="p-4">12</td><td class="p-4">4</td><td class="p-4">1</td></tr>
-								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("RAM")}}</th><td class="p-4">Yours</td><td class="p-4">8 GB</td><td class="p-4">Limited</td></tr>
-								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("Feature 4")}}</th><td class="p-4">—</td><td class="p-4">—</td><td class="p-4">—</td></tr>
-								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("Feature 5")}}</th><td class="p-4">—</td><td class="p-4">—</td><td class="p-4">—</td></tr>
+								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("Storage")}}</th><td class="p-4">{{L("Yours")}}</td><td class="p-4">{{L("Yours")}}</td><td class="p-4">{{L("Not persistent")}}</td></tr>
+								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("CPU")}}</th><td class="p-4">{{L("Yours")}}</td><td class="p-4">4</td><td class="p-4">1</td></tr>
+								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("RAM")}}</th><td class="p-4">{{L("Yours")}}</td><td class="p-4">8 GB</td><td class="p-4">{{L("Limited")}}</td></tr>
+								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("AI inference")}}</th><td class="p-4">{{L("Fair-usage, BYOK or local")}}</td><td class="p-4">{{L("Fair-usage or BYOK")}}</td><td class="p-4">{{L("A few, to test")}}</td></tr>
+								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("Hardware needed")}}</th><td class="p-4">{{L("Apple Silicon Mac")}}</td><td class="p-4">Raspberry Pi 5</td><td class="p-4">{{L("None")}}</td></tr>
+								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("Availability")}}</th><td class="p-4">{{L("Coming soon")}}</td><td class="p-4 text-emerald-300">{{L("Now")}}</td><td class="p-4">{{L("Get in line")}}</td></tr>
 							</tbody>
 						</table>
 					</div>
+					<p class="mt-6 mb-4 text-sm text-white/60">{{L("Want guaranteed resources without hardware?")}}</p>
+					<div class="flex items-center justify-center text-sm"><ion-icon name="pricetags-outline" class="w-6 h-6 mr-3"></ion-icon><a routerLink="/pricing" class="font-semibold text-white underline hover:text-red-300">{{L("See all options on the pricing page")}}</a></div>
 				</section>
+				<!-- Compare end -->
 			</div>
 		</main>
 		<app-footer class="mt-auto" [PreBuyExperience]=true></app-footer>

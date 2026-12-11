@@ -22,8 +22,10 @@ private elements: StripeElements | null = null;
 private paymentElement: StripePaymentElement | null = null;
 private clientSecret: string | null = null;
 products = [
-	{ id:"maxiplus", name:this.L("mAxI Plus"), description:this.L("Premium storage and CPU"), monthTotal:10, yearTotal:100 },
-	{ id:"maxiboost", name:this.L("mAxI Boost"), description:this.L("All Plus and AI booster"), monthTotal:25, yearTotal:250 }
+	{ id:"maxiplus", name:this.L("mAxI Plus"), description:this.L("CPU & Storage guaranteed. Your private cloud, without any hardware."), image:"assets/images/offer-plus.jpg", best:false, monthTotal:10, yearTotal:100,
+		features:["Reserved CPU, RAM and storage, just for you", "100 GB of storage", "Online 24/7, nothing to install or maintain", "Bring your own AI key"] },
+	{ id:"maxiboost", name:this.L("mAxI Boost"), description:this.L("CPU, Storage & AI guaranteed. Everything in Plus, and more."), image:"assets/images/offer-boost.jpg", best:true, monthTotal:25, yearTotal:250,
+		features:["Everything in Plus", "1 TB of storage", "Fair-usage AI tokens included, no key needed"] }
 ];
 selectedProduct = this.products[0].id;
 billingPeriod: "month" | "year" = "month";
@@ -160,7 +162,6 @@ async pay() {
 	this.progress = true;
 	this.errorSt = null;
 	try {
-alert(this.selectedProduct);
 		const result = await this.stripe.confirmPayment({
 			elements: this.elements,
 			confirmParams: { return_url: window.location.origin + "/buy?product=" + this.selectedProduct + "&period=" + this.billingPeriod + "&payment=complete" },
