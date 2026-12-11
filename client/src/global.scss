@@ -1,6 +1,15 @@
 @use "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+// Inter, latin subset only, woff2 only (self-hosted for offline builds)
+@each $weight in 400, 500, 600, 700 {
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-weight: $weight;
+		font-display: swap;
+		src: url("../node_modules/@fontsource/inter/files/inter-latin-#{$weight}-normal.woff2") format("woff2");
+	}
+}
 
 @theme {
 	--color-blue-50: #eff6ff;

@@ -36,6 +36,7 @@
     "@capacitor/status-bar": "7.0.2",
     "@fingerprintjs/fingerprintjs": "^5.0.1",
     "@fishballpkg/acme": "^0.15.0",
+    "@fontsource/inter": "^5.3.1",
     "@ionic/angular": "8.7.11",
     "@ngx-translate/core": "17.0.0",
     "@ngx-translate/http-loader": "17.0.0",
