@@ -6,7 +6,7 @@ if (PHP_SAPI !== "cli")
 
 function moduleImageGH($module, $force) {
 	if (!$force) {
-		$ret = __DIR__ . "/../build/images/gh/" . $module["module"] . ".png";
+		$ret = __DIR__ . "/../build/_images/gh/" . $module["module"] . ".png";
 		return file_exists($ret) ? $ret : null;
 	}
 	$ret = null;
@@ -29,7 +29,7 @@ function moduleImageGH($module, $force) {
 			print_r($data["errors"]);
 		} else if (isset($data["data"]["repository"]["openGraphImageUrl"])) {
 			$ogImageUrl = $data["data"]["repository"]["openGraphImageUrl"];
-			$ret = __DIR__ . "/../build/images/gh/" . $name . ".png";
+			$ret = __DIR__ . "/../build/_images/gh/" . $name . ".png";
 			if (strpos($ogImageUrl, "://opengraph.githubassets.com") === false && !file_exists($ret)) {
 				system("wget -q -O " . $ret . " " . $ogImageUrl);
 				printf("\r\033[K%s: %s\n", $name, $ogImageUrl);
@@ -514,7 +514,7 @@ function moduleImagesIcon($arg, $force) {
 	$name = str_replace(".json", "", $arg);
 	$fullPath = __DIR__ . "/modules/" . $name . ".json";
 	$module = json_decode(file_get_contents($fullPath), true);
-	$fullPath2 = __DIR__ . "/../build/images/$name.json";
+	$fullPath2 = __DIR__ . "/../build/_images/$name.json";
 	$fullPathIcon = __DIR__ . "/modules/icons/" . $name . ".png";
 	if (!file_exists($fullPath2) || $force) {
 		$ret2 = null;
@@ -534,8 +534,8 @@ function moduleImagesIcon($arg, $force) {
 		generateIcon($module, $fullPathIcon);
 }
 
-if (!file_exists(__DIR__ . "/../build/images/gh/"))
-	mkdir(__DIR__ . "/../build/images/gh/", 0775, true);
+if (!file_exists(__DIR__ . "/../build/_images/gh/"))
+	mkdir(__DIR__ . "/../build/_images/gh/", 0775, true);
 if ($argc >= 2)
 	moduleImagesIcon($argv[1], true);
 else {
