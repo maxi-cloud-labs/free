@@ -10,9 +10,10 @@ CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 rm -rf /disk/admin/modules/docsify
 mkdir -p /disk/admin/modules/docsify
 
-ln -sf /usr/local/modules/docsify/lib/docsify.min.js /disk/admin/modules/docsify/
-ln -sf /usr/local/modules/docsify/lib/plugins /disk/admin/modules/docsify/
-ln -sf /usr/local/modules/docsify/lib/themes /disk/admin/modules/docsify/
+# docsify 5 builds into dist (lib before), the vue theme is an addon of the core theme
+ln -sf /usr/local/modules/docsify/dist/docsify.min.js /disk/admin/modules/docsify/
+ln -sf /usr/local/modules/docsify/dist/plugins /disk/admin/modules/docsify/
+ln -sf /usr/local/modules/docsify/dist/themes /disk/admin/modules/docsify/
 
 cat > /disk/admin/modules/docsify/_sidebar.md <<EOF
 - [Home](home)
@@ -35,7 +36,8 @@ cat > /disk/admin/modules/docsify/index.html <<EOF
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no, viewport-fit=cover">
 <title>Docs of ${CLOUDNAME}</title>
 <meta name="description" content="Docs of ${CLOUDNAME}">
-<link rel="stylesheet" href="themes/vue.css">
+<link rel="stylesheet" href="themes/core.min.css">
+<link rel="stylesheet" href="themes/addons/vue.min.css">
 </head>
 <body>
 <div id="app"></div>
