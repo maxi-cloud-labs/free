@@ -13,3 +13,5 @@ cp -a /home/ai/build/cache/clone/stirlingpdf/scripts $DIR/
 cd $DIR
 # The service disables the LibreOffice and OCR groups, so no python venv is needed
 WGET https://github.com/Stirling-Tools/Stirling-PDF/releases/download/${VERSION}/Stirling-PDF.jar
+# WGET links into the download cache, which is not in the image: the jar is kept as a copy
+cp --remove-destination "$(readlink Stirling-PDF.jar)" Stirling-PDF.jar || exit 1
