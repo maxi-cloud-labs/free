@@ -3,7 +3,7 @@
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
 cd /home/ai
-/home/ai/rootfs/usr/local/modules/_core_/pip.sh -f /usr/local/modules/openwebui -v 3.11 -s
+"$PIPSH" -f /usr/local/modules/openwebui -v 3.11 -s
 echo "PATH before any modif: $PATH"
 PATHOLD=$PATH
 PATH=/usr/local/modules/openwebui/bin:$PATHOLD
