@@ -47,17 +47,14 @@ int main(int argc, char *argv[]) {
 			PRINTF("b:	Don't start ble\n");
 			PRINTF("d:	Set daemon mode\n");
 			PRINTF("h:	Print this usage and exit\n");
-			PRINTF("l:	Force language\n");
+			PRINTF("l:	Force language (code like fr or index)\n");
 			PRINTF("r:	Force rotation\n");
 			PRINTF("s:	Put in slave mode\n");
 			PRINTF("t:	Prepare translation header\n");
 			exit(0);
 			break;
 		case 'l':
-			if (strcmp(optarg, "en") == 0)
-				forceLanguage = 0;
-			else if (strcmp(optarg, "fr") == 0)
-				forceLanguage = 1;
+			forceLanguage = languageIndex(optarg);
 			break;
 		case 'r':
 			sscanf(optarg, "%d", &forceRotation);

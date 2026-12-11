@@ -21,14 +21,13 @@ function loadScript(src) {
 	});
 }
 
-async function appInit(path, log, slave, elCanvas, data = null) {
+async function appInit(path, log, slave, elCanvas, data = null, lang = null) {
 	if (!initDone) {
 		await loadScript(path);
 		initDone = true;
 	}
 	var argCmdLine = [];
-	if (navigator.language.startsWith("fr"))
-		argCmdLine.push("-l", "fr");
+	argCmdLine.push("-l", lang ?? navigator.language.substring(0, 2));
 	if (slave)
 		argCmdLine.push("-s");
 	if (data)

@@ -8,6 +8,7 @@
 #include "macro.h"
 #include "cJSON.h"
 #include "state.h"
+#include "language.h"
 #ifndef WEB
 #include "common.h"
 #include "json.h"
@@ -73,8 +74,9 @@ void stateLoad_(char *sz) {
 		state.setupDone = strcmp(s, "done2") == 0 ? 4 : strcmp(s, "progress2") == 0 ? 3 : strcmp(s, "done1") == 0 ? 2 : strcmp(s, "progress1") == 0 ? 1 : 0;
 	}
 	if (cJSON_HasObjectItem(stateCloud, "info") && cJSON_HasObjectItem(cJSON_GetObjectItem(stateCloud, "info"), "language")) {
-		char *s = cJSON_GetStringValue2(stateCloud, "info", "language");
-		state.language = strcmp(s, "fr") == 0 ? 1 : 0;
+		int i = languageIndex(cJSON_GetStringValue2(stateCloud, "info", "language"));
+		if (i >= 0)
+			state.language = i;
 	}
 }
 

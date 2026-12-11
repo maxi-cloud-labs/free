@@ -36,8 +36,8 @@
 #include "comAuth.h"
 #include "json.h"
 #include "common.h"
-#include "language.h"
 #endif
+#include "language.h"
 #include "base64.h"
 #include "logic.h"
 #include "backend.h"
@@ -150,9 +150,12 @@ void communicationReceive(unsigned char *data, int size, char *orig) {
 #endif
 			logicKey(k, l);
 		} else if (strcmp(action, "language") == 0) {
-			char *l = cJSON_GetStringValue_(el, "l");
-			//settingsLanguage(strcmp(l, "fr") == 0);
-			logicUpdate();
+			int i = languageIndex(cJSON_GetStringValue_(el, "l"));
+			PRINTF("communicationReceive: Language %d\n", i);
+			if (i >= 0 && i != state.language) {
+				state.language = i;
+				logicUpdate();
+			}
 		} else if (strcmp(action, "state") == 0) {
 			unsigned long decsize;
 			unsigned char *payload = b64_decode_ex(cJSON_GetStringValue_(el, "p"), &decsize);

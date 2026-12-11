@@ -50,6 +50,21 @@ unsigned char *L(unsigned char *a) {
 		return LL(a, state.language);
 }
 
+// Index in mylanguages from a code like "fr", -1 if unknown
+int languageIndex(char *code) {
+	if (code == NULL)
+		return -1;
+	// Also accept the index itself, like -l 2
+	if (code[0] >= '0' && code[0] <= '9') {
+		int i = atoi(code);
+		return i < NB_LANG ? i : -1;
+	}
+	for (int i = 0; i < NB_LANG; i++)
+		if (strcmp(code, mylanguages[i].code) == 0)
+			return i;
+	return -1;
+}
+
 void languagePrepare() {
 	cJSON *el[NB_LANG];
 	cJSON *elApp[NB_LANG];

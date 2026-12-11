@@ -16,6 +16,7 @@ extern mylanguage mylanguages[NB_LANG];
 //Global functions
 unsigned char *LL(unsigned char *a, int b);
 unsigned char *L(unsigned char *a);
+int languageIndex(char *code);
 void languageTest();
 void languagePrepare();
 

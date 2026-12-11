@@ -17,6 +17,7 @@ import { Settings, CategoriesEx, CategoriesOrg } from './myinterface';
 import { VERSION } from './version';
 
 declare var appConnectToggle: any;
+declare var appLanguage: any;
 declare var appDeveloper;
 
 @Injectable({
@@ -232,6 +233,8 @@ async changeLanguage(st) {
 		this.settings.lang = st;
 		await this.translate.use(this.settings.lang);
 		this.settingsSave();
+		// Relayed by better-auth to the app screen if alive
+		appLanguage(this.settings.lang);
 	}
 }
 
