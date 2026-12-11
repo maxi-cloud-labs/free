@@ -26,6 +26,13 @@
 		"Google Vertex AI Search"
 	],
 	"default": {
+		"aiProxy": [
+			"Anthropic",
+			"Claude",
+			"Codex",
+			"mAxI",
+			"OpenAI"
+		],
 		"enabled": true,
 		"localPort": 9556,
 		"permissions": [
