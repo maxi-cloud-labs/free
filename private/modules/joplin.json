@@ -26,8 +26,31 @@
 		"Notion"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/login",
+					"form": "form[action$=login]",
+					"arg1": "input[name=email]",
+					"arg2": "input[name=password]",
+					"arg3": "button[class*=is-primary]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/login",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9472,
 		"permissions": [
 			"user"
