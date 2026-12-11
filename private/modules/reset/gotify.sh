@@ -25,9 +25,14 @@ GOTIFY_DEFAULTUSER_PASS=${PASSWD}
 GOTIFY_REGISTRATION=false
 EOF
 chmod 600 /disk/admin/modules/gotify/env
+# The web app logs in with Basic auth (POST /auth/local/login), out of reach of the autologin post filter: AppRemoteUser
+# (mod_app) sets Remote-User for the admin only, whose login request gets the real credentials
+echo "RequestHeader set Authorization \"Basic $(printf '%s:%s' "${CLOUDNAME}" "${PASSWD}" | base64 -w 0)\" \"expr=-n req('Remote-User') && %{REQUEST_METHOD} == 'POST' && %{REQUEST_URI} == '/auth/local/login'\"" > /disk/admin/modules/gotify/apache2.conf
+chmod 600 /disk/admin/modules/gotify/apache2.conf
 echo "{\"username\":\"${CLOUDNAME}\", \"password\":\"${PASSWD}\"}" > /disk/admin/modules/_config_/gotify.json
 chown admin:admin /disk/admin/modules/_config_/gotify.json
 chown -R admin:admin /disk/admin/modules/gotify
+chown root:root /disk/admin/modules/gotify/apache2.conf
 systemctl start gotify.service
 systemctl enable gotify.service
 
