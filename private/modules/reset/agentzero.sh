@@ -19,6 +19,9 @@ if [ -n "$EXISTING_CONTAINERS" ]; then
 	docker rm $EXISTING_CONTAINERS
 fi
 
+# From the image file of the install, never pulled
+docker image inspect agent0ai/agent-zero:ready > /dev/null 2>&1 || docker load -q -i /usr/local/modules/agentzero/agent-zero.tar.zst
+
 INTERNALIP=` hostname -I | cut -d ' ' -f 1`
 export chat_model_provider="ollama"
 export chat_model_name="qwen3-coder:30b"
@@ -106,7 +109,7 @@ cat > /disk/admin/modules/agentzero/data/plugins/_model_config/presets.yaml << E
 EOF
 
 chown -R admin:admin /disk/admin/modules/agentzero/data
-docker run -d --name agent-zero-container --label ai.agent0.managed=true --restart unless-stopped -p 9553:80 -v "/disk/admin/modules/agentzero/data:/a0/usr" -e AUTH_LOGIN="$CLOUDNAME" -e AUTH_PASSWORD="$PASSWD" agent0ai/agent-zero:ready
+docker run -d --pull never --name agent-zero-container --label ai.agent0.managed=true --restart unless-stopped -p 9553:80 -v "/disk/admin/modules/agentzero/data:/a0/usr" -e AUTH_LOGIN="$CLOUDNAME" -e AUTH_PASSWORD="$PASSWD" agent0ai/agent-zero:ready
 
 echo "{\"username\":\"${CLOUDNAME}\", \"password\":\"${PASSWD}\"}" > /disk/admin/modules/_config_/agentzero.json
 chown admin:admin /disk/admin/modules/_config_/agentzero.json
