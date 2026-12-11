@@ -26,6 +26,37 @@
 		"Google Photos"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/",
+					"form": "form[class*=auth-login-form]",
+					"arg1": "input[id=auth-username]",
+					"arg2": "input[id=auth-password]",
+					"arg3": "button[class*=action-confirm]",
+					"val1": 0,
+					"val2": 2
+				},
+				{
+					"url": "/library/login",
+					"form": "form[class*=auth-login-form]",
+					"arg1": "input[id=auth-username]",
+					"arg2": "input[id=auth-password]",
+					"arg3": "button[class*=action-confirm]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/api/v1/session",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
 		"config": true,
 		"enabled": true,
 		"hibernation": true,
