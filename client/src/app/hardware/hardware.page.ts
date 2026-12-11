@@ -8,7 +8,6 @@ declare var appConnectToggle: any;
 declare var appRefreshScreen: any;
 declare var appShutdown: any;
 declare var appOtp: any;
-declare var appLanguage: any;
 
 @Component({
 	selector: 'app-hardware',
@@ -30,7 +29,7 @@ constructor(public global: Global, private cdr: ChangeDetectorRef, public ble: B
 }
 
 async ngAfterViewInit() {
-	await appInit("assets/js/app.js", false, true, this.canvasE.nativeElement, this.global.session?._core_);
+	await appInit("assets/js/app.js", false, true, this.canvasE.nativeElement, this.global.session?._core_, this.global.settings?.lang);
 	setTimeout(appRefreshScreen, 250);
 	this.ble.connectedWS = 2;
 }
@@ -59,13 +58,6 @@ otp() {
 		this.ble.otp(email);
 	else
 		appOtp(email);
-}
-
-language(la) {
-	if (this.typeBluetooth)
-		this.ble.language(la);
-	else
-		appLanguage(la);
 }
 
 }
