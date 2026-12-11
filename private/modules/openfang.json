@@ -25,7 +25,15 @@
 		"Salesforce Agentforce"
 	],
 	"default": {
+		"aiProxy": [
+			"Anthropic",
+			"Claude",
+			"Codex",
+			"mAxI",
+			"OpenAI"
+		],
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9519,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
