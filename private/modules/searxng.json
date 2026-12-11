@@ -30,6 +30,7 @@
 			"search"
 		],
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9564,
 		"permissions": [
 			"user"

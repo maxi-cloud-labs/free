@@ -9,7 +9,7 @@ rm -rf $DIR
 mkdir -p $DIR
 rsync -a --exclude .git --exclude tests /home/ai/build/cache/clone/searxng/ $DIR/
 cd $DIR
-/home/ai/rootfs/usr/local/modules/_core_/pip.sh -f $DIR/penv -s
+"$PIPSH" -f $DIR/penv -s
 $DIR/penv/bin/pip install setuptools wheel
 $DIR/penv/bin/pip install -r requirements.txt
 $DIR/penv/bin/pip install --use-pep517 --no-build-isolation .
