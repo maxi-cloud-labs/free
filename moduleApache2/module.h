@@ -8,6 +8,7 @@ typedef struct {
 	const char *name;
 	cJSON *permissions;
 	int autologin;
+	int remoteUser;
 	apr_shm_t *shm_hits;
 	apr_shm_t * shm_lasttime;
 	apr_proc_mutex_t *mutex;

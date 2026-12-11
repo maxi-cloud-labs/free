@@ -125,6 +125,13 @@ static const char *autoLoginSet(cmd_parms *cmd, void *mconfig, const char *arg) 
 	return NULL;
 }
 
+static const char *remoteUserSet(cmd_parms *cmd, void *mconfig, const char *arg) {
+	server_rec *s = cmd->server;
+	configVH *confVH = (configVH *)ap_get_module_config(s->module_config, &app_module);
+	confVH->remoteUser = strcmp(arg, "header") == 0 ? 1 : strcmp(arg, "user") == 0 ? 2 : 0;
+	return NULL;
+}
+
 // Returns the value of cookie name, matching whole names only
 static char *cookieGet(request_rec *r, const char *cookies, const char *name) {
 	size_t nameLen = strlen(name);
@@ -260,6 +267,24 @@ static int cookieStrip(request_rec *r) {
 	return DECLINED;
 }
 
+// AppRemoteUser header|user (module with a trusted user login): the admin (as for the autologin) is the cloud name in the
+// Remote-User header (proxied module) or in REMOTE_USER (PHP, CGI: not both, FreshRSS refuses two), anybody else never
+// passes one. Before mod_headers (fixups, last): RequestHeader of the module can add a secret header for the admin only
+// with expr=-n req('Remote-User')
+static int remoteUser(request_rec *r) {
+	configVH *confVH = (configVH *)ap_get_module_config(r->server->module_config, &app_module);
+	if (confVH == NULL || !confVH->remoteUser)
+		return DECLINED;
+	apr_table_unset(r->headers_in, "Remote-User");
+	if (confVH->autologin && confVH->cloudname && authorization2(r, "admin", 1) == AUTHZ_GRANTED) {
+		if (confVH->remoteUser == 1)
+			apr_table_setn(r->headers_in, "Remote-User", confVH->cloudname);
+		else
+			r->user = (char *)confVH->cloudname;
+	}
+	return DECLINED;
+}
+
 static int statsCounter(request_rec *r) {
 #ifdef STATS
 	server_rec *s = r->server;
@@ -280,6 +305,7 @@ static const command_rec directives[] = {
 	AP_INIT_TAKE1("AppJwkPem", moduleJwkPemFileSet, NULL, RSRC_CONF | ACCESS_CONF, "App Jwt Key"),
 	AP_INIT_TAKE1("AppALEnabled", autoLoginSet, NULL, RSRC_CONF | ACCESS_CONF, "AutoLogin Enabled"),
 	AP_INIT_TAKE1("AppModuleName", moduleNameSet, NULL, RSRC_CONF | ACCESS_CONF, "Module Name"),
+	AP_INIT_TAKE1("AppRemoteUser", remoteUserSet, NULL, RSRC_CONF | ACCESS_CONF, "Remote-User for the admin"),
 	{NULL}
 };
 
@@ -289,6 +315,7 @@ static void registerHooks(apr_pool_t *p) {
 	ap_register_auth_provider(p, AUTHZ_PROVIDER_GROUP, "AppModulePermission", AUTHZ_PROVIDER_VERSION, &authz_app_module_provider, AP_AUTH_INTERNAL_PER_CONF);
 	ap_hook_access_checker(statsCounter, NULL, NULL, APR_HOOK_FIRST);
 	//ap_hook_fixups(cookieStrip, NULL, NULL, APR_HOOK_LAST);
+	ap_hook_fixups(remoteUser, NULL, NULL, APR_HOOK_MIDDLE);
 	registerFilter();
 }
 
