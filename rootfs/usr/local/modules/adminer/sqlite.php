@@ -17,13 +17,13 @@ function adminer_object() {
 			$search = "/<tr><th>Database.*<\/table>/s";
 			$replace = "<tr><th>Database<td><select name=\"auth[db]\">";
 			$vv = array(
-				"/disk/admin/modules/2fauth/database.sqlite",
 				"/disk/admin/modules/homeassistant/home-assistant_v2.db",
 				"/disk/admin/modules/lidarr/lidarr.db",
 				"/disk/admin/modules/openwebui/data/webui.db",
+				"/disk/admin/modules/prowlarr/prowlarr.db",
 				"/disk/admin/modules/radarr/radarr.db",
 				"/disk/admin/modules/sonarr/sonarr.db",
-				"/disk/admin/modules/prowlarr/prowlarr.db",
+				"/disk/admin/modules/twofauth/database.sqlite",
 				"/disk/admin/modules/triliumnotes/document.db",
 				"/disk/admin/modules/wgdashboard/db/wgdashboard.db",
 				"/disk/admin/modules/whisparr/whisparr2.db",
