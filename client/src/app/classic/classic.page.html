@@ -1,295 +1,341 @@
-<div class="min-h-screen bg-slate-950 text-white">
-	<div class="mx-auto flex min-h-screen min-w-0 max-w-[1600px] flex-col">
+<div class="h-dvh overflow-hidden bg-slate-950 text-white">
+	<div class="mx-auto flex h-full min-w-0 max-w-[1600px] flex-col">
 		<app-modernbar #modernbar></app-modernbar>
-		<main class="grid min-w-0 gap-8 px-4 sm:px-6 lg:px-8">
-			<div class="flex-1 flex flex-col overflow-x-auto">
-				<div>
-					<div class="flex gap-3 mt-4">
-						<div joyrideStep="anchor4" title="Filter" text="Filter to find a specific module." stepPosition="right" class="relative">
-							<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-								<ion-icon name="search-outline" class="w-5 h-5"></ion-icon>
-							</div>
-							<input type="text" [(ngModel)]="searchTerm" #searchTermE (input)="filterCards(true)" placeholder="{{LG('Find modules...')}}" class="w-full pl-10 pr-4 py-2 border border-gray-300 text-gray-500 rounded-lg focus:outline-none focus:border-2 focus:border-blue-600 focus:border-transparent transition-colors">
-						</div>
-						<button (click)="searchTerm = ''; filterCards()" class="hidden items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-200 transition-colors cursor-pointer" [class]="searchTerm != '' ? 'inline-flex' : ''">
-							<ion-icon name="refresh-outline" class="w-4 h-4"></ion-icon>
-						</button>
-						<div class="flex-1"></div>
-						<button (click)="showDetails = !showDetails;" class="inline-flex items-center gap-2 px-4 py-2 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-modernthird transition-colors cursor-pointer" [class]="showDetails ? 'bg-modernthird' : 'bg-modernsecond'" [style]="showDetails ? 'bx-shadow:inset 0 2px 4px rgba(0, 0, 0, 0.2);' : ''">
-							<ion-icon name="aperture-outline" class="w-4 h-4"></ion-icon>
-							{{L("Details")}}
-						</button>
-						<button (click)="showWeb = !showWeb; filterCards();" class="inline-flex items-center gap-2 px-4 py-2 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-modernthird transition-colors cursor-pointer" [class]="showWeb ? 'bg-modernthird' : 'bg-modernsecond'" [style]="showWeb ? 'bx-shadow:inset 0 2px 4px rgba(0, 0, 0, 0.2);' : ''" *ngIf="global.session?.user?.role !== 'user'">
-							<ion-icon name="globe-outline" class="w-4 h-4"></ion-icon>
-							<span class="whitespace-pre-wrap">{{L("Web")}}</span>
-						</button>
-						<button joyrideStep="anchor3" title="Terminal" text="Click this button to show the apps only available in a terminal window." stepPosition="left" (click)="showTerminal = !showTerminal; filterCards();" class="inline-flex items-center gap-2 px-4 py-2 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-modernthird transition-colors cursor-pointer" [class]="showTerminal ? 'bg-modernthird' : 'bg-modernsecond'" [style]="showTerminal ? 'bx-shadow:inset 0 2px 4px rgba(0, 0, 0, 0.2);' : ''" *ngIf="global.session?.user?.role !== 'user'">
-							<ion-icon name="terminal-outline" class="w-4 h-4"></ion-icon>
-							<span class="whitespace-pre-wrap">{{L("Terminal")}}</span>
-						</button>
-					</div>
-					<div class="flex gap-3 mt-4 items-center">
-						<div joyrideStep="anchor5" title="Categories" text="Filter the app by category." stepPosition="bottom" class="flex rounded-lg border border-white/10 bg-modernsecond p-1">
-							<div class="flex" *ngFor="let cat of CategoriesBar;">
-								<label class="relative flex flex-col cursor-pointer items-center justify-center rounded-md px-3 py-1.5 transition-all duration-300" *ngIf="!cat.separator">
-									<input type="radio" name="category" [(ngModel)]="category" value="{{LG(cat.value.name)}}" class="peer sr-only" (click)="filterCategory(cat);"/>
-									<span class="absolute inset-0 z-0 rounded-md bg-modernthird opacity-0 transition-all duration-300 peer-checked:opacity-100"></span>
-									<span class="relative z-10 text-sm font-medium transition-all duration-300">
-										<ion-icon name="{{cat.value.icon}}" class="w-5 h-5" [class]="global.colorWord(cat.value.name, false)"></ion-icon>
-									</span>
-									<span class="relative z-10 text-sm font-medium transition-all duration-300" [class]="global.colorWord(cat.value.name, false)">{{LG(cat.value.name)}}</span>
-								</label>
-								<label class="bg-white/10 w-[2px] mx-1" *ngIf="cat.separator"></label>
-							</div>
-						</div>
-						<div class="flex-1"></div>
-						<div joyrideStep="anchor6" title="Presentation" text="List the app by card or in a table." stepPosition="bottom" class="rounded-lg border border-white/10 bg-modernsecond p-1 hidden lg:flex">
-							<label class="relative flex flex-col cursor-pointer items-center justify-center rounded-md px-3 py-1.5 transition-all duration-300">
-								<input type="radio" name="presentation" [(ngModel)]="presentation" value="cards" class="peer sr-only" checked/>
-								<span class="absolute inset-0 z-0 rounded-md bg-modernthird opacity-0 transition-all duration-300 peer-checked:opacity-100"></span>
-								<span class="relative z-10 text-sm font-medium transition-all duration-300">
-									<ion-icon name="apps-outline" class="w-5 h-5"></ion-icon>
-								</span>
-								<span class="relative z-10 text-sm font-medium transition-all duration-300">{{L("Cards")}}</span>
-							</label>
-							<label class="relative flex flex-col grow cursor-pointer items-center justify-center rounded-md px-3 py-1.5 transition-all duration-300">
-								<input type="radio" name="presentation" [(ngModel)]="presentation" value="table" class="peer sr-only"/>
-								<span class="absolute inset-0 z-0 rounded-md bg-modernthird opacity-0 transition-all duration-300 peer-checked:opacity-100"></span>
-								<span class="relative z-10 text-sm font-medium transition-all duration-300">
-									<ion-icon name="list" class="w-5 h-5"></ion-icon>
-								</span>
-								<span class="relative z-10 text-sm font-medium transition-all duration-300">{{L("Table")}}</span>
-							</label>
-						</div>
-					</div>
+<!-- Toolbar begin -->
+		<div class="flex flex-wrap items-center gap-3 px-4 mt-2 sm:px-6 lg:px-8">
+			<div joyrideStep="anchor4" title="Filter" text="Filter to find a specific module." stepPosition="right" class="relative w-full sm:w-80">
+				<input type="text" [(ngModel)]="searchTerm" #searchTermE (input)="filterCards(true)" (keydown.enter)="searchEnter()" (keydown.escape)="searchTerm = ''; filterCards()" autocomplete="off" placeholder="{{LG('Find modules...')}}" class="w-full h-11 pl-10 pr-9 rounded-xl bg-modernsecond text-white placeholder-gray-400 border-1 border-gray-700 focus:outline-none focus-visible:border-2 focus-visible:border-white/70 focus:bg-modernthird focus:border-1 focus:border-gray-400 transition-colors">
+				<button type="button" (click)="searchTerm = ''; filterCards()" *ngIf="searchTerm != ''" class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 cursor-pointer">
+					<ion-icon name="close-outline" class="w-4 h-4"></ion-icon>
+				</button>
+				<ion-icon name="search-outline" class="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white pointer-events-none"></ion-icon>
+			</div>
+			<span class="text-sm text-white/60">{{filteredCards.length}} {{LG("Apps")}} ({{global.formatCount(filteredGithubStars)}}&nbsp;⭐)</span>
+			<div class="flex-1"></div>
+			<button (click)="showDetails = !showDetails;" class="inline-flex items-center gap-2 h-11 px-4 border-1 border-white/10 rounded-xl text-sm font-medium text-white hover:bg-white/20 transition-colors cursor-pointer" [class]="showDetails ? 'bg-modernthird' : 'bg-modernsecond'">
+				<ion-icon name="aperture-outline" class="w-4 h-4"></ion-icon>
+				{{L("Details")}}
+			</button>
+			<button (click)="showWeb = !showWeb; filterCards();" class="inline-flex items-center gap-2 h-11 px-4 border-1 border-white/10 rounded-xl text-sm font-medium text-white hover:bg-white/20 transition-colors cursor-pointer" [class]="showWeb ? 'bg-modernthird' : 'bg-modernsecond'" *ngIf="global.session?.user?.role !== 'user'">
+				<ion-icon name="globe-outline" class="w-4 h-4"></ion-icon>
+				<span class="whitespace-pre-wrap">{{L("Web")}}</span>
+			</button>
+			<button joyrideStep="anchor3" title="Terminal" text="Click this button to show the apps only available in a terminal window." stepPosition="left" (click)="showTerminal = !showTerminal; filterCards();" class="inline-flex items-center gap-2 h-11 px-4 border-1 border-red-800 rounded-xl text-sm font-medium text-white hover:bg-white/20 transition-colors cursor-pointer" [class]="showTerminal ? 'bg-modernthird' : 'bg-modernsecond'" *ngIf="global.session?.user?.role !== 'user'">
+				<ion-icon name="terminal-outline" class="w-4 h-4"></ion-icon>
+				<span class="whitespace-pre-wrap">{{L("Terminal")}}</span>
+			</button>
+		</div>
+		<div class="flex flex-wrap gap-3 px-4 mt-4 items-center sm:px-6 lg:px-8">
+			<div joyrideStep="anchor5" title="Categories" text="Filter the app by category." stepPosition="bottom" class="flex max-w-full overflow-x-auto rounded-xl border-1 border-white/10 bg-modernsecond p-1">
+				<div class="flex" *ngFor="let cat of CategoriesBar;">
+					<label class="relative flex flex-col cursor-pointer items-center justify-center rounded-md px-3 py-1.5 transition-all duration-300" *ngIf="!cat.separator">
+						<input type="radio" name="category" [(ngModel)]="category" value="{{LG(cat.value.name)}}" class="peer sr-only" (click)="filterCategory(cat);"/>
+						<span class="absolute inset-0 z-0 rounded-md bg-modernthird opacity-0 transition-all duration-300 peer-checked:opacity-100"></span>
+						<span class="relative z-10 text-sm font-medium transition-all duration-300">
+							<ion-icon name="{{cat.value.icon}}" class="w-5 h-5" [class]="global.colorWord(cat.value.name, false)"></ion-icon>
+						</span>
+						<span class="relative z-10 text-sm font-medium transition-all duration-300" [class]="global.colorWord(cat.value.name, false)">{{LG(cat.value.name)}}</span>
+					</label>
+					<label class="bg-white/10 w-[2px] mx-1" *ngIf="cat.separator"></label>
 				</div>
-				<div class="my-4 overflow-y-auto flex-1">
-					<span joyrideStep="anchor1" title="Welcome" text="This small guide tour will briefly explain the features of this app." stepPosition="center"></span>
-					<div class="m-3" *ngIf="category == 'Torrent' && global.torrentDisabled()">{{L("Torrent apps are disabled.")}} <a *ngIf="global.session?.user?.role == 'admin'" routerLink="/settings" class="underline underline-offset-4 hover:text-white cursor-pointer">{{L("Change it in settings.")}}</a></div>
-					<div class="m-3" *ngIf="category == 'Tag' && filteredCards.length == 0">{{L("There is no tagged module. Use the icon")}} <ion-icon name="bookmark-outline" class="w-4 h-4"></ion-icon> {{L("to tag your prefered modules.")}}</div>
-		 			<div joyrideStep="anchor2" title="Modules" text="These are all available modules." stepPosition="top" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" *ngIf="presentation == 'cards'">
-						<div class="rounded-xl bg-modernsecond border border-white/10 p-3 shadow-lg flex flex-col text-white transition duration-300 hover:border-white/75" *ngFor="let card of filteredCards; let cc = index;">
-							<div class="flex flex-col">
-								<div class="min-w-full flex items-center">
-									<p class="text-sm font-bold text-white">
-										<a [href]="global.openCModuleHref(card.module)" [target]="global.openCModuleTarget(card.module)" (click)="global.openCModuleClick($event, card.module, this);" title="">{{card.name}}</a>
-										<ion-icon size="small" (click)="toggleSortDirection('name')" [name]="sortDirection['name'] == 'asc' ? 'caret-up-outline' : 'caret-down-outline'" class="ml-2 cursor-pointer" *ngIf="cc == 0 && filteredCards.length > 1"></ion-icon>
-									</p>
-									<div class="flex-1"></div>
-									<span class="text-sm mr-2" *ngIf="showDetails">{{L("Nº")}}{{cc + 1}}</span>
-									<ion-icon [name]="card?.tag ? 'bookmarks-outline' : 'bookmark-outline'" class="w-5 h-5 mr-2 cursor-pointer" (click)="tag(card.module)" [class]="card?.tag ? '' : 'text-gray-400'"></ion-icon>
-									<ion-icon name="terminal-outline" class="w-5 h-5 mr-2 cursor-pointer text-gray-400" *ngIf="!card.web"></ion-icon>
-									<ion-icon name="cloud-offline-outline" class="w-5 h-5 text-red-600 mr-2" *ngIf="card.web && (!card.enabled || card.notReady != 0)"></ion-icon>
-									<a routerLink="/controls" class="cursor-pointer"><ion-icon [name]="card.permissions[0] == '_public_' ? 'lock-open-outline' : 'lock-closed-outline'" class="w-5 h-5 mr-2" [class]="global.colorWord(card.permissions[0], false)" *ngIf="card.web && (card.enabled && card.notReady == 0)"></ion-icon></a>
-									<ion-icon name="settings-outline" (click)="settings(card.module)" class="w-6 h-6 mr-2 cursor-pointer" *ngIf="card.config || card.reset"></ion-icon>
-									<ion-icon name="information-circle-outline" (click)="info(card.module)" class="w-6 h-6 cursor-pointer"></ion-icon>
-								</div>
-								<div class="min-w-full flex items-center mt-2 mb-2 overflow-hidden">
-									<div><a class="text-3xl font-bold text-white" [class]="card.notReady != 0 ? 'bg-[repeating-linear-gradient(-45deg,var(--color-red-700)_0,var(--color-red-700)_1px,transparent_1px,transparent_15px)]' : ''" [href]="global.openCModuleHref(card.module)" [target]="global.openCModuleTarget(card.module)" (click)="global.openCModuleClick($event, card.module, this);" title="">{{LMT(card.title)}}</a> <ion-icon size="small" (click)="toggleSortDirection('title')" [name]="sortDirection['title'] == 'asc' ? 'caret-up-outline' : 'caret-down-outline'" class="ml-2 cursor-pointer" *ngIf="cc == 0 && filteredCards.length > 1"></ion-icon><br *ngIf="card.notReady != 0"><span *ngIf="card.notReady != 0" class="text-xs font-bold text-amber-200">{{card.notReady == 2 ? L("Setup needed") : L("Reset in progress")}}</span></div>
-									<div class="flex-1"></div>
-									<div class="ml-3 flex flex-col items-end">
-										<a class="w-16 h-16 rounded-lg flex items-center justify-center" [href]="global.openCModuleHref(card.module)" [target]="global.openCModuleTarget(card.module)" (click)="global.openCModuleClick($event, card.module, this);" title="">
-											<div class="w-14 h-14" [class]="global.colorWord3(card.category)" [style]="'mask:url(assets/modulesicons/' + card.module + '.png) center / contain no-repeat'"></div>
-										</a>
-									</div>
-								</div>
-							</div>
-							<div class="flex justify-start">
-								<div class="flex flex-col">
-									<p class="text-sm text-gray-300">{{LMD(card.description)}}</p>
-									<div class="-ml-2" *ngIf="showDetails && !card.enabled">
-										<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord('_disabled_')">{{L("Disabled")}}</span>
-									</div>
-									<div class="-ml-2" *ngIf="showDetails && card.enabled">
-										<a routerLink="/controls" class="cursor-pointer"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord(pm)" *ngFor="let pm of card.permissions">{{LG(global.permissions(pm))}}</span></a>
-									</div>
-								</div>
-								<div class="flex-1 min-w-1"></div>
-								<div class="flex flex-col items-end">
-									<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord(card.category)" *ngIf="showDetails">{{LG(card.category)}}</span>
-									<a href="https://github.com/{{card.github}}" title="GitHub {{card.github}}" class="mt-2 pl-2 flex items-center cursor-pointer" target="_blank" *ngIf="showDetails && card.github != ''">
-										<ion-icon name="logo-github" class="w-6 h-6 cursor-pointer" ></ion-icon>
-										<div class="flex flex-col items-center">
-											<span class="text-gray-400">⭐</span>
-											<span class="text-gray-400 text-sm">{{global.formatCount(card.githubStars)}}</span>
-										</div>
-									</a>
-								</div>
-							</div>
+			</div>
+			<div class="flex-1"></div>
+			<div joyrideStep="anchor6" title="Presentation" text="List the app by card or in a table." stepPosition="bottom" class="rounded-xl border-1 border-white/10 bg-modernsecond p-1 hidden lg:flex">
+				<label class="relative flex flex-col cursor-pointer items-center justify-center rounded-md px-3 py-1.5 transition-all duration-300">
+					<input type="radio" name="presentation" [(ngModel)]="presentation" value="cards" class="peer sr-only" (change)="closeInfo()" checked/>
+					<span class="absolute inset-0 z-0 rounded-md bg-modernthird opacity-0 transition-all duration-300 peer-checked:opacity-100"></span>
+					<span class="relative z-10 text-sm font-medium transition-all duration-300">
+						<ion-icon name="apps-outline" class="w-5 h-5"></ion-icon>
+					</span>
+					<span class="relative z-10 text-sm font-medium transition-all duration-300">{{L("Cards")}}</span>
+				</label>
+				<label class="relative flex flex-col grow cursor-pointer items-center justify-center rounded-md px-3 py-1.5 transition-all duration-300">
+					<input type="radio" name="presentation" [(ngModel)]="presentation" value="table" class="peer sr-only"/>
+					<span class="absolute inset-0 z-0 rounded-md bg-modernthird opacity-0 transition-all duration-300 peer-checked:opacity-100"></span>
+					<span class="relative z-10 text-sm font-medium transition-all duration-300">
+						<ion-icon name="list" class="w-5 h-5"></ion-icon>
+					</span>
+					<span class="relative z-10 text-sm font-medium transition-all duration-300">{{L("Table")}}</span>
+				</label>
+			</div>
+		</div>
+		<span joyrideStep="anchor1" title="Welcome" text="This small guide tour will briefly explain the features of this app." stepPosition="center"></span>
+		<div class="mx-4 mt-3 text-sm sm:mx-6 lg:mx-8" *ngIf="category == 'Torrent' && global.torrentDisabled()">{{L("Torrent apps are disabled.")}} <a *ngIf="global.session?.user?.role == 'admin'" routerLink="/settings" class="underline underline-offset-4 hover:text-white cursor-pointer">{{L("Change it in settings.")}}</a></div>
+		<div class="mx-4 mt-3 text-sm sm:mx-6 lg:mx-8" *ngIf="category == 'Tag' && filteredCards.length == 0">{{L("There is no tagged module. Use the icon")}} <ion-icon name="bookmark-outline" class="w-4 h-4"></ion-icon> {{L("to tag your prefered modules.")}}</div>
+<!-- Toolbar end -->
+<!-- Cards begin -->
+		<div class="flex-1 min-h-0 overflow-y-auto [color-scheme:dark] px-4 py-4 sm:px-6 lg:px-8 scrollbar-track-transparent scrollbar-thumb-white/20 hover:scrollbar-thumb-white/35" *ngIf="presentation == 'cards'">
+			<div joyrideStep="anchor2" title="Modules" text="These are all available modules." stepPosition="top" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+				<div class="relative overflow-hidden rounded-2xl bg-modernsecond bg-cover bg-center border-1 p-3 shadow-lg flex flex-col text-white transition duration-300 hover:border-white/75" [class]="!card.web ? 'border-red-800' : 'border-white/10'" [style.background-image]="'linear-gradient(to bottom, rgb(2 6 23 / 0.55), rgb(20 36 60 / 0.92) 55%), url(assets/modulesimages/' + card.module + '.backdrop.jpg)'" *ngFor="let card of filteredCards; let cc = index;">
+					<div class="flex flex-col">
+						<div class="min-w-full flex items-center">
+							<p class="text-sm font-bold text-white">
+								<a [href]="moduleHref(card)" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener" class="hover:underline underline-offset-4">{{card.module}}</a>
+								<ion-icon size="small" (click)="toggleSortDirection('module')" [name]="sortDirection['module'] == 'asc' ? 'caret-up-outline' : 'caret-down-outline'" class="ml-2 cursor-pointer" *ngIf="cc == 0 && filteredCards.length > 1"></ion-icon>
+							</p>
 							<div class="flex-1"></div>
-							<div class="-ml-2 mt-2" *ngIf="showDetails">
-								<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord(kw)" *ngFor="let kw of card.keywords">{{LK(kw)}}</span>
+							<span class="text-sm mr-2" *ngIf="showDetails">{{L("Nº")}}{{cc + 1}}</span>
+							<ion-icon [name]="card?.tag ? 'bookmarks-outline' : 'bookmark-outline'" class="w-5 h-5 mr-2 cursor-pointer" (click)="tag(card.module)" [class]="card?.tag ? '' : 'text-white/60'"></ion-icon>
+							<a [href]="moduleHref(card)" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener" class="flex" *ngIf="!card.web"><ion-icon name="terminal-outline" class="w-5 h-5 mr-2 cursor-pointer text-white/60 hover:text-white"></ion-icon></a>
+							<ion-icon name="cloud-offline-outline" class="w-5 h-5 text-red-600 mr-2" *ngIf="card.web && (!card.enabled || card.notReady != 0)"></ion-icon>
+							<a routerLink="/controls" [queryParams]="{ search:card.module }" class="flex cursor-pointer" *ngIf="card.web && (card.enabled && card.notReady == 0)"><ion-icon [name]="card.permissions[0] == '_public_' ? 'lock-open-outline' : 'lock-closed-outline'" class="w-5 h-5 mr-2" [class]="global.colorWord(card.permissions[0], false)"></ion-icon></a>
+							<ion-icon name="settings-outline" (click)="settings(card.module)" class="w-6 h-6 mr-2 cursor-pointer" *ngIf="card.config || card.services || card.reset"></ion-icon>
+							<ion-icon name="information-circle-outline" (click)="info(card.module)" class="w-6 h-6 cursor-pointer"></ion-icon>
+						</div>
+						<div class="min-w-full flex items-center mt-2 mb-2 overflow-hidden">
+							<div><a class="text-3xl font-bold text-white hover:underline underline-offset-4 [text-shadow:_1px_1px_2px_rgb(0_0_0_/_0.8)]" [class]="card.notReady != 0 ? 'bg-[repeating-linear-gradient(-45deg,var(--color-red-700)_0,var(--color-red-700)_1px,transparent_1px,transparent_15px)]' : ''" [href]="moduleHref(card)" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener">{{LMT(card.title)}}</a> <ion-icon size="small" (click)="toggleSortDirection('title')" [name]="sortDirection['title'] == 'asc' ? 'caret-up-outline' : 'caret-down-outline'" class="ml-2 cursor-pointer" *ngIf="cc == 0 && filteredCards.length > 1"></ion-icon><br *ngIf="card.notReady != 0"><span *ngIf="card.notReady != 0" class="text-xs font-bold text-amber-200">{{card.notReady == 2 ? L("Setup needed") : L("Reset in progress")}}</span></div>
+							<div class="flex-1"></div>
+							<div class="ml-3 flex flex-col items-end">
+								<a class="w-16 h-16 rounded-xl flex items-center justify-center bg-slate-950/60 border-1 border-white/10" [href]="moduleHref(card)" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener">
+									<div class="w-12 h-12" [class]="global.colorWord3(card.category)" [style]="'mask:url(assets/modulesicons/' + card.module + '.png) center / contain no-repeat'"></div>
+								</a>
 							</div>
 						</div>
 					</div>
-					<div class="mt-6 rounded-xl border border-white/10 bg-modernsecond overflow-hidden" *ngIf="presentation == 'table'">
-						<table class="min-w-full divide-y divide-white/10">
-							<thead class="bg-modernthird">
-								<tr>
-									<th scope="col" (click)="toggleSortDirection('title')" class="px-6 py-3 text-left text-xs font-medium text-gray-300 tracking-wider cursor-pointer">{{L("TITLE")}}<ion-icon class="w-5 h-5 ml-2" [name]="sortDirection['title'] == 'asc' ? 'caret-up-outline' : 'caret-down-outline'"></ion-icon></th>
-									<th scope="col" (click)="toggleSortDirection('name')" class="px-6 py-3 text-left text-xs font-medium text-gray-300 tracking-wider cursor-pointer">{{L("OPEN SOURCE")}}<ion-icon class="w-5 h-5 ml-2" [name]="sortDirection['name'] == 'asc' ? 'caret-up-outline' : 'caret-down-outline'"></ion-icon></th>
-									<th scope="col" (click)="toggleSortDirection('category')" class="px-6 py-3 text-left text-xs font-medium text-gray-300 tracking-wider cursor-pointer">{{L("CAT.")}}<ion-icon *ngIf="category == 'All'" class="w-5 h-5 ml-2" [name]="sortDirection['category'] == 'asc' ? 'caret-up-outline' : 'caret-down-outline'"></ion-icon></th>
-									<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 tracking-wider">{{L("DESCRIPTION")}}</th>
-									<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 tracking-wider">{{L("PERMISSIONS")}}</th>
-									<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 tracking-wider" *ngIf="showDetails">{{L("GITHUB")}}</th>
-									<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 tracking-wider" *ngIf="showDetails">{{L("KEYWORDS")}}</th>
-								</tr>
-							</thead>
-							<tbody class="divide-y divide-white/10">
-								<tr class="text-white hover:bg-white/10 transition-colors" *ngFor="let card of filteredCards; let cc = index;" [class]="global.developer && card.status != 'done' ? 'bg-repeatline' : !card.enabled ? 'bg-red-950/40' : card.web != true ? 'bg-modernthird/50' : ''">
-									<td class="px-6 py-4 whitespace-nowrap">
-										<a class="flex items-center text-sm font-medium" [href]="global.openCModuleHref(card.module)" [target]="global.openCModuleTarget(card.module)" (click)="global.openCModuleClick($event, card.module, this);" title=""><ion-icon name="globe-outline" class="w-4 h-4 mr-1" *ngIf="showTerminal && card.web"></ion-icon>{{LMT(card.title)}}</a>
-									</td>
-									<td class="px-6 py-4 whitespace-nowrap text-left text-sm"><a [href]="global.openCModuleHref(card.module)" [target]="global.openCModuleTarget(card.module)" (click)="global.openCModuleClick($event, card.module, this);" title="">{{card.name}}</a></td>
-									<td class="px-6 py-4 whitespace-nowrap text-left">
-										<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord(card.category)">{{LG(card.category)}}</span>
-									</td>
-									<td class="px-6 py-4 text-left">
-										<div class="text-sm text-gray-400 max-w-xs truncate" [class.line-through]="card?.completed">{{LMD(card.description)}}</div>
-									</td>
-									<td class="px-6 py-4 whitespace-nowrap text-left">
-										<div class="-ml-2" *ngIf="!card.enabled">
-											<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord('_disabled_')">Disabled</span>
-										</div>
-										<div class="-ml-2" *ngIf="card.enabled">
-											<a routerLink="/controls" class="cursor-pointer"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord(pm)" *ngFor="let pm of card.permissions">{{LG(global.permissions(pm))}}</span></a>
-										</div>
-									</td>
-									<td class="px-6 py-4 whitespace-nowrap text-left" *ngIf="showDetails">
-										<a href="https://github.com/{{card.github}}" title="https://github.com/{{card.github}}" target="_blank" *ngIf="card.github != ''">{{card.github}} ({{global.formatCount(card.githubStars)}}&nbsp;⭐)</a>
-									</td>
-									<td class="px-6 py-4 whitespace-nowrap text-left" *ngIf="showDetails">
-										<div class="-ml-2">
-											<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord(kw)" *ngFor="let kw of card.keywords">{{LK(kw)}}</span>
-										</div>
-									</td>
-								</tr>
-							</tbody>
-						</table>
+					<div class="flex justify-start">
+						<div class="flex flex-col">
+							<a (click)="settings(card.module)" class="text-sm text-white/85 cursor-pointer">{{LMD(card.description)}}</a>
+							<div class="-ml-2" *ngIf="showDetails && !card.enabled">
+								<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord('_disabled_')">{{L("Disabled")}}</span>
+							</div>
+							<div class="-ml-2" *ngIf="showDetails && card.enabled">
+								<a routerLink="/controls" [queryParams]="{ search:card.module }" class="cursor-pointer"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord(pm)" *ngFor="let pm of card.permissions">{{LG(global.permissions(pm))}}</span></a>
+							</div>
+						</div>
+						<div class="flex-1 min-w-1"></div>
+						<div class="flex flex-col items-end">
+							<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord(card.category)" *ngIf="showDetails">{{LG(card.category)}}</span>
+							<a href="https://github.com/{{card.github}}" title="GitHub {{card.github}}" class="mt-2 pl-2 flex items-center cursor-pointer" target="_blank" rel="noopener" *ngIf="showDetails && card.github != ''">
+								<ion-icon name="logo-github" class="w-6 h-6 cursor-pointer"></ion-icon>
+								<div class="flex flex-col items-center">
+									<span class="text-white/60">⭐</span>
+									<span class="text-white/60 text-sm">{{global.formatCount(card.githubStars)}}</span>
+								</div>
+							</a>
+						</div>
+					</div>
+					<div class="flex-1"></div>
+					<div class="-ml-2 mt-2" *ngIf="showDetails">
+						<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord(kw)" *ngFor="let kw of card.keywords">{{LK(kw)}}</span>
 					</div>
 				</div>
 			</div>
-		</main>
-		<app-footer class="mt-auto"></app-footer>
+		</div>
+<!-- Cards end -->
+<!-- Table begin -->
+		<div class="flex-1 min-h-0 mx-4 my-4 overflow-auto [color-scheme:dark] rounded-2xl border-1 border-white/10 bg-modernsecond sm:mx-6 lg:mx-8" (scroll)="closeInfo()" *ngIf="presentation == 'table'">
+			<table class="min-w-full divide-y divide-white/10">
+				<thead class="bg-modernthird sticky top-0 z-10">
+					<tr>
+						<th scope="col" (click)="toggleSortDirection('title')" class="px-6 py-3 text-left text-xs font-medium text-white/60 tracking-wider cursor-pointer"><div class="flex items-center gap-2">{{L("TITLE")}}<ion-icon class="w-4 h-4" [name]="sortDirection['title'] == 'asc' ? 'caret-up-outline' : 'caret-down-outline'"></ion-icon></div></th>
+						<th scope="col" (click)="toggleSortDirection('name')" class="px-6 py-3 text-left text-xs font-medium text-white/60 tracking-wider cursor-pointer"><div class="flex items-center gap-2">{{L("NAME")}}<ion-icon class="w-4 h-4" [name]="sortDirection['name'] == 'asc' ? 'caret-up-outline' : 'caret-down-outline'"></ion-icon></div></th>
+						<th scope="col" class="px-6 py-3"></th>
+						<th scope="col" (click)="toggleSortDirection('category')" class="px-6 py-3 text-left text-xs font-medium text-white/60 tracking-wider cursor-pointer"><div class="flex items-center gap-2">{{L("CAT.")}}<ion-icon *ngIf="category == 'All'" class="w-4 h-4" [name]="sortDirection['category'] == 'asc' ? 'caret-up-outline' : 'caret-down-outline'"></ion-icon></div></th>
+						<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white/60 tracking-wider">{{L("DESCRIPTION")}}</th>
+						<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white/60 tracking-wider">{{L("PERMISSIONS")}}</th>
+						<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white/60 tracking-wider" *ngIf="showDetails">{{L("GITHUB")}}</th>
+						<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white/60 tracking-wider" *ngIf="showDetails">{{L("KEYWORDS")}}</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-white/10">
+					<tr class="text-white hover:bg-white/5 transition-colors" *ngFor="let card of filteredCards; let cc = index;" [class]="global.developer && card.status != 'done' ? 'bg-repeatline' : !card.enabled ? 'bg-red-950/40' : card.web != true ? 'bg-modernthird/50' : ''">
+						<td class="px-6 py-4 whitespace-nowrap">
+							<div class="flex items-center gap-2 text-sm font-medium text-white"><ion-icon name="globe-outline" class="w-4 h-4" *ngIf="showTerminal && card.web"></ion-icon><ion-icon name="terminal-outline" class="w-4 h-4" *ngIf="!card.web"></ion-icon><a [href]="moduleHref(card)" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener" class="hover:underline underline-offset-4">{{LMT(card.title)}}</a><button type="button" class="flex text-white/60 hover:text-white cursor-pointer" (click)="clickInfo($event, card)" (mouseenter)="hoverInfo($event, card)" (mouseleave)="leaveInfo()"><ion-icon name="information-circle-outline" class="w-5 h-5"></ion-icon></button></div>
+						</td>
+						<td class="px-6 py-4 whitespace-nowrap">
+							<div class="flex items-center gap-2 text-sm font-medium text-white"><a [href]="moduleHref(card)" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener" class="hover:underline underline-offset-4">{{card.name}}</a><a href="https://github.com/{{card.github}}" target="_blank" rel="noopener" class="flex text-white/60 hover:text-white" *ngIf="card.github"><ion-icon name="logo-github" class="w-4 h-4"></ion-icon></a></div>
+						</td>
+						<td class="px-6 py-4 whitespace-nowrap">
+							<div class="flex items-center justify-end gap-2">
+								<ion-icon name="settings-outline" (click)="settings(card.module)" class="w-5 h-5 cursor-pointer text-white/60 hover:text-white" *ngIf="card.config || card.services || card.reset"></ion-icon>
+								<ion-icon name="information-circle-outline" (click)="info(card.module)" class="w-5 h-5 cursor-pointer text-white/60 hover:text-white"></ion-icon>
+							</div>
+						</td>
+						<td class="px-6 py-4 whitespace-nowrap text-left">
+							<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord(card.category)">{{LG(card.category)}}</span>
+						</td>
+						<td class="px-6 py-4 text-left">
+							<div class="text-sm text-white/60 max-w-xs truncate" [class.line-through]="card?.completed">{{LMD(card.description)}}</div>
+						</td>
+						<td class="px-6 py-4 whitespace-nowrap text-left">
+							<div class="-ml-2" *ngIf="!card.enabled">
+								<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord('_disabled_')">{{L("Disabled")}}</span>
+							</div>
+							<div class="-ml-2" *ngIf="card.enabled">
+								<a routerLink="/controls" [queryParams]="{ search:card.module }" class="cursor-pointer"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord(pm)" *ngFor="let pm of card.permissions">{{LG(global.permissions(pm))}}</span></a>
+							</div>
+						</td>
+						<td class="px-6 py-4 whitespace-nowrap text-left text-sm" *ngIf="showDetails">
+							<a href="https://github.com/{{card.github}}" title="https://github.com/{{card.github}}" target="_blank" rel="noopener" class="hover:underline underline-offset-4" *ngIf="card.github != ''">{{card.github}} ({{global.formatCount(card.githubStars)}}&nbsp;⭐)</a>
+						</td>
+						<td class="px-6 py-4 whitespace-nowrap text-left" *ngIf="showDetails">
+							<div class="-ml-2">
+								<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord(kw)" *ngFor="let kw of card.keywords">{{LK(kw)}}</span>
+							</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+<!-- Table end -->
+<!-- Info overlay begin -->
+		<div *ngIf="infoHover" class="fixed z-50 rounded-xl bg-slate-950/95 backdrop-blur-md border-1 border-white/50 shadow-2xl p-3 text-white" [style.left.px]="infoHover.x" [style.top.px]="infoHover.top" [style.bottom.px]="infoHover.bottom" [style.width.px]="infoHover.w" (click)="$event.stopPropagation()">
+			<div class="flex gap-3">
+				<span class="relative shrink-0 w-20 aspect-[3/4] rounded-md overflow-hidden border-1 border-white/10 bg-modernsecond">
+					<img [src]="'assets/modulesimages/' + infoHover.card.module + '.poster.jpg'" alt="" class="absolute inset-0 w-full h-full object-cover" (error)="$any($event.target).style.display = 'none'">
+				</span>
+				<span class="min-w-0">
+					<span class="block font-bold leading-tight">{{infoHover.card.name}}</span>
+					<span class="block text-xs font-bold text-red-600">{{LMT(infoHover.card.title)}}</span>
+					<span class="block mt-1 text-xs leading-relaxed text-white/80">{{LMD(infoHover.card.description)}}</span>
+				</span>
+			</div>
+		</div>
+<!-- Info overlay end -->
 	</div>
 </div>
-<ion-modal #modalModuleInfo class="[--background:var(--color-modernsecond)] [--color:white] [--max-width:calc(100vw-2rem)] [--max-height:90dvh]">
+<!-- Info popup begin -->
+<ion-modal #modalModuleInfo class="[--background:var(--color-modernsecond)] [--color:white] [--width:min(48rem,calc(100vw-2rem))] [--max-width:calc(100vw-2rem)] [--max-height:90dvh]">
 	<ng-template>
-			<h3 class="relative flex justify-between bg-modernthird pt-2 pb-2 text-white" (click)="closeModuleInfo()">
-				<span class="mx-auto font-bold">{{L("Info:")}} <span class="font-black">{{LMT(cards[cardIdCur].title)}}</span></span>
-				<ion-icon name="close-circle-outline" class="w-6 h-6 absolute right-3 cursor-pointer"></ion-icon>
-			</h3>
-			<br>
-			<div class="mx-5 mb-5"><table class="w-full">
-				<tr><td colspan="3">
-					<a class="w-16 h-16 rounded-lg flex items-center justify-center float-left mr-3" [href]="global.openCModuleHref(cards[cardIdCur].module)" [target]="global.openCModuleTarget(cards[cardIdCur].module)" (click)="global.openCModuleClick($event, cards[cardIdCur].module);" title=""><div class="w-14 h-14 cursor-pointer" [class]="global.colorWord3(cards[cardIdCur].category)" [style]="'mask:url(assets/modulesicons/' + cards[cardIdCur].module + '.png) center / contain no-repeat'"></div></a>
-					<a [href]="global.openCModuleHref(cards[cardIdCur].module)" [target]="global.openCModuleTarget(cards[cardIdCur].module)" (click)="global.openCModuleClick($event, cards[cardIdCur].module);" title=""><span class="text-3xl">{{LMT(cards[cardIdCur].title)}}</span><br>{{cards[cardIdCur].name}}</a>
-				</td></tr>
-				<tr><td colspan="3" class="h-2"></td></tr>
-				<tr><td colspan="3"><span class="text-gray-300">{{LMD(cards[cardIdCur].description)}}</span></td></tr>
-				<tr><td colspan="3" height="10"></td></tr>
-				<tr><td colspan="3" class="h-2"></td></tr>
-				<tr><td colspan="3" class="h-px bg-white/10"></td></tr>
-				<tr><td colspan="3" class="h-2"></td></tr>
-				<tr><td>Category</td><td width="20"></td><td>
-					<div class="-ml-2">
-						<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord(cards[cardIdCur].category)">{{LG(cards[cardIdCur].category)}}</span>
+		<div class="flex max-h-[90dvh] flex-col text-white" *ngIf="cards[cardIdCur] as card">
+			<div class="flex items-center gap-2 border-b border-white/10 bg-modernthird px-5 py-3">
+				<ion-icon name="information-circle-outline" class="w-5 h-5"></ion-icon>
+				<h2 class="min-w-0 flex-1 truncate font-bold">{{L("Info:")}} {{LMT(card.title)}}</h2>
+				<button type="button" (click)="closeModuleInfo()" class="w-8 h-8 -mr-2 rounded-full flex items-center justify-center text-white hover:bg-white/10 transition-colors cursor-pointer"><ion-icon name="close-circle-outline" class="w-6 h-6"></ion-icon></button>
+			</div>
+			<div class="min-h-0 overflow-y-auto [color-scheme:dark] p-5 flex flex-col sm:flex-row gap-5">
+				<a [href]="moduleHref(card)" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener" class="relative hidden sm:block shrink-0 w-36 self-start aspect-[3/4] rounded-xl overflow-hidden border-1 border-white/10 bg-slate-950">
+					<img [src]="'assets/modulesimages/' + card.module + '.poster.jpg'" alt="" class="absolute inset-0 w-full h-full object-cover" (error)="$any($event.target).style.display = 'none'">
+				</a>
+				<div class="min-w-0 flex-1">
+					<h1 class="break-words text-3xl font-extrabold leading-tight"><a [href]="moduleHref(card)" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener" class="hover:underline underline-offset-4">{{card.name}}</a></h1>
+					<p class="text-lg font-bold text-red-400">{{LMT(card.title)}}</p>
+					<div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+						<span class="inline-flex items-center px-3 py-1 rounded-full font-medium" [class]="global.colorWord(card.category)">{{LG(card.category)}}</span>
+						<span class="rounded bg-white/15 px-2 py-0.5 font-bold">{{card.web ? "WEB" : "CLI"}}</span>
+						<span *ngIf="!card.enabled" class="inline-flex items-center px-3 py-1 rounded-full font-medium" [class]="global.colorWord('_disabled_')">{{L("Disabled")}}</span>
+						<span *ngIf="card.enabled && card.notReady != 0" class="rounded-full bg-red-700/30 text-red-300 px-3 py-1 font-medium">{{card.notReady == 2 ? L("Setup needed") : L("Reset in progress")}}</span>
+						<span *ngIf="card.enabled && card.notReady == 0" class="rounded-full bg-green-700/30 text-green-300 px-3 py-1 font-medium">{{L("Ready")}}</span>
+						<span *ngIf="card.github != ''" class="inline-flex items-center gap-1 rounded-full bg-modernthird px-3 py-1"><ion-icon name="logo-github"></ion-icon>{{global.formatCount(card.githubStars)}} ⭐</span>
 					</div>
-				</td></tr>
-				<tr><td colspan="3" class="h-2"></td></tr>
-				<tr><td colspan="3" class="h-px bg-white/10"></td></tr>
-				<tr><td colspan="3" class="h-2"></td></tr>
-				<tr><td>{{cards[cardIdCur].web ? "Links" : "Cmds"}}</td><td width="20"></td><td>
-					@if (cards[cardIdCur].web) {
-					<a href="{{cards[cardIdCur].link2}}" title="{{cards[cardIdCur].link2}}" target="_blank" class="text-red-600 hover:underline">{{cards[cardIdCur].link2}}</a><br>
-					<a href="{{cards[cardIdCur].link}}" title="{{cards[cardIdCur].link}}" target="_blank" class="text-red-600 hover:underline">{{cards[cardIdCur].link}}</a>
-					} @else {
-					<span [innerHTML]="cards[cardIdCur].cmds.join('<br>')"></span>
-					}
-				</td></tr>
-				<tr><td colspan="3" class="h-2"></td></tr>
-				<tr><td colspan="3" class="h-px bg-white/10"></td></tr>
-				<tr><td colspan="3" class="h-2"></td></tr>
-				<tr *ngIf="cards[cardIdCur].github != ''">
-					<td>GitHub <a href="https://github.com/{{cards[cardIdCur].github}}" title="GitHub {{cards[cardIdCur].github}}" target="_blank"><ion-icon name="logo-github" class="w-5 h-5"></ion-icon></a></td>
-					<td width="20"></td><td><a href="https://github.com/{{cards[cardIdCur].github}}" title="https://github.com/{{cards[cardIdCur].github}}" target="_blank">{{cards[cardIdCur].github}}</a> {{global.formatCount(cards[cardIdCur].githubStars)}}&nbsp;⭐<br>Language: {{cards[cardIdCur].githubLanguage}}<br>License: {{cards[cardIdCur].githubLicense}}</td>
-				</tr>
-				<tr *ngIf="cards[cardIdCur].github != ''"><td colspan="3" class="h-2"></td></tr>
-				<tr *ngIf="cards[cardIdCur].github != ''"><td colspan="3" class="h-px bg-white/10"></td></tr>
-				<tr *ngIf="cards[cardIdCur].github != ''"><td colspan="3" class="h-2"></td></tr>
-				<tr><td>Permissions</td><td width="20"></td><td>
-					<div class="-ml-2" *ngIf="!cards[cardIdCur].enabled">
-						<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord('_disabled_')">Disabled</span>
-					</div>
-					<div class="-ml-2" *ngIf="cards[cardIdCur].enabled">
-						<a routerLink="/controls" class="cursor-pointer"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord(pm)" *ngFor="let pm of cards[cardIdCur].permissions">{{LG(global.permissions(pm))}}</span></a>
-					</div>
-				</td></tr>
-				<tr><td colspan="3" class="h-2"></td></tr>
-				<tr><td colspan="3" class="h-px bg-white/10"></td></tr>
-				<tr><td colspan="3" class="h-2"></td></tr>
-				<tr><td>Keywords</td><td width="20"></td><td>
-					<div class="-ml-2">
-						<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord(kw)" *ngFor="let kw of cards[cardIdCur].keywords">{{LK(kw)}}</span>
-					</div>
-				</td></tr>
-				<tr><td colspan="3" class="h-2"></td></tr>
-				<tr><td colspan="3" class="h-px bg-white/10"></td></tr>
-				<tr><td colspan="3" class="h-2"></td></tr>
-				<tr><td>Proprietary<br>equivalent</td><td width="20"></td><td>{{cards[cardIdCur].proprietary}}</td></tr>
-			</table></div>
+					<p class="mt-4 break-words leading-relaxed text-white/85">{{LMD(card.description)}}</p>
+					<dl class="mt-6 grid grid-cols-[5rem_minmax(0,1fr)] sm:grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 text-sm">
+						<dt class="text-white/50">{{L("Type")}}</dt>
+						<dd>{{card.web ? L("Web app") : L("Command line")}}</dd>
+						<dt class="text-white/50">{{card.web ? L("Links") : L("Cmds")}}</dt>
+						<dd class="min-w-0 flex flex-col gap-1">
+							<ng-container *ngIf="card.web">
+								<a [href]="card.link2" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener" class="text-red-400 hover:underline break-all">{{card.link2}}</a>
+								<a [href]="card.link" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener" class="text-red-400 hover:underline break-all">{{card.link}}</a>
+							</ng-container>
+							<ng-container *ngIf="!card.web">
+								<a *ngFor="let cmd of card.cmds" [href]="'/m/ssh/access?' + cmd" (click)="openModuleClick($event, card.module, cmd)" target="_blank" rel="noopener" class="text-red-400 hover:underline break-all">{{cmd}}</a>
+							</ng-container>
+						</dd>
+						<dt class="text-white/50">{{L("Access")}}</dt>
+						<dd>
+							<span *ngIf="!card.enabled" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord('_disabled_')">{{L("Disabled")}}</span>
+							<a *ngIf="card.enabled" routerLink="/controls" [queryParams]="{ search:card.module }" (click)="closeModuleInfo()" class="flex flex-wrap gap-1 cursor-pointer"><span *ngFor="let pm of card.permissions" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord(pm)">{{LG(global.permissions(pm))}}</span></a>
+						</dd>
+						<ng-container *ngIf="card.github != ''">
+							<dt class="text-white/50">GitHub</dt>
+							<dd><a [href]="'https://github.com/' + card.github" target="_blank" rel="noopener" class="text-red-400 hover:underline break-all">{{card.github}}</a> {{global.formatCount(card.githubStars)}}&nbsp;⭐</dd>
+							<ng-container *ngIf="card.githubLanguage">
+								<dt class="text-white/50">{{L("Language")}}</dt>
+								<dd>{{card.githubLanguage}}</dd>
+							</ng-container>
+							<ng-container *ngIf="card.githubLicense">
+								<dt class="text-white/50">{{L("License")}}</dt>
+								<dd>{{card.githubLicense}}</dd>
+							</ng-container>
+						</ng-container>
+						<ng-container *ngIf="card.proprietary?.length">
+							<dt class="text-white/50">{{L("Proprietary")}}</dt>
+							<dd>{{card.proprietary.join(", ")}}</dd>
+						</ng-container>
+						<ng-container *ngIf="card.keywords?.length">
+							<dt class="text-white/50">{{L("Keywords")}}</dt>
+							<dd class="flex flex-wrap gap-1.5"><span *ngFor="let kw of card.keywords" class="rounded-full bg-modernthird px-2.5 py-0.5 text-xs">{{LK(kw)}}</span></dd>
+						</ng-container>
+					</dl>
+				</div>
+			</div>
+		</div>
 	</ng-template>
 </ion-modal>
-
-<ion-modal #modalModuleSettings class="[--background:var(--color-modernsecond)] [--color:white] [--max-width:calc(100vw-2rem)] [--max-height:90dvh]">
+<!-- Info popup end -->
+<!-- Settings popup begin -->
+<ion-modal #modalModuleSettings (didDismiss)="settingsOpen = false" class="[--background:var(--color-modernsecond)] [--color:white] [--width:min(32rem,calc(100vw-2rem))] [--max-width:calc(100vw-2rem)] [--max-height:90dvh]">
 	<ng-template>
-			<h3 class="relative flex justify-between bg-modernthird pt-2 pb-2 text-white" (click)="closeModuleSettings()">
-				<span class="mx-auto">{{L("Settings:")}} <span class="font-black">{{cards[cardIdCur].title}}</span></span>
-				<ion-icon name="close-circle-outline" class="w-6 h-6 absolute right-3 cursor-pointer"></ion-icon>
-			</h3>
-			<br>
-			<div class="mx-5 mb-5"><table class="w-full">
-				<tr><td colspan="3">
-					<a class="w-16 h-16 rounded-lg flex items-center justify-center float-left mr-3" [href]="global.openCModuleHref(cards[cardIdCur].module)" [target]="global.openCModuleTarget(cards[cardIdCur].module)" (click)="global.openCModuleClick($event, cards[cardIdCur].module);" title=""><div class="w-14 h-14 cursor-pointer" [class]="global.colorWord3(cards[cardIdCur].category)" [style]="'mask:url(assets/modulesicons/' + cards[cardIdCur].module + '.png) center / contain no-repeat'"></div></a>
-					<a [href]="global.openCModuleHref(cards[cardIdCur].module)" [target]="global.openCModuleTarget(cards[cardIdCur].module)" (click)="global.openCModuleClick($event, cards[cardIdCur].module);" title=""><span class="text-3xl">{{LMT(cards[cardIdCur].title)}}</span><br>{{cards[cardIdCur].name}}</a>
-				</td></tr>
-				<tr><td colspan="3" class="h-2"></td></tr>
-				<tr><td colspan="3"><span class="text-gray-300">{{LMD(cards[cardIdCur].description)}}</span></td></tr>
-				<tr><td colspan="3" height="10"></td></tr>
-				<tr><td colspan="3" class="h-2"></td></tr>
-				<tr><td colspan="3" class="h-px bg-white/10"></td></tr>
-				<tr><td colspan="3" class="h-2"></td></tr>
-				<tr><td>{{cards[cardIdCur].web ? "Links" : "Cmds"}}</td><td width="20"></td><td>
-					@if (cards[cardIdCur].web) {
-					<a href="{{cards[cardIdCur].link2}}" title="{{cards[cardIdCur].link2}}" target="_blank" class="text-red-600 hover:underline">{{cards[cardIdCur].link2}}</a><br>
-					<a href="{{cards[cardIdCur].link}}" title="{{cards[cardIdCur].link}}" target="_blank" class="text-red-600 hover:underline">{{cards[cardIdCur].link}}</a>
-					} @else {
-					<span [innerHTML]="cards[cardIdCur].cmds.join('<br>')"></span>
-					}
-				</td></tr>
-				<tr *ngIf="cards[cardIdCur].github != ''"><td colspan="3" class="h-2"></td></tr>
-				<tr *ngIf="cards[cardIdCur].github != ''"><td colspan="3" class="h-px bg-white/10"></td></tr>
-				<tr *ngIf="cards[cardIdCur].github != ''"><td colspan="3" class="h-2"></td></tr>
-				<tr><td>Permissions</td><td width="20"></td><td>
-					<div class="-ml-2" *ngIf="!cards[cardIdCur].enabled">
-						<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord('_disabled_')">Disabled</span>
+		<div class="flex max-h-[90dvh] flex-col text-white" *ngIf="cards[cardIdCur] as card">
+			<div class="flex items-center gap-2 border-b border-white/10 bg-modernthird px-5 py-3">
+				<ion-icon name="settings-outline" class="w-5 h-5"></ion-icon>
+				<h2 class="min-w-0 flex-1 truncate font-bold">{{L("App Settings")}}: {{LMT(card.title)}}</h2>
+				<button type="button" (click)="closeModuleSettings()" class="w-8 h-8 -mr-2 rounded-full flex items-center justify-center text-white hover:bg-white/10 transition-colors cursor-pointer"><ion-icon name="close-circle-outline" class="w-6 h-6"></ion-icon></button>
+			</div>
+			<div class="min-h-0 overflow-y-auto [color-scheme:dark] p-5 flex flex-col gap-5 text-sm">
+				<div class="flex items-center gap-3">
+					<a [href]="moduleHref(card)" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener" class="w-12 h-12 shrink-0 rounded-xl flex items-center justify-center bg-slate-950/60 border-1 border-white/10">
+						<div class="w-9 h-9" [class]="global.colorWord3(card.category)" [style]="'mask:url(assets/modulesicons/' + card.module + '.png) center / contain no-repeat'"></div>
+					</a>
+					<div class="min-w-0">
+						<a [href]="moduleHref(card)" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener" class="block font-bold text-lg leading-tight truncate hover:underline underline-offset-4">{{card.name}}</a>
+						<span class="block text-xs font-bold truncate text-red-400">{{LMT(card.title)}}</span>
 					</div>
-					<div class="-ml-2" *ngIf="cards[cardIdCur].enabled">
-						<a routerLink="/controls" class="cursor-pointer"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ml-1 mr-1" [class]="global.colorWord(pm)" *ngFor="let pm of cards[cardIdCur].permissions">{{LG(global.permissions(pm))}}</span></a>
+				</div>
+				<div>
+					<div class="mb-1 text-white/50">{{L("Access")}}</div>
+					<span *ngIf="!card.enabled" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord('_disabled_')">{{L("Disabled")}}</span>
+					<a *ngIf="card.enabled" routerLink="/controls" [queryParams]="{ search:card.module }" (click)="closeModuleSettings()" class="flex flex-wrap gap-1 cursor-pointer"><span *ngFor="let pm of card.permissions" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium" [class]="global.colorWord(pm)">{{LG(global.permissions(pm))}}</span></a>
+				</div>
+				<div *ngIf="card.notReady != 0">
+					<div class="mb-1 text-white/50">{{L("Setup")}}</div>
+					<button type="button" (click)="openModuleClick($event, card.module)" [disabled]="card.notReady != 2" class="inline-flex items-center gap-2 rounded-lg bg-green-700 hover:bg-green-600 px-4 py-2 text-sm font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"><ion-icon name="cog-outline" class="w-5 h-5"></ion-icon>{{L("Setup")}}</button>
+				</div>
+				<div *ngIf="card.config && cardConfig">
+					<div class="mb-2 flex items-center justify-between gap-2">
+						<span class="text-white/50">{{L("Config")}}</span>
+						<button type="button" (click)="cardConfigJson = !cardConfigJson" [title]="L('Show JSON file')" class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs text-white/60 hover:text-white hover:bg-white/10 transition-colors cursor-pointer" [class.bg-modernthird]="cardConfigJson"><ion-icon name="code-slash-outline" class="w-4 h-4"></ion-icon>JSON</button>
 					</div>
-				</td></tr>
-				<tr *ngIf="cards[cardIdCur].config"><td colspan="3" class="h-2"></td></tr>
-				<tr *ngIf="cards[cardIdCur].config"><td colspan="3" class="h-px bg-white/10"></td></tr>
-				<tr *ngIf="cards[cardIdCur].config"><td colspan="3" class="h-2"></td></tr>
-				<tr *ngIf="cards[cardIdCur].config"><td>Config</td><td width="20"></td><td><pre>{{ cardConfig | json }}</pre></td></tr>
-				<tr *ngIf="cards[cardIdCur].services"><td colspan="3" class="h-2"></td></tr>
-				<tr *ngIf="cards[cardIdCur].services"><td colspan="3" class="h-px bg-white/10"></td></tr>
-				<tr *ngIf="cards[cardIdCur].services"><td colspan="3" class="h-2"></td></tr>
-				<tr *ngIf="cards[cardIdCur].services"><td>Refresh</td><td width="20"></td><td><button (click)="global.moduleRefresh(cardIdCur)" [disabled]="cards[cardIdCur].notReady != 0" class="inline-flex items-center gap-2 px-4 py-2 bg-amber-600 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-amber-500 transition-colors cursor-pointer disabled:bg-modernthird disabled:cursor-default disabled:text-gray-400"><ion-icon name="refresh-outline" size="medium"></ion-icon>Refresh</button></td></tr>
-				<tr *ngIf="cards[cardIdCur].reset"><td colspan="3" class="h-2"></td></tr>
-				<tr *ngIf="cards[cardIdCur].reset"><td colspan="3" class="h-px bg-white/10"></td></tr>
-				<tr *ngIf="cards[cardIdCur].reset"><td colspan="3" class="h-2"></td></tr>
-				<tr *ngIf="cards[cardIdCur].reset"><td>Reset</td><td width="20"></td><td><button (click)="global.moduleReset(cardIdCur)" [disabled]="cards[cardIdCur].notReady != 0" class="inline-flex items-center gap-2 px-4 py-2 bg-red-700 border border-white/10 rounded-lg text-sm font-medium text-white hover:bg-red-600 transition-colors cursor-pointer disabled:bg-modernthird disabled:cursor-default disabled:text-gray-400"><ion-icon name="alert-circle-outline" size="medium"></ion-icon>Reset</button></td></tr>
-			</table></div>
+					<div *ngIf="!cardConfigJson" class="flex flex-col gap-3">
+						<label *ngFor="let f of cardConfigFields" class="block min-w-0">
+							<span class="mb-1 flex items-center gap-1 text-xs font-medium text-white/70">
+								<span class="min-w-0 break-all">{{f.key}}</span>
+								<button *ngIf="f.key == cardConfigLogin?.key" type="button" (click)="$event.preventDefault(); cardConfigCopy('login')" [title]="(f.key == 'email' ? L('Copy email') : L('Copy username')) + ' (Ctrl-B)'" [attr.aria-label]="f.key == 'email' ? L('Copy email') : L('Copy username')" class="flex h-5 w-5 shrink-0 items-center justify-center rounded text-white/60 hover:text-white hover:bg-white/10 cursor-pointer"><ion-icon name="copy-outline" class="h-3.5 w-3.5"></ion-icon></button>
+								<button *ngIf="f.key == 'password' && cardConfigPassword" type="button" (click)="$event.preventDefault(); cardConfigCopy('password')" [title]="L('Copy password') + ' (Ctrl-C)'" [attr.aria-label]="L('Copy password')" class="flex h-5 w-5 shrink-0 items-center justify-center rounded text-white/60 hover:text-white hover:bg-white/10 cursor-pointer"><ion-icon name="copy-outline" class="h-3.5 w-3.5"></ion-icon></button>
+							</span>
+							<div class="flex">
+								<input readonly [type]="f.secret && !cardConfigShow[f.key] ? 'password' : 'text'" [value]="f.value" class="min-w-0 block w-full rounded-lg bg-modernthird px-3 py-2 text-sm text-white focus:outline-none focus-visible:border-2 focus-visible:border-white/70 focus:border-2 focus:border-white/60">
+								<button *ngIf="f.secret" type="button" (click)="cardConfigShow[f.key] = !cardConfigShow[f.key]" class="ml-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 text-white/60 hover:text-white hover:bg-white/10 cursor-pointer focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70" [attr.aria-label]="cardConfigShow[f.key] ? L('Hide password') : L('Show password')"><ion-icon [name]="cardConfigShow[f.key] ? 'eye-off-outline' : 'eye-outline'" class="text-white"></ion-icon></button>
+							</div>
+						</label>
+					</div>
+					<pre *ngIf="cardConfigJson" class="whitespace-pre-wrap break-all rounded-lg bg-modernthird p-3 text-xs">{{cardConfig | json}}</pre>
+				</div>
+				<div *ngIf="card.services">
+					<div class="mb-1 text-white/50">{{L("Refresh")}}</div>
+					<button type="button" (click)="global.moduleRefresh(cardIdCur)" [disabled]="card.notReady != 0" class="inline-flex items-center gap-2 rounded-lg bg-yellow-600 hover:bg-yellow-700 px-4 py-2 text-sm font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"><ion-icon name="refresh-outline" class="w-5 h-5"></ion-icon>{{L("Refresh")}}</button>
+				</div>
+				<div *ngIf="card.reset">
+					<div class="mb-1 text-white/50">{{L("Reset")}}</div>
+					<button type="button" (click)="global.moduleReset(cardIdCur)" [disabled]="card.notReady != 0" class="inline-flex items-center gap-2 rounded-lg bg-red-700 hover:bg-red-600 px-4 py-2 text-sm font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"><ion-icon name="alert-circle-outline" class="w-5 h-5"></ion-icon>{{L("Reset")}}</button>
+				</div>
+			</div>
+		</div>
 	</ng-template>
 </ion-modal>
+<!-- Settings popup end -->
+<!-- Terminal popup begin -->
+<ion-modal #modalTerminal class="[--background:var(--color-modernsecond)] [--color:white] [--width:min(1400px,calc(100vw-2rem))] [--height:85dvh] [--max-width:calc(100vw-2rem)] [--max-height:90dvh]">
+	<ng-template>
+		<div class="flex h-full flex-col text-white">
+			<div class="flex items-center gap-2 border-b border-white/10 bg-modernthird px-5 py-3">
+				<ion-icon name="terminal-outline" class="w-5 h-5"></ion-icon>
+				<h2 class="min-w-0 flex-1 truncate font-bold">{{LMT(cards[cardIdCur]?.title)}} <span class="font-normal text-white/60">{{cards[cardIdCur]?.name}}</span></h2>
+				<button type="button" (click)="closeTerminal()" class="w-8 h-8 -mr-2 rounded-full flex items-center justify-center text-white hover:bg-white/10 transition-colors cursor-pointer"><ion-icon name="close-circle-outline" class="w-6 h-6"></ion-icon></button>
+			</div>
+			<iframe [src]="iframeUrl" class="min-h-0 w-full flex-1 bg-black"></iframe>
+		</div>
+	</ng-template>
+</ion-modal>
+<!-- Terminal popup end -->
