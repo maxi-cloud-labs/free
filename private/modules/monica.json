@@ -41,8 +41,8 @@
 		"autoLogin": {
 			"inject": [
 				{
-					"url": "/login",
-					"form": "form[method=POST]",
+					"url": "/index.php",
+					"form": "form[action=login]",
 					"arg1": "input[name=email]",
 					"arg2": "input[name=password]",
 					"arg3": "button[type=submit]",
@@ -52,7 +52,7 @@
 			],
 			"post": [
 				{
-					"url": "/login",
+					"url": "/index.php",
 					"arg1": "email",
 					"arg2": "password",
 					"val1": 1,
