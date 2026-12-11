@@ -31,7 +31,8 @@ header("Cache-Control: no-store");
 <head>
 <meta http-equiv="refresh" content="3">
 </head>
-<body>
+<body onload="onStart();" style="background-color:#090e1e; color:white">
+<div style="font-weight:bold; padding:10px;">m<span style="color:#e60013">A</span>x<span style="color:#e60013">I</span>.<span style="color:#e60013">Cloud</span></div>
 <?php if ($download) { ?>
 <p>The disk of the app <?=htmlspecialchars($module);?> is not present. Downloading now. Please wait...</p>
 <progress value="<?=$progress;?>" max="100" style="width:300px"></progress> <?=$progress;?>%<?php if ($size > 0) { ?> (<?=intval($done / 1048576);?> / <?=intval($size / 1048576);?> MB)<?php } ?>
