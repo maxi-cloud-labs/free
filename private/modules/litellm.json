@@ -50,6 +50,7 @@
 		},
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"homepage": "/ui",
 		"localPort": 9486,
 		"permissions": [
