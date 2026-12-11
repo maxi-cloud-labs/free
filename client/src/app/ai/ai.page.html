@@ -1,17 +1,15 @@
 <div class="min-h-screen bg-slate-950 text-white">
 	<div class="mx-auto flex min-h-screen min-w-0 max-w-[1600px] flex-col">
 		<app-modernbar #modernbar [title]="L('AI')"></app-modernbar>
-		<div class="mx-4 mt-4 break-words text-sm text-white/60 sm:mx-6 lg:mx-8">{{L("System internal / external IP addresses:")}} {{global.session?._core_?.ipLocal}} / {{global.session?._core_?.ipExtern}}</div>
-		<div class="flex flex-wrap items-start gap-3 mx-4 mt-4 sm:mx-6 lg:mx-8">
-			<div class="min-w-0 flex-1 break-words">{{L("Those are the AI settings. Your personal settings including your password can be tuned on the page:")}} <a routerLink="/profile" class="underline underline-offset-4 text-white/80 hover:text-white cursor-pointer">Profile</a></div>
-			<div class="min-w-0 flex-1"></div>
-			<button (click)="save()" [disabled]="dSave" class="min-h-10 shrink-0 focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70 inline-flex items-center gap-2 px-4 py-2 bg-white border-1 border-white/10 rounded-lg text-sm font-medium text-slate-950 hover:bg-slate-200 transition-colors cursor-pointer disabled:bg-white/10 disabled:cursor-default disabled:text-slate-950/50">
+		<div class="flex justify-end mx-4 mt-4 sm:mx-6 lg:mx-8">
+			&nbsp;<button (click)="save()" [disabled]="dSave" class="min-h-10 shrink-0 focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70 inline-flex items-center gap-2 px-4 py-2 bg-white border-1 border-white/10 rounded-lg text-sm font-medium text-slate-950 hover:bg-slate-200 transition-colors cursor-pointer disabled:bg-white/10 disabled:cursor-default disabled:text-slate-950/50">
 				<ion-icon name="save-outline" class="w-4 h-4"></ion-icon>
 				{{L("Save")}}
 			</button>
 		</div>
 		<div>
 			<main class="min-w-0 flex-1 p-4 sm:p-6 lg:px-8 bg-transparent space-y-6">
+				<!-- Tabs begin -->
 				<div class="border-b border-white/10">
 					<nav class="flex flex-wrap gap-x-5 gap-y-1">
 						<button (click)="activeTab = 'keys'" [class]="activeTab == 'keys' ? 'border-white text-red-400' : 'border-transparent text-white/60 hover:text-white/80 hover:border-white/10'" class="min-h-10 shrink-0 focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70 py-2 px-1 border-b-2 font-medium text-sm transition-colors">
@@ -22,66 +20,77 @@
 						</button>
 					</nav>
 				</div>
+				<!-- Tabs end -->
+				<!-- Keys begin -->
 				@if (activeTab == 'keys') {
 				<div class="rounded-2xl bg-modernsecond border-1 border-white/10 p-4 sm:p-6">
 					<h3 class="text-lg font-semibold text-white mb-4">{{L("mAxI.cloud Key")}}</h3>
-					<h4 class="text-md font-medium text-white mb-2">{{L("Free Usage")}}</h4>
 					<div class="flex flex-wrap items-center justify-between gap-3">
-						<p class="text-sm font-medium text-white/80">{{L("Remaining messages")}}</p>
-						<span class="font-medium text-red-400 focus:border-white/60 border-white/10 rounded">{{adminSudo}}</span>
+						<p class="text-sm font-medium text-white/80">{{L("Remaining free messages")}}</p>
+						<span class="font-medium text-red-400">{{remaining}}</span>
 					</div>
 					<div class="border-t border-white/10 my-8"></div>
 					<h3 class="text-lg font-semibold text-white mb-4">{{L("BYOK (Bring Your Own Key)")}}</h3>
-					<p class="text-sm text-white/60 mb-8">{{L("Your keys are stored on the system and are not sent to the maxi.cloud servers. A request made with those keys doesn't transit via the maxi.cloud servers.")}}</p>
-					<h4 class="text-md font-medium text-white mb-2">Anthropic (Claude)</h4>
-					<div class="flex flex-wrap items-center justify-between gap-3">
-						<p class="text-sm font-medium text-white/80">{{L("Bearer key")}}</p>
-						<input type="text" [(ngModel)]="adminSudo" (change)="dSave = false;" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white border-white/10 rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:grow sm:ml-5 sm:w-auto sm:max-w-[50%]">
+					<p class="text-sm text-white/60 mb-6">{{L("Your keys are stored on the system and are not sent to the maxi.cloud servers. A request made with those keys doesn't transit via the maxi.cloud servers.")}}</p>
+					<div class="overflow-x-auto">
+						<table class="w-full min-w-[640px] text-sm">
+							<thead>
+								<tr class="border-b border-white/10 text-left text-white/60">
+									<th class="py-2 pr-4 font-medium">{{L("Provider")}}</th>
+									<th class="py-2 pr-4 font-medium">{{L("API key")}}</th>
+									<th class="py-2 font-medium">{{L("Subscription")}}</th>
+								</tr>
+							</thead>
+							<tbody>
+								@for (p of providers; track p.name) {
+								<tr class="border-b border-white/10 align-top">
+									<td class="py-3 pr-4 font-medium text-white">{{p.name}}</td>
+									<td class="py-3 pr-4">
+										@if (p.apikey) {
+										<label class="block text-xs text-white/60 mb-1" [for]="'key-' + p.apikey.id">{{p.apikey.label}}</label>
+										<input type="password" autocomplete="off" [id]="'key-' + p.apikey.id" [placeholder]="p.apikey.placeholder" [(ngModel)]="keys[p.apikey.id]" (ngModelChange)="dSave = false" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 w-full bg-slate-950/50 text-white rounded-xl border-1 border-white/15 px-3 py-2">
+										} @else {
+										<span class="text-white/40">-</span>
+										}
+									</td>
+									<td class="py-3">
+										@if (p.subscription) {
+										<label class="block text-xs text-white/60 mb-1" [for]="'key-' + p.subscription.id">{{p.subscription.label}}</label>
+										<input type="password" autocomplete="off" [id]="'key-' + p.subscription.id" [placeholder]="p.subscription.placeholder" [(ngModel)]="keys[p.subscription.id]" (ngModelChange)="dSave = false" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 w-full bg-slate-950/50 text-white rounded-xl border-1 border-white/15 px-3 py-2">
+										} @else {
+										<span class="text-white/40">{{L("Not available")}}</span>
+										}
+									</td>
+								</tr>
+								}
+							</tbody>
+						</table>
 					</div>
-					<div class="border-t border-white/10 my-6"></div>
-					<h4 class="text-md font-medium text-white mb-2">Google (Gemini)</h4>
-					<div class="flex flex-wrap items-center justify-between gap-3">
-						<p class="text-sm font-medium text-white/80">{{L("Bearer key")}}</p>
-						<input type="text" [(ngModel)]="adminSudo" (change)="dSave = false;" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white border-white/10 rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:grow sm:ml-5 sm:w-auto sm:max-w-[50%]">
-					</div>
-					<div class="border-t border-white/10 my-6"></div>
-					<h4 class="text-md font-medium text-white mb-2">Mistral (Le Chat)</h4>
-					<div class="flex flex-wrap items-center justify-between gap-3">
-						<p class="text-sm font-medium text-white/80">{{L("Bearer key")}}</p>
-						<input type="text" [(ngModel)]="adminSudo" (change)="dSave = false;" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white border-white/10 rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:grow sm:ml-5 sm:w-auto sm:max-w-[50%]">
-					</div>
-					<div class="border-t border-white/10 my-6"></div>
-					<h4 class="text-md font-medium text-white mb-2">OpenAI (ChatGPT)</h4>
-					<div class="flex flex-wrap items-center justify-between gap-3">
-						<p class="text-sm font-medium text-white/80">{{L("Bearer key")}}</p>
-						<input type="text" [(ngModel)]="adminSudo" (change)="dSave = false;" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white border-white/10 rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:grow sm:ml-5 sm:w-auto sm:max-w-[50%]">
-					</div>
-					<div class="border-t border-white/10 my-6"></div>
-					<button (click)="wifiApply()" [disabled]="dWiFi" class="min-h-10 shrink-0 focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70 inline-flex items-center gap-2 px-4 py-2 bg-white text-slate-950 rounded-lg text-sm font-medium hover:bg-slate-200 transition-colors cursor-pointer">
-						<span class="text-lg">{{L("Apply")}}</span>
-					</button>
 				</div>
 				}
+				<!-- Keys end -->
+				<!-- Routing begin -->
 				@if (activeTab == 'routing') {
 				<div class="rounded-2xl bg-modernsecond border-1 border-white/10 p-4 sm:p-6">
-					<div *ngFor="let route of routing;">
-						<div class="flex flex-wrap items-center justify-between gap-3">
-							<p class="text-sm font-medium text-white/80">{{LMT(route.title)}} ({{route.name}})</p>
-							<select id="route.module" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white border-white/10 rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:grow sm:ml-5 sm:w-auto sm:max-w-[50%]">
-								<option class="bg-modernsecond text-white" value="_server_" selected=true>mAxI.cloud</option>
-								<option class="bg-modernsecond text-white" value="anthropic">Anthropic (Claude)</option>
-								<option class="bg-modernsecond text-white" value="google">Google (Gemini)</option>
-								<option class="bg-modernsecond text-white" value="mistral">Mistral (Le Chat)</option>
-								<option class="bg-modernsecond text-white" value="openai">OpenAI (ChatGPT)</option>
-							</select>
-						</div>
-						<div class="border-t border-white/10 my-6"></div>
+					<p class="text-sm text-white/60 mb-6">{{L("Choose which AI provider each module uses. A provider can only be selected once its key is set in the Keys tab.")}}</p>
+					@for (m of aiModules(); track m.module; let last = $last) {
+					<div class="flex flex-wrap items-center justify-between gap-3">
+						<label class="text-sm font-medium text-white/80" [for]="'route-' + m.module">{{LMT(m.title)}} ({{m.name}})</label>
+						<select [id]="'route-' + m.module" [ngModel]="routeOf(m)" (ngModelChange)="routing[m.module] = $event; dSave = false" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:grow sm:ml-5 sm:w-auto sm:max-w-[50%]">
+							@for (id of m.aiProxy; track id) {
+							<option class="bg-modernsecond text-white" [value]="id" [disabled]="!proxyAvailable(id)">{{proxyLabel(id)}}</option>
+							}
+						</select>
 					</div>
-					<button (click)="wifiApply()" [disabled]="dWiFi" class="min-h-10 shrink-0 focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70 inline-flex items-center gap-2 px-4 py-2 bg-white text-slate-950 rounded-lg text-sm font-medium hover:bg-slate-200 transition-colors cursor-pointer">
-						<span class="text-lg">{{L("Apply")}}</span>
-					</button>
+					@if (!last) {
+					<div class="border-t border-white/10 my-6"></div>
+					}
+					} @empty {
+					<p class="text-sm text-white/60">{{L("No installed module uses the AI proxy.")}}</p>
+					}
 				</div>
 				}
+				<!-- Routing end -->
 			</main>
 		</div>
 		<app-footer class="mt-auto"></app-footer>

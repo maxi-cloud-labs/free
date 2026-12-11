@@ -2,6 +2,19 @@ import { Component, ChangeDetectorRef, HostListener } from '@angular/core';
 import { Global } from '../env';
 import { HttpClient } from '@angular/common/http';
 
+// A credential is identified by the aiProxy name used in modulesdefault.json (e.g. "Anthropic" for the API key, "Claude" for the subscription)
+interface AICredential {
+	id: string;
+	label: string;
+	placeholder: string;
+}
+
+interface AIProvider {
+	name: string;
+	apikey?: AICredential;
+	subscription?: AICredential;
+}
+
 @Component({
 	selector: 'app-ai',
 	templateUrl: './ai.page.html',
@@ -12,57 +25,25 @@ export class AI {
 L(st) { return this.global.mytranslate(st); }
 LMT(st) { return this.global.mytranslateMT(st); }
 tabs = ["keys", "routing"];
-routing = [ {
-	"module": "librechat",
-	"name": "LibreChat",
-	"title": "Libre Chatbot"
-}, {
-	"module": "lobechat",
-	"name": "Lobe Chat",
-	"title": "Lobe Chatbot"
-}, {
-	"module": "openclaw",
-	"name": "Open Claw",
-	"title": "AI Assistant"
-}, {
-	"module": "openwebui",
-	"name": "Open WebUI",
-	"title": "Chatbot"
-}, {
-	"module": "tabby",
-	"name": "Tabby",
-	"title": "AI Code Helper"
-} ];
 activeTab = this.tabs[0];
-adminSudo;
-sshKeys = "";
-dSshKeys = true;
-signInNotification;
+providers: AIProvider[] = [
+	{ name:"Anthropic (Claude)", apikey:{ id:"Anthropic", label:"Anthropic API", placeholder:"sk-ant-api..." }, subscription:{ id:"Claude", label:"Claude Pro / Max", placeholder:"sk-ant-oat..." } },
+	{ name:"OpenAI (ChatGPT)", apikey:{ id:"OpenAI", label:"OpenAI API", placeholder:"sk-..." }, subscription:{ id:"Codex", label:"ChatGPT Plus / Pro (Codex)", placeholder:"" } },
+	{ name:"Google (Gemini)", apikey:{ id:"Google", label:"Gemini API", placeholder:"AIza..." } },
+	{ name:"Mistral (Le Chat)", apikey:{ id:"Mistral", label:"Mistral API", placeholder:"" } },
+	{ name:"xAI (Grok)", apikey:{ id:"xAI", label:"xAI API", placeholder:"xai-..." } },
+	{ name:"DeepSeek", apikey:{ id:"DeepSeek", label:"DeepSeek API", placeholder:"sk-..." } }
+];
+keys: Record<string, string> = {};
+routing: Record<string, string> = {};
+remaining = "";
 dSave: boolean = true;
-dWiFi: boolean = true;
-externalIP = "";
-currentTime: string = "";
-selectedTimezone: string = "America/Los_Angeles";
-private timer: any;
-certificateExpirationDate;
-certificateDomains;
 
 constructor(public global: Global, private cdr: ChangeDetectorRef, private httpClient: HttpClient) {
 	global.refreshUI.subscribe(event => {
 		this.cdr.detectChanges();
 	});
-	this.adminSudo = true;
-	this.signInNotification = true;
-	this.dSave = true;
-	this.global.getExternalIP().then((ip) => {
-		this.externalIP = ip;
-		const ipv4Regex = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$/;
-		if (!this.global.developer && !ipv4Regex.test(window.location.hostname) && !this.global.demo && this.externalIP == this.global.session?._core_?.ipExtern && this.global.session?._core_?.ipLocal != "")
-			this.global.presentToast("You seem to be on the same network as the " + global.session?._core_?.hardware?.model + ". You can have direct access through <a href='http://" + this.global.session?._core_?.ipLocal + "' class='underline' target='_blank'>http://" + this.global.session?._core_?.ipLocal + "</a>", "info", { timeout:10000 } );
-	});
-	this.updateTime();
-	this.timer = setInterval(() => { this.updateTime(); }, 1000);
-	this.certificateGetInfo();
+	this.load();
 }
 
 @HostListener("document:keydown", ["$event"]) handleKeyboardEvent(event: KeyboardEvent) {
@@ -72,61 +53,59 @@ constructor(public global: Global, private cdr: ChangeDetectorRef, private httpC
 		this.activeTab = this.tabs[(this.tabs.indexOf(this.activeTab) + 1) % this.tabs.length];
 }
 
-async save() {
-	const data = { security:{ adminSudo:this.adminSudo, signInNotification:this.signInNotification, sshKeys:this.sshKeys } };
-	const ret = await this.httpClient.post("/_app_/auth/settings/save", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise();
-	this.global.consolelog(2, "Auth settings/save: ", ret);
+// Modules prepared by Global.modulesDataPrepare() that can be routed through the AI proxy
+aiModules() {
+	return this.global.modulesData.filter(m => Array.isArray(m.aiProxy) && m.aiProxy.length > 0);
 }
 
-async refresh() {
-	const ret = await this.httpClient.get("/_app_/auth/refresh", {headers:{"content-type": "application/json"}}).toPromise();
-	this.global.consolelog(2, "Auth Refresh: ", ret);
-	this.global.presentToast("Modules have been refreshed.");
-	this.global.modulesDataPrepare();
+proxyLabel(id: string) {
+	if (id == "mAxI")
+		return "mAxI.cloud";
+	for (const p of this.providers) {
+		if (p.apikey?.id == id)
+			return p.name + " - " + this.L("API key");
+		if (p.subscription?.id == id)
+			return p.name + " - " + this.L("Subscription");
+	}
+	return id;
 }
 
-async wifiG() {
-	const ret = await this.httpClient.get("/_app_/auth/settings/wifi", {headers:{"content-type": "application/json"}}).toPromise();
-	this.global.consolelog(2, "Auth settings/wifi: ", ret);
+// mAxI.cloud needs no key, the others are only selectable once a key is set
+proxyAvailable(id: string) {
+	return id == "mAxI" || (this.keys[id] ?? "") != "";
 }
 
-async wifiApply() {
-	const ret = await this.httpClient.get("/_app_/auth/settings/wifi-apply", {headers:{"content-type": "application/json"}}).toPromise();
-	this.global.consolelog(2, "Auth settings/wifi-apply: ", ret);
+routeOf(m) {
+	const r = this.routing[m.module];
+	return m.aiProxy.includes(r) && this.proxyAvailable(r) ? r : m.aiProxy.includes("mAxI") ? "mAxI" : m.aiProxy[0];
 }
 
-async getSshKeys() {
-	this.sshKeys = await this.httpClient.get( "/_app_/auth/settings/sshkeys", { responseType: "text" }).toPromise();
-	this.dSshKeys = false;
-}
-
-async certificateGetInfo() {
+async load() {
 	try {
-		const ret = await this.httpClient.get( "/_app_/auth/settings/certificate-info", {headers:{"content-type": "application/json"}}).toPromise();
-		this.global.consolelog(2, "Auth settings/certificate-info: ", ret);
-		this.certificateExpirationDate = ret["dateString"];
-		this.certificateDomains = ret["domains"].filter(domain => !domain.startsWith("*")).join(", ");
+		const ret = await this.httpClient.get("/_app_/auth/settings/ai", { headers:{ "content-type": "application/json" } }).toPromise();
+		this.global.consolelog(2, "Auth settings/ai: ", ret);
+		this.keys = ret?.["keys"] ?? {};
+		this.routing = ret?.["routing"] ?? {};
+		this.remaining = ret?.["remaining"] ?? "";
 	} catch(e) {}
 }
 
-async certificateRenew() {
-}
-
-updateTime() {
-	const now = new Date();
-	this.currentTime = now.toLocaleString("en-US", {
-		timeZone: this.selectedTimezone,
-		hour: '2-digit',
-		minute: '2-digit',
-		second: '2-digit',
-		hour12: false
-	});
-}
-
-onTimezoneChange(event: Event) {
-	const selectElement = event.target as HTMLSelectElement;
-	this.selectedTimezone = selectElement.value;
-	this.updateTime();
+async save() {
+	const routing = {};
+	this.aiModules().forEach(m => routing[m.module] = this.routeOf(m));
+	const data = { keys:this.keys, routing };
+	try {
+		const ret = await this.httpClient.post("/_app_/auth/settings/ai-save", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise();
+		this.global.consolelog(2, "Auth settings/ai-save: ", ret);
+		if (ret?.["status"] == "success") {
+			this.routing = routing;
+			this.dSave = true;
+			this.global.presentToast(this.L("AI settings have been saved."));
+		} else
+			this.global.presentToast(this.L("AI settings could not be saved."), "error");
+	} catch(e) {
+		this.global.presentToast(this.L("AI settings could not be saved."), "error");
+	}
 }
 
 }

@@ -1,4 +1,4 @@
-import { existsSync, statSync, readFileSync, readdirSync, writeFileSync } from "fs";
+import { existsSync, statSync, readFileSync, readdirSync, writeFileSync, chmodSync } from "fs";
 import { execSync, execFile } from "child_process";
 import { promisify } from "util";
 import { randomBytes, X509Certificate } from "crypto";
@@ -13,6 +13,7 @@ import { sendMagicLinkEmail, sendVerificationEmail, sendPasswordResetVerificatio
 import { folderAndChildren } from "./tree";
 import { communicationReceive } from "./communication";
 import { modulesInitA2o } from "./modules";
+import { webPath, jsonRead } from "./common";
 import Database from "better-sqlite3";
 import "dotenv/config";
 
@@ -29,6 +30,8 @@ const aiProvidersPath = (process.env.PRODUCTION === "true" ? "" : "../rootfs") +
 const aiProviders = JSON.parse(readFileSync(aiProvidersPath, "utf-8"));
 const sshKeysPath = "/disk/admin/.ssh/authorized_keys";
 const modulesPath = adminPath + "_config_/_modules_.json";
+const modulesDefaultPath = webPath + "assets/modulesdefault.json";
+const aiPath = adminPath + "_config_/_ai_.json";
 const certificatePath = adminPath + "letsencrypt/fullchain.pem";
 const rootPath = "/var/log/";
 let usersNb = 0;
@@ -135,6 +138,16 @@ export async function getIPExtern() {
 	return "";
 }
 
+// AI keys and routing live in their own file: _core_.json is sent to the browser in the session
+function aiRead() {
+	const ai = jsonRead(aiPath) ?? {};
+	return { keys:ai.keys ?? {}, routing:ai.routing ?? {} };
+}
+
+function aiKeyMask(key: string) {
+	return key.length > 8 ? "********" + key.slice(-4) : "********";
+}
+
 function getIPLocal() {
 	const networkInterfaces_ = networkInterfaces();
 	for (const name of Object.keys(networkInterfaces_)) {
@@ -215,6 +228,53 @@ function extraEndpoints(): BetterAuthPlugin {
 				if (typeof sshKeys === "string" && sshKeys !== "")
 					writeFileSync(sshKeysPath, sshKeys, "utf-8");
 				return Response.json({ status:(ret ? "success" : "error") }, { status:200 });
+			}),
+
+			settingsAIGet: createAuthEndpoint("/settings/ai", {
+				method: "GET",
+				use: [sensitiveSessionMiddleware]
+			}, async(ctx) => {
+				if (ctx.context.session?.user?.role != "admin")
+					return Response.json({ status:"error" }, { status:200 });
+				const ai = aiRead();
+				// Keys never go back to the browser in clear, only masked
+				const keys = {};
+				for (const [id, key] of Object.entries<string>(ai.keys))
+					keys[id] = aiKeyMask(key);
+				return Response.json({ status:"success", keys, routing:ai.routing }, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
+			}),
+
+			settingsAISave: createAuthEndpoint("/settings/ai-save", {
+				method: "POST",
+				use: [sensitiveSessionMiddleware]
+			}, async(ctx) => {
+				if (ctx.context.session?.user?.role != "admin")
+					return Response.json({ status:"error" }, { status:200 });
+				const old = aiRead();
+				const modulesDefault = jsonRead(modulesDefaultPath) ?? {};
+				const proxies = new Set(Object.values<any>(modulesDefault).flatMap(m => Array.isArray(m?.aiProxy) ? m.aiProxy : []));
+				const ai = { keys:{}, routing:{} };
+				for (const [id, key] of Object.entries<any>(ctx.body?.keys ?? {})) {
+					// Keys end up in module configs written by shell scripts: no whitespace or quotes
+					if (!proxies.has(id) || id == "mAxI" || typeof key !== "string" || key.length > 4096 || /[\s"'`$\\]/.test(key))
+						continue;
+					// The browser sends back the mask when the key was not changed
+					const value = old.keys[id] !== undefined && key == aiKeyMask(old.keys[id]) ? old.keys[id] : key;
+					if (value != "")
+						ai.keys[id] = value;
+				}
+				for (const [name, id] of Object.entries<any>(ctx.body?.routing ?? {})) {
+					const aiProxy = modulesDefault[name]?.aiProxy;
+					if (Array.isArray(aiProxy) && aiProxy.includes(id) && (id == "mAxI" || ai.keys[id] !== undefined))
+						ai.routing[name] = id;
+				}
+				try {
+					writeFileSync(aiPath, JSON.stringify(ai, null, "\t"), { encoding:"utf-8", mode:0o600 });
+					chmodSync(aiPath, 0o600);
+				} catch (error) {
+					return Response.json({ status:"error" }, { status:200 });
+				}
+				return Response.json({ status:"success" }, { status:200 });
 			}),
 
 			settingsWiFiGet: createAuthEndpoint("/settings/wifi", {
