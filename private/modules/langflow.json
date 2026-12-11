@@ -26,8 +26,43 @@
 		"Microsoft Copilot Studio"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/",
+					"form": "form",
+					"arg1": "input[id=login-username]",
+					"arg2": "input[id=form-login-password]",
+					"arg3": "button[type=submit]",
+					"val1": 0,
+					"val2": 2
+				},
+				{
+					"url": "/login",
+					"form": "form",
+					"arg1": "input[id=login-username]",
+					"arg2": "input[id=form-login-password]",
+					"arg3": "button[type=submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/api/v1/login",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/(login)?$"
+		],
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9478,
 		"permissions": [],
 		"reset": true,
