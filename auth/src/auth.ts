@@ -514,7 +514,7 @@ function extraEndpoints(): BetterAuthPlugin {
 				return new Response(pem, { status:200 });
 			}),
 
-			// One-time password for webssh2: /access gets it, sshd checks it through pam_app.so
+			// One-time password for webssh2 and cockpit: /access gets it, sshd or cockpit-session checks it through pam_app.so
 			sshToken: createAuthEndpoint("/ssh/token", {
 				method: "POST",
 				use: [sensitiveSessionMiddleware]

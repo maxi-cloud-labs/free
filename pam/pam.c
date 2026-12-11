@@ -100,15 +100,16 @@ static int authentify(const char *password) {
 	return ret;
 }
 
-// One-time token from Better Auth /auth/ssh/token, only valid for webssh2 (sshd from localhost)
+// One-time token from Better Auth /auth/ssh/token, only valid for webssh2 (sshd) and cockpit from localhost
 static int tokenCheck(pam_handle_t *pamh, const char *password) {
 	const char *service = NULL;
 	const char *rhost = NULL;
 	pam_get_item(pamh, PAM_SERVICE, (const void **)&service);
 	pam_get_item(pamh, PAM_RHOST, (const void **)&rhost);
-	if (!service || strcmp(service, "sshd") != 0)
+	if (!service || (strcmp(service, "sshd") != 0 && strcmp(service, "cockpit") != 0))
 		return -1;
-	if (!rhost || (strcmp(rhost, "127.0.0.1") != 0 && strcmp(rhost, "::1") != 0))
+	// cockpit-ws listens on [::]:9090 so an IPv4 peer shows up as v4-mapped
+	if (!rhost || (strcmp(rhost, "127.0.0.1") != 0 && strcmp(rhost, "::1") != 0 && strcmp(rhost, "::ffff:127.0.0.1") != 0))
 		return -1;
 	cJSON *body = cJSON_CreateObject();
 	cJSON_AddStringToObject(body, "token", password);
