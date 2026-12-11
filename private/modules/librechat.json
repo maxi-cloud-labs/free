@@ -26,6 +26,13 @@
 		"Google Gemini"
 	],
 	"default": {
+		"aiProxy": [
+			"Anthropic",
+			"Claude",
+			"Codex",
+			"mAxI",
+			"OpenAI"
+		],
 		"autoLogin": {
 			"inject": [
 				{
@@ -63,6 +70,7 @@
 		],
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9480,
 		"permissions": [
 			"user"
