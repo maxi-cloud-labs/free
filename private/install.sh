@@ -327,7 +327,7 @@ installModulesByType "pip"
 installModulesByType "clone"
 
 echo "################################"
-echo "Instal:Catch all"
+echo "Install:Catch all"
 echo "################################"
 for NAME in $INSTALL_LIST; do
 	TYPE=`jq -r .installMethod $PP/modules/$NAME`
