@@ -108,7 +108,11 @@
 								</div>
 								<div *ngIf="!cardConfigJson" class="flex flex-col gap-3">
 									<label *ngFor="let f of cardConfigFields" class="block min-w-0">
-										<span class="mb-1 block break-all text-xs font-medium text-white/70">{{f.key}}</span>
+										<span class="mb-1 flex items-center gap-1 text-xs font-medium text-white/70">
+											<span class="min-w-0 break-all">{{f.key}}</span>
+											<button *ngIf="f.key == cardConfigLogin?.key" type="button" (click)="$event.preventDefault(); cardConfigCopy('login')" [title]="(f.key == 'email' ? L('Copy email') : L('Copy username')) + ' (Ctrl-B)'" [attr.aria-label]="f.key == 'email' ? L('Copy email') : L('Copy username')" class="flex h-5 w-5 shrink-0 items-center justify-center rounded text-white/60 hover:text-white hover:bg-white/10 cursor-pointer"><ion-icon name="copy-outline" class="h-3.5 w-3.5"></ion-icon></button>
+											<button *ngIf="f.key == 'password' && cardConfigPassword" type="button" (click)="$event.preventDefault(); cardConfigCopy('password')" [title]="L('Copy password') + ' (Ctrl-C)'" [attr.aria-label]="L('Copy password')" class="flex h-5 w-5 shrink-0 items-center justify-center rounded text-white/60 hover:text-white hover:bg-white/10 cursor-pointer"><ion-icon name="copy-outline" class="h-3.5 w-3.5"></ion-icon></button>
+										</span>
 										<div class="flex">
 											<input readonly [type]="f.secret && !cardConfigShow[f.key] ? 'password' : 'text'" [value]="f.value" class="min-w-0 block w-full rounded-lg bg-modernthird px-3 py-2 text-sm text-white focus:outline-none focus-visible:border-2 focus-visible:border-white/70 focus:border-2 focus:border-white/60">
 											<button *ngIf="f.secret" type="button" (click)="cardConfigShow[f.key] = !cardConfigShow[f.key]" class="ml-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 text-white/60 hover:text-white hover:bg-white/10 cursor-pointer focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70" [attr.aria-label]="cardConfigShow[f.key] ? L('Hide password') : L('Show password')"><ion-icon [name]="cardConfigShow[f.key] ? 'eye-off-outline' : 'eye-outline'" class="text-white"></ion-icon></button>

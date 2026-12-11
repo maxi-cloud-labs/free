@@ -119,6 +119,63 @@ cardConfigFlatten(obj, prefix: string) {
 	}
 }
 
+// Top-level username (or email) and password of the module config, used by the copy shortcuts and buttons
+get cardConfigLogin(): any {
+	const c = this.cardConfig;
+	if (!c || typeof c != "object")
+		return null;
+	if (typeof c.username == "string" && c.username != "")
+		return { key:"username", value:c.username };
+	if (typeof c.email == "string" && c.email != "")
+		return { key:"email", value:c.email };
+	return null;
+}
+
+get cardConfigPassword(): string {
+	const p = this.cardConfig?.password;
+	return typeof p == "string" ? p : "";
+}
+
+async cardConfigCopy(what: string) {
+	let value = "", msg = "";
+	if (what == "password") {
+		value = this.cardConfigPassword;
+		msg = "Password copied to clipboard";
+	} else if (this.cardConfigLogin) {
+		value = this.cardConfigLogin.value;
+		msg = this.cardConfigLogin.key == "email" ? "Email copied to clipboard" : "Username copied to clipboard";
+	}
+	if (value == "")
+		return;
+	try {
+		await navigator.clipboard.writeText(value);
+		this.global.presentToast(this.L(msg), "success", { positionClass:"toast-top-right", timeOut:2000, progressBar:false, closeButton:false });
+	} catch (err) {
+		console.error("Clipboard write failed:", err);
+	}
+}
+
+// Ctrl-B copies the username (or email), Ctrl-C the password, unless the user is typing or has selected text
+@HostListener("document:keydown", ["$event"])
+cardConfigKeydown(event: KeyboardEvent) {
+	if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey)
+		return;
+	const k = event.key.toLowerCase();
+	if (k != "b" && k != "c")
+		return;
+	const el: any = event.target;
+	if (el && (el.isContentEditable || el.tagName == "TEXTAREA" || el.tagName == "SELECT" || (el.tagName == "INPUT" && !el.readOnly)))
+		return;
+	if (el?.tagName == "INPUT" && el.selectionStart !== el.selectionEnd)
+		return;
+	if (window.getSelection()?.toString())
+		return;
+	if (k == "b" ? !this.cardConfigLogin : !this.cardConfigPassword)
+		return;
+	event.preventDefault();
+	this.cardConfigCopy(k == "b" ? "login" : "password");
+}
+
 get relatedCards(): any[] {
 	const cur = this.cards[this.cardIdCur];
 	const out = cur ? this.cards.filter(c => c.module !== cur.module && c.category === cur.category && c.web).sort((a, b) => (b.githubStars ?? 0) - (a.githubStars ?? 0)).slice(0, 8) : [];
