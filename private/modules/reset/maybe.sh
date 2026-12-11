@@ -45,9 +45,9 @@ EOF
 chmod 600 $D/env
 chown -R admin:admin $D
 
-# db:prepare (as bin/docker-entrypoint), then the admin of a new family (what registrations#create does) and invite-only signups
+# db:prepare (as bin/docker-entrypoint), then the admin of a new family (what registrations#create does, onboarding done) and invite-only signups
 cd /usr/local/modules/maybe
-su -s /bin/sh admin -c "set -a; . $D/env; set +a; export PATH=/usr/local/ruby-3.4/bin:\$PATH; ./bin/rails db:prepare && SEED_EMAIL='${EMAIL}' SEED_PASSWORD='${PASSWD}' ./bin/rails runner 'f = Family.create!(name: \"${CLOUDNAME}\"); User.create!(family: f, email: ENV[\"SEED_EMAIL\"], password: ENV[\"SEED_PASSWORD\"], first_name: \"Admin\", last_name: \"${CLOUDNAME}\", role: :admin); Setting.require_invite_for_signup = true'"
+su -s /bin/sh admin -c "set -a; . $D/env; set +a; export PATH=/usr/local/ruby-3.4/bin:\$PATH; ./bin/rails db:prepare && SEED_EMAIL='${EMAIL}' SEED_PASSWORD='${PASSWD}' ./bin/rails runner 'f = Family.create!(name: \"${CLOUDNAME}\"); User.create!(family: f, email: ENV[\"SEED_EMAIL\"], password: ENV[\"SEED_PASSWORD\"], first_name: \"Admin\", last_name: \"${CLOUDNAME}\", role: :admin, onboarded_at: Time.current); Setting.require_invite_for_signup = true'"
 
 systemctl start maybe.service maybeworker.service
 systemctl enable maybe.service maybeworker.service

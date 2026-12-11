@@ -26,8 +26,34 @@
 		"YNAB"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/sessions/new",
+					"form": "form[data-turbo=false]",
+					"arg1": "input[id=email]",
+					"arg2": "input[id=password]",
+					"arg3": "input[name=commit]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/sessions",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/sessions/new$"
+		],
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9496,
 		"permissions": [
 			"user"
