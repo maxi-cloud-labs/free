@@ -28,6 +28,8 @@
 	"default": {
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
+		"homepage": "/admin",
 		"localPort": 9511,
 		"permissions": [
 			"user"
