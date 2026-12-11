@@ -37,6 +37,13 @@ rsync -a --exclude /spec --exclude /tmp --exclude /log --exclude public/uploads 
 find $DIR -type l -lname '/home/ai/build/discourse/*' | while read -r L; do
 	ln -sfn "$DIR/$(readlink "$L" | sed 's|^/home/ai/build/discourse/||')" "$L"
 done
+# db:migrate (and a theme compile without it) builds tmp/theme-transpiler.js with "pnpm -C=app/assets/javascripts/theme-transpiler
+# node build.js", which needs node_modules: the one of the build is kept, printed by the pnpm of pnpm-shim (PATH of the service
+# and of the reset)
+cp tmp/theme-transpiler.js $DIR/theme-transpiler.js || exit 1
+mkdir -p $DIR/pnpm-shim
+printf '#!/bin/sh\nexec cat /usr/local/modules/discourse/theme-transpiler.js\n' > $DIR/pnpm-shim/pnpm
+chmod +x $DIR/pnpm-shim/pnpm
 ln -sf /disk/admin/modules/discourse/tmp $DIR/tmp
 ln -sf /disk/admin/modules/discourse/log $DIR/log
 ln -sf /disk/admin/modules/discourse/uploads $DIR/public/uploads

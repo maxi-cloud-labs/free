@@ -16,6 +16,8 @@ User=admin
 ExecStart=/usr/local/bin/bundle exec unicorn -c config/unicorn.conf.rb
 WorkingDirectory=/usr/local/modules/discourse
 EnvironmentFile=/disk/admin/modules/discourse/env
+# pnpm of the theme transpiler (install/discourse.sh)
+Environment=PATH=/usr/local/modules/discourse/pnpm-shim:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 [Install]
 WantedBy=multi-user.target

@@ -53,11 +53,12 @@ DISCOURSE_NOTIFICATION_EMAIL=discourse@${PRIMARY}
 HOME=$D
 EOF
 chmod 600 $D/env
+cp /usr/local/modules/discourse/theme-transpiler.js $D/tmp/
 chown -R admin:admin $D
 
 # Migrations, then an active admin (what rake admin:create does, without its prompts)
 cd /usr/local/modules/discourse
-su -s /bin/sh admin -c "set -a; . $D/env; set +a; bundle exec rake db:migrate && SEED_EMAIL='${EMAIL}' SEED_PASSWORD='${PASSWD}' bundle exec rails runner 'u = User.new(email: ENV[\"SEED_EMAIL\"], username: \"admin\", name: \"Admin\", password: ENV[\"SEED_PASSWORD\"], active: true, approved: true, admin: true, trust_level: 4); u.skip_email_validation = true; u.save!; u.email_tokens.update_all(confirmed: true); u.activate; SiteSetting.wizard_enabled = false'"
+su -s /bin/sh admin -c "set -a; . $D/env; set +a; PATH=/usr/local/modules/discourse/pnpm-shim:\$PATH bundle exec rake db:migrate && SEED_EMAIL='${EMAIL}' SEED_PASSWORD='${PASSWD}' bundle exec rails runner 'u = User.new(email: ENV[\"SEED_EMAIL\"], username: \"admin\", name: \"Admin\", password: ENV[\"SEED_PASSWORD\"], active: true, approved: true, admin: true, trust_level: 4); u.skip_email_validation = true; u.save!; u.email_tokens.update_all(confirmed: true); u.activate; SiteSetting.wizard_enabled = false'"
 
 systemctl start discourse.service
 systemctl enable discourse.service
