@@ -30,25 +30,54 @@
 		"autoLogin": {
 			"inject": [
 				{
-					"url": "/index.php",
-					"form": "form[id=login_form]",
-					"arg1": "input[name=username]",
-					"arg2": "input[name=password]",
+					"url": "/",
+					"form": "form",
+					"arg1": "input[id=email]",
+					"arg2": "input[id=password]",
 					"arg3": "button[type=submit]",
-					"val1": 0,
+					"val1": 1,
+					"val2": 2
+				},
+				{
+					"url": "/login",
+					"form": "form",
+					"arg1": "input[id=email]",
+					"arg2": "input[id=password]",
+					"arg3": "button[type=submit]",
+					"val1": 1,
+					"val2": 2
+				},
+				{
+					"url": "/index.php",
+					"form": "form",
+					"arg1": "input[id=email]",
+					"arg2": "input[id=password]",
+					"arg3": "button[type=submit]",
+					"val1": 1,
 					"val2": 2
 				}
 			],
 			"post": [
 				{
-					"url": "/index.php",
-					"arg1": "username",
+					"url": "/login",
+					"arg1": "email",
 					"arg2": "password",
-					"val1": 0,
+					"val1": 1,
+					"val2": 2
+				},
+				{
+					"url": "/index.php",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
 					"val2": 2
 				}
 			]
 		},
+		"autoLoginNoGzip": [
+			"^/$",
+			"^/login"
+		],
 		"config": true,
 		"enabled": true,
 		"followSymLinks": true,
