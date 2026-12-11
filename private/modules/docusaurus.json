@@ -26,9 +26,6 @@
 		"ReadMe"
 	],
 	"default": {
-		"alias": [
-			"docs_static"
-		],
 		"enabled": true,
 		"localPort": 9434,
 		"path": "/usr/local/modules/docusaurus/build",
