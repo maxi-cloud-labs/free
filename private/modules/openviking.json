@@ -26,8 +26,16 @@
 		"Zep"
 	],
 	"default": {
+		"aiProxy": [
+			"Anthropic",
+			"Claude",
+			"Codex",
+			"mAxI",
+			"OpenAI"
+		],
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"homepage": "/studio/",
 		"localPort": 9522,
 		"permissions": [],
