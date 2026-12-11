@@ -37,6 +37,8 @@ mkdir -p $D/git
 cat > $D/env << EOF
 APPSMITH_DB_URL=mongodb://appsmithuser:${DBPASS}@127.0.0.1:27017/appsmith?replicaSet=rs0&authSource=appsmith
 APPSMITH_REDIS_URL=redis://127.0.0.1:6379/14
+# The RTS health check of the server (8091 by default: better-auth)
+APPSMITH_RTS_PORT=8228
 APPSMITH_ENCRYPTION_PASSWORD=$(pwgen -s 32 1)
 APPSMITH_ENCRYPTION_SALT=$(pwgen -s 32 1)
 APPSMITH_GIT_ROOT=${D}/git
