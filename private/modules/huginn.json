@@ -26,8 +26,34 @@
 		"Zapier"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/users/sign_in",
+					"form": "form[id=new_user]",
+					"arg1": "input[id=user_login]",
+					"arg2": "input[id=user_password]",
+					"arg3": "input[name=commit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/users/sign_in",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/users/sign_in$"
+		],
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9464,
 		"permissions": [
 			"user"

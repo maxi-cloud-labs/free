@@ -31,6 +31,8 @@ APP_SECRET_TOKEN=$(pwgen -s 64 1)
 DOMAIN=huginn.${PRIMARY}
 FORCE_SSL=false
 RAILS_ENV=production
+# The precompiled assets are served by puma (Apache2 proxies everything)
+RAILS_SERVE_STATIC_FILES=true
 DATABASE_ADAPTER=mysql2
 DATABASE_ENCODING=utf8mb4
 DATABASE_NAME=huginnDB
