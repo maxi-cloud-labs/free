@@ -25,3 +25,6 @@ client/src/assets/modulesmeta.json.br
 login/.angular/
 login/node_modules/
 login/web/
+app/fonts/node_modules/
+app/fonts/*.otf
+app/fonts/*.ttf

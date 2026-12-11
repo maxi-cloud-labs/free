@@ -31,6 +31,10 @@ OBJs := $(PRE)backend.o \
 	$(PRE)lv_font_montserrat_14.o \
 	$(PRE)lv_font_montserrat_16.o \
 	$(PRE)lv_font_montserrat_30.o \
+	$(PRE)lv_font_cjk_10.o \
+	$(PRE)lv_font_cjk_12.o \
+	$(PRE)lv_font_cjk_14.o \
+	$(PRE)lv_font_cjk_16.o \
 	$(PRE)logic.o \
 	$(PRE)main.o \
 	$(PRE)password.o \
@@ -61,6 +65,10 @@ OBJs_WEB := $(PRE)backend__.o \
 	$(PRE)lv_font_montserrat_14__.o \
 	$(PRE)lv_font_montserrat_16__.o \
 	$(PRE)lv_font_montserrat_30__.o \
+	$(PRE)lv_font_cjk_10__.o \
+	$(PRE)lv_font_cjk_12__.o \
+	$(PRE)lv_font_cjk_14__.o \
+	$(PRE)lv_font_cjk_16__.o \
 	$(PRE)logic__.o \
 	$(PRE)main__.o \
 	$(PRE)state__.o \
