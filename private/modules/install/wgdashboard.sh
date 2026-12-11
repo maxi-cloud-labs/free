@@ -12,7 +12,7 @@ done
 rm -rf $DIR
 mkdir -p $DIR
 rsync -a --exclude static/app --exclude static/client /home/ai/build/cache/clone/wgdashboard/src $DIR/
-/home/ai/rootfs/usr/local/modules/_core_/pip.sh -f $DIR/penv -s
+"$PIPSH" -f $DIR/penv -s
 $DIR/penv/bin/pip install -r $DIR/src/requirements.txt
 cd $DIR/src
 # systemd supervises gunicorn: no daemon mode

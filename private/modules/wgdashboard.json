@@ -50,6 +50,7 @@
 		},
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9598,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
