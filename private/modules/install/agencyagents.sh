@@ -7,9 +7,10 @@ rm -rf $DIR
 mkdir -p $DIR
 rsync -a --exclude .git /home/ai/build/cache/clone/agencyagents/ $DIR/
 cd $DIR
-ln -sf /usr/local/modules/docsify/lib/docsify.min.js
-ln -sf /usr/local/modules/docsify/lib/plugins
-ln -sf /usr/local/modules/docsify/lib/themes
+# docsify 5 builds into dist (lib before)
+ln -sf /usr/local/modules/docsify/dist/docsify.min.js
+ln -sf /usr/local/modules/docsify/dist/plugins
+ln -sf /usr/local/modules/docsify/dist/themes
 
 cat > index.html <<EOF
 <!DOCTYPE html>
@@ -19,7 +20,8 @@ cat > index.html <<EOF
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no, viewport-fit=cover">
 <title>Agency Agents</title>
 <meta name="description" content="Agency Agents">
-<link rel="stylesheet" href="themes/vue.css">
+<link rel="stylesheet" href="themes/core.min.css">
+<link rel="stylesheet" href="themes/addons/vue.min.css">
 </head>
 <body>
 <div id="app"></div>
