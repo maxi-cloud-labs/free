@@ -4,7 +4,7 @@
 	"title": "Push Notifications",
 	"category": "Utils",
 	"version": "2.11.0",
-	"installMethod": "apt",
+	"installMethod": "download",
 	"web": true,
 	"database": "SQLite",
 	"github": "binwiederhier/ntfy",
@@ -26,10 +26,31 @@
 		"Pushover"
 	],
 	"default": {
+		"addConfigBegin": "AppRemoteUser header\n\tIncludeOptional /disk/admin/modules/ntfy/apache2.conf",
+		"config": true,
 		"enabled": true,
 		"localPort": 9512,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8229,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8229,
+				"path": "/"
+			}
+		],
+		"services": [
+			"ntfy"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
