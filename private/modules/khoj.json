@@ -26,8 +26,16 @@
 		"Microsoft Copilot"
 	],
 	"default": {
+		"aiProxy": [
+			"Anthropic",
+			"Claude",
+			"Codex",
+			"mAxI",
+			"OpenAI"
+		],
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9476,
 		"permissions": [
 			"user"
