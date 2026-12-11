@@ -3,12 +3,14 @@
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
 apt-get -y install fail2ban
+# Requests through frpc or a local proxy come from 127.0.0.1 (never banned). 5 failures: several modules failing at once
+# (denied, missing script) quickly reach 3 for the admin
 cat > /etc/fail2ban/jail.d/defaults-debian.conf << EOF
 [DEFAULT]
 ignoreip = 127.0.0.1/8 ::1 162.227.165.66
 bantime  = 1h
 findtime = 10m
-maxretry = 3
+maxretry = 5
 banaction = nftables
 banaction_allports = nftables[type=allports]
 backend = systemd
