@@ -24,7 +24,8 @@ config.login = {
 	authentication: {
 		type: 'function',
 		config: {
-			authenticate: (userName, password) => userName === '${CLOUDNAME}' && password === '${PASSWD}'
+			// Called with "<domain>\\<userName>" (the domain is empty here): compare after the backslash (char 92)
+			authenticate: (userName, password) => userName.split(String.fromCharCode(92)).pop() === '${CLOUDNAME}' && password === '${PASSWD}'
 		}
 	},
 	domain: ''
