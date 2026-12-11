@@ -4,7 +4,7 @@
 	"title": "File Sharing",
 	"category": "Collaboration",
 	"version": "v2.3.1",
-	"installMethod": "npm",
+	"installMethod": "clone",
 	"web": true,
 	"database": "",
 	"github": "psi-4ward/psitransfer",
@@ -27,6 +27,7 @@
 	"default": {
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9552,
 		"permissions": [
 			"user"
