@@ -26,8 +26,31 @@
 		"Okta"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/realms/master/protocol/openid-connect/auth",
+					"form": "form[id=kc-form-login]",
+					"arg1": "input[id=username]",
+					"arg2": "input[id=password]",
+					"arg3": "button[id=kc-login]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/realms/master/login-actions/authenticate",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9475,
 		"permissions": [
 			"user"
