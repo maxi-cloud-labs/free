@@ -26,8 +26,34 @@
 		"Evernote"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/accounts/login/",
+					"form": "form[id=form-account]",
+					"arg1": "input[name=login]",
+					"arg2": "input[name=password]",
+					"arg3": "button[type=submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/accounts/login/",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/accounts/login/"
+		],
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9529,
 		"permissions": [
 			"user"

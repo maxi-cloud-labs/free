@@ -11,5 +11,5 @@ mkdir $DIR
 tar -xJf $FILE -C $DIR --strip-components=1
 rm -rf $DIR/docker $DIR/docs
 cd /home/ai
-/home/ai/rootfs/usr/local/modules/_core_/pip.sh -f $DIR/venv -s
+"$PIPSH" -f $DIR/venv -s
 $DIR/venv/bin/pip install -r $DIR/requirements.txt
