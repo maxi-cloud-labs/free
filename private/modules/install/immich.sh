@@ -41,7 +41,7 @@ pnpm store prune
 cd -
 
 mkdir -p $APP/machine-learning
-/home/ai/rootfs/usr/local/modules/_core_/pip.sh -f $APP/machine-learning/venv -v 3.12 -s
+"$PIPSH" -f $APP/machine-learning/venv -v 3.12 -s
 echo "PATH before any modif: $PATH"
 PATHOLD=$PATH
 PATH=$APP/machine-learning/venv/bin:$PATHOLD
