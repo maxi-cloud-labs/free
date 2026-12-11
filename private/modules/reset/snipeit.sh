@@ -54,6 +54,14 @@ sed -i -e "s|^APP_KEY=.*|APP_KEY=${KEY}|" /disk/admin/modules/snipeit/env
 sudo -u www-data php artisan migrate --force > /tmp/reset-snipeit-${DATE}.log 2>&1
 sudo -u www-data php artisan snipeit:create-admin --first_name="${CLOUDNAME}" --last_name=Admin --email="${EMAIL}" --username="${CLOUDNAME}" --password="${PASSWD}" >> /tmp/reset-snipeit-${DATE}.log 2>&1
 
+# The settings of the last step of the setup wizard (SetupController::postSaveFirstAdmin): without them, /setup
+mysql --defaults-file=/disk/admin/modules/mysql/conf.txt ${dbname} << EOF
+INSERT INTO settings (site_name, alert_email, alerts_enabled, pwd_secure_min, brand, link_light_color, link_dark_color, nav_link_color,
+	locale, default_currency, created_by, email_domain, email_format, next_auto_tag_base, auto_increment_assets, zerofill_count,
+	full_multiple_companies_support, created_at, updated_at)
+	VALUES ('Snipe-IT of ${CLOUDNAME}', '${EMAIL}', 1, 10, 1, '#296282', '#296282', '#FFFFFF', 'en-US', 'USD', 1, '${CLOUDNAME}.maxi.cloud',
+	'filastname', 1, 0, 0, 0, NOW(), NOW());
+EOF
 echo "{\"email\":\"${EMAIL}\", \"username\":\"${CLOUDNAME}\", \"password\":\"${PASSWD}\", \"dbname\":\"${dbname}\", \"dbuser\":\"${dbuser}\", \"dbpass\":\"${DBPASSM}\"}" > /disk/admin/modules/_config_/snipeit.json
 chown admin:admin /disk/admin/modules/_config_/snipeit.json
 
