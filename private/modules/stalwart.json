@@ -28,6 +28,7 @@
 	"default": {
 		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"homepage": "/admin",
 		"localPort": 9573,
 		"permissions": [],
