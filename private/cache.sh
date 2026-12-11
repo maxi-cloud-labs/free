@@ -3,12 +3,14 @@
 helper() {
 echo "*******************************************************"
 echo "Usage for cache [-h]"
-echo "Makes build/cache.tbz2: the source of every download or clone module and some extra repositories"
+echo "Makes cache.tbz2: the source of every download or clone module and some extra repositories"
 echo "by the install scripts at its revision, without .git. Extracted in /home/ai/build/cache during install"
 echo "h:	Print this usage and exit"
 exit 0
 }
 
+FILE=/tmp/1/cache.tbz2
+DISK=/tmp/2
 while getopts h opt; do
 	case "$opt" in
 		h) helper;;
@@ -16,7 +18,7 @@ while getopts h opt; do
 done
 
 if [ "m`id -u`" = "m0" ]; then
-	echo "You should not be root"
+	echo "You need to be root"
 	exit 0
 fi
 
@@ -33,9 +35,9 @@ export CLONEDIR=$PP/../build/cache/clone
 # Start from the previous archive: CLONE only fetches the trees that are missing or at another revision
 rm -rf $CACHEDIR
 mkdir -p $CACHEDIR
-if [ -f $PP/../build/cache.tbz2 ]; then
+if [ -f $FILE ]; then
 	echo "Extraction of cache.tbz2"
-	tar -I lbzip2 -xpf $PP/../build/cache.tbz2 -C $PP/../build
+	tar -I lbzip2 -xpf $FILE -C $PP/../build
 fi
 
 ERROR=0
@@ -68,18 +70,23 @@ if [ "$ERROR" = "1" ]; then
 	exit 1
 fi
 
-HOMEAI=/tmp/2/home/ai
+HOMEAI=$DISK/home/ai
 if [ -d $HOMEAI ]; then
 	echo "################################"
 	echo "Cache pip: `du -sh $PP/../build/cache/pip`"
 	echo "Disk pip: `du -sh $HOMEAI/.cache/pip`"
 	echo " rm -rf $PP/../build/cache/pip"
-	echo " cp -a $HOMEAI/.cache/pip $PP/../build/cache/pip"
+	echo " cp -a $HOMEAI/.cache/pip $PP/../build/cache"
 	echo "################################"
 	echo "Cache npm: `du -sh $PP/../build/cache/npm`"
 	echo "Disk npm: `du -sh $HOMEAI/.npm`"
 	echo " rm -rf $PP/../build/cache/npm"
 	echo " cp -a $HOMEAI/.npm $PP/../build/cache/npm"
+	echo "################################"
+	echo "Cache go: `du -sh $PP/../build/cache/go`"
+	echo "Disk go: `du -sh $HOMEAI/go`"
+	echo " rm -rf $PP/../build/cache/go"
+	echo " cp -a $HOMEAI/go $PP/../build/cache"
 	echo "################################"
 	echo "Need copy download:"
 	while read F; do
@@ -93,18 +100,27 @@ if [ -d $HOMEAI ]; then
 	echo "################################"
 	echo "Need copy apt:"
 	ls $PP/../build/cache/apt-archives/ > /tmp/a
-	ls /tmp/2/var/cache/apt/archives/ > /tmp/b
-	for F in `grep -Fxvf /tmp/a /tmp/b | xargs`; do if [ "$F" != "partial" ]; then echo " cp /tmp/2/var/cache/apt/archives/$F $PP/../build/cache/apt-archives/"; fi; done
+	ls $DISK/var/cache/apt/archives/ > /tmp/b
+	for F in `grep -Fxvf /tmp/a /tmp/b | xargs`; do if [ "$F" != "partial" ]; then echo " cp $DISK/home/ai/var/cache/apt/archives/$F $PP/../build/cache/apt-archives/"; fi; done
 	rm -f /tmp/a /tmp/b
 fi
-echo "\nDeal manually with download, apt-archives, pip and npm if needed. Press enter to continue and create tarball"
-read l
-
-mv $PP/../build/cache.tbz2 $PP/../build/cache.tbz2.bak
+echo "\nDeal manually with download, apt-archives, pip, npm and go if needed. Type No to exit"
+read answer
+if [ "$answer" = "No" -o "$answer" = "no" ]; then
+	exit
+fi
+rm -f $FILE
 echo "Creation of cache.tbz2"
-tar -I lbzip2 -cpf $PP/../build/cache.tbz2 -C $PP/../build cache
+tar -I lbzip2 -cpf $FILE -C $PP/../build cache
+sync
+read again
+echo "\n$FILE created ; cleaning up now. Type No to exit"
+read answer
+if [ "$answer" = "No" -o "$answer" = "no" ]; then
+	exit
+fi
 rm -rf $CACHEDIR
-ls -l $PP/../build/cache.tbz2
+ls -l $FILE
 
 DATEFINISHM=`date +%s`
 DELTAM=$((DATEFINISHM - DATESTARTM))
