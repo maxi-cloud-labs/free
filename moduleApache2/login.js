@@ -13,6 +13,14 @@ function _app_React(_app_El) {
 	}
 }
 
+function _app_Set(_app_El, _app_Val) {
+	const _app_Desc = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(_app_El), 'value');
+	if (_app_Desc && _app_Desc.set)
+		_app_Desc.set.call(_app_El, _app_Val);
+	else
+		_app_El.value = _app_Val;
+}
+
 function _app_Color(_app_Val) {
 	const _app_Style = window.getComputedStyle(_app_Val);
 	const _app_PrevColor = _app_Style.color;
@@ -29,13 +37,13 @@ window._app_Close = _app_Close;
 
 function _app_Credentials() {
 	_app_Color(_app_Arg1);
-	_app_Arg1.value = '%s';
+	_app_Set(_app_Arg1, '%s');
 	_app_Arg1.dispatchEvent(new Event('input', { bubbles: true }));
 	_app_Arg1.dispatchEvent(new Event('change', { bubbles: true }));
 	_app_React(_app_Arg1);
 	if (_app_Arg2 != null) {
 		_app_Color(_app_Arg2);
-		_app_Arg2.value = '%s';
+		_app_Set(_app_Arg2, '%s');
 		_app_Arg2.dispatchEvent(new Event('input', { bubbles: true }));
 		_app_Arg2.dispatchEvent(new Event('change', { bubbles: true }));
 		_app_React(_app_Arg2);
