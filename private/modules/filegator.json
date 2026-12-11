@@ -26,6 +26,44 @@
 		"Google Drive"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/",
+					"form": "form",
+					"arg1": "input[name=username]",
+					"arg2": "input[name=password]",
+					"arg3": "button[class*=is-primary]",
+					"val1": 0,
+					"val2": 2
+				},
+				{
+					"url": "/index.php",
+					"form": "form",
+					"arg1": "input[name=username]",
+					"arg2": "input[name=password]",
+					"arg3": "button[class*=is-primary]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				},
+				{
+					"url": "/index.php",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
 		"config": true,
 		"enabled": true,
 		"followSymLinks": true,
