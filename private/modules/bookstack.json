@@ -26,7 +26,30 @@
 		"Notion"
 	],
 	"default": {
+		"addConfigEnd": "<If \"%{THE_REQUEST} =~ m#^GET /login[ ?]#\">\n\t\tHeader set Content-Security-Policy \"script-src 'self' 'unsafe-inline';\"\n\t</If>",
 		"addLineInDirectory": "AllowOverride FileInfo Options=MultiViews,Indexes,FollowSymLinks",
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/index.php",
+					"form": "form[id=login-form]",
+					"arg1": "input[id=email]",
+					"arg2": "input[id=password]",
+					"arg3": "button[class=button]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/index.php",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
 		"config": true,
 		"enabled": true,
 		"followSymLinks": true,
