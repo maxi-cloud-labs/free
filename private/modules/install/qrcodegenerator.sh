@@ -10,3 +10,4 @@ WGET https://github.com/$GITHUB/archive/${VERSION}.tar.gz $FILE
 rm -rf $DIR
 mkdir $DIR
 tar -xzf $FILE -C $DIR --strip-components=1
+sed -i -e 's/google.com/maxi.cloud/' $DIR/index.html
