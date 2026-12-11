@@ -26,6 +26,13 @@
 		"Microsoft 365 Copilot"
 	],
 	"default": {
+		"aiProxy": [
+			"Anthropic",
+			"Claude",
+			"Codex",
+			"mAxI",
+			"OpenAI"
+		],
 		"enabled": true,
 		"localPort": 9517,
 		"permissions": [
