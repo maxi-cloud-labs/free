@@ -64,6 +64,7 @@
 		"config": true,
 		"configFile": "/disk/admin/modules/tabby/config.toml",
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9580,
 		"permissions": [
 			"user"
