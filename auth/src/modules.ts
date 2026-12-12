@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync, existsSync, readFileSync } from "fs";
+import { mkdirSync, writeFileSync, existsSync, readFileSync, renameSync, chmodSync } from "fs";
 import { execFile, spawn } from "child_process";
 import { pbkdf2Sync, X509Certificate } from "crypto";
 import { watch } from "chokidar";
@@ -111,18 +111,30 @@ function fqdnInit(elCore): string[] {
 	return fqdn;
 }
 
-// Local only cloud (no maxi.cloud, so no Let's Encrypt): self-signed certificate of the board's IPs, created again (by root through
-// reset.sh) when an IP isn't in it anymore (DHCP) or it expires within 30 days. Returns false if it couldn't be created
-async function selfCertificate(): Promise<boolean> {
+// Before setup and without Let's Encrypt (local only cloud): self-signed certificate of the board's IPs, created again when an IP
+// isn't in it anymore (DHCP) or it expires within 30 days. No IP yet (Wi-Fi reconnecting): localhost one, replaced once there is an IP
+async function selfCertificate() {
+	const dir = adminPath + "letsencrypt/";
 	const ips = localIPs();
-	if (ips.length == 0)
-		return false;
 	try {
-		const cert = new X509Certificate(readFileSync(adminPath + "letsencrypt/fullchain.pem"));
+		const cert = new X509Certificate(readFileSync(dir + "fullchain.pem"));
 		if (ips.every((ip) => cert.checkIP(ip) !== undefined) && new Date(cert.validTo).getTime() > Date.now() + 30 * 24 * 3600 * 1000)
-			return true;
+			return;
 	} catch (e) {}
-	return await run("sudo", [RESET, "-c", "1"]) == 0;
+	mkdirSync(dir, { recursive:true, mode:0o775 });
+	const san = ips.length > 0 ? ips.map((ip) => "IP:" + ip).join(",") : "DNS:localhost,IP:127.0.0.1";
+	const ret = await run("openssl", ["req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1", "-nodes", "-days", "3650",
+		"-subj", "/CN=" + (ips[0] ?? "localhost"), "-addext", "subjectAltName=" + san, "-addext", "basicConstraints=critical,CA:FALSE",
+		"-addext", "keyUsage=critical,digitalSignature", "-addext", "extendedKeyUsage=serverAuth",
+		"-keyout", dir + "privkey.pem.new", "-out", dir + "fullchain.pem.new"]);
+	if (ret != 0) {
+		console.error("modules.ts: self certificate failed");
+		return;
+	}
+	chmodSync(dir + "privkey.pem.new", 0o600);
+	renameSync(dir + "privkey.pem.new", dir + "privkey.pem");
+	renameSync(dir + "fullchain.pem.new", dir + "fullchain.pem");
+	console.log("Self certificate created for " + san);
 }
 
 async function modulesWorkApache2(elCore, modulesDefault, modules, fqdn: string[]) {
@@ -173,9 +185,7 @@ function frpConf(elCore, elModule, elModule2, elModule3, fqdn: string[]): string
 
 async function modulesWork(elCore, modulesDefault, modules, fqdn: string[]) {
 	if (!has(elCore, "info")) {
-		// Self-signed certificate of the board's IPs, the image's one (same key on every board) only while there is no IP yet
-		if (!await selfCertificate() && !existsSync(adminPath + "letsencrypt/fullchain.pem"))
-			await run("sudo", [RESET, "-c", "0"]);
+		await selfCertificate();
 		buildApache2ConfBeforeSetup();
 		await serviceAction("apache2.service", "ReloadOrRestartUnit");
 		return;
@@ -436,11 +446,8 @@ export async function modulesSetup1(elSetup1, doSetup2: boolean) {
 			if (typeof fullchain === "string" && fullchain.length > 0 && typeof privkey === "string" && privkey.length > 0) {
 				writeFileSync(adminPath + "letsencrypt/fullchain.pem", fullchain, "utf-8");
 				writeFileSync(adminPath + "letsencrypt/privkey.pem", privkey, { encoding:"utf-8", mode:0o600 });
-			} else if (elCore.info?.localOnly !== true || !await selfCertificate()) {
-				// The image's certificate (same key on every board, root only) as last resort, also while the Wi-Fi is
-				// reconnecting (no IP yet): modulesWorkApache2 creates the self-signed one once there is an IP
-				await run("sudo", [RESET, "-c", "0"]);
-			}
+			} else
+				await selfCertificate();
 		} catch (e) {
 			console.error("modules.ts: letsencrypt", e);
 		}
