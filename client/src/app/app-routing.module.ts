@@ -41,6 +41,10 @@ const routes: Routes = [
 		loadChildren: () => import('./delete/delete.module').then( m => m.DeleteModule)
 	},
 	{
+		path: 'dongle',
+		loadChildren: () => import('./dongle/dongle.module').then( m => m.DongleModule)
+	},
+	{
 		path: 'find',
 		loadChildren: () => import('./find/find.module').then( m => m.FindModule)
 	},

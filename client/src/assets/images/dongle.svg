@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512">
+	<rect x="112" y="112" width="352" height="288" rx="48" class="ionicon-fill-none ionicon-stroke-width" stroke-linejoin="round"/>
+	<rect x="208" y="176" width="192" height="160" rx="16" class="ionicon-fill-none ionicon-stroke-width" stroke-linejoin="round"/>
+	<path d="M112 216H48v80h64" class="ionicon-fill-none ionicon-stroke-width" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,148 @@
+<div class="min-h-screen bg-slate-950 bg-[linear-gradient(rgb(from_var(--color-slate-950)_r_g_b/0.75),rgb(from_var(--color-slate-950)_r_g_b/0.75)),url('assets/images/background1.jpg')] bg-contain text-white">
+	<div class="mx-auto flex min-h-screen min-w-0 max-w-[1600px] flex-col">
+		<app-modernbar #modernbar [PreBuyExperience]=true></app-modernbar>
+		<main class="px-4 py-10 text-white sm:px-6 sm:py-14 lg:px-8">
+			<div class="mx-auto flex w-full max-w-7xl flex-col gap-14 sm:gap-20">
+				<!-- Header begin -->
+				<section class="text-center">
+					<p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-red-400">{{L("Baby sitter for your sovereignty")}}</p>
+					<h1 class="text-3xl font-bold tracking-tight sm:text-5xl">{{L("Plug it. It's working.")}}</h1>
+					<p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">{{L("The whole mAxI.cloud experience in your hand. A turnkey solution, zero setup.")}}</p>
+					<div class="mt-6 flex flex-wrap justify-center gap-2 text-xs font-semibold text-white/70">
+						<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">{{L("Zero setup")}}</span>
+						<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">{{L("No subscription")}}</span>
+						<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">{{L("Your data stays with you")}}</span>
+					</div>
+				</section>
+				<!-- Header end -->
+
+				<!-- Product begin -->
+				<section class="grid items-center gap-8 lg:grid-cols-[3fr_2fr]">
+					<div class="relative">
+						<div class="absolute inset-[15%] rounded-full bg-red-600/20 blur-3xl"></div>
+						<img src="assets/images/dongle-hand.png" alt="mAxI Dongle" class="relative mx-auto w-full max-w-3xl">
+					</div>
+					<article class="relative flex flex-col overflow-hidden rounded-2xl border border-red-400/50 bg-modernsecond p-6 shadow-2xl ring-1 ring-red-400/20 sm:p-8">
+						<span class="absolute right-4 top-4 rounded-full bg-slate-950/80 px-3 py-1 text-xs font-semibold text-amber-200">{{L("Out of stock")}}</span>
+						<h2 class="text-2xl font-semibold">m<span class="font-bold text-red-600">A</span>x<span class="font-[monospace] font-bold text-red-600">I</span> {{L("Dongle")}}</h2>
+						<p class="mt-2 text-sm leading-relaxed text-white/60">{{L("Your cloud, your apps, your AI, your sovereignty. In a box the size of a matchbox.")}}</p>
+						<p class="mt-4"><span class="text-4xl font-bold">$350</span><span class="text-white/60">{{L(" one-time")}}</span></p>
+						<span class="mt-6 block cursor-not-allowed rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center text-sm font-semibold text-white/70">{{L("Out of stock, available shortly")}}</span>
+						<p class="mt-2 text-center text-xs text-white/50">{{L("Can't wait?")}} <a routerLink="/free" class="font-semibold text-white underline hover:text-red-300">{{L("Try mAxI for free")}}</a></p>
+						<ul class="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm text-white/75">
+							<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Raspberry Pi Compute Module 5 inside")}}</li>
+							<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("1 TB of storage")}}</li>
+							<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Two USB-C ports")}}</li>
+							<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("1-inch color screen")}}</li>
+							<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("All the apps, unlimited users")}}</li>
+							<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Optional free fair-usage AI when you lend your idle CPU")}}</li>
+						</ul>
+					</article>
+				</section>
+				<!-- Product end -->
+
+				<!-- Plug begin -->
+				<section>
+					<div class="mb-6 text-center">
+						<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{{L("Plug it anywhere")}}</h2>
+						<p class="mt-2 text-sm text-white/60">{{L("A USB-C port is all it needs:")}}</p>
+					</div>
+					<div class="grid gap-5 md:grid-cols-3">
+						@for (plug of plugs; track plug[0]) {
+						<article class="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-modernsecond shadow-2xl">
+							<img [src]="plug[0]" [alt]="L(plug[1])" loading="lazy" class="aspect-square w-full object-cover">
+							<div class="p-6">
+								<h3 class="text-lg font-semibold">{{L(plug[2])}}</h3>
+								<p class="mt-2 text-sm leading-relaxed text-white/60">{{L(plug[3])}}</p>
+							</div>
+						</article>
+						}
+					</div>
+				</section>
+				<!-- Plug end -->
+
+				<!-- Steps begin -->
+				<section class="grid items-center gap-10 lg:grid-cols-2">
+					<div>
+						<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{{L("Ready in three steps")}}</h2>
+						<ol class="mt-8 space-y-6">
+							<li class="flex gap-4">
+								<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-600 font-bold">1</span>
+								<div><h3 class="font-semibold">{{L("Plug it")}}</h3><p class="mt-1 text-sm leading-relaxed text-white/60">{{L("In your laptop, your router or an outlet. It boots by itself.")}}</p></div>
+							</li>
+							<li class="flex gap-4">
+								<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-600 font-bold">2</span>
+								<div><h3 class="font-semibold">{{L("Scan the QR code")}}</h3><p class="mt-1 text-sm leading-relaxed text-white/60">{{L("The screen shows a QR code. Scan it with your phone, connect the Wi-Fi and choose your name.")}}</p></div>
+							</li>
+							<li class="flex gap-4">
+								<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-600 font-bold">3</span>
+								<div><h3 class="font-semibold">{{L("Enjoy your cloud")}}</h3><p class="mt-1 text-sm leading-relaxed text-white/60">{{L("All the apps are ready, reachable from anywhere with your own address.")}}</p></div>
+							</li>
+						</ol>
+					</div>
+					<div class="flex flex-col items-center rounded-2xl border border-white/10 bg-modernsecond p-6 shadow-2xl sm:p-8">
+						<img src="assets/images/dongle.png" alt="{{L('Screen of the mAxI Dongle')}}" loading="lazy" class="h-80 w-auto">
+						<p class="mt-6 text-center text-sm font-semibold">{{L("Everything at a glance")}}</p>
+						<div class="mt-3 flex flex-wrap justify-center gap-2 text-xs font-semibold text-white/70">
+							<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">{{L("CPU")}}</span>
+							<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">{{L("Memory")}}</span>
+							<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">{{L("Storage")}}</span>
+							<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">{{L("Network")}}</span>
+							<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">{{L("Cloud status")}}</span>
+							<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">{{L("Tips")}}</span>
+						</div>
+					</div>
+				</section>
+				<!-- Steps end -->
+
+				<!-- Compare begin -->
+				<section class="flex flex-col items-center">
+					<div class="mb-6 text-center">
+						<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{{L("Compare options")}}</h2>
+						<p class="mt-2 text-sm text-white/60">{{L("See what is included with each option:")}}</p>
+					</div>
+					<div class="w-full max-w-3xl overflow-x-auto rounded-2xl border border-white/10 bg-modernsecond">
+						<table class="w-full min-w-[480px] border-collapse text-left text-sm">
+							<thead>
+								<tr class="border-b border-white/10 text-white">
+									<th scope="col" class="p-4 font-semibold"></th>
+									<th scope="col" class="p-4 font-semibold text-red-300">{{L("Dongle")}}</th>
+									<th scope="col" class="p-4 font-semibold">{{L("Free")}} (Pi5)</th>
+									<th scope="col" class="p-4 font-semibold">{{L("Plus")}}</th>
+								</tr>
+							</thead>
+							<tbody class="divide-y divide-white/10 text-white/70">
+								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("Price")}}</th><td class="p-4">$350 {{L("one-time")}}</td><td class="p-4">$0</td><td class="p-4">$10{{L(" / month")}}</td></tr>
+								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("Setup")}}</th><td class="p-4 text-emerald-300">{{L("None, plug it")}}</td><td class="p-4">{{L("Flash an image")}}</td><td class="p-4">{{L("None")}}</td></tr>
+								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("Storage")}}</th><td class="p-4">1 TB</td><td class="p-4">{{L("Yours")}}</td><td class="p-4">100 GB</td></tr>
+								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("Data")}}</th><td class="p-4">{{L("At home or in your pocket")}}</td><td class="p-4">{{L("At home")}}</td><td class="p-4">{{L("Reserved for you online")}}</td></tr>
+								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("Screen")}}</th><td class="p-4">{{L("Yes")}}</td><td class="p-4">{{L("No")}}</td><td class="p-4">{{L("No")}}</td></tr>
+								<tr><th scope="row" class="p-4 font-medium text-white/90">{{L("Availability")}}</th><td class="p-4 text-amber-200">{{L("Shortly")}}</td><td class="p-4 text-emerald-300">{{L("Now")}}</td><td class="p-4 text-emerald-300">{{L("Now")}}</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p class="mt-6 mb-4 text-sm text-white/60">{{L("Prefer no hardware at all?")}}</p>
+					<div class="flex items-center justify-center text-sm"><ion-icon name="pricetags-outline" class="w-6 h-6 mr-3"></ion-icon><a routerLink="/pricing" class="font-semibold text-white underline hover:text-red-300">{{L("See all options on the pricing page")}}</a></div>
+				</section>
+				<!-- Compare end -->
+
+				<!-- FAQ begin -->
+				<section class="mx-auto w-full max-w-4xl">
+					<div class="mb-6 text-center">
+						<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{{L("There are no stupid questions, just frequently asked ones.")}}</h2>
+					</div>
+					<div class="divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-modernsecond px-5 sm:px-7">
+						@for (faq of faqs; track $index) {
+						<details class="group py-5" [open]="$first">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L(faq[0])}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L(faq[1])}}</p>
+						</details>
+						}
+					</div>
+				</section>
+				<!-- FAQ end -->
+			</div>
+		</main>
+		<app-footer class="mt-auto" [PreBuyExperience]=true></app-footer>
+	</div>
+</div>
