@@ -272,8 +272,8 @@ export function buildApache2ConfBeforeSetup() {
 		"\t\tRequire all granted",
 		"\t</Directory>",
 		"\tInclude /usr/local/modules/apache2/options-ssl-apache.conf",
-		"\tSSLCertificateFile /usr/local/modules/apache2/self-fullchain.pem",
-		"\tSSLCertificateKeyFile /usr/local/modules/apache2/self-privkey.pem",
+		"\tSSLCertificateFile /disk/admin/modules/letsencrypt/fullchain.pem",
+		"\tSSLCertificateKeyFile /disk/admin/modules/letsencrypt/privkey.pem",
 		"</VirtualHost>"
 	].join("\n"), "utf-8");
 }

@@ -2,41 +2,13 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for setup [-d -h -u u -s 0-1 -t t] name"
+echo "Usage for setup [-d -h -m -u u -s 0-1 -t t] name"
 echo "d:	Do dependency"
 echo "h:	Print this usage and exit"
 echo "u u:	Launch as user 0:admin, 1:root, -1:read from json (default)"
 echo "s 0-1:	Enable or disable admin in sudoers"
 echo "t t:	Set time zone"
-echo "c 0-1:	Https certificate 0:copy the image's one, 1:self-signed of the board's IPs"
 exit 0
-}
-
-# Self-signed (1) or image (0) certificate in /disk/admin/modules/letsencrypt, for setup without Let's Encrypt
-certificate() {
-	DIR=/disk/admin/modules/letsencrypt
-	mkdir -p "$DIR" || exit 1
-	if [ "$1" = "1" ]; then
-		# Every LAN IPv4 (ethernet, Wi-Fi), not the 169.254.0.1 of the VM taps
-		SAN=$(ip -4 -o addr show | awk '$2 != "lo" { split($4, a, "/"); if (a[1] !~ /^169\.254\./) print "IP:" a[1] }' | sort -u | paste -sd, -)
-		if [ -z "$SAN" ]; then
-			echo "No IP address"
-			exit 1
-		fi
-		CN=${SAN%%,*}
-		openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 3650 -subj "/CN=${CN#IP:}" \
-			-addext "subjectAltName=$SAN" -addext "basicConstraints=critical,CA:FALSE" -addext "keyUsage=critical,digitalSignature" \
-			-addext "extendedKeyUsage=serverAuth" -keyout "$DIR/privkey.pem.new" -out "$DIR/fullchain.pem.new" || exit 1
-		echo "Self certificate created for $SAN"
-	else
-		cp "$PP/../apache2/self-privkey.pem" "$DIR/privkey.pem.new" || exit 1
-		cp "$PP/../apache2/self-fullchain.pem" "$DIR/fullchain.pem.new" || exit 1
-	fi
-	# Same owner as the certificate written by better-auth during setup, the key private
-	chown --reference="$DIR" "$DIR/privkey.pem.new" "$DIR/fullchain.pem.new"
-	chmod 600 "$DIR/privkey.pem.new"
-	chmod 644 "$DIR/fullchain.pem.new"
-	mv "$DIR/privkey.pem.new" "$DIR/privkey.pem" && mv "$DIR/fullchain.pem.new" "$DIR/fullchain.pem"
 }
 
 if [ "m`id -u`" != "m0" ]; then
@@ -47,9 +19,9 @@ fi
 USER=-1
 SUDOERS=-1
 TIMEZONE=
-CERTIFICATE=
 DEPENDENCIES=0
-while getopts dhu:s:t:c: opt
+STOP=0
+while getopts dhmu:s:t: opt
 do
 	case "$opt" in
 		d) DEPENDENCIES=1;;
@@ -57,17 +29,11 @@ do
 		u) USER=$OPTARG;;
 		s) SUDOERS=$OPTARG;;
 		t) TIMEZONE=$OPTARG;;
-		c) CERTIFICATE=$OPTARG;;
 	esac
 done
 
 cd `dirname $0`
 PP=`pwd`
-
-if [ -n "$CERTIFICATE" ]; then
-	certificate "$CERTIFICATE"
-	exit
-fi
 
 if [ -n "$TIMEZONE" ]; then
 	if timedatectl list-timezones | grep -qx "$TIMEZONE"; then

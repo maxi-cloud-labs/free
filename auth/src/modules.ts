@@ -173,6 +173,9 @@ function frpConf(elCore, elModule, elModule2, elModule3, fqdn: string[]): string
 
 async function modulesWork(elCore, modulesDefault, modules, fqdn: string[]) {
 	if (!has(elCore, "info")) {
+		// Self-signed certificate of the board's IPs, the image's one (same key on every board) only while there is no IP yet
+		if (!await selfCertificate() && !existsSync(adminPath + "letsencrypt/fullchain.pem"))
+			await run("sudo", [RESET, "-c", "0"]);
 		buildApache2ConfBeforeSetup();
 		await serviceAction("apache2.service", "ReloadOrRestartUnit");
 		return;
