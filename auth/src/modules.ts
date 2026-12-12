@@ -1,5 +1,6 @@
-import { mkdirSync, writeFileSync, existsSync, readFileSync, renameSync, chmodSync } from "fs";
+import { mkdirSync, writeFileSync, existsSync, readFileSync, renameSync, chmodSync, statSync } from "fs";
 import { execFile, spawn } from "child_process";
+import { createInterface } from "readline";
 import { pbkdf2Sync, X509Certificate } from "crypto";
 import { watch } from "chokidar";
 import { buildApache2Conf, buildApache2ConfBeforeSetup } from "./apache2";
@@ -25,6 +26,10 @@ let inSetup = false;
 let ipExtern = "";
 let modulesLock: Promise<void> = Promise.resolve();
 const modulesWaking = new Set<string>();
+// Download of a missing image (img.sh -d), followed by starting.php pages through /auth/img: token → module, module → download
+const imgTokens = new Map<string, { module:string, exp:number }>();
+type ImgDownload = { child, part:string, size:number, error:string, clients:Set<any>, timer, interval };
+const imgDownloads = new Map<string, ImgDownload>();
 let idleRunning = false;
 
 //Functions
@@ -303,14 +308,97 @@ export async function moduleWake(name) {
 	const elEnabled = has(elModule2, "enabled") ? elModule2.enabled : elModule?.enabled;
 	if ((!has(elModule, "container") && elModule?.hibernation !== true) || elEnabled !== true)
 		return;
-	// Two wakes at once would recreate the tap under the VM just started, or download the image twice
+	// Two wakes at once would recreate the tap under the VM just started
 	modulesWaking.add(name);
-	// No image (firmware without it, new version): download it first, starting.php shows the progress
-	// Without _os_.img the initramfs booted _osfull_.img, which holds every module
-	const imgMissing = elModule.separateSquashfs === true && existsSync(imgPath + "_os_.img") && !existsSync(imgPath + name + "-" + elModule.version + ".img");
-	if (!imgMissing || await run("sudo", [IMG_PATH, "-d", name]) == 0)
+	// No image (firmware without it, new version): starting.php downloads it first (imgDownload), the reload after it wakes the module
+	if (!imgMissing(name, elModule))
 		await run("sudo", [elModule.hibernation === true ? HIBERNATION_PATH : CONTAINER_PATH, "-w", name]);
 	modulesWaking.delete(name);
+}
+
+// Without _os_.img the initramfs booted _osfull_.img, which holds every module
+function imgMissing(name: string, elModule): boolean {
+	return elModule?.separateSquashfs === true && existsSync(imgPath + "_os_.img") && !existsSync(imgPath + name + "-" + elModule.version + ".img");
+}
+
+// Token sent by starting.php with its wake: the page passed the permissions of the module in Apache2, its EventSource can follow the download
+export function imgToken(token, name) {
+	if (typeof token !== "string" || !/^[0-9a-f]{32}$/.test(token) || typeof name !== "string" || !/^[0-9a-z_]+$/.test(name))
+		return;
+	const now = Date.now();
+	for (const [t, el] of imgTokens)
+		if (el.exp < now)
+			imgTokens.delete(t);
+	// Reusable: the EventSource reconnects with it after a network loss
+	imgTokens.set(token, { module:name, exp:now + 10 * 60 * 1000 });
+}
+
+function imgSend(res, event: string, data) {
+	res.write("event: " + event + "\ndata: " + JSON.stringify(data) + "\n\n");
+}
+
+// GET /auth/img?t=<token> (Server-Sent Events): starts the download of the image, or follows the one running
+// Stopped (img.sh killed, the .part resumed by the next one) 30 s after the last page following it was closed
+export function imgDownload(req, res) {
+	const el = imgTokens.get(String(req.query.t ?? ""));
+	if (el === undefined || el.exp < Date.now()) {
+		res.status(403).end();
+		return;
+	}
+	const name = el.module;
+	const elModule = jsonRead(modulesDefaultPath)?.[name];
+	res.writeHead(200, { "Content-Type":"text/event-stream", "Cache-Control":"no-store" });
+	if (!imgMissing(name, elModule)) {
+		imgSend(res, "done", {});
+		res.end();
+		return;
+	}
+	let d = imgDownloads.get(name);
+	if (d === undefined) {
+		const child = spawn("sudo", [IMG_PATH, "-d", name], { stdio:["ignore", "pipe", "inherit"] });
+		const dl:ImgDownload = { child, part:imgPath + name + "-" + elModule.version + ".img.part", size:0, error:"", clients:new Set<any>(), timer:null, interval:null };
+		// img.sh prints "size <bytes>", then its error message on failure
+		createInterface({ input:child.stdout }).on("line", (line) => {
+			console.log("img.sh " + name + ": " + line);
+			const m = line.match(/^size (\d+)$/);
+			if (m)
+				dl.size = Number(m[1]);
+			else
+				dl.error = line;
+		});
+		dl.interval = setInterval(() => {
+			let done = 0;
+			try {
+				done = statSync(dl.part).size;
+			} catch (e) {}
+			for (const client of dl.clients)
+				imgSend(client, "progress", { done, size:dl.size });
+		}, 1000);
+		child.on("error", (e) => console.error("modules.ts: img.sh " + e.message));
+		child.on("close", (code) => {
+			clearInterval(dl.interval);
+			clearTimeout(dl.timer);
+			imgDownloads.delete(name);
+			for (const client of dl.clients) {
+				if (code === 0)
+					imgSend(client, "done", {});
+				else
+					imgSend(client, "fail", { message:dl.error || "Download failed" });
+				client.end();
+			}
+		});
+		imgDownloads.set(name, dl);
+		d = dl;
+	}
+	const dl = d;
+	clearTimeout(dl.timer);
+	dl.timer = null;
+	dl.clients.add(res);
+	req.on("close", () => {
+		dl.clients.delete(res);
+		if (dl.clients.size == 0 && imgDownloads.get(name) === dl)
+			dl.timer = setTimeout(() => dl.child.kill("SIGTERM"), 30 * 1000);
+	});
 }
 
 async function setupOne(i: number, total: number, name: string, root: number, modules) {

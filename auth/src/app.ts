@@ -4,7 +4,7 @@ import { toNodeHandler } from "better-auth/node";
 import cookieParser from "cookie-parser";
 import { auth, jwkInit, port } from "./auth";
 import { websocketInit } from "./websocket";
-import { modulesIdleWatch, modulesInit, modulesSetup2Resume, modulesWatch } from "./modules";
+import { imgDownload, modulesIdleWatch, modulesInit, modulesSetup2Resume, modulesWatch } from "./modules";
 import express from "express";
 import morgan from "morgan";
 import cors from "cors";
@@ -38,6 +38,8 @@ function main() {
 	app.use(express.urlencoded({ limit:"1mb", extended:true }));
 	app.use(cookieParser());
 	app.set("trust proxy", "loopback");
+	// Server-Sent Events of the download of a module image, followed by starting.php
+	app.get("/auth/img", imgDownload);
 	app.use("/auth", toNodeHandler(auth.handler));
 	app.listen(port, "127.0.0.1", () => {
 		jwkInit();

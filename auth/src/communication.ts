@@ -1,6 +1,6 @@
 import { appSend, broadcast, webSend } from "./websocket";
 import { adminPath, jsonRead } from "./common";
-import { modulesInitA2o, moduleSetupDone, moduleWake, modulesSetup1, modulesSetup2, touchClick, wifiAddActivate, wifiScan } from "./modules";
+import { imgToken, modulesInitA2o, moduleSetupDone, moduleWake, modulesSetup1, modulesSetup2, touchClick, wifiAddActivate, wifiScan } from "./modules";
 
 //Variables
 // Handled by app on the PI5 board (screen, keys, state), ignored without app
@@ -38,7 +38,7 @@ function parse(data: string, orig: string) {
 	return null;
 }
 
-// orig is "websocket" (browsers and scripts), "app" (app itself or its BLE client) or "auth" (better-auth)
+// orig is "websocket" (browsers on /ws/), "script" (websocat on /, localhost only), "app" (app itself or its BLE client) or "auth" (better-auth)
 export async function communicationReceive(data: string, orig: string) {
 	const el = parse(data, orig);
 	const action = el?.a;
@@ -79,6 +79,9 @@ export async function communicationReceive(data: string, orig: string) {
 		console.log("communication.ts: alert type:" + el.type + " name:" + el.name);
 	else if (action === "wake") {
 		console.log("communicationReceive: wake " + el.module);
+		// Only from starting.php (localhost): a browser on /ws/ didn't pass the permissions of the module
+		if (orig === "script")
+			imgToken(el.t, el.module);
 		moduleWake(el.module);
 	} else if (action === "refresh-webserver") {
 		touchClick();

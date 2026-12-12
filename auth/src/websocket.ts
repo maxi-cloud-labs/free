@@ -72,7 +72,7 @@ export function websocketInit() {
 			if (webClients.size == 1)
 				appSend({ a:"connection", v:1 });
 		}
-		ws.on("message", (msg) => communicationReceive(msg.toString(), "websocket"));
+		ws.on("message", (msg) => communicationReceive(msg.toString(), req.url === "/" ? "script" : "websocket"));
 		ws.on("close", () => {
 			if (webClients.delete(ws) && webClients.size == 0)
 				appSend({ a:"connection", v:0 });
