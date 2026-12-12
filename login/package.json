@@ -31,6 +31,7 @@
     "@capacitor/app": "7.0.2",
     "@capacitor/core": "7.4.3",
     "@fishballpkg/acme": "^0.15.0",
+    "@fontsource/inter": "^5.3.1",
     "@ionic/angular": "8.7.11",
     "@ngx-translate/core": "17.0.0",
     "@ngx-translate/http-loader": "17.0.0",
