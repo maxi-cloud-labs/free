@@ -680,7 +680,7 @@ export const auth = betterAuth({
 					return {
 						role: user["role"],
 						username: user["username"],
-						cloudname: _core_["name"],
+						cloudname: _core_.info?.name,
 						user
 					};
 				}
