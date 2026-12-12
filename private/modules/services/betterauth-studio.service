@@ -1,7 +1,7 @@
 [Unit]
 Description=Better Auth Studio
-After=BetterAuth.serivce
-Requires=betterauth.serivce
+After=betterauth.service
+Requires=betterauth.service
 StartLimitBurst=5
 StartLimitIntervalSec=300s
 OnFailure=notify-failure@%n.service
