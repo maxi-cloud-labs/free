@@ -113,8 +113,9 @@ function getTrustedOrigins(): string[] {
 		return [ "http://localhost:8100" ];
 	const origins = [ "*.maxi.cloud" ];
 	const domain = _core_?.info?.domain;
+	// A pattern without wildcard must be a full origin: a bare domain never matches
 	if (typeof domain === "string" && domain.length > 0)
-		origins.push(domain, "*." + domain);
+		origins.push("https://" + domain, "*." + domain);
 	const ip = _core_.ipLocal;
 	if (ip)
 		origins.push("http://" + ip, "http://" + ip + ":*", "https://" + ip, "https://" + ip + ":*");
@@ -616,7 +617,7 @@ export const auth = betterAuth({
 	trustedOrigins: async () => getTrustedOrigins(),
 	database: new Database(databasePath),
 	emailAndPassword: { enabled:true, autoSignIn:false },
-	advanced: { disableOriginCheck: process.env.PRODUCTION !== "true" },
+	advanced: { disableOriginCheck: process.env.PRODUCTION !== "true", disableCSRFCheck: process.env.PRODUCTION !== "true" },
 	user: {
 		deleteUser: {
 			enabled: true,
@@ -782,6 +783,8 @@ export const auth = betterAuth({
 						user.username = cloudF.info.name;
 						user.approved = true;
 						user.role = "admin";
+						// Since 1.7, a magic link or email OTP sign-in of an unverified account deletes its password and sessions
+						user.emailVerified = true;
 					} else {
 						if (user.username === undefined)
 							user.username = "user-" + Math.floor(Math.random() * 99999);

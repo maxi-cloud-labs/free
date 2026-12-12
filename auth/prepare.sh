@@ -33,7 +33,7 @@ if [ $INSTALL = 1 ]; then
 	mkdir /disk/admin/modules/betterauth/
 	npm install --dangerously-allow-all-scripts
 	sed -i -e 's/PRODUCTION=false/PRODUCTION=true/' .env
-	npx @better-auth/cli migrate -y
+	npx auth migrate -y
 	rm -f /disk/admin/modules/betterauth/secret.txt
 	chown -R admin:admin /disk/admin/modules/betterauth
 	npm run build
@@ -110,7 +110,7 @@ EOF
 )
 		echo $DATA | jq . > ../rootfs/disk/admin/modules/_config_/_core_.json
 		mkdir -p ../rootfs/disk/admin/modules/betterauth
-		npx @better-auth/cli migrate -y
+		npx auth migrate -y
 		(sleep 3 && ./test.sh -c) &
 	fi
 	npm run dev
