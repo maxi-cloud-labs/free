@@ -56,7 +56,6 @@
 			"user"
 		],
 		"reset": true,
-		"separateSquashfs": true,
 		"setup": true,
 		"setupDependencies": [
 			"mysql"
