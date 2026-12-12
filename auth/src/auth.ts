@@ -190,6 +190,7 @@ function extraEndpoints(): BetterAuthPlugin {
 			status: createAuthEndpoint("/status", {
 				method: "GET",
 			}, async(ctx) => {
+				console.log("Better Auth: version " + ctx.context.version);
 				return Response.json({ status:"healthy", version, demo:statusDemo, timestamp:new Date().toISOString() }, { status:200 });
 			}),
 
