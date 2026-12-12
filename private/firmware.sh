@@ -3,7 +3,7 @@
 helper() {
 echo "*******************************************************"
 echo "Usage for firmware [-a -b app -d disk -f -F -h -l nb -r -z]"
-echo "a:	Clean _os*_.img and all downloads"
+echo "a:	Clean all downloads"
 echo "b app:	Clean app image in download"
 echo "d disk:	set /dev/disk[1-2] (sda or mmcblk0p)"
 echo "f:	Create modules images"
@@ -154,7 +154,7 @@ build() {
 create() {
 	grep -v -e '^#' -e '^$' ${PP}/private/squashfs-exclude.txt > /tmp/squashfs-exclude.txt
 	LIST=""
-	if [ "$1" != "full" ]; then
+	if [ $FULL != 2 ]; then
 		for MODULEJSON in `ls ${PP}/private/modules | grep .json`; do
 			if jq -e '.default.separateSquashfs' "${PP}/private/modules/${MODULEJSON}" 2>&1 > /dev/null; then
 				LIST="$LIST ${MODULEJSON%.json}"
@@ -169,17 +169,17 @@ create() {
 	echo "${ROOTFS}/etc/fstab has been modified. It will be reverted once squashfs is finished"
 	cd ${ROOTFS}
 	DATESTARTS=`date +%s`
-	mksquashfs . ${ROOTLOOP}/fs/img/_os${1}_.img -comp zstd -Xcompression-level $COMPRESSION -b 256K -small-readers 32 -block-readers 16 -noappend -wildcards -ef /tmp/squashfs-exclude.txt
+	mksquashfs . ${ROOTLOOP}/fs/img/_os$([ $FULL = 2 ] && echo '-full')_.img -comp zstd -Xcompression-level $COMPRESSION -b 256K -small-readers 32 -block-readers 16 -noappend -wildcards -ef /tmp/squashfs-exclude.txt
 	sed -i -e 's|LABEL=rootfs  /disk|#LABEL=rootfs  /disk|' ${ROOTFS}/etc/fstab
 	rm -f /tmp/squashfs-exclude.txt
 	DATEFINISHS=`date +%s`
 	DELTAS=$((DATEFINISHS - DATESTARTS))
 	echo "Squashfs done in $((DELTAS / 60))m $((DELTAS % 60))s"
-	if [ "$2" = "download" ]; then
+	if [ $FULL = 1 ]; then
 		# <module>-<version>.img (version file-name safe in modulesdefault.json) and its sha256: both go to
 		# https://maxi.cloud/download/ for the devices without the image (img.sh -d)
 		for MODULE in ${LIST}; do
-			NAME=${MODULE}-$(jq -r --arg m ${MODULE} '.[$m].version' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesdefault.json)
+			NAME=${MODULE}-$(jq -r --arg m ${MODULE} '.[$m].version' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesmeta.json)
 			for F in ${DOWNLOAD}/${MODULE}-*.img; do
 				[ -f "$F" ] && [ "$F" != ${DOWNLOAD}/${NAME}.img ] && rm -f "$F"
 			done
@@ -197,15 +197,15 @@ create() {
 }
 
 image() {
-	if [ "${1}" = "full" ]; then
-		SIZEOS=35000000000
+	if [ $FULL = 2 ]; then
+		SIZEOS=40000000000
 	else
-		SIZEOS=15000000000
+		SIZEOS=20000000000
 	fi
-	echo "Squashfs Size: $((SIZEOS / 1024 / 1024)) MiB = $((SIZEOS / 1024 / 1024 / 1024)) GiB"
+	IMGF=${IMG}/maxi$([ $FULL = 2 ] && echo '-full')-arm64.img
+	echo "Max squashfs size: $((SIZEOS / 1024 / 1024)) MiB = $((SIZEOS / 1024 / 1024 / 1024)) GiB"
 	SIZE=$(((SIZEOS + (1024 + 128 + 4) * 1024 * 1024) / 1024 / 1024 / 4))
-	echo "Img Size: $((SIZE * 4)) MiB = $((SIZE * 4 / 1024)) GiB"
-	IMGF=${IMG}/maxi${1:+"-$1"}-arm64.img
+	echo "Max img size: $((SIZE * 4)) MiB = $((SIZE * 4 / 1024)) GiB"
 	truncate -s $((SIZE * 4 * 1024 * 1024)) ${IMGF}
 	dd if=${IMG}/sdcard-bootdelay1-m-s of=${IMGF} bs=$((1024 * 1024)) conv=notrunc
 	losetup --show ${LOSETUP} ${IMGF}
@@ -238,7 +238,7 @@ EOF
 	mount ${LOSETUP}p2 ${ROOTLOOP}
 	rm -rf ${ROOTLOOP}/lost+found/
 	mkdir -p ${ROOTLOOP}/fs/upper/ ${ROOTLOOP}/fs/lower/ ${ROOTLOOP}/fs/overlay/ ${ROOTLOOP}/fs/work/ ${ROOTLOOP}/fs/img/
-	create $1 $2
+	create
 	sync
 	umount ${LOSETUP}* || umount ${LOSETUP}*
 	e2fsck -f -p ${LOSETUP}p2
@@ -260,7 +260,7 @@ EOF
 
 mount ${DISK}2 ${ROOTFS}
 build
-image "$([ $FULL = 2 ] && echo 'full')" "$([ $FULL = 1 ] && echo 'download')"
+image
 umount ${DISK}* || umount ${DISK}*
 sync
 
