@@ -100,7 +100,7 @@ async function initCloud() {
 function start() {
 	console.log("auth.ts: start");
 	try {
-		readFileSync((process.env.PRODUCTION === "true" ? "" : "../rootfs") + "/usr/local/modules/_core_/version.txt", "utf-8");
+		version = readFileSync((process.env.PRODUCTION === "true" ? "" : "../rootfs") + "/usr/local/modules/_core_/version.txt", "utf-8").trim();
 	} catch(e) {}
 	if (!existsSync(secretPath))
 		writeFileSync(secretPath, randomBytes(32).toString("base64"), "utf-8");
