@@ -26,7 +26,10 @@ NODE_ENV=production npm --prefix plugins run build || exit 1
 npm --prefix plugins prune --production
 npm --prefix frontend install || exit 1
 npm --prefix frontend run build --production || exit 1
-# isolated-vm 5 compiles as C++17, the headers of node 24 need C++20 ("'concept' does not name a type"); CXXFLAGS comes after its flags
+# isolated-vm 5 doesn't build with the V8 of node 24 (v8::CopyablePersistentTraits removed): 6.x is the line for node >= 22
+sed -i 's/"isolated-vm": "^5[^"]*"/"isolated-vm": "^6.2.0"/' server/package.json
+grep -q '"isolated-vm": "^6.2.0"' server/package.json || exit 1
+# isolated-vm compiles as C++17, the headers of node 24 need C++20 ("'concept' does not name a type"); CXXFLAGS comes after its flags
 CXXFLAGS=-std=gnu++20 npm --prefix server install || exit 1
 node server/scripts/compress-templates.js || exit 1
 NODE_ENV=production npx -y -p @nestjs/cli -p copyfiles npm --prefix server run build || exit 1

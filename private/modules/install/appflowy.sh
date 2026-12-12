@@ -7,7 +7,7 @@
 # in $DIR/bin, gotrue (AppFlowy fork, go) in $DIR/bin/gotrue with its migrations, AppFlowy-Web (static) in $DIR/web.
 # PostgreSQL + pgvector, Redis, the S3 of the minio module. Version: AppFlowy-Cloud tag
 WEB=0.22.0
-apt-get -y install build-essential protobuf-compiler libprotobuf-dev lld clang pkg-config libssl-dev postgresql-17-pgvector redis-server
+apt-get -y install build-essential protobuf-compiler lld clang pkg-config libssl-dev postgresql-17-pgvector redis-server || exit 1
 [ -x /usr/local/bin/go ] || "$(dirname "$0")/golang.sh" || exit 1
 FILE=appflowy-cloud-${VERSION}.tar.gz
 B=/home/ai/build/$MODULE
@@ -24,6 +24,14 @@ if [ ! -x $CARGO_HOME/bin/rustup ]; then
 fi
 export PATH=$CARGO_HOME/bin:$PATH
 cd $B
+# libprotobuf-dev (the well-known types google/protobuf/*.proto) can't be installed: mysql installs the libprotobuf-lite32t64
+# of Ubuntu (3.21.12-17). Its include files are extracted from the deb, protoc gets them through a wrapper (prost-build: PROTOC)
+mkdir -p $B/protobuf
+(cd $B/protobuf && apt-get download libprotobuf-dev && dpkg-deb -x libprotobuf-dev_*.deb .) || exit 1
+[ -f $B/protobuf/usr/include/google/protobuf/wrappers.proto ] || exit 1
+printf '#!/bin/sh\nexec /usr/bin/protoc -I%s "$@"\n' $B/protobuf/usr/include > $B/protobuf/protoc
+chmod 755 $B/protobuf/protoc
+export PROTOC=$B/protobuf/protoc
 rustup toolchain install "$(sed -n 's/channel = "\(.*\)"/\1/p' rust-toolchain.toml)" --profile minimal || exit 1
 cargo build --release --bin appflowy_cloud || exit 1
 (cd services/appflowy-worker && cargo build --release --bin appflowy_worker) || exit 1

@@ -10,7 +10,7 @@
 # Services: MySQL (mysql module), Elasticsearch 8.11.3 (doc engine, tarball in $DIR/elasticsearch, data on /disk), the S3 of the
 # minio module, Redis (as kvrocks), nats-server (message queue of the ingestor)
 ES=8.11.3
-apt-get -y install build-essential cmake pkg-config git libsimde-dev libpcre2-dev redis-server nats-server fonts-noto-cjk fonts-dejavu fontconfig python3-venv
+apt-get -y install build-essential cmake pkg-config git lld libsimde-dev libpcre2-dev redis-server nats-server fonts-noto-cjk fonts-dejavu fontconfig python3-venv
 [ -x /usr/local/bin/go ] || "$(dirname "$0")/golang.sh" || exit 1
 FILE=ragflow-${VERSION}.tar.gz
 B=/home/ai/build/$MODULE
