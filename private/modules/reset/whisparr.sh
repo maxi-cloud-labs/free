@@ -32,8 +32,4 @@ echo "{\"apikey\":\"${APIKEY}\"}" > /disk/admin/modules/_config_/whisparr.json
 systemctl start whisparr.service
 systemctl enable whisparr.service
 
-if [ -z $RESET_SYNC ]; then
-	/usr/local/modules/_core_/reset/whisparr-user.sh &
-else
-	/usr/local/modules/_core_/reset/whisparr-user.sh
-fi
+/usr/local/modules/_core_/reset/whisparr-user.sh

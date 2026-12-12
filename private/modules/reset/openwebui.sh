@@ -19,8 +19,4 @@ EOF
 systemctl start openwebui.service
 systemctl enable openwebui.service
 
-if [ -z $RESET_SYNC ]; then
-	/usr/local/modules/_core_/reset/openwebui-user.sh &
-else
-	/usr/local/modules/_core_/reset/openwebui-user.sh
-fi
+/usr/local/modules/_core_/reset/openwebui-user.sh

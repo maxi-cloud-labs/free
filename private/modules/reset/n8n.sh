@@ -12,8 +12,4 @@ mkdir /disk/admin/modules/n8n
 systemctl start n8n.service
 systemctl enable n8n.service
 
-if [ -z $RESET_SYNC ]; then
-	/usr/local/modules/_core_/reset/n8n-user.sh &
-else
-	/usr/local/modules/_core_/reset/n8n-user.sh
-fi
+/usr/local/modules/_core_/reset/n8n-user.sh

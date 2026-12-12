@@ -47,8 +47,4 @@ ln -sf /disk/admin/modules/tabby /disk/admin/.tabby
 systemctl start tabby.service
 systemctl enable tabby.service
 
-if [ -z $RESET_SYNC ]; then
-	/usr/local/modules/_core_/reset/tabby-user.sh &
-else
-	/usr/local/modules/_core_/reset/tabby-user.sh
-fi
+/usr/local/modules/_core_/reset/tabby-user.sh

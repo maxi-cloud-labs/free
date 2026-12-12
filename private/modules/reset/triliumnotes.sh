@@ -39,8 +39,4 @@ EOF
 systemctl start triliumnotes.service
 systemctl enable triliumnotes.service
 
-if [ -z $RESET_SYNC ]; then
-	/usr/local/modules/_core_/reset/triliumnotes-user.sh &
-else
-	/usr/local/modules/_core_/reset/triliumnotes-user.sh
-fi
+/usr/local/modules/_core_/reset/triliumnotes-user.sh

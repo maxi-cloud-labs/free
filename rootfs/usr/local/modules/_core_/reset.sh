@@ -75,7 +75,6 @@ fi
 if [ ! -f "$PP/reset/$NAME.sh" ]; then
 	echo "#Doing nothing for $NAME##################"
 else
-	export RESET_SYNC=1
 	START=$(date +%s)
 	if [ "$USER" = "1" ]; then
 		"$PP/reset/$NAME.sh"

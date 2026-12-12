@@ -32,8 +32,4 @@ echo "{\"apikey\":\"${APIKEY}\"}" > /disk/admin/modules/_config_/sonarr.json
 systemctl start sonarr.service
 systemctl enable sonarr.service
 
-if [ -z $RESET_SYNC ]; then
-	/usr/local/modules/_core_/reset/sonarr-user.sh &
-else
-	/usr/local/modules/_core_/reset/sonarr-user.sh
-fi
+/usr/local/modules/_core_/reset/sonarr-user.sh

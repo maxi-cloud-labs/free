@@ -60,8 +60,4 @@ systemctl start immich.service
 systemctl enable immich-machinelearning.service
 systemctl enable immich.service
 
-if [ -z $RESET_SYNC ]; then
-	/usr/local/modules/_core_/reset/immich-user.sh &
-else
-	/usr/local/modules/_core_/reset/immich-user.sh
-fi
+/usr/local/modules/_core_/reset/immich-user.sh
