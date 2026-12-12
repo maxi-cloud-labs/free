@@ -516,6 +516,14 @@ async function modulesSetup2_() {
 	inSetup = false;
 }
 
+// A setup2 interrupted by a reboot or a crash of better-auth goes on where it stopped
+export function modulesSetup2Resume() {
+	if (jsonRead(corePath)?.info?.setup !== "progress2")
+		return;
+	console.log("modulesSetup2: resume");
+	modulesSetup2();
+}
+
 export function modulesSetup2() {
 	if (inSetup) {
 		console.log("modulesSetup2 not run because inSetup");
