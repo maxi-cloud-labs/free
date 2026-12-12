@@ -4,6 +4,7 @@ import { pbkdf2Sync, X509Certificate } from "crypto";
 import { watch } from "chokidar";
 import { buildApache2Conf, buildApache2ConfBeforeSetup } from "./apache2";
 import { appSend, broadcast } from "./websocket";
+import { auth, initCloud } from "./auth";
 import { adminPath, frpPath, webPath, jsonRead, jsonWrite, has, num, children, printArray, localIPs } from "./common";
 
 //Define
@@ -15,7 +16,6 @@ const CONTAINER = "/usr/local/modules/_core_/container.sh";
 const HIBERNATION = "/usr/local/modules/_core_/hibernation.sh";
 const IMG = "/usr/local/modules/_core_/img.sh";
 const imgPath = "/disk/fs/img/";
-const authURL = "http://localhost:8091/auth/";
 const corePath = adminPath + "_config_/_core_.json";
 const modulesPath = adminPath + "_config_/_modules_.json";
 const modulesDefaultPath = webPath + "assets/modulesdefault.json";
@@ -349,8 +349,10 @@ async function wifiCallback() {
 	if (!inSetup) {
 		console.log("Reinit Better Auth");
 		try {
-			await fetch(authURL + "reinit");
-		} catch (e) {}
+			await initCloud();
+		} catch (e) {
+			console.error("modules.ts: initCloud", e);
+		}
 		modulesInit();
 	}
 }
@@ -444,7 +446,7 @@ export async function modulesSetup1(elSetup1, doSetup2: boolean) {
 		}
 
 		try {
-			await fetch(authURL + "sign-up/email", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(elSetup1.betterauth ?? {}) });
+			await auth.api.signUpEmail({ body:elSetup1.betterauth ?? {} });
 		} catch (e) {
 			console.error("modules.ts: sign-up", e);
 		}

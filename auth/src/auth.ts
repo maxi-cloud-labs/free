@@ -43,7 +43,7 @@ const RESET = "/usr/local/modules/_core_/reset.sh";
 const execFileAsync = promisify(execFile);
 
 //Functions
-async function initCloud() {
+export async function initCloud() {
 	console.log("auth.ts: initCloud");
 	let needSave = false;
 	if (_core_.hardware === undefined)
@@ -345,13 +345,6 @@ function extraEndpoints(): BetterAuthPlugin {
 				_core_.ipLocal = getIPLocal();
 				_core_.ipExtern = await getIPExtern();
 				return Response.json(_core_.hardware, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
-			}),
-
-			reinit: createAuthEndpoint("/reinit", {
-				method: "GET"
-			}, async(ctx) => {
-				initCloud();
-				return Response.json({ "status":"success" }, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
 			}),
 
 			refresh: createAuthEndpoint("/refresh", {
