@@ -399,6 +399,10 @@ rm -rf /var/lib/bluetooth /var/lib/docker /var/lib/raspberrypi /var/lib/NetworkM
 mkdir /var/cache-admin /var/log/_core_ /var/log/zigbee2mqtt /var/log/triliumnotes
 chown admin:admin /var/cache-admin /var/log/_core_ /var/log/zigbee2mqtt /var/log/triliumnotes /var/log/invidious
 chmod 755 /var/log/apache2
+# Journal kept across reboots (40-rpi-volatile-storage.conf of Raspberry Pi OS keeps it in RAM): the cause of a reboot
+# and the setup logs aren't lost
+mkdir -p /etc/systemd/journald.conf.d
+printf '[Journal]\nStorage=persistent\nSystemMaxUse=200M\n' > /etc/systemd/journald.conf.d/50-maxi-persistent.conf
 journalctl --rotate
 journalctl --vacuum-time=1s
 
