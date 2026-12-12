@@ -4,6 +4,7 @@
 #include <unistd.h>
 #include <pthread.h>
 #include <fcntl.h>
+#include <time.h>
 #ifndef WEB
 #include <sys/eventfd.h>
 #include <linux/input.h>
@@ -36,6 +37,10 @@ static lv_indev_t *indevK;
 static struct pollfd pollfd[4];
 #endif
 static int autoSleep = -1;
+//Both bottom buttons (as displayed, after rotation) held for HARDRESET_SECONDS: hard reset
+static int comboKeys = 0;//1: LV_KEY_LEFT, 2: LV_KEY_RIGHT
+static int comboActive = 0;//Events swallowed until all the buttons are released
+static struct timespec comboStart;
 
 //Functions
 int backendRotate(int incr) {
@@ -106,12 +111,52 @@ static int rotateKey(int k, int ignoreRotation) {
 	return ret;
 }
 
+static long long msSince(struct timespec *t) {
+	struct timespec now;
+	clock_gettime(CLOCK_MONOTONIC, &now);
+	return (now.tv_sec - t->tv_sec) * 1000LL + (now.tv_nsec - t->tv_nsec) / 1000000;
+}
+
 void processButton(int b, int ignoreRotation, int longPress) {
 #ifndef WEB
 	touchClick();
 #endif
 	logicKey(rotateKey(b, ignoreRotation), longPress);
 }
+
+#ifndef WEB
+//value from linux/input.h: 1 pressed, 2 autorepeat, 0 released
+static void processKeyEvent(int code, int value) {
+	static int longPressDone = 0;
+	int v = rotateKey(code, 0);
+	int bit = v == LV_KEY_LEFT ? 1 : v == LV_KEY_RIGHT ? 2 : 0;
+	if (bit && value == 1)
+		comboKeys |= bit;
+	else if (bit && value == 0)
+		comboKeys &= ~bit;
+	if (comboActive) {
+		if (comboKeys == 0)
+			comboActive = 0;
+		else if (comboKeys != 3 && state.current == LOGIC_HARDRESET && state.hardResetStep == HARDRESET_HOLD)
+			logicHardResetCancel();
+		return;
+	}
+	if (comboKeys == 3 && logicHardResetAllowed()) {
+		comboActive = 1;
+		clock_gettime(CLOCK_MONOTONIC, &comboStart);
+		logicHardResetHold(0);
+		return;
+	}
+	// The bottom buttons have no long press, they act on release so that they can be combined
+	if (value == 1)
+		longPressDone = 0;
+	else if (value == 2 && longPressDone == 0 && bit == 0) {
+		processButton(code, 0, 1);
+		longPressDone = 1;
+	} else if (value == 0 && longPressDone == 0)
+		processButton(code, 0, 0);
+}
+#endif
 
 //UP, DOWN
 //RIGHT, LEFT
@@ -140,11 +185,16 @@ void processInput(unsigned char c) {
 	case 72:
 		processButton(KEY_UP, 1, 1);
 		break;
+	case 'r':
+		if (logicHardResetAllowed())
+			logicHardResetHold(HARDRESET_SECONDS);
+		break;
 	case 'h':
 		PRINTF("*******************************************************\n");
 		PRINTF("Usage for keyboard input:\n");
 		PRINTF("h:	Print help information\n");
 		PRINTF("j:	Play jingle\n");
+		PRINTF("r:	Simulate both bottom buttons held (hard reset)\n");
 		PRINTF("x:	Exit\n");
 		PRINTF("X:	Exit and power off\n");
 		PRINTF("Z:	Generate a crash\n");
@@ -233,16 +283,13 @@ void backendLoop() {
 		int rd = read(pollfd[1].fd, ev, sizeof(ev));
 		int i;
 		for (i = 0; i < rd / sizeof(struct input_event); i++)
-			if (ev[i].type == EV_KEY) {
-				static int longPressDone = 0;
-				if (ev[i].value == 1)
-					longPressDone = 0;
-				else if (ev[i].value == 2 && longPressDone == 0) {
-					processButton(ev[i].code, 0, 1);
-					longPressDone = 1;
-				} else if (ev[i].value == 0 && longPressDone == 0)
-					processButton(ev[i].code, 0, 0);
-			}
+			if (ev[i].type == EV_KEY)
+				processKeyEvent(ev[i].code, ev[i].value);
+	}
+	if (comboActive && comboKeys == 3 && state.current == LOGIC_HARDRESET && state.hardResetStep == HARDRESET_HOLD) {
+		int seconds = msSince(&comboStart) / 1000;
+		if (seconds != state.hardResetHold)
+			logicHardResetHold(seconds);
 	}
 	if (pollfd[2].revents & POLLIN) {
 		unsigned long value;
@@ -255,6 +302,11 @@ void backendLoop() {
 	static int count = 0;
 	if (count++ % 30 == 0)
 		uiUpdate();
+	static struct timespec lastStats = {0};
+	if (msSince(&lastStats) >= STATE_PERIOD * 1000) {
+		clock_gettime(CLOCK_MONOTONIC, &lastStats);
+		logicStats();
+	}
 	if (autoSleep >= 0) {
 		if (autoSleep-- == 0)
 			logicSleep(1);

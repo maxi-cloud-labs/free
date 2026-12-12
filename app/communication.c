@@ -100,9 +100,10 @@ int communicationState() {
 }
 
 #ifndef WEB
-//Messages only accepted from better-auth, neither handled nor forwarded when coming from BLE
+//Messages only accepted from better-auth, neither handled nor forwarded when coming from BLE.
+//hardreset goes only from app to better-auth (both bottom buttons held), never relayed from BLE
 static int internalAction(char *action) {
-	const char *internal[] = { "connection", "forward", "setup-progress", "message", "buzzer", "jingle", "touch" };
+	const char *internal[] = { "connection", "forward", "setup-progress", "message", "buzzer", "jingle", "touch", "hardreset" };
 	for (int i = 0; i < sizeof(internal) / sizeof(internal[0]); i++)
 		if (strcmp(action, internal[i]) == 0)
 			return 1;

@@ -16,6 +16,7 @@
 #include "communication.h"
 #ifndef WEB
 #include "password.h"
+#include "comAuth.h"
 #endif
 
 //Public variable
@@ -24,6 +25,8 @@ char *string_;
 
 //Private variables
 _Thread_local static int mainUIThread = 0;
+
+static void logicHardResetSend();
 
 //Functions
 void logicUIThread() {
@@ -92,7 +95,7 @@ void logicKey(int key, int longPress) {
 		if (key == LV_KEY_UP)
 			logicHome(-1, 0);
 		else if (key == LV_KEY_DOWN)
-			logicQrLogin();
+			logicHome(HOME_CLOUD, 0);
 		else if (key == LV_KEY_LEFT)
 			logicTips(-1, -1);
 		else if (key == LV_KEY_RIGHT)
@@ -107,6 +110,13 @@ void logicKey(int key, int longPress) {
 			logicBye();
 	} else if (state.current == LOGIC_BYE) {
 	} else if (state.current == LOGIC_SLAVENOTCONNECTED) {
+	} else if (state.current == LOGIC_HARDRESET) {//No, Yes or OK
+		if (state.hardResetStep == HARDRESET_CONFIRM && key == LV_KEY_LEFT)
+			logicHardResetCancel();
+		else if (state.hardResetStep == HARDRESET_CONFIRM && key == LV_KEY_RIGHT)
+			logicHardResetSend();
+		else if (state.hardResetStep == HARDRESET_FAILED && key == LV_KEY_RIGHT)
+			logicHardResetCancel();
 	} else if (state.current == LOGIC_MESSAGE)
 		logicHome(0, 0);
 }
@@ -148,6 +158,8 @@ void logicUpdate() {
 		uiScreenOtp(59);
 	else if (state.current == LOGIC_SLAVENOTCONNECTED)
 		uiScreenSlaveNotConnected();
+	else if (state.current == LOGIC_HARDRESET)
+		uiScreenHardReset();
 
 	if (!slaveMode && communicationConnected)
 		communicationState();
@@ -172,11 +184,10 @@ void logicSleep(int autoSleep) {
 }
 
 void logicHome(int force, int incr) {
-	updateStateStats();
 	if (force != -1)
 		state.homePos = force;
 	else
-		state.homePos = (state.homePos + 4 + incr) % 4;
+		state.homePos = (state.homePos + HOME_SCREENS + incr) % HOME_SCREENS;
 	PRINTF("Logic: Home #%d rot:%d\n", state.homePos, state.rotation);
 	state.current = LOGIC_HOME;
 	logicUpdate();
@@ -203,7 +214,7 @@ void logicQrLogin() {
 }
 
 void logicTips(int force, int incr) {
-	int size = 6;//FIXME coming from sizeof(szTips)/sizeof(szTips[0])
+	int size = uiTipsNb();
 	if (force != -1)
 		state.tipsPos = force;
 	else
@@ -275,3 +286,52 @@ void logicSlaveNotConnected() {
 	state.current = LOGIC_SLAVENOTCONNECTED;
 	logicUpdate();
 }
+
+//Every STATE_PERIOD seconds: new stats, refresh of the home screens (the cloud one is static)
+void logicStats() {
+	updateStateStats();
+	if (state.current == LOGIC_HOME && state.homePos != HOME_CLOUD)
+		logicUpdate();
+}
+
+//Both bottom buttons held: everywhere except during setup and shutdown
+int logicHardResetAllowed() {
+	if (slaveMode)
+		return 0;
+	if (state.current == LOGIC_HARDRESET)
+		return state.hardResetStep == HARDRESET_HOLD;
+	return state.current != LOGIC_SETUP && state.current != LOGIC_SHUTDOWN && state.current != LOGIC_BYE && state.current != LOGIC_SLAVENOTCONNECTED;
+}
+
+void logicHardResetHold(int seconds) {
+	state.hardResetHold = seconds;
+	state.hardResetStep = seconds >= HARDRESET_SECONDS ? HARDRESET_CONFIRM : HARDRESET_HOLD;
+	PRINTF("Logic: Hard reset %s %ds\n", state.hardResetStep == HARDRESET_CONFIRM ? "confirm" : "hold", seconds);
+#ifndef WEB
+	if (state.hardResetStep == HARDRESET_CONFIRM)
+		buzzer(1);
+#endif
+	state.current = LOGIC_HARDRESET;
+	logicUpdate();
+}
+
+void logicHardResetCancel() {
+	PRINTF("Logic: Hard reset cancelled\n");
+	if (state.setupDone)
+		logicHome(-1, 0);
+	else
+		logicWelcome();
+}
+
+//better-auth asks reset.sh for /disk/reset.overlay and /disk/reset.admin, handled by the initramfs after a reboot
+static void logicHardResetSend() {
+	int ret = 0;
+#ifndef WEB
+	const char *sz = "{\"a\":\"hardreset\"}";
+	ret = serverWriteDataAuth((unsigned char *)sz, strlen(sz));
+#endif
+	PRINTF("Logic: Hard reset %s\n", ret > 0 ? "sent" : "failed");
+	state.hardResetStep = ret > 0 ? HARDRESET_SENT : HARDRESET_FAILED;
+	logicUpdate();
+}
+

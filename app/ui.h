@@ -15,6 +15,8 @@ void uiScreenBye();
 void uiScreenMessage();
 void uiScreenOtp(int expiration);
 void uiScreenSlaveNotConnected();
+void uiScreenHardReset();
+int uiTipsNb();
 void uiUpdate();
 
 #endif
