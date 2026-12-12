@@ -25,7 +25,7 @@
 L("Scan the QR code of the last screen with your phone to open your mAxI.")
 L("It's recommended to properly shutdown the device with a long press on the top right button.")
 L("A long press on the top left button will sleep the screen and the led. The dongle will still function.")
-L("New modules are added regularly. Check the web app to install them.")
+L("New apps are added regularly. Check the web app to install them.")
 L("You can recover a bricked dongle with the recovery tool (available on Windows, Linux and Mac).")
 L("Press both bottom buttons at the same time for 10 seconds to reset and delete all the dongle data.")
 L("Rotation is not supported on the web demo.")
@@ -35,7 +35,7 @@ static char *szTips[] = {
 "Scan the QR code of the last screen with your phone to open your mAxI.",
 "It's recommended to properly shutdown the device with a long press on the top right button.",
 "A long press on the top left button will sleep the screen and the led. The dongle will still function.",
-"New modules are added regularly. Check the web app to install them.",
+"New apps are added regularly. Check the web app to install them.",
 "You can recover a bricked dongle with the recovery tool (available on Windows, Linux and Mac).",
 "Press both bottom buttons at the same time for 10 seconds to reset and delete all the dongle data.",
 };
