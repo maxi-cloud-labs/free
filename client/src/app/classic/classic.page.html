@@ -3,7 +3,7 @@
 		<app-modernbar #modernbar></app-modernbar>
 <!-- Toolbar begin -->
 		<div class="flex flex-wrap items-center gap-3 px-4 mt-2 sm:px-6 lg:px-8">
-			<div joyrideStep="anchor4" title="Filter" text="Filter to find a specific module." stepPosition="right" class="relative w-full sm:w-80">
+			<div class="relative w-full sm:w-80">
 				<input type="text" [(ngModel)]="searchTerm" #searchTermE (input)="filterCards(true)" (keydown.enter)="searchEnter()" (keydown.escape)="searchTerm = ''; filterCards()" autocomplete="off" placeholder="{{LG('Find modules...')}}" class="w-full h-11 pl-10 pr-9 rounded-xl bg-modernsecond text-white placeholder-gray-400 border-1 border-gray-700 focus:outline-none focus-visible:border-2 focus-visible:border-white/70 focus:bg-modernthird focus:border-1 focus:border-gray-400 transition-colors">
 				<button type="button" (click)="searchTerm = ''; filterCards()" *ngIf="searchTerm != ''" class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 cursor-pointer">
 					<ion-icon name="close-outline" class="w-4 h-4"></ion-icon>
@@ -20,13 +20,13 @@
 				<ion-icon name="globe-outline" class="w-4 h-4"></ion-icon>
 				<span class="whitespace-pre-wrap">{{L("Web")}}</span>
 			</button>
-			<button joyrideStep="anchor3" title="Terminal" text="Click this button to show the apps only available in a terminal window." stepPosition="left" (click)="showTerminal = !showTerminal; filterCards();" class="inline-flex items-center gap-2 h-11 px-4 border-1 border-red-800 rounded-xl text-sm font-medium text-white hover:bg-white/20 transition-colors cursor-pointer" [class]="showTerminal ? 'bg-modernthird' : 'bg-modernsecond'" *ngIf="global.session?.user?.role !== 'user'">
+			<button (click)="showTerminal = !showTerminal; filterCards();" class="inline-flex items-center gap-2 h-11 px-4 border-1 border-red-800 rounded-xl text-sm font-medium text-white hover:bg-white/20 transition-colors cursor-pointer" [class]="showTerminal ? 'bg-modernthird' : 'bg-modernsecond'" *ngIf="global.session?.user?.role !== 'user'">
 				<ion-icon name="terminal-outline" class="w-4 h-4"></ion-icon>
 				<span class="whitespace-pre-wrap">{{L("Terminal")}}</span>
 			</button>
 		</div>
 		<div class="flex flex-wrap gap-3 px-4 mt-4 items-center sm:px-6 lg:px-8">
-			<div joyrideStep="anchor5" title="Categories" text="Filter the app by category." stepPosition="bottom" class="flex max-w-full overflow-x-auto rounded-xl border-1 border-white/10 bg-modernsecond p-1">
+			<div class="flex max-w-full overflow-x-auto rounded-xl border-1 border-white/10 bg-modernsecond p-1">
 				<div class="flex" *ngFor="let cat of CategoriesBar;">
 					<label class="relative flex flex-col cursor-pointer items-center justify-center rounded-md px-3 py-1.5 transition-all duration-300" *ngIf="!cat.separator">
 						<input type="radio" name="category" [(ngModel)]="category" value="{{LG(cat.value.name)}}" class="peer sr-only" (click)="filterCategory(cat);"/>
@@ -40,7 +40,7 @@
 				</div>
 			</div>
 			<div class="flex-1"></div>
-			<div joyrideStep="anchor6" title="Presentation" text="List the app by card or in a table." stepPosition="bottom" class="rounded-xl border-1 border-white/10 bg-modernsecond p-1 hidden lg:flex">
+			<div class="rounded-xl border-1 border-white/10 bg-modernsecond p-1 hidden lg:flex">
 				<label class="relative flex flex-col cursor-pointer items-center justify-center rounded-md px-3 py-1.5 transition-all duration-300">
 					<input type="radio" name="presentation" [(ngModel)]="presentation" value="cards" class="peer sr-only" (change)="closeInfo()" checked/>
 					<span class="absolute inset-0 z-0 rounded-md bg-modernthird opacity-0 transition-all duration-300 peer-checked:opacity-100"></span>
@@ -59,13 +59,12 @@
 				</label>
 			</div>
 		</div>
-		<span joyrideStep="anchor1" title="Welcome" text="This small guide tour will briefly explain the features of this app." stepPosition="center"></span>
 		<div class="mx-4 mt-3 text-sm sm:mx-6 lg:mx-8" *ngIf="category == 'Torrent' && global.torrentDisabled()">{{L("Torrent apps are disabled.")}} <a *ngIf="global.session?.user?.role == 'admin'" routerLink="/settings" class="underline underline-offset-4 hover:text-white cursor-pointer">{{L("Change it in settings.")}}</a></div>
 		<div class="mx-4 mt-3 text-sm sm:mx-6 lg:mx-8" *ngIf="category == 'Tag' && filteredCards.length == 0">{{L("There is no tagged module. Use the icon")}} <ion-icon name="bookmark-outline" class="w-4 h-4"></ion-icon> {{L("to tag your prefered modules.")}}</div>
 <!-- Toolbar end -->
 <!-- Cards begin -->
 		<div class="flex-1 min-h-0 overflow-y-auto [color-scheme:dark] px-4 py-4 sm:px-6 lg:px-8 scrollbar-track-transparent scrollbar-thumb-white/20 hover:scrollbar-thumb-white/35" *ngIf="presentation == 'cards'">
-			<div joyrideStep="anchor2" title="Modules" text="These are all available modules." stepPosition="top" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+			<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 				<div class="relative overflow-hidden rounded-2xl bg-modernsecond bg-cover bg-center border-1 p-3 shadow-lg flex flex-col text-white transition duration-300 hover:border-white/75" [class]="!card.web ? 'border-red-800' : 'border-white/10'" [style.background-image]="'linear-gradient(to bottom, rgb(2 6 23 / 0.55), rgb(20 36 60 / 0.92) 55%), url(assets/modulesimages/' + card.module + '.backdrop.jpg)'" *ngFor="let card of filteredCards; let cc = index;">
 					<div class="flex flex-col">
 						<div class="min-w-full flex items-center">
