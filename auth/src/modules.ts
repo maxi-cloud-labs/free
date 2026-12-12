@@ -12,9 +12,9 @@ const PERFORMANCE = true;
 const MAIN_DOMAIN = "maxi.cloud";
 const SHORT_DOMAIN = "maxi.cloud";
 const RESET = "/usr/local/modules/_core_/reset.sh";
-const CONTAINER = "/usr/local/modules/_core_/container.sh";
-const HIBERNATION = "/usr/local/modules/_core_/hibernation.sh";
-const IMG = "/usr/local/modules/_core_/img.sh";
+const CONTAINER_PATH = "/usr/local/modules/_core_/container.sh";
+const HIBERNATION_PATH = "/usr/local/modules/_core_/hibernation.sh";
+const IMG_PATH = "/usr/local/modules/_core_/img.sh";
 const imgPath = "/disk/fs/img/";
 const corePath = adminPath + "_config_/_core_.json";
 const modulesPath = adminPath + "_config_/_modules_.json";
@@ -283,13 +283,13 @@ export function modulesIdleWatch() {
 		// Only the modules running something: no sudo (3 journal lines each) every minute when all are already stopped
 		const hibernating = await modulesActive(suspendable((m) => m?.hibernation === true), (name) => children(modulesDefault[name]?.services));
 		if (hibernating.length > 0)
-			await run("sudo", [HIBERNATION, "-S", "300", ...hibernating]);
+			await run("sudo", [HIBERNATION_PATH, "-S", "300", ...hibernating]);
 		// In the _os_ container of scenario B the VMs (fc-<module>) are units of the host: container.sh asks it
 		const containerized = suspendable((m) => has(m, "container"));
 		const remote = existsSync("/run/maxi-agent.sock") || /\bserver_run\b/.test(readFileSync("/proc/cmdline", "utf8"));
 		const running = remote ? containerized : await modulesActive(containerized, (name) => ["fc-" + name]);
 		if (running.length > 0)
-			await run("sudo", [CONTAINER, "-S", "300", ...running]);
+			await run("sudo", [CONTAINER_PATH, "-S", "300", ...running]);
 		idleRunning = false;
 	}, 60 * 1000);
 }
@@ -308,8 +308,8 @@ export async function moduleWake(name) {
 	// No image (firmware without it, new version): download it first, starting.php shows the progress
 	// Without _os_.img the initramfs booted _osfull_.img, which holds every module
 	const imgMissing = elModule.separateSquashfs === true && existsSync(imgPath + "_os_.img") && !existsSync(imgPath + name + "-" + elModule.version + ".img");
-	if (!imgMissing || await run("sudo", [IMG, "-d", name]) == 0)
-		await run("sudo", [elModule.hibernation === true ? HIBERNATION : CONTAINER, "-w", name]);
+	if (!imgMissing || await run("sudo", [IMG_PATH, "-d", name]) == 0)
+		await run("sudo", [elModule.hibernation === true ? HIBERNATION_PATH : CONTAINER_PATH, "-w", name]);
 	modulesWaking.delete(name);
 }
 
