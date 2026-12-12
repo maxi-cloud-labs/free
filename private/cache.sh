@@ -17,7 +17,7 @@ while getopts h opt; do
 	esac
 done
 
-if [ "m`id -u`" = "m0" ]; then
+if [ "m`id -u`" != "m0" ]; then
 	echo "You need to be root"
 	exit 0
 fi
@@ -101,7 +101,7 @@ if [ -d $HOMEAI ]; then
 	echo "Need copy apt:"
 	ls $PP/../build/cache/apt-archives/ > /tmp/a
 	ls $DISK/var/cache/apt/archives/ > /tmp/b
-	for F in `grep -Fxvf /tmp/a /tmp/b | xargs`; do if [ "$F" != "partial" ]; then echo " cp $DISK/home/ai/var/cache/apt/archives/$F $PP/../build/cache/apt-archives/"; fi; done
+	for F in `grep -Fxvf /tmp/a /tmp/b | xargs`; do if [ "$F" != "partial" ]; then echo " cp $DISK/var/cache/apt/archives/$F $PP/../build/cache/apt-archives/"; fi; done
 	rm -f /tmp/a /tmp/b
 fi
 echo "\nDeal manually with download, apt-archives, pip, npm and go if needed. Type No to exit"
@@ -113,7 +113,6 @@ rm -f $FILE
 echo "Creation of cache.tbz2"
 tar -I lbzip2 -cpf $FILE -C $PP/../build cache
 sync
-read again
 echo "\n$FILE created ; cleaning up now. Type No to exit"
 read answer
 if [ "$answer" = "No" -o "$answer" = "no" ]; then
