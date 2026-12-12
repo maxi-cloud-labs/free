@@ -6,6 +6,9 @@ DIR=/usr/local/modules/$MODULE
 # No "Do you want to continue? [Y/n]" when corepack downloads the yarn/pnpm of packageManager:
 # once a module ran "corepack enable", every later yarn/pnpm call goes through corepack
 export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+# pip.sh of the rootfs being installed, or of the installed image when a module is rebuilt on a board
+PIPSH=/home/ai/rootfs/usr/local/modules/_core_/pip.sh
+[ -f "$PIPSH" ] || PIPSH=/usr/local/modules/_core_/pip.sh
 
 WGET() {
 	NAME=${2:-$(basename "$1")}
