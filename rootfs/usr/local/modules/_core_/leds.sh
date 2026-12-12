@@ -26,46 +26,42 @@ do
 	esac
 done
 
-if [ $LEDS = "normal" ]; then
+# Solid state: default-on trigger, same as timer with delay_off=0 but only writes trigger
+setSolid() {
+	echo default-on > "/sys/class/leds/$1/trigger"
+}
+
+# Blink: the timer trigger recreates delay_on/delay_off as root 0644, and udev
+# chmods them asynchronously (change rule), so wait before writing as non-root
+setBlink() {
+	echo timer > "/sys/class/leds/$1/trigger"
+	I=0
+	while [ ! -w "/sys/class/leds/$1/delay_on" ] && [ $I -lt 20 ]; do
+		sleep 0.05
+		I=$((I + 1))
+	done
+	echo "$2" > "/sys/class/leds/$1/delay_off"
+	echo "$2" > "/sys/class/leds/$1/delay_on"
+}
+
+if [ "$LEDS" = "normal" ]; then
 	echo heartbeat > /sys/class/leds/LED_GREEN/trigger
-	echo timer > /sys/class/leds/LED_RED/trigger
-	echo 0 > /sys/class/leds/LED_RED/delay_off
-	echo 10000 > /sys/class/leds/LED_RED/delay_on
-elif [ $LEDS = "warning" ]; then
-	echo timer > /sys/class/leds/LED_GREEN/trigger
-	echo 500 > /sys/class/leds/LED_GREEN/delay_off
-	echo 500 > /sys/class/leds/LED_GREEN/delay_on
-	echo timer > /sys/class/leds/LED_RED/trigger
-	echo 500 > /sys/class/leds/LED_RED/delay_off
-	echo 500 > /sys/class/leds/LED_RED/delay_on
-elif [ $LEDS = "warning-fast" ]; then
-	echo timer > /sys/class/leds/LED_GREEN/trigger
-	echo 50 > /sys/class/leds/LED_GREEN/delay_off
-	echo 50 > /sys/class/leds/LED_GREEN/delay_on
-	echo timer > /sys/class/leds/LED_RED/trigger
-	echo 50 > /sys/class/leds/LED_RED/delay_off
-	echo 50 > /sys/class/leds/LED_RED/delay_on
-elif [ $LEDS = "error" ]; then
-	echo timer > /sys/class/leds/LED_GREEN/trigger
-	echo 0 > /sys/class/leds/LED_GREEN/delay_off
-	echo 10000 > /sys/class/leds/LED_GREEN/delay_on
-	echo timer > /sys/class/leds/LED_RED/trigger
-	echo 500 > /sys/class/leds/LED_RED/delay_off
-	echo 500 > /sys/class/leds/LED_RED/delay_on
-elif [ $LEDS = "error-fast" ]; then
-	echo timer > /sys/class/leds/LED_GREEN/trigger
-	echo 0 > /sys/class/leds/LED_GREEN/delay_off
-	echo 10000 > /sys/class/leds/LED_GREEN/delay_on
-	echo timer > /sys/class/leds/LED_RED/trigger
-	echo 50 > /sys/class/leds/LED_RED/delay_off
-	echo 50 > /sys/class/leds/LED_RED/delay_on
-elif [ $LEDS = "off" ]; then
-	echo timer > /sys/class/leds/LED_GREEN/trigger
-	echo 0 > /sys/class/leds/LED_GREEN/delay_off
-	echo 10000 > /sys/class/leds/LED_GREEN/delay_on
-	echo timer > /sys/class/leds/LED_RED/trigger
-	echo 0 > /sys/class/leds/LED_RED/delay_off
-	echo 10000 > /sys/class/leds/LED_RED/delay_on
+	setSolid LED_RED
+elif [ "$LEDS" = "warning" ]; then
+	setBlink LED_GREEN 500
+	setBlink LED_RED 500
+elif [ "$LEDS" = "warning-fast" ]; then
+	setBlink LED_GREEN 50
+	setBlink LED_RED 50
+elif [ "$LEDS" = "error" ]; then
+	setSolid LED_GREEN
+	setBlink LED_RED 500
+elif [ "$LEDS" = "error-fast" ]; then
+	setSolid LED_GREEN
+	setBlink LED_RED 50
+elif [ "$LEDS" = "off" ]; then
+	setSolid LED_GREEN
+	setSolid LED_RED
 fi
 
 if [ $BACKLIGHT = 0 -o $BACKLIGHT = 1 ]; then
