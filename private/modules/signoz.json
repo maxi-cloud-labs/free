@@ -26,9 +26,39 @@
 		"New Relic"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/login",
+					"form": "form",
+					"arg1": "input[id=email]",
+					"arg2": "input[id=currentPassword]",
+					"arg3": "button[data-testid]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/api/v2/sessions/email_password",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/login$"
+		],
 		"config": true,
+		"container": {
+			"id": 27,
+			"ram": 512,
+			"storage": 1024,
+			"run": "mkdir -p /disk/admin/modules/signoz && chown admin: /disk/admin/modules/signoz; su admin -s /bin/sh -c 'cd /disk/admin/modules/signoz; exec /usr/local/modules/signoz/bin/signoz server --config /disk/admin/modules/signoz/config.yaml'"
+		},
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9568,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
