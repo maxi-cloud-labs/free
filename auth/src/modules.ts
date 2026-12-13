@@ -418,7 +418,7 @@ export function imgDownload(req, res) {
 	req.on("close", () => {
 		dl.clients.delete(res);
 		if (dl.clients.size == 0 && imgDownloads.get(name) === dl)
-			dl.timer = setTimeout(() => dl.child.kill("SIGTERM"), 30 * 1000);
+			dl.timer = setTimeout(() => dl.child.kill("SIGTERM"), 10 * 1000);
 	});
 }
 
