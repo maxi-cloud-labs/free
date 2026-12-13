@@ -26,6 +26,32 @@
 		"Spotify"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/audiobookshelf/login/",
+					"form": "form",
+					"arg1": "input[name=username]",
+					"arg2": "input[name=password]",
+					"arg3": "button[type=submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/audiobookshelf/login",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/audiobookshelf/login/$"
+		],
+		"config": true,
 		"enabled": true,
 		"hibernation": true,
 		"localPort": 9411,
