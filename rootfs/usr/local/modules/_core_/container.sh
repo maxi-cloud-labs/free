@@ -109,11 +109,11 @@ tapUp() {
 	[ -n "$CLOUD" ] && nft add element inet maxi vmnet "{ \"$TAP_DEV\" . $NET.0/24 }"
 }
 
-# Firecracker leaves its API socket behind when the container stops (reboot, panic, crash): remove unless a container still answers
+# Firecracker leaves its API socket behind when the container stops (reboot, panic, crash): remove unless it still answers
 socketFree() {
 	[ -S "$SOCKET" ] || return
 	if curl -s --max-time 1 --unix-socket "$SOCKET" "http://localhost/" >/dev/null; then
-		echo "$SOCKET is used by another running container"
+		echo "$SOCKET is used by a running Firecracker"
 		exit 1
 	fi
 	rm -f "$SOCKET"
@@ -226,9 +226,7 @@ EOF
 			[ -S "$DIR/vsock" ] && printf 'CONNECT 1\n' | socat -t 2 - UNIX-CONNECT:"$DIR/vsock" >/dev/null 2>&1
 			;;
 		down)
-			rm -f "$DIR/vsock"
-			# In scenario hardware, the API socket is shared by the containers (socketFree cleans it)
-			[ -n "$CLOUD" ] && rm -f "$SOCKET"
+			rm -f "$DIR/vsock" "$SOCKET"
 			;;
 	esac
 }
@@ -463,7 +461,6 @@ if [ -z "$CLOUD" ] && { grep -qw "server_run" /proc/cmdline || [ -S /run/maxi-ag
 fi
 
 if [ $ACTION = "init" ]; then
-	mkdir -p /disk/admin/modules/firecracker
 	sysctl -qw net.ipv4.ip_forward=1
 	nft list table ip fcnat >/dev/null 2>&1 || nft -f - << EOF
 table ip fcnat {
@@ -500,7 +497,7 @@ MODULES=/usr/local/modules/_core_/web/assets/modulesdefault.json
 META=/usr/local/modules/_core_/web/assets/modulesmeta.json
 TIMEOUT=30
 if [ -n "$CLOUD" ]; then
-	# In scenario server: one folder, socket and unit per module of each cloud
+	# In scenario server: one folder, API socket and unit per module of each cloud
 	[ -f "/var/virtualization/cloud/$CLOUD/haproxy" ] || { echo "Unknown cloud $CLOUD"; exit 1; }
 	DIR="/var/virtualization/cloud/$CLOUD/$MODULE"
 	UNIT="fc-$CLOUD-$MODULE"
@@ -510,14 +507,17 @@ if [ -n "$CLOUD" ]; then
 		TIMEOUT=60
 	fi
 	IMG=/var/virtualization/img
-	SOCKET="$DIR/firecracker.socket"
 else
 	[ "$MODULE" = "_os_" ] && { echo "_os_ container of scenario server (-u)"; exit 1; }
 	DIR="/disk/admin/modules/$MODULE"
 	IMG=/disk/fs/img
-	SOCKET=/disk/admin/modules/firecracker/firecracker.socket
 	UNIT="fc-$MODULE"
 fi
+# One API socket per container: several run at the same time
+SOCKET="$DIR/firecracker.socket"
+# One action at a time per container: an idle suspend (-S) during a poweroff would snapshot a VM shutting down
+exec 9> "/run/lock/$UNIT.lock"
+flock 9
 
 # From here, ENGINE is the engine of the existing container, NEW_ENGINE the one of a creation
 NEW_ENGINE=$ENGINE
