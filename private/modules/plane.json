@@ -26,6 +26,39 @@
 		"Linear"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/index.html",
+					"form": "form",
+					"arg1": "input[id=email]",
+					"arg2": "input[id=password]",
+					"arg3": "button[type=submit]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/auth/email-check/",
+					"arg1": "email",
+					"arg2": "",
+					"val1": 1,
+					"val2": 4
+				},
+				{
+					"url": "/auth/sign-in/",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/$",
+			"^/index.html$"
+		],
 		"enabled": true,
 		"hibernation": true,
 		"localPort": 9542,
