@@ -40,6 +40,8 @@ for I in $(seq 60); do
 done
 curl -s -X POST -H "Content-Type: application/json" http://127.0.0.1:8174/auth/register -d "{\"firstName\":\"Admin\",\"lastName\":\"${CLOUDNAME}\",\"username\":\"admin\",\"email\":\"${EMAIL}\",\"password\":\"${PASSWD}\"}"
 echo
+# The web app shows its first-user form while firstUserAccess is true (cleared by that form only)
+su admin -c "sqlite3 /disk/admin/modules/palmr/prisma/palmr.db \"UPDATE app_configs SET value='false' WHERE key='firstUserAccess'\""
 
 echo "{\"email\":\"${EMAIL}\", \"username\":\"admin\", \"password\":\"${PASSWD}\"}" > /disk/admin/modules/_config_/palmr.json
 chown admin:admin /disk/admin/modules/_config_/palmr.json
