@@ -3,13 +3,12 @@ $module = $_GET["m"] ?? "";
 if (!preg_match("/^[0-9a-z_]+$/", $module))
 	$module = "";
 
-// Image of a separateSquashfs module not on the disk yet: this page downloads it through better-auth (/_app_/auth/img), then reloads
-// Without _os_.img the initramfs booted _osfull_.img, which holds every module: nothing to download
+// separateSquashfs module not in /usr/local/modules (not in _os_.img, or added after the distribution of _osfull_.img): this page
+// downloads its image through better-auth (/_app_/auth/img), then reloads. Empty folder: the mount point left by img.sh, not mounted
 $download = false;
-if ($module != "" && file_exists("/disk/fs/img/_os_.img")) {
+if ($module != "") {
 	$modulesDefault = json_decode(@file_get_contents("/usr/local/modules/_core_/web/assets/modulesdefault.json"), true);
-	$elModule = $modulesDefault[$module] ?? [];
-	if (($elModule["separateSquashfs"] ?? false) === true && !file_exists("/disk/fs/img/" . $module . "-" . ($elModule["version"] ?? "") . ".img"))
+	if (($modulesDefault[$module]["separateSquashfs"] ?? false) === true && count(@scandir("/usr/local/modules/" . $module) ?: []) <= 2)
 		$download = true;
 }
 

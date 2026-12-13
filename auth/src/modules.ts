@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync, existsSync, readFileSync, renameSync, chmodSync, statSync } from "fs";
+import { mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync, renameSync, chmodSync, statSync } from "fs";
 import { execFile, spawn } from "child_process";
 import { createInterface } from "readline";
 import { pbkdf2Sync, X509Certificate } from "crypto";
@@ -331,9 +331,15 @@ Code commented: only for prowlarr
 	modulesWaking.delete(name);
 }
 
-// Without _os_.img the initramfs booted _osfull_.img, which holds every module
+// separateSquashfs module not in /usr/local/modules
 function imgMissing(name: string, elModule): boolean {
-	return elModule?.separateSquashfs === true && existsSync(imgPath + "_os_.img") && !existsSync(imgPath + name + "-" + elModule.version + ".img");
+	if (elModule?.separateSquashfs !== true)
+		return false;
+	try {
+		return readdirSync("/usr/local/modules/" + name).length === 0;
+	} catch {
+		return true;
+	}
 }
 
 // Token sent by starting.php with its wake: the page passed the permissions of the module in Apache2, its EventSource can follow the download

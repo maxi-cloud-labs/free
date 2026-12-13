@@ -404,10 +404,13 @@ motor() {
 		MEM=$V
 		RUN=$(jq -r --arg m "$MODULE" '.[$m].container.run // empty' "$MODULES")
 		[ -n "$RUN" ] || { echo "No container.run for $MODULE"; exit 1; }
+		I="$IMG/$MODULE-$(jq -r --arg m "$MODULE" '.[$m].version' "$MODULES").img"
 		if [ -f "$IMG/_os_.img" ]; then
-			IMAGES="$IMG/_os_.img $IMG/$MODULE-$(jq -r --arg m "$MODULE" '.[$m].version' "$MODULES").img"
+			IMAGES="$IMG/_os_.img $I"
 		else
 			IMAGES="$IMG/_osfull_.img"
+			# A module added after the distribution of _osfull_.img: its image over it
+			[ -f "$I" ] && IMAGES="$IMAGES $I"
 		fi
 	fi
 	for I in $IMAGES; do
