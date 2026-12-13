@@ -26,6 +26,32 @@
 		"WeTransfer"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/auth/signIn",
+					"form": "form",
+					"arg1": "input[type=text]",
+					"arg2": "input[type=password]",
+					"arg3": "button[type=submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/api/auth/signIn",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/auth/signIn$"
+		],
+		"config": true,
 		"enabled": true,
 		"hibernation": true,
 		"localPort": 9540,
