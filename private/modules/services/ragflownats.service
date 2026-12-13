@@ -7,6 +7,8 @@ OnFailure=notify-failure@%n.service
 
 [Service]
 Restart=on-failure
+# nats-server exits 1 after a clean shutdown on SIGTERM
+SuccessExitStatus=1
 RestartMode=direct
 Type=simple
 StandardOutput=inherit
