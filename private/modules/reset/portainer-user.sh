@@ -33,8 +33,10 @@ echo "Doing portainer user"
 CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 PASSWD=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 12 1)
 data="{\"Username\":\"${CLOUDNAME}\", \"Password\":\"${PASSWD}\"}"
-response=`curl -sS -X POST "${URL}/api/users/admin/init" -H "Content-Type: application/json" -d "$data"`
-#echo $reponse
+curl -sS -X POST "${URL}/api/users/admin/init" -H "Content-Type: application/json" -d "$data" | grep -q '"Username"' || echo "portainer: admin init failed"
+# The local docker (socket of the docker module, admin is in the docker group): no environment wizard after the login
+JWT=$(curl -sS -X POST "${URL}/api/auth" -H "Content-Type: application/json" -d "$data" | jq -r .jwt)
+curl -sS -o /dev/null -X POST "${URL}/api/endpoints" -H "Authorization: Bearer ${JWT}" -F Name=local -F EndpointCreationType=1
 
 echo "{\"username\":\"${CLOUDNAME}\", \"password\":\"${PASSWD}\"}" > /disk/admin/modules/_config_/portainer.json
 

@@ -13,7 +13,8 @@ StandardOutput=inherit
 StandardError=inherit
 RestartSec=5s
 User=admin
-ExecStart=/usr/local/modules/portainer/portainer --data "/disk/admin/modules/portainer" --http-enabled --bind=:8115 --bind-https "127.0.0.1:19443" --tunnel-port=8116
+# --no-setup-token: the admin is made by the reset (portainer-user.sh) as soon as the API answers
+ExecStart=/usr/local/modules/portainer/portainer --data "/disk/admin/modules/portainer" --http-enabled --bind=127.0.0.1:8115 --bind-https "127.0.0.1:19443" --tunnel-port=8116 --no-setup-token
 
 [Install]
 WantedBy=multi-user.target
