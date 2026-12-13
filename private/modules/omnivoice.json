@@ -25,8 +25,13 @@
 		"Murf AI"
 	],
 	"default": {
+		"container": {
+			"id": 16,
+			"ram": 1024,
+			"storage": 1024,
+			"run": "mkdir -p /disk/admin/modules/omnivoice && chown admin: /disk/admin/modules/omnivoice; su admin -s /bin/sh -c 'cd /disk/admin/modules/omnivoice; export HF_HOME=/disk/admin/modules/omnivoice/hf GRADIO_ANALYTICS_ENABLED=False; exec /usr/local/modules/omnivoice/bin/omnivoice-demo --ip 0.0.0.0 --port 8880 --device cpu --no-asr'"
+		},
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9514,
 		"permissions": [
 			"user"

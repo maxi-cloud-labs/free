@@ -9,6 +9,8 @@ echo "#Reset omnivoice##################"
 systemctl stop omnivoice.service
 rm -rf /disk/admin/modules/omnivoice
 mkdir /disk/admin/modules/omnivoice
+# The model (2.4 GB, downloaded by the first start otherwise: a stop in the middle, idle suspend, leaves it incomplete)
+HF_HOME=/disk/admin/modules/omnivoice/hf /usr/local/modules/omnivoice/bin/hf download k2-fsa/OmniVoice > /dev/null 2>&1 || echo "omnivoice: model download failed"
 
 systemctl start omnivoice.service
 systemctl enable omnivoice.service
