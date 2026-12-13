@@ -25,8 +25,13 @@
 	],
 	"default": {
 		"config": true,
+		"container": {
+			"id": 24,
+			"ram": 512,
+			"storage": 1024,
+			"run": "mkdir -p /disk/admin/modules/piped && chown admin: /disk/admin/modules/piped; su admin -s /bin/sh -c 'cd /disk/admin/modules/piped; exec /usr/bin/java -jar /usr/local/modules/piped/pipedbackend/build/libs/piped-1.0-all.jar' & mkdir -p /disk/admin/modules/piped && chown admin: /disk/admin/modules/piped; su admin -s /bin/sh -c 'cd /disk/admin/modules/piped; export BIND=127.0.0.1:8103; exec /usr/local/bin/piped-proxy'"
+		},
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9541,
 		"path": "/usr/local/modules/piped/dist",
 		"permissions": [
