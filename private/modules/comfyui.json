@@ -26,8 +26,13 @@
 		"Runway"
 	],
 	"default": {
+		"container": {
+			"id": 5,
+			"ram": 768,
+			"storage": 1024,
+			"run": "su admin -s /bin/sh -c 'cd /usr/local/modules/comfyui; exec /usr/local/modules/comfyui/venv/bin/python main.py --listen 0.0.0.0 --port 8164 --cpu --disable-auto-launch --base-directory /disk/admin/modules/comfyui'"
+		},
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9424,
 		"permissions": [
 			"user"
