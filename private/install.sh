@@ -355,6 +355,9 @@ chown -R root:root rootfs
 chown -R admin:admin rootfs/disk/admin
 cp -a rootfs/* /
 rm -rf rootfs
+# admin isn't always 1001 (lpadmin of the base image can take 1001)
+sed -i -e "s/^virtual_uid_maps = static:1001$/virtual_uid_maps = static:$(id -u admin)/" -e "s/^virtual_gid_maps = static:1001$/virtual_gid_maps = static:$(id -g admin)/" /etc/postfix/main.cf
+sed -i -e "s/^default_uid 1001$/default_uid $(id -u admin)/" -e "s/^default_gid 1001$/default_gid $(id -g admin)/" /disk/admin/modules/mtp/umtprd.conf
 chown -R root:root /usr/local
 chown -R ai:ai /home/ai
 chown -R admin:www-data /usr/local/modules/libreqr/css
