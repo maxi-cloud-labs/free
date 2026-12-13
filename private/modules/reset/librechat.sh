@@ -18,7 +18,7 @@ MONGODB_PASSWORD=$(jq -r ".password" /disk/admin/modules/_config_/mongodb.json)
 mongosh --host 127.0.0.1 -u admin --authenticationDatabase admin -p $MONGODB_PASSWORD <<EOF
 use librechatDB
 db.dropDatabase()
-db.dropUser("librechatUser")
+if (db.getUser("librechatUser")) db.dropUser("librechatUser")
 db.createUser({
 	user: "librechatUser",
 	pwd: "${DBPASSMO}",
