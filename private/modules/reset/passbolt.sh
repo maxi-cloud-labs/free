@@ -22,7 +22,7 @@ FLUSH PRIVILEGES;
 EOF
 
 rm -rf /disk/admin/modules/passbolt
-mkdir -p /disk/admin/modules/passbolt/gpg /disk/admin/modules/passbolt/gnupg /disk/admin/modules/passbolt/tmp /disk/admin/modules/passbolt/logs
+mkdir -p /disk/admin/modules/passbolt/gpg /disk/admin/modules/passbolt/gnupg /disk/admin/modules/passbolt/tmp /disk/admin/modules/passbolt/logs /disk/admin/modules/passbolt/jwt
 chmod 700 /disk/admin/modules/passbolt/gnupg
 
 # The server key (no passphrase, as required by Passbolt), in the keyring of the web server
@@ -80,11 +80,19 @@ return [
 EOF
 chmod 640 /disk/admin/modules/passbolt/passbolt.php
 chown -R www-data:admin /disk/admin/modules/passbolt
+# The JWT key pair (what bin/cake passbolt create_jwt_keys does): the install wants the directory not writable by www-data
+J=/disk/admin/modules/passbolt/jwt
+openssl genrsa -out $J/jwt.key 4096 2> /dev/null
+openssl rsa -in $J/jwt.key -outform PEM -pubout -out $J/jwt.pem 2> /dev/null
+chown -R root:www-data $J
+chmod 750 $J
+chmod 640 $J/jwt.key $J/jwt.pem
 
 cd /usr/local/modules/passbolt
-sudo -u www-data bin/cake passbolt install --no-admin --force > /tmp/reset-passbolt-${DATE}.log 2>&1
+# GNUPGHOME: the install checks it before reading the keyring of the config (the home of www-data otherwise)
+sudo -u www-data env GNUPGHOME=/disk/admin/modules/passbolt/gnupg bin/cake passbolt install --no-admin --force > /tmp/reset-passbolt-${DATE}.log 2>&1
 # The admin finishes the registration with the link (browser extension needed), also kept in the config of the module
-LINK=$(sudo -u www-data bin/cake passbolt register_user -u "${EMAIL}" -f "${CLOUDNAME}" -l Admin -r admin 2>&1 | grep -o 'https://[^ ]*setup[^ ]*' | head -n 1)
+LINK=$(sudo -u www-data env GNUPGHOME=/disk/admin/modules/passbolt/gnupg bin/cake passbolt register_user -u "${EMAIL}" -f "${CLOUDNAME}" -l Admin -r admin 2>&1 | grep -o 'https://[^ ]*setup[^ ]*' | head -n 1)
 echo "{\"email\":\"${EMAIL}\", \"setup\":\"${LINK}\", \"dbname\":\"passboltDB\", \"dbuser\":\"passboltUser\", \"dbpass\":\"${DBPASSM}\"}" > /disk/admin/modules/_config_/passbolt.json
 chown admin:admin /disk/admin/modules/_config_/passbolt.json
 

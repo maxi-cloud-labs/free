@@ -11,10 +11,13 @@ mkdir $DIR
 tar -xzf $FILE -C $DIR --strip-components=1
 cd $DIR
 composer -n install --no-dev --optimize-autoloader
-# config/passbolt.php, the server keys, tmp/ and logs/ live in /disk/admin/modules/passbolt, created by reset/passbolt.sh
+# config/passbolt.php, the server and JWT keys, tmp/ and logs/ live in /disk/admin/modules/passbolt, created by reset/passbolt.sh
 rm -rf tmp logs
 ln -sf /disk/admin/modules/passbolt/tmp
 ln -sf /disk/admin/modules/passbolt/logs
 ln -sf /disk/admin/modules/passbolt/passbolt.php config/passbolt.php
 ln -sf /disk/admin/modules/passbolt/gpg/serverkey.asc config/gpg/serverkey.asc
 ln -sf /disk/admin/modules/passbolt/gpg/serverkey_private.asc config/gpg/serverkey_private.asc
+# The JWT key pair of the install (passbolt install writes config/jwt/jwt.key, jwt.pem)
+rm -rf config/jwt
+ln -sf /disk/admin/modules/passbolt/jwt config/jwt
