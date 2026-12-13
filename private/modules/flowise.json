@@ -25,8 +25,39 @@
 		"Microsoft Copilot Studio"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/signin",
+					"form": "form",
+					"arg1": "input[id=username]",
+					"arg2": "input[id=password]",
+					"arg3": "button[type=submit]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/api/v1/auth/login",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/signin$"
+		],
+		"config": true,
+		"container": {
+			"id": 8,
+			"ram": 1280,
+			"storage": 1024,
+			"run": "mkdir -p /disk/admin/modules/flowise && chown admin: /disk/admin/modules/flowise; su admin -s /bin/sh -c 'cd /disk/admin/modules/flowise; export HOST=127.0.0.1 PORT=8137 DATABASE_PATH=/disk/admin/modules/flowise SECRETKEY_PATH=/disk/admin/modules/flowise LOG_PATH=/disk/admin/modules/flowise/logs BLOB_STORAGE_PATH=/disk/admin/modules/flowise/storage DISABLE_FLOWISE_TELEMETRY=true; exec /usr/local/modules/flowise/node_modules/.bin/flowise start'"
+		},
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9451,
 		"permissions": [],
 		"reset": true,
