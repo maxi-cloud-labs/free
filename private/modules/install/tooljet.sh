@@ -41,6 +41,13 @@ cp -a package.json $DIR/
 cp -a plugins/dist plugins/client.js plugins/node_modules plugins/package.json $DIR/plugins/
 cp -a plugins/packages/common $DIR/plugins/packages/
 cp -a frontend/build $DIR/frontend/
+# The server replaces __REPLACE_SUB_PATH__ in the built frontend at each boot (bootstrap.helper.js), which it can't write in
+# the image: done here for no SUB_PATH (as it does: "/" in index.html, "" in the runtime and main scripts)
+B=$DIR/frontend/build
+sed -i 's#__REPLACE_SUB_PATH__/api#/api#g; s#__REPLACE_SUB_PATH__#/#g' $B/index.html
+for F in $(ls $B | grep -E '^(runtime|main)(\.[a-f0-9]+)?\.js$'); do
+	sed -i 's#__REPLACE_SUB_PATH__/api#/api#g; s#__REPLACE_SUB_PATH__##g' "$B/$F"
+done
 cp -a server/package.json server/.version server/node_modules server/templates server/scripts server/dist $DIR/server/
 cd $DIR
 npm install --no-save dotenv@10.0.0 joi@17.4.1 || exit 1

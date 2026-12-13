@@ -26,9 +26,39 @@
 		"Superblocks"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/login",
+					"form": "form",
+					"arg1": "input[id=email]",
+					"arg2": "input[id=password]",
+					"arg3": "button[type=submit]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/api/authenticate",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/login$"
+		],
 		"config": true,
+		"container": {
+			"id": 29,
+			"ram": 1280,
+			"storage": 1024,
+			"run": "su admin -s /bin/sh -c 'cd /usr/local/modules/tooljet/server; export NODE_ENV=production NODE_OPTIONS=--max-old-space-size=2048 MALLOC_ARENA_MAX=2 LISTEN_ADDR=127.0.0.1 PORT=8199; [ -f /disk/admin/modules/tooljet/env ] && set -a && . /disk/admin/modules/tooljet/env && set +a; exec /usr/local/bin/node dist/src/main' & su admin -s /bin/sh -c 'export PGRST_SERVER_HOST=127.0.0.1 PGRST_SERVER_PORT=8200; [ -f /disk/admin/modules/tooljet/env ] && set -a && . /disk/admin/modules/tooljet/env && set +a; exec /usr/local/modules/tooljet/bin/postgrest'"
+		},
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9582,
 		"permissions": [
 			"user"
@@ -51,6 +81,7 @@
 				"path": "/ws"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"tooljet",
 			"tooljetpostgrest"

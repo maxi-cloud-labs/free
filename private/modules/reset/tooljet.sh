@@ -25,6 +25,8 @@ DROP USER IF EXISTS tooljetuser;
 CREATE USER tooljetuser WITH ENCRYPTED PASSWORD '${DBPASSP}' CREATEROLE;
 CREATE DATABASE tooljetdb OWNER tooljetuser;
 CREATE DATABASE tooljetuserdb OWNER tooljetuser;
+\c tooljetdb
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
 \q
 EOF
 
@@ -40,6 +42,8 @@ PG_PORT=5432
 PG_DB=tooljetdb
 PG_USER=tooljetuser
 PG_PASS=${DBPASSP}
+# The databases (and pgcrypto) are made above: tooljetuser has no CREATEDB (create-database.js fails on it otherwise)
+PG_DB_OWNER=false
 TOOLJET_DB=tooljetuserdb
 TOOLJET_DB_HOST=127.0.0.1
 TOOLJET_DB_PORT=5432
