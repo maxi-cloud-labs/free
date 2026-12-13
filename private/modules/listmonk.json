@@ -26,6 +26,31 @@
 		"Mailchimp"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/admin/login",
+					"form": "form",
+					"arg1": "input[id=username]",
+					"arg2": "input[id=password]",
+					"arg3": "button[type=submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/admin/login",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/admin/login$"
+		],
 		"config": true,
 		"enabled": true,
 		"hibernation": true,
