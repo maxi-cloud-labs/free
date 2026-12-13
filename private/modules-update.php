@@ -67,6 +67,8 @@ function cacheGithubUnSerialize($path) {
 
 if (PHP_SAPI !== "cli")
 	exit;
+// QA / debug only: container modules run natively with hibernation instead (modulesdefault.json only)
+$noContainer = false;
 $refreshGithub = $argc == 2 && $argv[1] == "-r";
 if (!file_exists(__DIR__ . "/../build/github.csv"))
 	$refreshGithub = true;
@@ -171,6 +173,10 @@ foreach ($files as $file) {
 			$module["githubLanguage"] = $cacheGithub[$name]["githubLanguage"];
 		}
 	$modulesDefault[$name] = $module["default"];
+	if ($noContainer && isset($modulesDefault[$name]["services"]) && isset($modulesDefault[$name]["container"])) {
+		unset($modulesDefault[$name]["container"]);
+		$modulesDefault[$name]["hibernation"] = true;
+	}
 	if ($module["web"] == true)
 		$modulesDefault[$name]["web"] = true;
 	// Name of the image /disk/fs/img/<name>-<version>.img (firmware.sh, init.sh, img.sh, container.sh, starting.php): file-name safe
@@ -194,6 +200,8 @@ ksort($modulesStatus);
 foreach ($modulesStatus as $k => $v)
 	printf("\n%s (%d): %s\n", $k, count($v), implode(" ", $v));
 printf("###########################\n");
+if ($noContainer)
+	printf("WARNING: \$Container modules hibernate instead (QA/debug only)\n");
 store(__DIR__ . "/../client/src/assets/modulesmeta.json", $modulesMeta);
 storeC(__DIR__ . "/../client/src/assets/modulesmeta.json.br", $modulesMeta);
 store(__DIR__ . "/../client/src/assets/modulesdefault.json", $modulesDefault);
