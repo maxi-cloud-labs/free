@@ -45,7 +45,7 @@ export async function communicationReceive(data: string, orig: string) {
 	if (typeof action !== "string")
 		return;
 	if (action !== "pam" && action !== "wake")
-		console.log("communicationReceive: " + action + " via " + orig + " (" + data.length + " B)");
+		console.log("communicationReceive: " + action + " via " + orig + " (" + data.slice(0, 16) + ")");
 	if (action === "forward") {
 		if (orig === "app")
 			webSend(el.p);
