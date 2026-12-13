@@ -26,6 +26,32 @@
 		"dbForge Studio for PostgreSQL"
 	],
 	"default": {
+		"addConfigEnd": "<If \"%{THE_REQUEST} =~ m#^GET /login[ ?]#\">\n\t\tHeader set Content-Security-Policy \"script-src 'self' 'unsafe-inline';\"\n\t</If>",
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/login",
+					"form": "form",
+					"arg1": "input[name=email]",
+					"arg2": "input[name=password]",
+					"arg3": "button[name=internal_button]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/authenticate/login",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/login$"
+		],
 		"config": true,
 		"enabled": true,
 		"hibernation": true,
@@ -40,6 +66,7 @@
 				"path": "/"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"pgadmin4"
 		],
