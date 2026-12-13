@@ -1,3 +1,6 @@
 {
-	"data-root": "/disk/admin/modules/docker"
+	"data-root": "/disk/admin/modules/docker",
+	"features": {
+		"containerd-snapshotter": false
+	}
 }
