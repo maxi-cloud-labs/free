@@ -33,6 +33,38 @@
 			"mAxI",
 			"OpenAI"
 		],
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/signin",
+					"form": "form",
+					"arg1": "input[autocomplete=username]",
+					"arg2": "input[type=password]",
+					"arg3": "[type=submit]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/api/auth/check-user",
+					"arg1": "email",
+					"arg2": "email",
+					"val1": 1,
+					"val2": 1
+				},
+				{
+					"url": "/api/auth/sign-in/email",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/signin$"
+		],
 		"config": true,
 		"enabled": true,
 		"hibernation": true,

@@ -48,3 +48,7 @@ rsync -a --exclude .git --exclude tests --exclude e2e ./ $DIR/
 cd $DIR
 rm -f .env
 ln -sf /disk/admin/modules/lobechat/env .env
+# The terms of LobeHub (cloud) asked before the sign-in on every new browser: taken as accepted (the stored answer of
+# AuthAgreement is read as true), the 2-step sign-in form then goes straight from the email to the password
+perl -0pi -e 's/(agreement-accepted:v1`,\w+=\(\)=>\{try\{return )localStorage\.getItem\(\w+\)===`true`/${1}!0/' dist/auth/assets/index.auth-*.js public/_spa-auth/assets/index.auth-*.js
+grep -q 'agreement-accepted:v1`,[A-Za-z]*=()=>{try{return !0' public/_spa-auth/assets/index.auth-*.js || echo "lobechat: agreement patch failed"

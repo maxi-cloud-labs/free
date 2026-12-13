@@ -33,7 +33,11 @@ unset PGPASSWORD
 
 rm -rf /disk/admin/modules/lobechat
 mkdir /disk/admin/modules/lobechat
+# DATABASE_DRIVER node: a local PostgreSQL (neon over TLS otherwise); pg_like: no pg_search extension (ParadeDB)
 cat > /disk/admin/modules/lobechat/env << EOF
+APP_URL=https://lobechat.${PRIMARY}
+DATABASE_DRIVER=node
+FTS_SEARCH_PROVIDER=pg_like
 REDIS_URL=redis://localhost:6379
 REDIS_PREFIX=lobechat
 
@@ -47,17 +51,27 @@ DATABASE_URL=postgres://lobechatuser:${DBPASSP}@127.0.0.1:5432/lobechatdb?sslmod
 
 KEY_VAULTS_SECRET=${KEY_VAULTS_SECRET}
 BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
+AUTH_SECRET=${BETTER_AUTH_SECRET}
 QSTASH_TOKEN=${QSTASH_TOKEN}
 EOF
 
-cd /usr/local/modules/lobechat
-#bun run db:migrate
-
-echo "{\"dbname\":\"lobechatdb\", \"dbuser\":\"lobechatuser\", \"dbpass\":\"${DBPASSP}\"}" > /disk/admin/modules/_config_/lobechat.json
-chown admin:admin /disk/admin/modules/_config_/lobechat.json
-
 chown -R admin:admin /disk/admin/modules/lobechat
+# The migrations (db:migrate of package.json)
+cd /usr/local/modules/lobechat
+su -s /bin/sh admin -c "set -a; . /disk/admin/modules/lobechat/env; set +a; MIGRATION_DB=1 node_modules/.bin/tsx ./scripts/migrateServerDB/index.ts" > /disk/admin/modules/lobechat/migrate.log 2>&1 || echo "lobechat: migrations failed, see /disk/admin/modules/lobechat/migrate.log"
+
 systemctl start lobechat.service
 systemctl enable lobechat.service
+
+# The admin account (the sign-up page) through better-auth
+PASSWD=$(pwgen -s 16 1)
+for I in $(seq 90); do
+	curl -s -o /dev/null -f http://127.0.0.1:3210/signin && break
+	sleep 2
+done
+curl -s -X POST http://127.0.0.1:3210/api/auth/sign-up/email -H "Content-Type: application/json" -H "Origin: https://lobechat.${PRIMARY}" \
+	-d "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"name\":\"${CLOUDNAME}\"}" | grep -q '"user"' || echo "lobechat: admin sign-up failed"
+echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"dbname\":\"lobechatdb\", \"dbuser\":\"lobechatuser\", \"dbpass\":\"${DBPASSP}\"}" > /disk/admin/modules/_config_/lobechat.json
+chown admin:admin /disk/admin/modules/_config_/lobechat.json
 
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 .sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094
