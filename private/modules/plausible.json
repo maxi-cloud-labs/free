@@ -26,6 +26,28 @@
 		"Google Analytics"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/login",
+					"form": "form",
+					"arg1": "input[id=email]",
+					"arg2": "input[id=current-password]",
+					"arg3": "button[type=submit]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/login",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
 		"config": true,
 		"enabled": true,
 		"hibernation": true,

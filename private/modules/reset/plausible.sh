@@ -41,6 +41,10 @@ CREATE DATABASE plausibledb;
 CREATE USER plausibleuser IDENTIFIED WITH sha256_password BY '${DBPASSC}' HOST IP '127.0.0.1';
 GRANT ALL ON plausibledb.* TO plausibleuser;
 GRANT CREATE TEMPORARY TABLE, SOURCES ON *.* TO plausibleuser;
+-- the migrations read system.replicas (clustered table check) and system.parts, and create a function (global)
+GRANT SELECT ON system.replicas TO plausibleuser;
+GRANT SELECT ON system.parts TO plausibleuser;
+GRANT CREATE FUNCTION, DROP FUNCTION ON *.* TO plausibleuser;
 EOF
 
 rm -rf $D
