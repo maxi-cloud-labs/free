@@ -47,5 +47,12 @@ chown admin:admin /disk/admin/modules/_config_/keycloak.json
 chown -R admin:admin /disk/admin/modules/keycloak
 systemctl start keycloak.service
 systemctl enable keycloak.service
+# The first start creates the tables and the bootstrap admin (minutes on a Pi): the reset waits for it, a stop in the
+# middle (idle suspend) leaves a half-migrated database
+for I in $(seq 200); do
+	curl -s -o /dev/null -f http://127.0.0.1:8146/realms/master && break
+	sleep 3
+done
+[ $I = 200 ] && echo "keycloak: first start failed"
 
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 .sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094
