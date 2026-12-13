@@ -26,6 +26,31 @@
 		"Substack"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/login",
+					"form": "form",
+					"arg1": "input[name=alias]",
+					"arg2": "input[name=pass]",
+					"arg3": "input[id=btn-login]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/auth/login",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/login$"
+		],
 		"config": true,
 		"enabled": true,
 		"hibernation": true,
