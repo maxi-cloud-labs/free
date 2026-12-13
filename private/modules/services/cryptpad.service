@@ -1,0 +1,26 @@
+[Unit]
+Description=CryptPad
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+# server.js forks the nodes of infra.js (core, front, storage, http) and kills them on SIGTERM
+ExecStart=/usr/local/bin/node server.js
+WorkingDirectory=/usr/local/modules/cryptpad
+Environment=NODE_ENV=production
+Environment=CRYPTPAD_CONFIG=/disk/admin/modules/cryptpad/config.js
+Environment=CRYPTPAD_CONFIG_INFRA=/disk/admin/modules/cryptpad/infra.js
+# Every document is a file of the datastore
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

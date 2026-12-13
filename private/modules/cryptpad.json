@@ -1,0 +1,60 @@
+{
+	"module": "cryptpad",
+	"name": "CryptPad",
+	"title": "Encrypted Office Suite",
+	"category": "Collaboration",
+	"version": "2026.10.2",
+	"installMethod": "download",
+	"web": true,
+	"database": "",
+	"github": "cryptpad/cryptpad",
+	"description": "An end-to-end encrypted collaborative office suite for documents, spreadsheets, presentations, and shared drives.",
+	"hero": "a glass office desk where a spreadsheet, a letter and a slide float inside soft padlocked bubbles, several colored cursors editing together. private, collaborative, calm",
+	"keywords": [
+		"collaboration",
+		"docx",
+		"e2ee",
+		"office",
+		"presentation",
+		"pptx",
+		"spreadsheet",
+		"xlsx"
+	],
+	"proprietary": [
+		"Google Workspace",
+		"Microsoft 365"
+	],
+	"default": {
+		"addConfigBegin": "AppRemoteUser header\n\tIncludeOptional /disk/admin/modules/cryptpad/apache2.conf",
+		"alias": [
+			"cryptpadsandbox"
+		],
+		"config": true,
+		"enabled": true,
+		"hibernation": true,
+		"localPort": 9607,
+		"permissions": [
+			"public"
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8240,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8240,
+				"path": "/cryptpad_websocket"
+			}
+		],
+		"separateSquashfs": true,
+		"services": [
+			"cryptpad"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
+	}
+}
