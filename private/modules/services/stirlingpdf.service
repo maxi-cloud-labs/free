@@ -7,6 +7,8 @@ OnFailure=notify-failure@%n.service
 
 [Service]
 Restart=on-failure
+# 143: the exit on SIGTERM (stop, idle suspend), not a failure
+SuccessExitStatus=143
 RestartMode=direct
 Type=simple
 StandardOutput=inherit
