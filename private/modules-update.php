@@ -4,23 +4,6 @@ function store($p, $o) {
 	file_put_contents($p, str_replace("    ", "\t", json_encode($o, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) . "\n");
 }
 
-function storeC($p, $o) {
-	$json = json_encode($o, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-	$descriptorspec = [
-		0 => ["pipe", "r"], // stdin
-		1 => ["pipe", "w"], // stdout
-	];
-	$process = proc_open("brotli -q 11 -c", $descriptorspec, $pipes);
-	if (is_resource($process)) {
-		fwrite($pipes[0], $json);
-		fclose($pipes[0]);
-		$compressed = stream_get_contents($pipes[1]);
-		fclose($pipes[1]);
-		proc_close($process);
-		file_put_contents($p, $compressed);
-	}
-}
-
 // Cache GitHub metadata as CSV: header row is "key" followed by every column seen
 function cacheGithubSerialize($path, $array) {
 	$columns = [];
@@ -203,9 +186,7 @@ printf("###########################\n");
 if ($noContainer)
 	printf("WARNING: \$Container modules hibernate instead (QA/debug only)\n");
 store(__DIR__ . "/../client/src/assets/modulesmeta.json", $modulesMeta);
-storeC(__DIR__ . "/../client/src/assets/modulesmeta.json.br", $modulesMeta);
 store(__DIR__ . "/../client/src/assets/modulesdefault.json", $modulesDefault);
-storeC(__DIR__ . "/../client/src/assets/modulesdefault.json.br", $modulesDefault);
 ksort($modulesTranslationTitle);
 ksort($modulesTranslationDescription);
 store(__DIR__ . "/../client/src/assets/i18n/modules-en.json", array( "title" => $modulesTranslationTitle, "description" => $modulesTranslationDescription));
