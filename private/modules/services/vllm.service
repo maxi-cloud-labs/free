@@ -13,7 +13,9 @@ StandardOutput=inherit
 StandardError=inherit
 RestartSec=5s
 User=admin
-ExecStart=/bin/sh -c 'exec /usr/local/modules/vllm/bin/vllm serve "$VLLM_MODEL" --host 127.0.0.1 --port 8165'
+# --enforce-eager: the torch.compile of the model takes more than 10 minutes on the Pi CPU (the start of every wake).
+# --max-model-len: the 40960 of Qwen3 doesn't fit the KV cache space of the env. --dtype float32: no bf16 in the Cortex-A76, float16 is a slow path (12 s a token, 0.6 s in float32)
+ExecStart=/bin/sh -c 'exec /usr/local/modules/vllm/bin/vllm serve "$VLLM_MODEL" --host 127.0.0.1 --port 8165 --enforce-eager --max-model-len 4096 --dtype float32'
 WorkingDirectory=/disk/admin/modules/vllm
 Environment=HF_HOME=/disk/admin/modules/vllm/huggingface
 EnvironmentFile=/disk/admin/modules/vllm/env

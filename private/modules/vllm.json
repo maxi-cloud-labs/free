@@ -26,8 +26,13 @@
 		"Together AI"
 	],
 	"default": {
+		"container": {
+			"id": 31,
+			"ram": 7424,
+			"storage": 1024,
+			"run": "mkdir -p /disk/admin/modules/vllm && chown admin: /disk/admin/modules/vllm; su admin -s /bin/sh -c 'cd /disk/admin/modules/vllm; export HF_HOME=/disk/admin/modules/vllm/huggingface; [ -f /disk/admin/modules/vllm/env ] && set -a && . /disk/admin/modules/vllm/env && set +a; exec /bin/sh -c '\\''exec /usr/local/modules/vllm/bin/vllm serve \"$VLLM_MODEL\" --host 0.0.0.0 --port 8165 --enforce-eager --max-model-len 4096 --dtype float32'\\'''"
+		},
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9593,
 		"permissions": [],
 		"permissionsPublicForbidden": true,

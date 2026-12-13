@@ -24,3 +24,9 @@ for l in z.read(m).decode().splitlines():
 echo "CPU index: $TORCH"
 $DIR/bin/pip install $TORCH --index-url https://download.pytorch.org/whl/cpu
 $DIR/bin/pip install /home/ai/build/$FILE --extra-index-url https://download.pytorch.org/whl/cpu
+# The Pi 5 boots with numa=fake=8 and numa_policy=interleave: 8 nodes of 1 GiB sharing the 4 cores. vLLM checks the KV cache
+# against the free memory of the node of its first core (always short); the memory is the whole RAM, interleaved: its
+# non-NUMA path (system-wide numbers) is used
+F=$(echo $DIR/lib/python3*/site-packages/vllm/utils/cpu_resource_utils.py)
+sed -i 's|meminfo_path = f"/sys/devices/system/node/node{node_id}/meminfo"|meminfo_path = "/nonexistent"  # maxi: fake NUMA of the Pi 5|' "$F"
+grep -q 'maxi: fake NUMA' "$F" || exit 1
