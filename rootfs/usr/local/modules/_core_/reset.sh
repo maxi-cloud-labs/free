@@ -123,8 +123,27 @@ else
 		VERSION=$(jq -r --arg m "$NAME" '.[$m].version // ""' "$PP/web/assets/modulesmeta.json")
 		echo "$(date -Iseconds);$NAME;$VERSION;$DURATION;$RET;$MEM;$ACTIVE/$TOTAL;$ERRORS" >> "$CSV"
 	fi
-	# Only from setup2 (-S) for a hibernation module
-	[ $SETUP = 1 ] && [ "$HIBERNATION" = "true" ] && "$PP/hibernation.sh" -s "$NAME"
+	# Only from setup2 (-S) for a hibernation module, once its http ports answer (180 s at most): stopped while starting,
+	# an app exits in error (OnFailure notification), ignores SIGTERM until the 90 s timeout or leaves a half migrated database
+	if [ $SETUP = 1 ] && [ "$HIBERNATION" = "true" ]; then
+		PORTS=$(jq -r --arg m "$NAME" '.[$m].reverseProxy // [] | map(select(.type == "http")) | .[].port' "$PP/web/assets/modulesdefault.json" | sort -u)
+		I=0
+		while [ $I -lt 180 ]; do
+			OK=1
+			for P in $PORTS; do
+				C=$(curl -s -o /dev/null -w "%{http_code}" --max-time 3 "http://localhost:$P/")
+				[ "$C" = 000 ] && C=$(curl -sk -o /dev/null -w "%{http_code}" --max-time 3 "https://localhost:$P/")
+				case "$C" in 000|502|503|504) OK=0;; esac
+			done
+			for SV in $(jq -r --arg m "$NAME" '.[$m].services // [] | .[]' "$PP/web/assets/modulesdefault.json"); do
+				systemctl is-failed -q "$SV.service" && OK=1
+			done
+			[ $OK = 1 ] && break
+			sleep 2
+			I=$((I + 2))
+		done
+		"$PP/hibernation.sh" -s "$NAME"
+	fi
 	exit $RET
 fi
 
