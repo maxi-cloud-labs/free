@@ -31,8 +31,8 @@
 				{
 					"url": "/ui/login/",
 					"form": "form",
-					"arg1": "input[id=username]",
-					"arg2": "input[id=password]",
+					"arg1": "input:not([type=password])",
+					"arg2": "input[type=password]",
 					"arg3": "button[type=submit]",
 					"val1": 0,
 					"val2": 2
@@ -49,8 +49,13 @@
 			]
 		},
 		"config": true,
+		"container": {
+			"id": 13,
+			"ram": 1024,
+			"storage": 1024,
+			"run": "mkdir -p /disk/admin/modules/litellm && chown admin: /disk/admin/modules/litellm; su admin -s /bin/sh -c 'cd /disk/admin/modules/litellm; [ -f /disk/admin/modules/litellm/env ] && set -a && . /disk/admin/modules/litellm/env && set +a; exec /usr/local/modules/litellm/bin/litellm --host 0.0.0.0 --port 4001 --config /disk/admin/modules/litellm/config.yaml'"
+		},
 		"enabled": true,
-		"hibernation": true,
 		"homepage": "/ui",
 		"localPort": 9486,
 		"permissions": [
