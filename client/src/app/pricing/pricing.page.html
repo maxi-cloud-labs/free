@@ -40,10 +40,10 @@
 					</article>
 					<article class="relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-modernsecond shadow-2xl">
 						<div class="relative aspect-video">
-							<img src="assets/images/offer-p2p.jpg" alt="mAxI Free (p2p)" loading="lazy" class="h-full w-full object-cover">
+							<img src="assets/images/offer-community.jpg" alt="mAxI Free (Community)" loading="lazy" class="h-full w-full object-cover">
 						</div>
 						<div class="flex flex-1 flex-col p-6">
-							<h2 class="text-xl font-semibold">m<span class="font-bold text-red-600">A</span>x<span class="font-[monospace] font-bold text-red-600">I</span> {{L("Free")}} (p2p)</h2>
+							<h2 class="text-xl font-semibold">m<span class="font-bold text-red-600">A</span>x<span class="font-[monospace] font-bold text-red-600">I</span> {{L("Free")}} ({{L("Community")}})</h2>
 							<p class="mt-2 min-h-16 text-sm leading-relaxed text-white/60">{{L("No hardware needed, no credit card. A free trial to discover mAxI.")}}</p>
 							<p class="mt-2"><span class="text-4xl font-bold">$0</span><span class="text-white/60">{{billingPeriod === "year" ? L(" / year") : L(" / month")}}</span></p>
 							<a routerLink="/login" [queryParams]="{ signup:'' }" class="mt-6 block rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-white/10">{{L("Register!")}}</a>
@@ -112,7 +112,7 @@
 								<tr class="border-b border-white/10 text-white">
 									<th scope="col" class="p-4 font-semibold">{{L("Feature")}}</th>
 									<th scope="col" class="p-4 font-semibold">{{L("Free")}} (Pi5)</th>
-									<th scope="col" class="p-4 font-semibold">{{L("Free")}} (p2p)</th>
+									<th scope="col" class="p-4 font-semibold">{{L("Free")}} ({{L("Community")}})</th>
 									<th scope="col" class="p-4 font-semibold">{{L("Plus")}}</th>
 									<th scope="col" class="p-4 font-semibold text-red-300">{{L("Boost")}}</th>
 								</tr>
