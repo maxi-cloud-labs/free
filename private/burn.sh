@@ -62,14 +62,14 @@ fi
 echo 3 > /proc/sys/vm/drop_caches
 dd if=${IMG} of=${OFF} bs=16M oflag=direct status=progress
 sync
-umount ${DISK}*
-umount ${DISK}*
+umount ${DISK}* || umount ${DISK}*
 if [ $COPY_IMG = 1 -o $RESIZE = 1 ]; then
 	echo "Resizing"
 	growpart ${OFF} 2
 	sleep 1
 	resize2fs ${DISK}2
 	#e2fsck -f -p ${DISK}2
+	umount ${DISK}* || umount ${DISK}*
 fi
 if [ $COPY_IMG = 1 ]; then
 	mount ${DISK}2 /tmp/2
@@ -80,8 +80,7 @@ if [ $COPY_IMG = 1 ]; then
 		fi
 	done
 	sync
-	umount ${DISK}*
-	umount ${DISK}*
+	umount ${DISK}* || umount ${DISK}*
 fi
 if [ $EXTRACT = 1 ]; then
 	echo "Extracting"
@@ -92,6 +91,5 @@ if [ $EXTRACT = 1 ]; then
 	rm -rf /tmp/2/fs/
 	cp ../build/img/initramfs_2712.orig /tmp/1/initramfs_2712
 	sync
-	umount ${DISK}*
-	umount ${DISK}*
+	umount ${DISK}* || umount ${DISK}*
 fi
