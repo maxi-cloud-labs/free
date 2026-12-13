@@ -74,6 +74,7 @@ if [ "$CLEAN" = "1" ]; then
 elif [ "$CLEAN" != "0" ]; then
 	rm -f ${DOWNLOAD}/*${CLEAN}*
 fi
+mkdir -p ${DOWNLOAD}
 
 rm -f ${IMG}/partition1.zip
 mount ${DISK}1 /tmp/1
