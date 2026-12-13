@@ -56,6 +56,7 @@ statsPeriod;
 statsData;
 setupUIProgress = 0;
 setupUIDesc = "";
+resetUIModules: string[] = [];
 showTerminal: boolean = true;
 
 constructor(public plt: Platform, private toastr: ToastrService, private router: Router, private navCtrl: NavController, private alertCtrl: AlertController, private menu: MenuController, private translate: TranslateService, public popoverController: PopoverController, private httpClient: HttpClient) {
@@ -668,9 +669,19 @@ async statusRefresh(data) {
 		this.modulesData.forEach((data) => { data["notReady"] = 0; });
 		this.presentToast("First-time setup is now complete!", "success", { timeout:0 });
 	} else if (data.module && data.state === "start") {
-		this.setupUIDesc = "module: " + data.module;
-		this.modulesData[this.modulesDataFindId(data.module)]["notReady"] = 1;
+		if (this.session._core_.info.setup.startsWith("progress")) {
+			this.setupUIDesc = "module: " + data.module;
+			this.modulesData[this.modulesDataFindId(data.module)]["notReady"] = 1;
+		} else {
+			// Reset of a single module: 3 so that a click on it doesn't start another reset
+			if (!this.resetUIModules.includes(data.module))
+				this.resetUIModules.push(data.module);
+			this.modulesData[this.modulesDataFindId(data.module)]["notReady"] = 3;
+		}
+	} else if (data.module && data.state === "error") {
+		this.resetUIModules = this.resetUIModules.filter(m => m !== data.module);
 	} else if (data.module && data.state === "finish") {
+		this.resetUIModules = this.resetUIModules.filter(m => m !== data.module);
 		this.modulesData[this.modulesDataFindId(data.module)]["notReady"] = 0;
 		if (!this.session._core_.info.setup.startsWith("progress"))
 			this.presentToast("The module '" + this.modulesData[this.modulesDataFindId(data.module)].name + "' is now ready.", "success");

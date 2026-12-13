@@ -163,6 +163,17 @@
 	</div>
 </aside>
 }
+<!-- Setup banner begin -->
+@if (global.setupUIProgress != 0 || global.resetUIModules.length) {
+<div class=" relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen bg-yellow-600 px-4 py-2 mb-2 text-center text-sm font-medium text-white">
+	@if (global.setupUIProgress != 0) {
+	<span>{{LG("First-time setup in progress")}} ({{global.setupUIProgress}}%) — {{global.setupUIDesc}}</span>
+	} @else {
+	<span>{{LG("App reset in progress")}}: {{global.resetUIModules.join(", ")}}</span>
+	}
+</div>
+}
+<!-- Setup banner end -->
 <header (window:keydown.escape)="showSidebar = false; showUserMenu = false; showDemoMenu = false" class="relative flex flex-wrap items-center gap-2 sm:gap-3 px-4 py-4 text-white sm:px-6 lg:flex-nowrap lg:px-8">
 	@if (PreBuyExperience == false) {
 	<button type="button" (click)="showSidebar = !showSidebar" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-modernsecond transition-colors hover:bg-modernthird cursor-pointer">

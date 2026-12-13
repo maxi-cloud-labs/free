@@ -13,6 +13,7 @@ import { sendMagicLinkEmail, sendVerificationEmail, sendPasswordResetVerificatio
 import { folderAndChildren } from "./tree";
 import { communicationReceive } from "./communication";
 import { modulesInitA2o } from "./modules";
+import { broadcast } from "./websocket";
 import { webPath, jsonRead } from "./common";
 import Database from "better-sqlite3";
 import "dotenv/config";
@@ -518,12 +519,15 @@ function extraEndpoints(): BetterAuthPlugin {
 					return Response.json({ status:"error" }, { status:200 });
 				let ret = false;
 				let output = "";
+				// Every browser and the app learn that the module is being reset, not only the caller
+				broadcast({ a:"status", module:ctx.body.module, state:"start" });
 				try {
 					output = (await execFileAsync("sudo", [RESET, "-d", ctx.body.module], { maxBuffer:64 * 1024 * 1024 })).stdout;
 					ret = true;
 				} catch (e) {
 					output = (e as { stdout?: string }).stdout ?? "";
 				}
+				broadcast({ a:"status", module:ctx.body.module, state:ret ? "finish" : "error" });
 				return Response.json({ status:ret ? "success" : "error", log:output }, { status:200 });
 			}),
 
