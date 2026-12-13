@@ -26,14 +26,18 @@
 		"Relevance AI"
 	],
 	"default": {
+		"config": true,
+		"container": {
+			"id": 6,
+			"ram": 2560,
+			"storage": 1024,
+			"run": "su admin -s /bin/sh -c 'cd /usr/local/modules/dify/api; export MALLOC_ARENA_MAX=2 PYTHONDONTWRITEBYTECODE=1; [ -f /disk/admin/modules/dify/env ] && set -a && . /disk/admin/modules/dify/env && set +a; exec /usr/local/modules/dify/api/.venv/bin/gunicorn --bind 0.0.0.0:8215 --workers 1 --worker-class geventwebsocket.gunicorn.workers.GeventWebSocketWorker --worker-connections 10 --timeout 200 app:app' & su admin -s /bin/sh -c 'cd /usr/local/modules/dify/api; export MALLOC_ARENA_MAX=2 PYTHONDONTWRITEBYTECODE=1; [ -f /disk/admin/modules/dify/env ] && set -a && . /disk/admin/modules/dify/env && set +a; exec /usr/local/modules/dify/api/.venv/bin/celery -A celery_entrypoint.celery worker -P gevent -c 1 --loglevel WARNING -Q api_token,dataset,dataset_summary,priority_dataset,priority_pipeline,pipeline,mail,human_input_delivery,human_input_contact_sync,ops_trace_v2,app_deletion,app_rbac,plugin,workflow_storage,conversation,workflow,schedule_poller,schedule_executor,triggered_workflow_dispatcher,trigger_refresh_publisher,trigger_refresh_executor,retention,workflow_based_app_execution,knowledge_fs_lifecycle' & su admin -s /bin/sh -c 'cd /usr/local/modules/dify/api; export MALLOC_ARENA_MAX=2 PYTHONDONTWRITEBYTECODE=1; [ -f /disk/admin/modules/dify/env ] && set -a && . /disk/admin/modules/dify/env && set +a; exec /usr/local/modules/dify/api/.venv/bin/celery -A app.celery beat --loglevel WARNING -s /disk/admin/modules/dify/celerybeat-schedule' & su admin -s /bin/sh -c 'cd /usr/local/modules/dify/web; export NODE_ENV=production HOSTNAME=127.0.0.1 PORT=8216 NEXT_TELEMETRY_DISABLED=1; [ -f /disk/admin/modules/dify/env.web ] && set -a && . /disk/admin/modules/dify/env.web && set +a; exec /bin/sh /usr/local/modules/dify/web/entrypoint.sh' & mkdir -p /disk/admin/modules/dify/plugin && chown admin: /disk/admin/modules/dify/plugin; su admin -s /bin/sh -c 'cd /disk/admin/modules/dify/plugin; export GIN_MODE=release; [ -f /disk/admin/modules/dify/env.plugin ] && set -a && . /disk/admin/modules/dify/env.plugin && set +a; exec /usr/local/modules/dify/bin/plugin-daemon' & sh -c 'cd /usr/local/modules/dify/sandbox; export GIN_MODE=release; [ -f /disk/admin/modules/dify/env.sandbox ] && set -a && . /disk/admin/modules/dify/env.sandbox && set +a; exec /usr/local/modules/dify/sandbox/main'"
+		},
 		"enabled": true,
 		"localPort": 9429,
 		"permissions": [
 			"user"
 		],
-		"separateSquashfs": true,
-		"config": true,
-		"hibernation": true,
 		"reset": true,
 		"reverseProxy": [
 			{
@@ -87,6 +91,7 @@
 				"path": "/"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"difyapi",
 			"difyworker",
