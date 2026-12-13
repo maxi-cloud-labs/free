@@ -26,6 +26,32 @@
 	],
 	"default": {
 		"addLineInDirectory": "AllowOverride FileInfo",
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/index.php",
+					"form": "form",
+					"arg1": "input[id=username]",
+					"arg2": "input[id=password]",
+					"arg3": "button[id=login]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/index.php",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/admin$",
+			"^/index.php$"
+		],
 		"config": true,
 		"enabled": true,
 		"localPort": 9565,
