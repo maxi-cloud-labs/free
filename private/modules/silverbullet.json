@@ -26,6 +26,31 @@
 		"Obsidian"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/.auth/central/login",
+					"form": "form[id=login]",
+					"arg1": "input[id=username]",
+					"arg2": "input[id=password]",
+					"arg3": "[type=submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/.auth/central/local",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/\\.auth/central/login$"
+		],
 		"enabled": true,
 		"hibernation": true,
 		"localPort": 9569,
