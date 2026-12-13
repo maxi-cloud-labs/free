@@ -27,6 +27,15 @@ P=/home/ai/build/cache/pnpm-12.16.1
 [ -x $P/node_modules/.bin/pnpm ] || (cd /home/ai/build && npm install --prefix $P --no-save pnpm@12.16.1) || exit 1
 PNPM=$P/node_modules/.bin/pnpm
 $PNPM install --frozen-lockfile || exit 1
+# ClickHouse 26.8 sets enable_block_number_column/enable_block_offset_column only at the creation of a table (0048 alters
+# them: "can be set only when the table is created"): scores and dataset_run_items_rmt are created with them, 0048 does nothing.
+# In the canonical templates: the reset (clickhouse/scripts/up.sh) renders them, each one must keep its cluster placeholder
+U=packages/shared/clickhouse/migrations/canonical
+printf 'SETTINGS enable_block_number_column = 1, enable_block_offset_column = 1;\n' >> $U/0003_scores.up.sql
+sed -i 's/^ORDER BY (project_id, dataset_id, dataset_run_id, id);/ORDER BY (project_id, dataset_id, dataset_run_id, id)\nSETTINGS enable_block_number_column = 1, enable_block_offset_column = 1;/' $U/0024_dataset_run_items.up.sql
+grep -q enable_block_number_column $U/0024_dataset_run_items.up.sql || exit 1
+printf "%s\n" "-- Nothing (maxi): {CLICKHOUSE_CLUSTER_CLAUSE}" "SELECT 1;" > $U/0048_enable_block_columns_on_scores_and_dataset_run_items.up.sql
+printf "%s\n" "-- Nothing (maxi): {CLICKHOUSE_CLUSTER_CLAUSE}" "SELECT 1;" > $U/0048_enable_block_columns_on_scores_and_dataset_run_items.down.sql
 node ./packages/shared/clickhouse/scripts/prepare-migrations.mjs materialize ./packages/shared/clickhouse/migrations || exit 1
 rm -f web/src/middleware.ts
 DOCKER_BUILD=1 pnpm_config_verify_deps_before_run=false NEXT_TELEMETRY_DISABLED=1 NEXT_MANUAL_SIG_HANDLE=true CI=true NODE_OPTIONS=--max-old-space-size=4096 \
@@ -42,7 +51,9 @@ cp -a packages/shared/prisma packages/shared/clickhouse $DIR/packages/shared/
 cp -a packages/shared/scripts/cleanup.sql $DIR/packages/shared/scripts/
 # Worker: production deploy, with the generated prisma client of the build (as worker/Dockerfile)
 $PNPM --filter worker deploy --prod $DIR/worker || exit 1
-C=$(find node_modules/.pnpm -path '*/node_modules/@prisma/client' -type d | head -n 1)
+# the @prisma/client next to the generated client (the others have the stub .prisma/client of the package)
+C=$(dirname "$(dirname "$(dirname "$(grep -l "Prisma.ModelName" node_modules/.pnpm/*/node_modules/.prisma/client/index.js | head -n 1)")")")/@prisma/client
+[ -d "$C" ] || exit 1
 DC=$(find $DIR/worker/node_modules/.pnpm -path '*/node_modules/@prisma/client' -type d | head -n 1)
 if [ -n "$C" ] && [ -n "$DC" ]; then
 	rm -rf "$DC" "$(dirname "$(dirname "$DC")")/.prisma"

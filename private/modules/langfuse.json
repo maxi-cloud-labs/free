@@ -26,9 +26,39 @@
 		"Weights & Biases Weave"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/auth/sign-in",
+					"form": "form",
+					"arg1": "input:not([type=password])",
+					"arg2": "input[type=password]",
+					"arg3": "button[type=submit]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/api/auth/callback/credentials",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/auth/sign-in$"
+		],
 		"config": true,
+		"container": {
+			"id": 12,
+			"ram": 2304,
+			"storage": 1024,
+			"run": "su admin -s /bin/sh -c 'cd /usr/local/modules/langfuse; export NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 NEXT_MANUAL_SIG_HANDLE=true MALLOC_ARENA_MAX=2 HOSTNAME=127.0.0.1 PORT=8197; [ -f /disk/admin/modules/langfuse/env ] && set -a && . /disk/admin/modules/langfuse/env && set +a; exec /usr/local/bin/node web/server.js --keepAliveTimeout 110000' & su admin -s /bin/sh -c 'cd /usr/local/modules/langfuse; export NODE_ENV=production MALLOC_ARENA_MAX=2 HOSTNAME=127.0.0.1 PORT=8198; [ -f /disk/admin/modules/langfuse/env ] && set -a && . /disk/admin/modules/langfuse/env && set +a; exec /usr/local/bin/node worker/dist/index.js'"
+		},
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9479,
 		"permissions": [
 			"user"

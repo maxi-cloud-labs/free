@@ -68,6 +68,8 @@ rm -rf $D/mc
 # The LANGFUSE_INIT_* variables make the organization, project and admin at the first start (instead of the sign-up page)
 cat > $D/env << EOF
 DATABASE_URL=postgresql://langfuseuser:${DBPASSP}@127.0.0.1:5432/langfusedb
+# the schema reads it (web/entrypoint.sh: DATABASE_URL by default)
+DIRECT_URL=postgresql://langfuseuser:${DBPASSP}@127.0.0.1:5432/langfusedb
 NEXTAUTH_URL=https://langfuse.${PRIMARY}
 NEXTAUTH_SECRET=$(openssl rand -base64 32)
 SALT=$(openssl rand -base64 32)
