@@ -4,11 +4,10 @@
 
 # As lifecycle/container/Dockerfile of the project, natively: the web UI (pnpm), the rust server (rustup toolchain of rust-toolchain.toml),
 # then the python venv (uv, python 3.14 of the python module) synced directly in $DIR, where the workspace packages are installed as editable
-V=${VERSION#version/}
-FILE=authentik-${V}.tar.gz
+FILE=authentik-${VERSION}.tar.gz
 B=/home/ai/build/$MODULE
 cd /home/ai/build
-WGET https://github.com/goauthentik/authentik/archive/refs/tags/${VERSION}.tar.gz $FILE
+WGET https://github.com/goauthentik/authentik/archive/refs/tags/version/${VERSION}.tar.gz $FILE
 WGET https://github.com/astral-sh/uv/releases/download/0.13.4/uv-aarch64-unknown-linux-gnu.tar.gz uv-0.13.4-aarch64.tar.gz
 rm -rf $B
 mkdir $B

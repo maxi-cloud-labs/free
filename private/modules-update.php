@@ -117,6 +117,9 @@ foreach ($files as $file) {
 		$errorMsg[] = sprintf("Error reset: %s\n", $name);
 	if (isset($module["default"]["setup"]) && !isset($module["default"]["setupDependencies"]))
 		$errorMsg[] = sprintf("Error setup: %s\n", $name);
+	// The version names the image /disk/fs/img/<name>-<version>.img (firmware.sh, img.sh, container.sh, better-auth): file-name safe
+	if (!preg_match("/^[A-Za-z0-9._+-]*$/", $module["version"] ?? ""))
+		$errorMsg[] = sprintf("Error version: %s %s\n", $name, $module["version"]);
 	if (file_exists($modulesPath . "/install/" . $name . ".sh"))
 		array_push($modulesInstall, $name);
 	if (isset($module["default"]["setup"]))
@@ -179,9 +182,6 @@ foreach ($files as $file) {
 	}
 	if ($module["web"] == true)
 		$modulesDefault[$name]["web"] = true;
-	// Name of the image /disk/fs/img/<name>-<version>.img (firmware.sh, init.sh, img.sh, container.sh, starting.php): file-name safe
-	if (isset($module["default"]["separateSquashfs"]))
-		$modulesDefault[$name]["version"] = preg_replace("/[^A-Za-z0-9._+-]/", "_", $module["version"]);
 	foreach($module["keywords"] as $k)
 		$modulesKeywords[$k] =  "";
 	$modulesMeta[$name] = $module;

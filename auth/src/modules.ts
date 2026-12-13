@@ -20,6 +20,7 @@ const imgPath = "/disk/fs/img/";
 const corePath = adminPath + "_config_/_core_.json";
 const modulesPath = adminPath + "_config_/_modules_.json";
 const modulesDefaultPath = webPath + "assets/modulesdefault.json";
+const modulesMetaPath = webPath + "assets/modulesmeta.json";
 
 //Variables
 let inSetup = false;
@@ -377,7 +378,7 @@ export function imgDownload(req, res) {
 	let d = imgDownloads.get(name);
 	if (d === undefined) {
 		const child = spawn("sudo", [IMG_PATH, "-d", name], { stdio:["ignore", "pipe", "inherit"] });
-		const dl:ImgDownload = { child, part:imgPath + name + "-" + elModule.version + ".img.part", size:0, error:"", clients:new Set<any>(), timer:null, interval:null };
+		const dl:ImgDownload = { child, part:imgPath + name + "-" + jsonRead(modulesMetaPath)?.[name]?.version + ".img.part", size:0, error:"", clients:new Set<any>(), timer:null, interval:null };
 		// img.sh prints "size <bytes>", then its error message on failure
 		createInterface({ input:child.stdout }).on("line", (line) => {
 			console.log("img.sh " + name + ": " + line);

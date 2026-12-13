@@ -3,7 +3,7 @@
 	"name": "n8n",
 	"title": "Workflow Automation",
 	"category": "Collaboration",
-	"version": "n8n@2.13.4",
+	"version": "2.13.4",
 	"installMethod": "npm",
 	"web": true,
 	"database": "",

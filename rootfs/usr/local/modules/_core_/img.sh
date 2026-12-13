@@ -6,6 +6,7 @@ if [ "m`id -u`" != "m0" ]; then
 fi
 
 MODULES=/usr/local/modules/_core_/web/assets/modulesdefault.json
+META=/usr/local/modules/_core_/web/assets/modulesmeta.json
 IMG=/disk/fs/img
 OVERLAY=/disk/fs/overlay
 URL=https://maxi.cloud/download
@@ -20,9 +21,9 @@ echo "m:	Mount the image of the module, of every separateSquashfs module without
 exit 0
 }
 
-# name module: <module>-<version>, the image name (version of modulesdefault.json, made file-name safe by modules-update.php)
+# name module: <module>-<version>, the image name (version of modulesmeta.json, file-name safe: checked by modules-update.php)
 name() {
-	echo "$1-$(jq -r --arg m "$1" '.[$m].version // empty' $MODULES)"
+	echo "$1-$(jq -r --arg m "$1" '.[$m].version // empty' "$META")"
 }
 
 # mountOne module: the image holds usr/local/modules/<module> (the layout the containers stack over _os_.img). That folder is the

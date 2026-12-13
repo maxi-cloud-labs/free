@@ -84,7 +84,7 @@ cd ${PP}
 umount /tmp/1
 
 build() {
-	if [ ! -f ${PP}/client/src/assets/modulesmeta.json -o $(find ${PP}/private/modules -type f -printf '%T@ %p\n' | sort -n | tail -1 | cut -d " " -f2-) -nt ${PP}/client/src/assets/modulesmeta.json ]; then
+	if [ ! -f ${PP}/client/src/assets/modulesmeta.json -o $(find ${PP}/private/modules -type f -printf '%T@ %p\n' | sort -n | tail -1 | cut -d " " -f2-) -nt ${PP}/client/src/assets/modulesmeta.json -o ${PP}/private/modules-update.php -nt ${PP}/client/src/assets/modulesmeta.json ]; then
 		php ${PP}/private/modules-update.php
 	else
 		echo "Nothing to update for modules"
@@ -177,7 +177,7 @@ create() {
 	DELTAS=$((DATEFINISHS - DATESTARTS))
 	echo "Squashfs done in $((DELTAS / 60))m $((DELTAS % 60))s"
 	if [ $FULL = 1 ]; then
-		# <module>-<version>.img (version file-name safe in modulesdefault.json) and its sha256: both go to
+		# <module>-<version>.img (version of modulesmeta.json, file-name safe: checked by modules-update.php) and its sha256: both go to
 		# https://maxi.cloud/download/ for the devices without the image (img.sh -d)
 		for MODULE in ${LIST}; do
 			NAME=${MODULE}-$(jq -r --arg m ${MODULE} '.[$m].version' ${ROOTFS}/usr/local/modules/_core_/web/assets/modulesmeta.json)

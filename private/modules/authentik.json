@@ -3,7 +3,7 @@
 	"name": "authentik",
 	"title": "Single Sign-On",
 	"category": "Server",
-	"version": "version/2026.8.5",
+	"version": "2026.8.5",
 	"installMethod": "download",
 	"web": true,
 	"database": "PostgreSQL",

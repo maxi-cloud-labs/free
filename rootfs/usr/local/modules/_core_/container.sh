@@ -404,7 +404,7 @@ motor() {
 		MEM=$V
 		RUN=$(jq -r --arg m "$MODULE" '.[$m].container.run // empty' "$MODULES")
 		[ -n "$RUN" ] || { echo "No container.run for $MODULE"; exit 1; }
-		I="$IMG/$MODULE-$(jq -r --arg m "$MODULE" '.[$m].version' "$MODULES").img"
+		I="$IMG/$MODULE-$(jq -r --arg m "$MODULE" '.[$m].version' "$META").img"
 		if [ -f "$IMG/_os_.img" ]; then
 			IMAGES="$IMG/_os_.img $I"
 		else
@@ -497,6 +497,7 @@ fi
 case "$MODULE" in ""|*[!a-z0-9_]*) echo "Bad module"; exit 1;; esac
 
 MODULES=/usr/local/modules/_core_/web/assets/modulesdefault.json
+META=/usr/local/modules/_core_/web/assets/modulesmeta.json
 TIMEOUT=30
 if [ -n "$CLOUD" ]; then
 	# In scenario server: one folder, socket and unit per module of each cloud
