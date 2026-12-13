@@ -23,6 +23,9 @@ enabled = true
 port    = http,https
 logpath = /var/log/apache2/error.log
 backend = polling
+# Browsers fetch the web manifest (and a service worker update) without the cookies: denied by the module permission on
+# every page load of a PWA module, they aren't failures of the visitor
+ignoreregex = client denied by server configuration: \S*/(?:manifest\.json|[\w.-]*\.webmanifest|service-worker\.js|sw\.js)\b
 
 [apache-badbots]
 enabled = true
