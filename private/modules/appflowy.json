@@ -26,6 +26,32 @@
 		"Notion"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/index.html",
+					"form": "body",
+					"arg1": "input[data-testid=login-email-input]",
+					"arg2": "input[data-testid=password-input]",
+					"arg3": "button[data-testid=login-password-button],button[data-testid=password-submit-button]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/gotrue/token",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/login$",
+			"^/index.html$"
+		],
 		"enabled": true,
 		"localPort": 9409,
 		"permissions": [
