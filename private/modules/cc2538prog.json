@@ -1,0 +1,30 @@
+{
+	"module": "cc2538prog",
+	"name": "cc2538-prog",
+	"title": "Zigbee Flasher",
+	"category": "Developer",
+	"version": "aaa692e",
+	"installMethod": "clone",
+	"web": false,
+	"database": "",
+	"github": "1248/cc2538-prog",
+	"description": "A firmware programmer for flashing Texas Instruments CC2538 chips through their serial bootloader.",
+	"hero": "a small radio chip on a circuit board receiving a beam of glowing firmware from a serial cable. electronic, focused, workbench",
+	"keywords": [
+		"bootloader",
+		"cc2538",
+		"firmware",
+		"flash",
+		"programmer",
+		"serial",
+		"zigbee"
+	],
+	"proprietary": [
+		"TI SmartRF Flash Programmer"
+	],
+	"default": {
+		"cmds": [
+			"/usr/local/bin/cc2538-prog"
+		]
+	}
+}

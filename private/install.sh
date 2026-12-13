@@ -263,18 +263,9 @@ installModulesList() {
 echo "################################"
 echo "Install:Modules Early"
 echo "################################"
-installModulesList "mysql postfix python node"
+# pcpp: needed by the build of _core_
+installModulesList "mysql postfix python node pcpp"
 
-echo "################################"
-echo "pcpp needed by _core_"
-echo "################################"
-cd /home/ai/build
-wget -nv https://files.pythonhosted.org/packages/41/07/876153f611f2c610bdb8f706a5ab560d888c938ea9ea65ed18c374a9014a/pcpp-1.30.tar.gz
-tar -xpf pcpp-1.30.tar.gz
-cd pcpp-1.30
-python3 setup.py install
-
-apt-get -y install libpam-fscrypt mosquitto procmail
 installModulesByType "apt"
 
 installModulesByType "apt-source"
@@ -284,13 +275,6 @@ installModulesByType "deb"
 installModulesByType "install"
 
 installModulesByType "download"
-
-echo "################################"
-echo "devmem2"
-echo "################################"
-cd /home/ai/build
-wget -nv https://bootlin.com/pub/mirror/devmem2.c
-gcc -o /usr/local/bin/devmem2 devmem2.c
 
 echo "################################"
 echo "Some npm Packages"
@@ -308,16 +292,6 @@ cd ..
 git clone https://github.com/Privex/python-helpers
 cd python-helpers
 python3 setup.py install
-cd ../..
-
-echo "################################"
-echo "cc2538-prog"
-echo "################################"
-cd /home/ai/build
-git clone https://github.com/1248/cc2538-prog
-cd cc2538-prog
-make
-cp cc2538-prog /usr/local/bin/
 cd ../..
 
 installModulesByType "npm"

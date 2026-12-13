@@ -1,0 +1,28 @@
+{
+	"module": "devmem2",
+	"name": "devmem2",
+	"title": "Memory Access",
+	"category": "Developer",
+	"version": "",
+	"installMethod": "download",
+	"web": false,
+	"database": "",
+	"github": "",
+	"description": "A low-level tool for reading and writing physical memory addresses to debug hardware registers.",
+	"hero": "a tiny probe touching glowing memory cells on a silicon die under a microscope, hex values floating above. precise, electronic, close-up",
+	"keywords": [
+		"address",
+		"debug",
+		"embedded",
+		"hardware",
+		"memory",
+		"physical",
+		"register"
+	],
+	"proprietary": [],
+	"default": {
+		"cmds": [
+			"/usr/local/bin/devmem2"
+		]
+	}
+}

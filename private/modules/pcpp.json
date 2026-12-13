@@ -1,0 +1,28 @@
+{
+	"module": "pcpp",
+	"name": "pcpp",
+	"title": "C Preprocessor",
+	"category": "Developer",
+	"version": "1.30",
+	"installMethod": "pip",
+	"web": false,
+	"database": "",
+	"github": "ned14/pcpp",
+	"description": "A C99 preprocessor written in pure Python, used to process C headers when building the cloud app.",
+	"hero": "a mechanical python sorting glowing C header scrolls on a workshop bench, expanding macros into streams of code. craftsman, technical, warm",
+	"keywords": [
+		"c",
+		"compiler",
+		"header",
+		"include",
+		"macro",
+		"preprocessor",
+		"python"
+	],
+	"proprietary": [],
+	"default": {
+		"cmds": [
+			"/usr/local/bin/pcpp"
+		]
+	}
+}
