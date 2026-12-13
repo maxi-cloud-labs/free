@@ -25,7 +25,7 @@
 		"Manus"
 	],
 	"default": {
-		"addConfigBegin": "Header set Content-Security-Policy \"script-src 'self' 'unsafe-inline';\"",
+		"addConfigBegin": "Header set Content-Security-Policy \"script-src 'self' 'unsafe-inline';\"\n\t# OpenClaw takes a loopback request with forwarded headers for an unattributable proxy (frpc and Apache are local): none sent\n\tProxyAddHeaders Off\n\tRequestHeader unset X-Forwarded-For\n\tRequestHeader unset X-Forwarded-Host\n\tRequestHeader unset X-Forwarded-Proto\n\tRequestHeader unset X-Forwarded-Server\n\tRequestHeader unset X-Real-IP\n\tRequestHeader unset Forwarded",
 		"autoLogin": {
 			"inject": [
 				{
@@ -52,8 +52,13 @@
 			"^/$"
 		],
 		"config": true,
+		"container": {
+			"id": 19,
+			"ram": 1536,
+			"storage": 1024,
+			"run": "mkdir -p /disk/admin/modules/openclaw && chown admin: /disk/admin/modules/openclaw; su admin -s /bin/sh -c 'cd /disk/admin/modules/openclaw; export OPENCLAW_CONFIG_PATH=/disk/admin/modules/openclaw/openclaw.json OPENCLAW_STATE_DIR=/disk/admin/modules/openclaw; exec /usr/local/modules/openclaw/node_modules/.bin/openclaw gateway --port 18789'"
+		},
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9518,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
