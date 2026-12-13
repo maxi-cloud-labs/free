@@ -13,8 +13,10 @@ PASSWD=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 12 1)
 systemctl stop beszel.service
 rm -rf /disk/admin/modules/beszel
 mkdir -p /disk/admin/modules/beszel
+# The first user of the app and the superuser of PocketBase (/_/), made by the first start (initial-settings migration)
+printf 'USER_EMAIL=%s\nUSER_PASSWORD=%s\n' "${EMAIL}" "${PASSWD}" > /disk/admin/modules/beszel/env
+chmod 600 /disk/admin/modules/beszel/env
 chown -R admin:admin /disk/admin/modules/beszel
-su admin -c "/usr/local/bin/beszel superuser upsert '${EMAIL}' '${PASSWD}' --dir /disk/admin/modules/beszel" > /tmp/reset-beszel-$(date +%s).log 2>&1
 echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\"}" > /disk/admin/modules/_config_/beszel.json
 chown admin:admin /disk/admin/modules/_config_/beszel.json
 systemctl start beszel.service
