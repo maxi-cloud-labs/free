@@ -11,6 +11,7 @@ PRIMARY="${CLOUDNAME}.maxi.cloud"
 EMAIL="admin@${PRIMARY}"
 PASSWD=$(pwgen -s 16 1)
 DBPASSP=$(pwgen -s 16 1)
+TOKEN=$(pwgen -s 60 1)
 D=/disk/admin/modules/authentik
 PORT=8189
 
@@ -53,6 +54,7 @@ AUTHENTIK_EMAIL__FROM=authentik@${PRIMARY}
 AUTHENTIK_EMAIL__TEMPLATE_DIR=${D}/templates
 AUTHENTIK_BOOTSTRAP_PASSWORD=${PASSWD}
 AUTHENTIK_BOOTSTRAP_EMAIL=${EMAIL}
+AUTHENTIK_BOOTSTRAP_TOKEN=${TOKEN}
 EOF
 chmod 600 $D/env
 chown -R admin:admin $D
@@ -63,6 +65,68 @@ for I in $(seq 300); do
 	[ "$(curl -s -m 5 -o /dev/null -w "%{http_code}" http://127.0.0.1:8189/-/health/ready/)" = "200" ] && break
 	sleep 3
 done
+
+# The login flow without shadow DOM (compatibility mode: the autologin reaches the fields) and in one step (the password
+# on the identification stage), through the API with the bootstrap token
+API=http://127.0.0.1:${PORT}/api/v3
+for I in $(seq 60); do
+	PW=$(curl -s -H "Authorization: Bearer ${TOKEN}" "${API}/stages/password/?name=default-authentication-password" | jq -r ".results[0].pk // empty")
+	ID=$(curl -s -H "Authorization: Bearer ${TOKEN}" "${API}/stages/identification/?name=default-authentication-identification" | jq -r ".results[0].pk // empty")
+	[ -n "$PW" ] && [ -n "$ID" ] && break
+	sleep 5
+done
+curl -s -o /dev/null -w "%{http_code}" -X PATCH -H "Authorization: Bearer ${TOKEN}" -H "Content-Type: application/json" "${API}/stages/identification/${ID}/" \
+	-d "{\"password_stage\":\"${PW}\", \"user_fields\":[\"email\", \"username\"]}" | grep -q "^200" || echo "authentik: identification stage failed"
+curl -s -o /dev/null -w "%{http_code}" -X PATCH -H "Authorization: Bearer ${TOKEN}" -H "Content-Type: application/json" "${API}/flows/instances/default-authentication-flow/" \
+	-d "{\"compatibility_mode\":true}" | grep -q "^200" || echo "authentik: flow compatibility mode failed"
+
+# Automatic login of the admin: the flow pages are web components (ShadyDOM hides the fields from the page scripts, no form
+# autologin). /_aklogin.php (the homepage) runs the authentication flow server-side when mod_app has set Remote-User
+# (AppRemoteUser header: the admin only) and gives its session cookie to the browser. The password is in the Apache config
+cat > $D/aklogin.php << 'PHPEOF'
+<?php
+header("Cache-Control: no-store");
+$password = $_SERVER["AKLOGIN_PASSWORD"] ?? "";
+if (empty($_SERVER["HTTP_REMOTE_USER"]) || $password === "") {
+	header("Location: /");
+	exit;
+}
+$url = "http://127.0.0.1:8189/api/v3/flows/executor/default-authentication-flow/?query=next%3D%252F";
+$ch = curl_init();
+curl_setopt_array($ch, [
+	CURLOPT_URL => $url,
+	CURLOPT_RETURNTRANSFER => true,
+	CURLOPT_COOKIEFILE => "",
+	CURLOPT_HTTPHEADER => ["Host: " . $_SERVER["HTTP_HOST"], "Content-Type: application/json"],
+	CURLOPT_TIMEOUT => 20,
+]);
+curl_exec($ch);
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(["component" => "ak-stage-identification", "uid_field" => "akadmin", "password" => $password]));
+curl_exec($ch);
+// The session id changes at login: the last one of the cookie engine
+foreach (curl_getinfo($ch, CURLINFO_COOKIELIST) as $line) {
+	$f = explode("\t", $line);
+	if (count($f) >= 7 && $f[5] === "authentik_session")
+		setcookie("authentik_session", $f[6], ["path" => "/", "secure" => true, "httponly" => true, "samesite" => "Lax"]);
+}
+header("Location: /");
+PHPEOF
+cat > $D/apache2.conf << APACHEEOF
+ProxyPass /_aklogin.php !
+Alias /_aklogin.php $D/aklogin.php
+<Location /_aklogin.php>
+	SetEnv AKLOGIN_PASSWORD ${PASSWD}
+</Location>
+<Directory $D>
+	<Files aklogin.php>
+		Require all granted
+	</Files>
+</Directory>
+APACHEEOF
+chown root:root $D/aklogin.php $D/apache2.conf
+chmod 644 $D/aklogin.php
+chmod 600 $D/apache2.conf
 
 echo "{\"username\":\"akadmin\", \"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"dbname\":\"authentikdb\", \"dbuser\":\"authentikuser\", \"dbpass\":\"${DBPASSP}\"}" > /disk/admin/modules/_config_/authentik.json
 chown admin:admin /disk/admin/modules/_config_/authentik.json
