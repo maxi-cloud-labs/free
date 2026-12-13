@@ -36,6 +36,10 @@ PASSWD=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 12 1)
 
 data="{ \"email\": \"${EMAIL}\", \"name\": \"${CLOUDNAME}\", \"password\": \"${PASSWD}\" }"
 response=`curl -sS -X POST $URL/api/auth/admin-sign-up -H "Content-Type: application/json" -d "$data"`
+# Onboarding done (the wizard of the first login): the server's and the admin's
+TOKEN=$(curl -sS -X POST $URL/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\"}" | jq -r .accessToken)
+curl -sS -o /dev/null -X POST $URL/api/system-metadata/admin-onboarding -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"isOnboarded":true}'
+curl -sS -o /dev/null -X PUT $URL/api/users/me/onboarding -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"isOnboarded":true}'
 
 sed -i -e "s/}/, \"name\":\"${CLOUDNAME}\", \"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\"}/" /disk/admin/modules/_config_/immich.json
 

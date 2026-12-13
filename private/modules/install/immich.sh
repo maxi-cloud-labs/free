@@ -64,8 +64,12 @@ WGET https://download.geonames.org/export/dump/admin2Codes.txt
 WGET https://download.geonames.org/export/dump/cities500.zip
 WGET https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson
 unzip -o cities500.zip
-date --iso-8601=seconds | tr -d "\n" > geodata-date.txt
 rm cities500.zip
+# WGET leaves links into the download cache, which isn't in the image
+for F in *; do
+	[ -L "$F" ] && { cp --remove-destination "$(readlink "$F")" "$F" || exit 1; }
+done
+date --iso-8601=seconds | tr -d "\n" > geodata-date.txt
 
 cd $APP
 
