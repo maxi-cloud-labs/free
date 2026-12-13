@@ -27,6 +27,22 @@
 	],
 	"default": {
 		"addConfigBegin": "AppRemoteUser header\n\tIncludeOptional /disk/admin/modules/ntfy/apache2.conf",
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/login",
+					"form": "form",
+					"arg1": "input[id=username]",
+					"arg2": "input[id=password]",
+					"arg3": "button[type=submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/login$"
+		],
 		"config": true,
 		"enabled": true,
 		"localPort": 9512,

@@ -35,8 +35,10 @@ done
 su admin -c "NTFY_PASSWORD='${PASSWD}' /usr/local/bin/ntfy user --config $D/server.yml add --role=admin '${CLOUDNAME}'" > /dev/null
 TOKEN=$(su admin -c "/usr/local/bin/ntfy token --config $D/server.yml add '${CLOUDNAME}'" 2>&1 | grep -o "tk_[A-Za-z0-9]*")
 [ -n "$TOKEN" ] || echo "ntfy: token creation failed"
-# AppRemoteUser (mod_app) sets Remote-User for the admin only: its requests without credentials get the token
-echo "RequestHeader set Authorization \"Bearer ${TOKEN}\" \"expr=-n req('Remote-User') && -z req('Authorization')\"" > $D/apache2.conf
+# AppRemoteUser (mod_app) sets Remote-User for the admin only: its requests without credentials get the token,
+# as does the sign-in of the web app (POST /v1/account/token with the Basic of the form): the Automatic Login button
+# logs the admin in whatever the form holds
+echo "RequestHeader set Authorization \"Bearer ${TOKEN}\" \"expr=-n req('Remote-User') && (-z req('Authorization') || (%{REQUEST_METHOD} == 'POST' && %{REQUEST_URI} == '/v1/account/token'))\"" > $D/apache2.conf
 chown root:root $D/apache2.conf
 chmod 600 $D/apache2.conf
 echo "{\"username\":\"${CLOUDNAME}\", \"password\":\"${PASSWD}\", \"token\":\"${TOKEN}\"}" > /disk/admin/modules/_config_/ntfy.json
