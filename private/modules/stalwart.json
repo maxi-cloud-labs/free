@@ -3,7 +3,7 @@
 	"name": "Stalwart",
 	"title": "Mail and Collaboration",
 	"category": "Server",
-	"version": "v1.1.0",
+	"version": "v1.2.4",
 	"installMethod": "download",
 	"web": true,
 	"database": "",
