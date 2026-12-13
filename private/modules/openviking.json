@@ -26,6 +26,7 @@
 		"Zep"
 	],
 	"default": {
+		"addConfigBegin": "AppRemoteUser header\n\tIncludeOptional /disk/admin/modules/openviking/apache2.conf",
 		"aiProxy": [
 			"Anthropic",
 			"Claude",
@@ -33,9 +34,40 @@
 			"mAxI",
 			"OpenAI"
 		],
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/studio/",
+					"form": "form",
+					"arg1": "input[name=apiKey]",
+					"arg2": "input[id=setup-adminApiKey]",
+					"arg3": "[type=submit]",
+					"val1": 2,
+					"val2": 2
+				},
+				{
+					"url": "/studio/onboarding",
+					"form": "form",
+					"arg1": "input[name=apiKey]",
+					"arg2": "input[id=setup-adminApiKey]",
+					"arg3": "[type=submit]",
+					"val1": 2,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/studio/$",
+			"^/studio/onboarding$"
+		],
 		"config": true,
+		"container": {
+			"id": 21,
+			"ram": 768,
+			"storage": 1024,
+			"run": "mkdir -p /disk/admin/modules/openviking && chown admin: /disk/admin/modules/openviking; su admin -s /bin/sh -c 'cd /disk/admin/modules/openviking; export HOME=/disk/admin/modules/openviking OPENVIKING_CONFIG_FILE=/disk/admin/modules/openviking/ov.conf; exec /usr/local/modules/openviking/bin/openviking-server'"
+		},
 		"enabled": true,
-		"hibernation": true,
 		"homepage": "/studio/",
 		"localPort": 9522,
 		"permissions": [],

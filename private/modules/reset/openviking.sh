@@ -31,6 +31,10 @@ chown -R admin:admin $D
 systemctl start openviking.service
 systemctl enable openviking.service
 
+# The root key added by Apache to the requests of the logged-in admin (Remote-User): the Studio connects without a key
+echo "RequestHeader set X-API-Key \"${ROOTKEY}\" \"expr=-n req('Remote-User')\"" > $D/apache2.conf
+chown root:root $D/apache2.conf
+chmod 600 $D/apache2.conf
 echo "{\"rootkey\":\"${ROOTKEY}\"}" > /disk/admin/modules/_config_/openviking.json
 chown admin:admin /disk/admin/modules/_config_/openviking.json
 
