@@ -64,7 +64,7 @@
 			}
 		],
 		"services": [
-			"qbittorent"
+			"qbittorrent"
 		],
 		"setup": true,
 		"setupDependencies": []
