@@ -35,7 +35,12 @@ EMAIL="admin@${CLOUDNAME}.maxi.cloud"
 PASSWD=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 12 1)
 
 data="{ \"email\":\"${EMAIL}\", \"firstName\":\"${CLOUDNAME}\", \"lastName\":\"${CLOUDNAME}\", \"password\":\"${PASSWD}\" }"
-response=`curl -sS -X POST $URL/rest/owner/setup -H "Authorization: Bearer $token" -H "Content-Type: application/json" -d "$data"`
+# The page answers before the REST API is ready for the owner: retried until the owner is returned
+for I in $(seq 20); do
+	curl -sS -X POST $URL/rest/owner/setup -H "Content-Type: application/json" -d "$data" | grep -q "\"email\":\"${EMAIL}\"" && break
+	[ $I = 20 ] && echo "n8n: owner setup failed"
+	sleep 3
+done
 
 echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\"}" > /disk/admin/modules/_config_/n8n.json
 
