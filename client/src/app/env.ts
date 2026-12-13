@@ -674,14 +674,14 @@ async statusRefresh(data) {
 			this.modulesData[this.modulesDataFindId(data.module)]["notReady"] = 1;
 		} else {
 			// Reset of a single module: 3 so that a click on it doesn't start another reset
-			if (!this.resetUIModules.includes(data.module))
-				this.resetUIModules.push(data.module);
+			if (!this.resetUIModules.includes(data.name))
+				this.resetUIModules.push(data.name);
 			this.modulesData[this.modulesDataFindId(data.module)]["notReady"] = 3;
 		}
 	} else if (data.module && data.state === "error") {
-		this.resetUIModules = this.resetUIModules.filter(m => m !== data.module);
+		this.resetUIModules = this.resetUIModules.filter(m => m !== data.name);
 	} else if (data.module && data.state === "finish") {
-		this.resetUIModules = this.resetUIModules.filter(m => m !== data.module);
+		this.resetUIModules = this.resetUIModules.filter(m => m !== data.name);
 		this.modulesData[this.modulesDataFindId(data.module)]["notReady"] = 0;
 		if (!this.session._core_.info.setup.startsWith("progress"))
 			this.presentToast("The module '" + this.modulesData[this.modulesDataFindId(data.module)].name + "' is now ready.", "success");
