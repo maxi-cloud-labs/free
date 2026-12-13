@@ -1,0 +1,31 @@
+{
+	"module": "bc",
+	"name": "bc",
+	"title": "Calculator",
+	"category": "Utils",
+	"version": "1.07.1",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "",
+	"description": "An arbitrary-precision calculator language for shell scripts and the terminal.",
+	"hero": "an old mechanical calculator with endless paper tape spilling out long precise numbers. analog, exact, vintage",
+	"keywords": [
+		"arithmetic",
+		"calculator",
+		"decimal",
+		"math",
+		"precision",
+		"scripting",
+		"shell",
+		"terminal"
+	],
+	"proprietary": [
+		"Microsoft Calculator"
+	],
+	"default": {
+		"cmds": [
+			"/usr/bin/bc"
+		]
+	}
+}

@@ -1,0 +1,29 @@
+{
+	"module": "composer",
+	"name": "Composer",
+	"title": "PHP Packages",
+	"category": "Developer",
+	"version": "2.8.8",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "composer/composer",
+	"description": "A dependency manager for PHP that installs and updates project libraries.",
+	"hero": "an orchestra conductor arranging floating PHP packages into a harmonious symphony. musical, orderly, elegant",
+	"keywords": [
+		"autoload",
+		"dependency",
+		"library",
+		"package",
+		"packagist",
+		"php",
+		"project",
+		"version"
+	],
+	"proprietary": [],
+	"default": {
+		"cmds": [
+			"/usr/bin/composer"
+		]
+	}
+}

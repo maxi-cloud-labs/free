@@ -1,0 +1,32 @@
+{
+	"module": "smartmontools",
+	"name": "smartmontools",
+	"title": "Disk Health",
+	"category": "Utils",
+	"version": "7.4",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "smartmontools/smartmontools",
+	"description": "S.M.A.R.T. tools to monitor the health and lifetime of SSDs, NVMe and hard drives.",
+	"hero": "a doctor with a stethoscope listening to a glowing SSD, vital signs displayed on a holographic chart. clinical, caring, precise",
+	"keywords": [
+		"diagnostic",
+		"disk",
+		"health",
+		"monitoring",
+		"nvme",
+		"smart",
+		"ssd",
+		"storage"
+	],
+	"proprietary": [
+		"CrystalDiskInfo",
+		"Hard Disk Sentinel"
+	],
+	"default": {
+		"cmds": [
+			"/usr/sbin/smartctl"
+		]
+	}
+}

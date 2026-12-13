@@ -1,0 +1,32 @@
+{
+	"module": "oathtool",
+	"name": "oathtool",
+	"title": "OTP Generator",
+	"category": "Utils",
+	"version": "2.6.12",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "",
+	"description": "A command-line tool to generate and validate HOTP and TOTP one-time passwords.",
+	"hero": "an hourglass dispensing glowing six-digit codes that dissolve as time runs out. ephemeral, secure, minimal",
+	"keywords": [
+		"2fa",
+		"authentication",
+		"hotp",
+		"otp",
+		"password",
+		"security",
+		"token",
+		"totp"
+	],
+	"proprietary": [
+		"Google Authenticator",
+		"Microsoft Authenticator"
+	],
+	"default": {
+		"cmds": [
+			"/usr/bin/oathtool"
+		]
+	}
+}

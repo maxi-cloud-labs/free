@@ -1,0 +1,29 @@
+{
+	"module": "toilet",
+	"name": "TOIlet",
+	"title": "Color Banners",
+	"category": "Utils",
+	"version": "0.3",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "cacalabs/toilet",
+	"description": "A FIGlet-compatible text banner generator with colors, filters and Unicode fonts.",
+	"hero": "rainbow neon letters glowing and melting in a retro arcade terminal. colorful, whimsical, psychedelic",
+	"keywords": [
+		"art",
+		"ascii",
+		"banner",
+		"color",
+		"font",
+		"terminal",
+		"text",
+		"unicode"
+	],
+	"proprietary": [],
+	"default": {
+		"cmds": [
+			"/usr/bin/toilet"
+		]
+	}
+}

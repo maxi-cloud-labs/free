@@ -1,0 +1,31 @@
+{
+	"module": "lsof",
+	"name": "lsof",
+	"title": "Open Files",
+	"category": "Utils",
+	"version": "4.99.4",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "lsof-org/lsof",
+	"description": "A tool that lists open files, sockets and ports along with the processes holding them.",
+	"hero": "a detective with a magnifying glass tracing threads from locked files back to the processes holding them. investigative, noir, sharp",
+	"keywords": [
+		"debugging",
+		"file",
+		"network",
+		"port",
+		"process",
+		"socket",
+		"system",
+		"terminal"
+	],
+	"proprietary": [
+		"Sysinternals Process Explorer"
+	],
+	"default": {
+		"cmds": [
+			"/usr/bin/lsof"
+		]
+	}
+}

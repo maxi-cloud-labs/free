@@ -1,0 +1,31 @@
+{
+	"module": "qrencode",
+	"name": "qrencode",
+	"title": "QR Generator",
+	"category": "Utils",
+	"version": "4.1.1",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "fukuchi/libqrencode",
+	"description": "A command-line encoder that generates QR codes as PNG, SVG or text in the terminal.",
+	"hero": "a printing press stamping glowing QR codes onto floating paper squares. crisp, graphic, monochrome",
+	"keywords": [
+		"barcode",
+		"encoding",
+		"image",
+		"png",
+		"qrcode",
+		"svg",
+		"terminal",
+		"text"
+	],
+	"proprietary": [
+		"QR Code Generator Pro"
+	],
+	"default": {
+		"cmds": [
+			"/usr/bin/qrencode"
+		]
+	}
+}

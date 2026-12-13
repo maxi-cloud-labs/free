@@ -1,0 +1,30 @@
+{
+	"module": "dos2unix",
+	"name": "dos2unix",
+	"title": "Line Endings",
+	"category": "Utils",
+	"version": "7.5.2",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "",
+	"description": "A converter between DOS/Windows and Unix text file line endings and encodings.",
+	"hero": "a tailor stitching ragged text lines into clean seams, stray carriage returns falling away. neat, careful, crafted",
+	"keywords": [
+		"conversion",
+		"crlf",
+		"encoding",
+		"file",
+		"lineending",
+		"text",
+		"unix",
+		"windows"
+	],
+	"proprietary": [],
+	"default": {
+		"cmds": [
+			"/usr/bin/dos2unix",
+			"/usr/bin/unix2dos"
+		]
+	}
+}

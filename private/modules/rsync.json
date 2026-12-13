@@ -1,0 +1,33 @@
+{
+	"module": "rsync",
+	"name": "rsync",
+	"title": "File Sync",
+	"category": "Utils",
+	"version": "3.4.1",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "RsyncProject/rsync",
+	"description": "A fast incremental file transfer tool for syncing and backing up files locally or over SSH.",
+	"hero": "twin islands linked by a bridge of glowing data streams, only changed fragments flowing across. efficient, calm, precise",
+	"keywords": [
+		"backup",
+		"copy",
+		"delta",
+		"incremental",
+		"mirror",
+		"remote",
+		"ssh",
+		"synchronization"
+	],
+	"proprietary": [
+		"Beyond Compare",
+		"GoodSync",
+		"Robocopy"
+	],
+	"default": {
+		"cmds": [
+			"/usr/bin/rsync"
+		]
+	}
+}

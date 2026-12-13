@@ -1,0 +1,29 @@
+{
+	"module": "figlet",
+	"name": "FIGlet",
+	"title": "ASCII Banners",
+	"category": "Utils",
+	"version": "2.2.5",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "cmatsuoka/figlet",
+	"description": "A program that renders text as large ASCII-art letters for banners and terminal headers.",
+	"hero": "giant letters carved from typewriter characters rising like monuments over a terminal landscape. retro, playful, bold",
+	"keywords": [
+		"art",
+		"ascii",
+		"banner",
+		"font",
+		"letter",
+		"motd",
+		"terminal",
+		"text"
+	],
+	"proprietary": [],
+	"default": {
+		"cmds": [
+			"/usr/bin/figlet"
+		]
+	}
+}

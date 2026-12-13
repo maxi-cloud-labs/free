@@ -1,0 +1,29 @@
+{
+	"module": "socat",
+	"name": "socat",
+	"title": "Socket Relay",
+	"category": "Utils",
+	"version": "1.8.0.3",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "",
+	"description": "A multipurpose relay that connects and forwards data between sockets, files, pipes and devices.",
+	"hero": "a brass switchboard of interlocking pipes routing glowing data between distant ports. mechanical, intricate, steampunk",
+	"keywords": [
+		"forwarding",
+		"network",
+		"pipe",
+		"proxy",
+		"relay",
+		"socket",
+		"tcp",
+		"tunnel"
+	],
+	"proprietary": [],
+	"default": {
+		"cmds": [
+			"/usr/bin/socat"
+		]
+	}
+}

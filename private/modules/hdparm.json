@@ -1,0 +1,32 @@
+{
+	"module": "hdparm",
+	"name": "hdparm",
+	"title": "Disk Parameters",
+	"category": "Utils",
+	"version": "9.65",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "",
+	"description": "A tool to query and tune disk parameters and benchmark storage read speed.",
+	"hero": "a mechanic tuning a gleaming disk engine on a test bench, speed gauges spinning. workshop, technical, fast",
+	"keywords": [
+		"benchmark",
+		"disk",
+		"drive",
+		"performance",
+		"sata",
+		"storage",
+		"terminal",
+		"tuning"
+	],
+	"proprietary": [
+		"CrystalDiskMark",
+		"HD Tune"
+	],
+	"default": {
+		"cmds": [
+			"/usr/sbin/hdparm"
+		]
+	}
+}

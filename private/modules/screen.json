@@ -1,0 +1,29 @@
+{
+	"module": "screen",
+	"name": "GNU Screen",
+	"title": "Terminal Multiplexer",
+	"category": "Utils",
+	"version": "4.9.1",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "",
+	"description": "A terminal multiplexer that keeps shell sessions running after disconnect and splits them into windows.",
+	"hero": "a wall of glowing terminal windows floating in a dark control room, sessions persisting while the operator steps away. resilient, layered, nocturnal",
+	"keywords": [
+		"detach",
+		"multiplexer",
+		"persistence",
+		"session",
+		"shell",
+		"ssh",
+		"terminal",
+		"window"
+	],
+	"proprietary": [],
+	"default": {
+		"cmds": [
+			"/usr/bin/screen"
+		]
+	}
+}

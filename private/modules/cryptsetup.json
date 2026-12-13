@@ -1,0 +1,32 @@
+{
+	"module": "cryptsetup",
+	"name": "cryptsetup",
+	"title": "Disk Encryption",
+	"category": "Utils",
+	"version": "2.7.5",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "",
+	"description": "A tool to create and open LUKS-encrypted disks and partitions with dm-crypt.",
+	"hero": "a massive steel vault door sealing a whole disk, glowing key slots around its rim. fortified, solid, secure",
+	"keywords": [
+		"disk",
+		"dmcrypt",
+		"encryption",
+		"key",
+		"linux",
+		"luks",
+		"partition",
+		"security"
+	],
+	"proprietary": [
+		"Microsoft BitLocker",
+		"VeraCrypt"
+	],
+	"default": {
+		"cmds": [
+			"/usr/sbin/cryptsetup"
+		]
+	}
+}

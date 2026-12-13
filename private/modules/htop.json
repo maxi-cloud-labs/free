@@ -1,0 +1,32 @@
+{
+	"module": "htop",
+	"name": "htop",
+	"title": "Process Viewer",
+	"category": "Utils",
+	"version": "3.4.1",
+	"installMethod": "apt",
+	"web": false,
+	"database": "",
+	"github": "htop-dev/htop",
+	"description": "An interactive process viewer showing CPU, memory and processes in real time.",
+	"hero": "a colorful cockpit dashboard with pulsing bars of CPU and memory, a pilot watching every running process. vivid, live, energetic",
+	"keywords": [
+		"cpu",
+		"kill",
+		"memory",
+		"monitoring",
+		"performance",
+		"process",
+		"system",
+		"terminal"
+	],
+	"proprietary": [
+		"Windows Task Manager",
+		"macOS Activity Monitor"
+	],
+	"default": {
+		"cmds": [
+			"/usr/bin/htop"
+		]
+	}
+}
