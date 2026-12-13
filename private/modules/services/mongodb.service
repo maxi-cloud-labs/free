@@ -14,7 +14,9 @@ StandardError=inherit
 RestartSec=5s
 User=mongodb
 ExecStart=/usr/bin/mongod --config /etc/mongod.conf
-PIDFile=/var/run/mongodb/mongod.pid
+PIDFile=/run/mongodb/mongod.pid
+# A file per collection and index (WiredTiger): the 1024 default is exhausted by Rocket.Chat's indexes (WT_PANIC)
+LimitNOFILE=64000
 
 [Install]
 WantedBy=multi-user.target
