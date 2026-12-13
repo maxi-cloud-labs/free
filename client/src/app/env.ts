@@ -290,7 +290,7 @@ async openModuleClick(event, identifier:number|string) {
 		else if (this.session._core_.info.setup == "done1") {
 			if (this.modulesData[id].notReady == 3)
 				this.presentToast("The module is being set up. Please wait...", "warning");
-			else if (await (this.presentQuestion("First-time setup", "Do you want to setup this module now?", "You will be notified when the module is ready."))) {
+			else {
 				this.presentToast("The setup for the module '" + this.modulesData[id].name + "' has started. You will be notified of completion.", "info", {}, true);
 				this.modulesData[id].notReady = 3;
 				this.refreshUI.next("refresh");
