@@ -45,12 +45,19 @@ installStep() {
 	TOKEN=$(curl -sS -b "$COOKIE_JAR" -c "$COOKIE_JAR" "http://localhost:$PORT/install/$STEP/" | sed -n 's/.*name="csrf_token" value="\([^"]*\)".*/\1/p' | head -n 1)
 	curl -sS -L -o /dev/null -b "$COOKIE_JAR" -c "$COOKIE_JAR" "http://localhost:$PORT/install/$STEP/" --data-urlencode "csrf_token=$TOKEN" "$@"
 }
-installStep language -d new_language=en_US.UTF-8
-installStep currency -d new_currency=USD
-installStep timezone -d new_timezone=America/Los_Angeles
-installStep administrator -d new_admin_first_name=Admin -d new_admin_last_name=Admin -d new_admin_username=admin --data-urlencode "new_admin_email=$EMAIL" --data-urlencode "new_admin_password=$PASSWD" --data-urlencode "new_admin_password_confirmation=$PASSWD"
-installStep email-system --data-urlencode "new_system_email=$EMAIL"
-installStep ready
+# Through Apache (the web installer): checked by its tables and retried, Apache may be reloading during a setup
+for I in 1 2 3; do
+	installStep language -d new_language=en_US.UTF-8
+	installStep currency -d new_currency=USD
+	installStep timezone -d new_timezone=America/Los_Angeles
+	installStep administrator -d new_admin_first_name=Admin -d new_admin_last_name=Admin -d new_admin_username=admin --data-urlencode "new_admin_email=$EMAIL" --data-urlencode "new_admin_password=$PASSWD" --data-urlencode "new_admin_password_confirmation=$PASSWD"
+	installStep email-system --data-urlencode "new_system_email=$EMAIL"
+	installStep ready
+	N=$(mysql --defaults-file=/disk/admin/modules/mysql/conf.txt -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='domainmodDB'")
+	[ "${N:-0}" -gt 0 ] && break
+	[ $I = 3 ] && echo "domainmod: install failed"
+	sleep 10
+done
 rm -f "$COOKIE_JAR"
 
 echo "{\"email\":\"${EMAIL}\", \"username\":\"admin\", \"password\":\"${PASSWD}\", \"dbname\":\"${dbname}\", \"dbuser\":\"${dbuser}\", \"dbpass\":\"${DBPASSM}\"}" > /disk/admin/modules/_config_/domainmod.json
