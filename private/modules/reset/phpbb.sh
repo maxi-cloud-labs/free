@@ -31,7 +31,7 @@ installer:
     board:
         lang: en
         name: Forum of ${CLOUDNAME}
-        description: ""
+        description: Forum of ${CLOUDNAME}
     database:
         dbms: sqlite3
         dbhost: /disk/admin/modules/phpbb/phpbb.sqlite3

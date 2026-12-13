@@ -25,6 +25,28 @@
 		"vBulletin"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/ucp.php",
+					"form": "form[id=login]",
+					"arg1": "input[id=username]",
+					"arg2": "input[id=password]",
+					"arg3": "input[name=login]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/ucp.php",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
 		"config": true,
 		"enabled": true,
 		"followSymLinks": true,
