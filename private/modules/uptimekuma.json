@@ -26,6 +26,7 @@
 		"UptimeRobot"
 	],
 	"default": {
+		"config": true,
 		"enabled": true,
 		"hibernation": true,
 		"localPort": 9591,
