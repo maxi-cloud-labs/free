@@ -287,6 +287,13 @@ export function modulesIdleWatch() {
 		});
 		// Only the modules running something: no sudo (3 journal lines each) every minute when all are already stopped
 		const hibernating = await modulesActive(suspendable((m) => m?.hibernation === true), (name) => children(modulesDefault[name]?.services));
+/*
+Code commented: only for prowlarr
+		const active = await modulesActive(suspendable((m) => m?.hibernation === true), (name) => children(modulesDefault[name]?.services));
+		// A dependency (sonarr for prowlarr) sleeps only once the module using it is stopped
+		const used = new Set(active.flatMap((name) => children(modulesDefault[name]?.setupDependencies)));
+		const hibernating = active.filter((name) => !used.has(name));
+*/
 		if (hibernating.length > 0)
 			await run("sudo", [HIBERNATION_PATH, "-S", "300", ...hibernating]);
 		// In the _os_ container of scenario B the VMs (fc-<module>) are units of the host: container.sh asks it
@@ -303,16 +310,24 @@ export function modulesIdleWatch() {
 export async function moduleWake(name) {
 	if (typeof name !== "string" || !/^[0-9a-z_]+$/.test(name) || modulesWaking.has(name))
 		return;
-	const elModule = jsonRead(modulesDefaultPath)?.[name];
+	const modulesDefault = jsonRead(modulesDefaultPath) ?? {};
+	const elModule = modulesDefault[name];
 	const elModule2 = jsonRead(modulesPath)?.[name];
 	const elEnabled = has(elModule2, "enabled") ? elModule2.enabled : elModule?.enabled;
 	if ((!has(elModule, "container") && elModule?.hibernation !== true) || elEnabled !== true)
 		return;
 	// Two wakes at once would recreate the tap under the VM just started
 	modulesWaking.add(name);
-	// No image (firmware without it, new version): starting.php downloads it first (imgDownload), the reload after it wakes the module
-	if (!imgMissing(name, elModule))
+	if (!imgMissing(name, elModule)) {
+/*
+Code commented: only for prowlarr
+		// Its hibernating dependencies first (sonarr for prowlarr)
+		for (const dep of children(elModule.setupDependencies))
+			if (modulesDefault[dep]?.hibernation === true)
+				await run("sudo", [HIBERNATION_PATH, "-w", dep]);
+*/
 		await run("sudo", [elModule.hibernation === true ? HIBERNATION_PATH : CONTAINER_PATH, "-w", name]);
+	}
 	modulesWaking.delete(name);
 }
 
@@ -406,20 +421,36 @@ async function setupOne(i: number, total: number, name: string, root: number, mo
 	const p = Math.min(99, Math.max(1, Math.floor(i * 100 / total)));
 	logicSetup(name, p);
 	broadcast({ a:"status", progress:p, module:name, state:"start" });
+	// Counted before the reset: a reset that failed or was interrupted (reboot, crash) is tried once more
+	modules[name] = { ...modules[name], setupAttempts:(modules[name]?.setupAttempts ?? 0) + 1 };
+	jsonWrite(modules, modulesPath);
+	// -S: called by the setup, reset.sh then stops a hibernating module so that a full setup doesn't exhaust the RAM
+	const args = [RESET, "-S", "-u", String(root), name];
 	// A failed reset is not done: tried again at the next setup, and not hidden behind a module that depends on it
-	if (await run("sudo", [RESET, "-u", String(root), name]) != 0) {
+	if (await run("sudo", args) != 0) {
 		console.log("Setup " + name + ": failed");
 		broadcast({ a:"status", module:name, state:"error" });
 		return;
 	}
-	modules[name] = { ...modules[name], setupDone:true };
+	delete modules[name].setupAttempts;
+	modules[name].setupDone = true;
 	jsonWrite(modules, modulesPath);
 	if (PERFORMANCE)
 		console.log("Setup " + name + ": " + ((Date.now() - start) / 1000).toFixed(1) + "s");
 }
 
+// Done, or failed or interrupted twice (a reset that reboots the board would loop): skipped by the setup, a reset from
+// the module page still runs it
+const setupSkipped = new Set<string>();
 function setupDone(modules, name: string): boolean {
-	return modules?.[name]?.setupDone === true;
+	if (modules?.[name]?.setupDone === true)
+		return true;
+	if ((modules?.[name]?.setupAttempts ?? 0) < 2)
+		return false;
+	if (!setupSkipped.has(name))
+		console.log("Setup " + name + ": skipped after 2 attempts");
+	setupSkipped.add(name);
+	return true;
 }
 
 async function setupLoop(counter: { i:number }, total: number, _core_, modulesDefault, modules, fqdn: string[], priority: boolean) {

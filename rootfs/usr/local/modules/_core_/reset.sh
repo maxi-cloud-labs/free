@@ -2,9 +2,10 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for setup [-d -h -m -u u -s 0-1 -t t] name"
+echo "Usage for setup [-d -h -s 0-1 -S -t t -u u] name"
 echo "d:	Do dependency"
 echo "h:	Print this usage and exit"
+echo "S:	Called by setup2"
 echo "u u:	Launch as user 0:admin, 1:root, -1:read from json (default)"
 echo "s 0-1:	Enable or disable admin in sudoers"
 echo "t t:	Set time zone"
@@ -20,15 +21,16 @@ USER=-1
 SUDOERS=-1
 TIMEZONE=
 DEPENDENCIES=0
-STOP=0
-while getopts dhmu:s:t: opt
+SETUP=0
+while getopts dhs:St:u: opt
 do
 	case "$opt" in
 		d) DEPENDENCIES=1;;
 		h) helper;;
-		u) USER=$OPTARG;;
 		s) SUDOERS=$OPTARG;;
+		S) SETUP=1;;
 		t) TIMEZONE=$OPTARG;;
+		u) USER=$OPTARG;;
 	esac
 done
 
@@ -72,18 +74,72 @@ fi
 if [ "$USER" = "-1" ]; then
 	USER=`jq -r ".\"$NAME\".setupRoot | if . == true then 1 else 0 end" $PP/web/assets/modulesdefault.json 2> /dev/null`
 fi
-if [ ! -f "$PP/reset/$NAME.sh" ]; then
-	echo "#Doing nothing for $NAME##################"
-else
-	START=$(date +%s)
+resetModule() {
 	if [ "$USER" = "1" ]; then
 		"$PP/reset/$NAME.sh"
 	else
 		su admin -c "$PP/reset/$NAME.sh"
 	fi
+}
+
+if [ ! -f "$PP/reset/$NAME.sh" ]; then
+	echo "#Doing nothing for $NAME##################"
+else
+	CSV=/var/log/_core_/reset.csv
+	START=$(date +%s)
+	if [ -f "$CSV" ]; then
+		mkdir -p /var/log/_core_/reset
+		OUT="/var/log/_core_/reset/$NAME.log"
+		resetModule > "$OUT" 2>&1
+	else
+		resetModule
+	fi
 	RET=$?
-	# QA/dev: time of each reset (dependencies on their own line), only when the file exists (touch it to enable)
-	LOG=/var/log/_core_/reset.csv
-	[ -f "$LOG" ] && echo "$(date -Iseconds);$NAME;$(jq -r --arg m "$NAME" '.[$m].version // ""' "$PP/web/assets/modulesmeta.json");$(($(date +%s) - START));$RET" >> "$LOG"
+	HIBERNATION=$(jq -r --arg m "$NAME" '.[$m].hibernation == true' "$PP/web/assets/modulesdefault.json")
+	# Service(s) of a hibernation module shouldn't start at boot
+	if [ "$HIBERNATION" = "true" ]; then
+		for SV in $(jq -r --arg m "$NAME" '.[$m].services // [] | .[]' "$PP/web/assets/modulesdefault.json"); do
+			systemctl disable -q "$SV.service"
+		done
+	fi
+	if [ -f "$CSV" ]; then
+		DURATION=$(($(date +%s) - START))
+		cat "$OUT"
+		# Stats after a 15s sleep: duration, ret, memory, active/total, output errors
+		sleep 15
+		ACTIVE=0
+		TOTAL=0
+		KB=0
+		for SV in $(jq -r --arg m "$NAME" '.[$m].services // [] | .[]' "$PP/web/assets/modulesdefault.json"); do
+			TOTAL=$((TOTAL + 1))
+			systemctl is-active -q "$SV.service" && ACTIVE=$((ACTIVE + 1))
+			for P in $(cat "/sys/fs/cgroup$(systemctl show -P ControlGroup "$SV.service")/cgroup.procs" 2>/dev/null); do
+				R=$(awk '/^VmRSS:/ { print $2 }' "/proc/$P/status" 2>/dev/null)
+				KB=$((KB + ${R:-0}))
+			done
+		done
+		MEM=$((KB / 1024))
+		ERRORS=$(grep -ciE "error|fatal|traceback|failed|denied|not found" "$OUT")
+		VERSION=$(jq -r --arg m "$NAME" '.[$m].version // ""' "$PP/web/assets/modulesmeta.json")
+		echo "$(date -Iseconds);$NAME;$VERSION;$DURATION;$RET;$MEM;$ACTIVE/$TOTAL;$ERRORS" >> "$CSV"
+	fi
+	# Only from setup2 (-S) for a hibernation module
+	[ $SETUP = 1 ] && [ "$HIBERNATION" = "true" ] && "$PP/hibernation.sh" -s "$NAME"
 	exit $RET
 fi
+
+#Two pieces of code left on the side for prowlarr:
+
+# Wake-up dependencies that hibernate
+#HDEPS=$(jq -r --arg m "$NAME" '. as $all | .[$m].setupDependencies // [] | .[] | select($all[.].hibernation == true)' "$PP/web/assets/modulesdefault.json")
+#for DEP in $HDEPS; do
+#	"$PP/hibernation.sh" -w "$DEP"
+#done
+
+#During setup2, hibernates the dependencies that hibernate
+#if [ $SETUP = 1 ]; then
+#	HDEPS=$(jq -r --arg m "$NAME" '. as $all | .[$m].setupDependencies // [] | .[] | select($all[.].hibernation == true)' "$PP/web/assets/modulesdefault.json")
+#	for DEP in $HDEPS; do
+#		"$PP/hibernation.sh" -s "$DEP"
+#	done
+#fi
