@@ -111,7 +111,8 @@ EOF
 		echo $DATA | jq . > ../rootfs/disk/admin/modules/_config_/_core_.json
 		mkdir -p ../rootfs/disk/admin/modules/betterauth
 		npx auth migrate -y
-		(sleep 3 && ./test.sh -c) &
+		# Wait for the dev server to listen before creating the demo user
+		(curl -s -o /dev/null --retry 60 --retry-delay 1 --retry-connrefused http://localhost:8091/auth/status && ./test.sh -c) &
 	fi
 	npm run dev
 fi
