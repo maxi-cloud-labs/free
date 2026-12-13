@@ -46,7 +46,9 @@ cat > /etc/clickhouse-server/config.d/maxi.xml << EOF
 	<max_thread_pool_size>256</max_thread_pool_size>
 	<background_pool_size>4</background_pool_size>
 	<background_schedule_pool_size>4</background_schedule_pool_size>
-	<background_merges_mutations_concurrency_ratio>2</background_merges_mutations_concurrency_ratio>
+	<!-- 4 x 7 = 28: an ALTER (plausible's migrations) checks the default per-table free entries (20, 25) against this product,
+	not the merge_tree values below. The ratio only lets merges queue on the 4 threads -->
+	<background_merges_mutations_concurrency_ratio>7</background_merges_mutations_concurrency_ratio>
 	<!-- The free entries thresholds must fit in the small pool (sanity check at start) -->
 	<merge_tree>
 		<number_of_free_entries_in_pool_to_execute_mutation>2</number_of_free_entries_in_pool_to_execute_mutation>
