@@ -26,16 +26,57 @@
 		"New Relic"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/accounts/login",
+					"form": "body",
+					"arg1": "input[autocomplete=email]",
+					"arg2": "input[autocomplete=current-password]",
+					"arg3": "button[id=login-form-submit-button]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/identity/login",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/accounts/login$"
+		],
+		"config": true,
+		"container": {
+			"id": 17,
+			"ram": 1024,
+			"storage": 1024,
+			"run": "su admin -s /bin/sh -c 'cd /usr/src/app; export NODE_ENV=production PRODUCTION=true PORT=8220 NODE_OPTIONS=--max-old-space-size=1024 MALLOC_ARENA_MAX=2; [ -f /disk/admin/modules/oneuptime/env ] && set -a && . /disk/admin/modules/oneuptime/env && set +a; exec /usr/local/bin/node --no-node-snapshot --require ../Common/Server/Utils/TsNode/PrecompiledSourceMaps.js Index.js'"
+		},
 		"enabled": true,
 		"localPort": 9516,
 		"permissions": [
 			"user"
 		],
-		"separateSquashfs": true,
-		"config": true,
-		"hibernation": true,
 		"reset": true,
 		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8220,
+				"path": "/identity/",
+				"path2": "/api/identity/"
+			},
+			{
+				"type": "http",
+				"port": 8220,
+				"path": "/notification/",
+				"path2": "/api/notification/"
+			},
 			{
 				"type": "http",
 				"port": 8220,
@@ -47,6 +88,7 @@
 				"path": "/socket.io"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"oneuptime"
 		],
