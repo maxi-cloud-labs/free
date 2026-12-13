@@ -274,6 +274,10 @@ if [ -n "$DNS" ]; then
 	rm -f /mnt/final/etc/resolv.conf
 	printf 'nameserver %s\n' "$DNS" > /mnt/final/etc/resolv.conf
 fi
+# Kept by the new root: switch_root drops the initramfs, the app needs /proc (the $ORIGIN of the loader: java), /dev (vsock)
+mount -o move /dev /mnt/final/dev
+mount -o move /proc /mnt/final/proc
+mount -o move /sys /mnt/final/sys
 if [ "$1" = "systemd" ]; then
 	# Cloud VM: the storage disk plays the role of the rootfs partition of the Pi5, mounted on /disk
 	# The fstab of the image wants LABEL=rootfs and the zram of rpi-swap: neither exists here, systemd would go to emergency mode
