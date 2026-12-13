@@ -24,7 +24,7 @@
 								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Your data never leaves your home")}}</li>
 								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Optional free fair-usage AI when you lend your idle Pi5 CPU")}}</li>
 							</ul>
-							<a href="https://docs.maxi.cloud/#/?id=install-the-free-version" target="_blank" class="mt-auto block rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-white/10">{{L("Download now!")}}</a>
+							<a (click)="download.open()" class="cursor-pointer mt-auto block rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-white/10">{{L("Download now!")}}</a>
 						</div>
 					</article>
 					<article class="relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-modernsecond shadow-2xl">
@@ -74,6 +74,7 @@
 		} @else {
 		<iframe id="iframeLaunch" [src]="safeUrl" class="mt-4 min-h-[calc(100dvh-12rem)] w-full flex-1 border-0 bg-modernsecond"></iframe>
 		}
+		<app-download #download></app-download>
 		<app-footer class="mt-auto"></app-footer>
 	</div>
 </div>

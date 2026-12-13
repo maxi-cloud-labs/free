@@ -45,7 +45,7 @@
 							<h2 class="text-xl font-semibold">m<span class="font-bold text-red-600">A</span>x<span class="font-[monospace] font-bold text-red-600">I</span> {{L("Free")}} (Pi5)</h2>
 							<p class="mt-2 min-h-12 text-sm leading-relaxed text-white/60">{{L("Your Pi5, your cloud, your AI, your sovereignty.")}}</p>
 							<p class="mt-2"><span class="text-4xl font-bold">$0</span><span class="text-white/60">{{L(" / month")}}</span></p>
-							<a href="https://docs.maxi.cloud/#/?id=install-the-free-version" target="_blank" class="mt-6 block rounded-xl bg-white px-4 py-3 text-center text-sm font-semibold text-slate-950 hover:bg-slate-200">{{L("Download now!")}}</a>
+							<a (click)="download.open()" class="cursor-pointer mt-6 block rounded-xl bg-white px-4 py-3 text-center text-sm font-semibold text-slate-950 hover:bg-slate-200">{{L("Download now!")}}</a>
 							<p class="mt-7 text-xs font-semibold uppercase tracking-wider text-white/50">{{L("Choose your AI")}}</p>
 							<ul class="mt-3 space-y-3 text-sm text-white/75">
 								<li><label class="flex cursor-pointer gap-2"><input name="Pi5" type="radio" class="mt-1 accent-red-500"><span><span class="font-semibold text-white">{{L("BYOK")}}</span> - {{L("Bring your own key from your favorite AI provider")}}</span></label></li>
@@ -111,6 +111,7 @@
 				<!-- Compare end -->
 			</div>
 		</main>
+		<app-download #download></app-download>
 		<app-footer class="mt-auto" [PreBuyExperience]=true></app-footer>
 	</div>
 </div>

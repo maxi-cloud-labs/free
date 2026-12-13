@@ -1,0 +1,72 @@
+<ion-modal [isOpen]="isOpen" (didDismiss)="isOpen = false" class="[--background:var(--color-slate-950)] [--color:white] [--border-radius:1rem] [--max-height:90dvh] [--box-shadow:0_25px_50px_-12px_rgb(0_0_0/0.8)]">
+	<ng-template>
+		<div class="w-[min(34rem,calc(100vw-2rem))] max-h-[90dvh] overflow-y-auto border border-white/50 rounded-2xl text-white">
+			<!-- Header begin -->
+			<div class="relative h-40 overflow-hidden">
+				<img src="assets/images/offer-pi5.jpg" alt="Raspberry Pi 5" class="h-full w-full object-cover">
+				<div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
+				<button type="button" (click)="isOpen = false" aria-label="Close" class="absolute right-3 top-3 flex rounded-full bg-slate-950/60 p-1 text-white/80 backdrop-blur hover:text-white">
+					<ion-icon name="close-outline" class="w-6 h-6"></ion-icon>
+				</button>
+				<div class="absolute left-1/2 -translate-x-1/2 top-3 text-center">
+					<p class="text-xs font-bold uppercase tracking-[0.2em]">{{L("3 steps, 0 dollar")}}</p>
+					<h2 class="text-2xl font-bold">m<span class="text-red-600">A</span>x<span class="font-[monospace] text-red-600">I</span> {{L("Free")}}</h2>
+				</div>
+			</div>
+			<!-- Header end -->
+
+			<div class="px-6 pb-6">
+				<!-- Requirements begin -->
+				<div class="mt-2 flex flex-wrap gap-2 text-xs items-center justify-center font-semibold text-white">
+					<span class="text-sm py-1 font-bold">{{L("Requirements:")}}</span>
+					<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">Pi 5</span>
+					<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">8 GB {{L("RAM")}}</span>
+					<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">64 GB {{L("storage")}}</span>
+				</div>
+				<!-- Requirements end -->
+
+				<!-- Steps begin -->
+				<ol class="mt-6 space-y-6">
+					<li class="relative flex gap-4">
+						<div class="flex flex-col items-center">
+							<ion-icon src="assets/images/1-circle.svg" class="w-7 h-7 shrink-0 text-red-400"></ion-icon>
+							<div class="mt-2 w-px flex-1 bg-gradient-to-b from-red-400/50 to-white/10"></div>
+						</div>
+						<div class="flex-1 pb-1">
+							<h3 class="flex items-center gap-2 font-semibold">{{L("Download the image")}}</h3>
+							<a href="https://maxi.cloud/download/maxi-full-arm64.img" target="_blank" class="mt-3 flex items-center justify-between gap-3 rounded-xl bg-modernthird text-white px-4 py-3 transition hover:bg-modernsecond">
+								<span class="flex items-center gap-2 text-sm font-semibold"><ion-icon name="cloud-download-outline" class="w-5 h-5"></ion-icon>maxi-full-arm64.img</span>
+								<span class="rounded-full bg-modernsecond px-2 py-0.5 text-xs font-semibold">38 GB</span>
+							</a>
+						</div>
+					</li>
+					<li class="relative flex gap-4">
+						<div class="flex flex-col items-center">
+							<ion-icon src="assets/images/2-circle.svg" class="w-7 h-7 shrink-0 text-red-400"></ion-icon>
+							<div class="mt-2 w-px flex-1 bg-gradient-to-b from-red-400/50 to-white/10"></div>
+						</div>
+						<div class="flex-1 pb-1">
+							<h3 class="flex items-center gap-2 font-semibold">{{L("Burn it")}} <ion-icon name="flame-outline" class="w-5 h-5 text-white/60"></ion-icon></h3>
+							<p class="mt-1 text-sm leading-relaxed text-white/60">{{L("Write the image to your microSD card or your SSD drive, then boot your Pi5 from it.")}}</p>
+						</div>
+					</li>
+					<li class="relative flex gap-4">
+						<div class="flex flex-col items-center">
+							<ion-icon src="assets/images/3-circle.svg" class="w-7 h-7 shrink-0 text-red-400"></ion-icon>
+						</div>
+						<div class="flex-1">
+							<h3 class="flex items-center gap-2 font-semibold">{{L("Set it up")}}</h3>
+							<p class="mt-1 text-sm leading-relaxed text-white/60">{{L("Visit in any browser, on a device with Bluetooth:")}}</p>
+							<a href="https://maxi.cloud/setup" target="_blank" class="mt-3 flex items-center justify-between gap-3 rounded-xl bg-modernthird text-white px-4 py-3 transition hover:bg-modernsecond">
+								<span class="flex items-center gap-2"><ion-icon name="globe-outline" class="w-5 h-5"></ion-icon>maxi.cloud/setup</span>
+								<ion-icon name="arrow-forward-outline" class="w-4 h-4 text-white/60"></ion-icon>
+							</a>
+							<div class="mt-3 flex gap-2 text-xs leading-relaxed text-white/50 flex items-center"><ion-icon name="bluetooth-outline" class="w-6 h-6 shrink-0 text-sky-400"></ion-icon>{{L("The first communication with your Pi5 is done over Bluetooth Low Energy (BLE).")}}</div>
+						</div>
+					</li>
+				</ol>
+				<!-- Steps end -->
+			</div>
+		</div>
+	</ng-template>
+</ion-modal>
