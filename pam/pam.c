@@ -100,7 +100,7 @@ static int authentify(const char *password) {
 	return ret;
 }
 
-// One-time token from Better Auth /auth/ssh/token, only valid for webssh2 (sshd) and cockpit from localhost
+// One-time token from Better Auth /auth/ssh/token, only valid for webssh2 and wetty (both through sshd) and cockpit from localhost
 static int tokenCheck(pam_handle_t *pamh, const char *password) {
 	const char *service = NULL;
 	const char *rhost = NULL;
