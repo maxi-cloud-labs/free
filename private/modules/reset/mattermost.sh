@@ -26,7 +26,7 @@ rm -rf /disk/admin/modules/mattermost
 mkdir -p /disk/admin/modules/mattermost/data /disk/admin/modules/mattermost/logs /disk/admin/modules/mattermost/plugins /disk/admin/modules/mattermost/clientplugins
 cp -a /usr/local/modules/mattermost/config.bak /disk/admin/modules/mattermost/config
 CONF=/disk/admin/modules/mattermost/config/config.json
-jq --arg url "https://mattermost.${CLOUDNAME}.maxi.cloud" --arg dsn "postgres://mattermostuser:${DBPASSP}@localhost:5432/mattermostdb?sslmode=disable&connect_timeout=10" '.ServiceSettings.SiteURL=$url | .ServiceSettings.ListenAddress="127.0.0.1:8147" | .SqlSettings.DriverName="postgres" | .SqlSettings.DataSource=$dsn | .FileSettings.Directory="/disk/admin/modules/mattermost/data/" | .LogSettings.FileLocation="/disk/admin/modules/mattermost/logs" | .PluginSettings.Directory="/disk/admin/modules/mattermost/plugins" | .PluginSettings.ClientDirectory="/disk/admin/modules/mattermost/clientplugins" | .TeamSettings.EnableOpenServer=false | .LogSettings.EnableDiagnostics=false | .ServiceSettings.EnableLocalMode=true | .ServiceSettings.LocalModeSocketLocation="/disk/admin/modules/mattermost/mattermost_local.socket"' $CONF > $CONF.new && mv $CONF.new $CONF
+jq --arg url "https://mattermost.${CLOUDNAME}.maxi.cloud" --arg dsn "postgres://mattermostuser:${DBPASSP}@localhost:5432/mattermostdb?sslmode=disable&connect_timeout=10" '.ServiceSettings.SiteURL=$url | .ServiceSettings.ListenAddress="127.0.0.1:8147" | .SqlSettings.DriverName="postgres" | .SqlSettings.DataSource=$dsn | .FileSettings.Directory="/disk/admin/modules/mattermost/data/" | .LogSettings.FileLocation="/disk/admin/modules/mattermost/logs" | .PluginSettings.Directory="/disk/admin/modules/mattermost/plugins" | .PluginSettings.ClientDirectory="/disk/admin/modules/mattermost/clientplugins" | .TeamSettings.EnableOpenServer=false | .LogSettings.EnableDiagnostics=false | .ServiceSettings.EnableLocalMode=true | .ServiceSettings.EnableDesktopLandingPage=false | .ServiceSettings.LocalModeSocketLocation="/disk/admin/modules/mattermost/mattermost_local.socket"' $CONF > $CONF.new && mv $CONF.new $CONF
 chmod 600 $CONF
 chown -R admin:admin /disk/admin/modules/mattermost
 cd /usr/local/modules/mattermost
@@ -37,7 +37,10 @@ for I in $(seq 30); do
 	[ -S /disk/admin/modules/mattermost/mattermost_local.socket ] && break
 	sleep 2
 done
-su admin -c "MMCTL_LOCAL_SOCKET_PATH=/disk/admin/modules/mattermost/mattermost_local.socket bin/mmctl --local user create --system-admin --email '${EMAIL}' --username '${CLOUDNAME}' --password '${PASSWD}'" > /tmp/reset-mattermost-$(date +%s).log 2>&1
+MMCTL="MMCTL_LOCAL_SOCKET_PATH=/disk/admin/modules/mattermost/mattermost_local.socket bin/mmctl --local"
+su admin -c "$MMCTL user create --system-admin --email '${EMAIL}' --username '${CLOUDNAME}' --password '${PASSWD}'" > /tmp/reset-mattermost-$(date +%s).log 2>&1
+# A first team with the admin in it: the login lands in it, not in the workspace wizard
+su admin -c "$MMCTL team create --name '${CLOUDNAME}' --display-name '${CLOUDNAME}' && $MMCTL team users add '${CLOUDNAME}' '${CLOUDNAME}'" >> /tmp/reset-mattermost-$(date +%s).log 2>&1
 echo "{\"email\":\"${EMAIL}\", \"username\":\"${CLOUDNAME}\", \"password\":\"${PASSWD}\", \"dbname\":\"mattermostdb\", \"dbuser\":\"mattermostuser\", \"dbpass\":\"${DBPASSP}\"}" > /disk/admin/modules/_config_/mattermost.json
 chown admin:admin /disk/admin/modules/_config_/mattermost.json
 
