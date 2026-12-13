@@ -26,6 +26,31 @@
 		"Typeform"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/auth/login",
+					"form": "form",
+					"arg1": "input[id=email]",
+					"arg2": "input[id=password]",
+					"arg3": "button:not([type=button])",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/api/auth/callback/credentials",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/auth/login$"
+		],
 		"enabled": true,
 		"hibernation": true,
 		"localPort": 9452,
