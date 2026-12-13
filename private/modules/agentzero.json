@@ -30,7 +30,7 @@
 			"inject": [
 				{
 					"url": "/login",
-					"form": "form[class=\\\"login-form\\\"]",
+					"form": "form.login-form",
 					"arg1": "input[id=username]",
 					"arg2": "input[id=password]",
 					"arg3": "button[type=submit]",
@@ -55,6 +55,19 @@
 			"user"
 		],
 		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8230,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8230,
+				"path": "/socket.io"
+			}
+		],
+		"separateSquashfs": true,
 		"setup": true,
 		"setupDependencies": [
 			"docker"

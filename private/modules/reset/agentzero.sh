@@ -109,7 +109,7 @@ cat > /disk/admin/modules/agentzero/data/plugins/_model_config/presets.yaml << E
 EOF
 
 chown -R admin:admin /disk/admin/modules/agentzero/data
-docker run -d --pull never --name agent-zero-container --label ai.agent0.managed=true --restart unless-stopped -p 9553:80 -v "/disk/admin/modules/agentzero/data:/a0/usr" -e AUTH_LOGIN="$CLOUDNAME" -e AUTH_PASSWORD="$PASSWD" agent0ai/agent-zero:ready
+docker run -d --pull never --name agent-zero-container --label ai.agent0.managed=true --restart unless-stopped -p 127.0.0.1:8230:80 -v "/disk/admin/modules/agentzero/data:/a0/usr" -e AUTH_LOGIN="$CLOUDNAME" -e AUTH_PASSWORD="$PASSWD" agent0ai/agent-zero:ready
 
 echo "{\"username\":\"${CLOUDNAME}\", \"password\":\"${PASSWD}\"}" > /disk/admin/modules/_config_/agentzero.json
 chown admin:admin /disk/admin/modules/_config_/agentzero.json
