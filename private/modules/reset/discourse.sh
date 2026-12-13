@@ -32,8 +32,11 @@ EOF
 rm -rf $D
 mkdir -p $D/tmp/pids $D/tmp/sockets $D/log $D/uploads $D/backups $D/plugins $D/jsplugins
 # DISCOURSE_* override config/discourse_defaults.conf. TLS is done by Apache
+# LOAD_PLUGINS=0: the assets are precompiled without the bundled plugins (install/discourse.sh), the pages of a server
+# loading them ask for plugins/chat.js and fail
 cat > $D/env << EOF
 RAILS_ENV=production
+LOAD_PLUGINS=0
 UNICORN_PORT=8184
 UNICORN_WORKERS=2
 UNICORN_SIDEKIQS=1
@@ -56,9 +59,10 @@ chmod 600 $D/env
 cp /usr/local/modules/discourse/theme-transpiler.js $D/tmp/
 chown -R admin:admin $D
 
-# Migrations, then an active admin (what rake admin:create does, without its prompts)
+# Migrations, then an active admin (what rake admin:create does, without its prompts). No CSP of Discourse (nonce and
+# strict-dynamic): it blocks the script of the Automatic Login
 cd /usr/local/modules/discourse
-su -s /bin/sh admin -c "set -a; . $D/env; set +a; PATH=/usr/local/modules/discourse/pnpm-shim:\$PATH bundle exec rake db:migrate && SEED_EMAIL='${EMAIL}' SEED_PASSWORD='${PASSWD}' bundle exec rails runner 'u = User.new(email: ENV[\"SEED_EMAIL\"], username: \"admin\", name: \"Admin\", password: ENV[\"SEED_PASSWORD\"], active: true, approved: true, admin: true, trust_level: 4); u.skip_email_validation = true; u.save!; u.email_tokens.update_all(confirmed: true); u.activate; SiteSetting.wizard_enabled = false'"
+su -s /bin/sh admin -c "set -a; . $D/env; set +a; PATH=/usr/local/modules/discourse/pnpm-shim:\$PATH bundle exec rake db:migrate && SEED_EMAIL='${EMAIL}' SEED_PASSWORD='${PASSWD}' bundle exec rails runner 'u = User.new(email: ENV[\"SEED_EMAIL\"], username: \"admin\", name: \"Admin\", password: ENV[\"SEED_PASSWORD\"], active: true, approved: true, admin: true, trust_level: 4); u.skip_email_validation = true; u.save!; u.email_tokens.update_all(confirmed: true); u.activate; SiteSetting.wizard_enabled = false; SiteSetting.content_security_policy = false'"
 
 systemctl start discourse.service
 systemctl enable discourse.service

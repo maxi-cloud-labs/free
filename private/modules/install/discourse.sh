@@ -33,6 +33,14 @@ PATH=/home/ai/build/bin:$PATH SKIP_DB_AND_REDIS=1 LOAD_PLUGINS=0 NODE_OPTIONS=--
 rm -rf $DIR
 mkdir -p $DIR
 rsync -a --exclude /spec --exclude /tmp --exclude /log --exclude public/uploads --exclude public/backups --exclude node_modules --exclude app/assets/javascripts/node_modules ./ $DIR/
+# The node_modules files read at runtime: PrettyText (markdown cooking in mini_racer) and the theme settings migrations,
+# the ember version of the theme compiler (lib/ember_cli.rb), the highlight.js languages (lib/highlight_js.rb)
+for F in discourse/node_modules/loader.js/dist/loader/loader.js discourse-markdown-it/node_modules/markdown-it/dist/markdown-it.js \
+	discourse-markdown-it/node_modules/xss/dist/xss.js discourse/node_modules/ember-source/package.json \
+	discourse/node_modules/@highlightjs/cdn-assets; do
+	mkdir -p "$(dirname "$DIR/app/assets/javascripts/$F")"
+	cp -rL "app/assets/javascripts/$F" "$DIR/app/assets/javascripts/$F" || exit 1
+done
 # Symlinks made by the build into the build tree (public/fonts → the discourse-fonts gem) are retargeted into $DIR
 find $DIR -type l -lname '/home/ai/build/discourse/*' | while read -r L; do
 	ln -sfn "$DIR/$(readlink "$L" | sed 's|^/home/ai/build/discourse/||')" "$L"

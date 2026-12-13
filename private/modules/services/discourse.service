@@ -13,7 +13,8 @@ StandardOutput=inherit
 StandardError=inherit
 RestartSec=5s
 User=admin
-ExecStart=/usr/local/bin/bundle exec unicorn -c config/unicorn.conf.rb
+# -E production: unicorn's default rack env (development) wraps the app in Rack::Lint (500 in the anonymous cache)
+ExecStart=/usr/local/bin/bundle exec unicorn -E production -c config/unicorn.conf.rb
 WorkingDirectory=/usr/local/modules/discourse
 EnvironmentFile=/disk/admin/modules/discourse/env
 # pnpm of the theme transpiler (install/discourse.sh)

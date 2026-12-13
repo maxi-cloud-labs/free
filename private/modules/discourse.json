@@ -26,9 +26,45 @@
 		"vBulletin"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/",
+					"form": "form[id=login-form]",
+					"arg1": "input[id=login-account-name]",
+					"arg2": "input[id=login-account-password]",
+					"arg3": "button[id=login-button]",
+					"val1": 0,
+					"val2": 2
+				},
+				{
+					"url": "/login",
+					"form": "form[id=login-form]",
+					"arg1": "input[id=login-account-name]",
+					"arg2": "input[id=login-account-password]",
+					"arg3": "button[id=login-button]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/session",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
 		"config": true,
+		"container": {
+			"id": 7,
+			"ram": 2048,
+			"storage": 1024,
+			"run": "su admin -s /bin/sh -c 'cd /usr/local/modules/discourse; export PATH=/usr/local/modules/discourse/pnpm-shim:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; [ -f /disk/admin/modules/discourse/env ] && set -a && . /disk/admin/modules/discourse/env && set +a; exec /usr/local/bin/bundle exec unicorn -E production -c config/unicorn.conf.rb'"
+		},
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9431,
 		"permissions": [
 			"user"
