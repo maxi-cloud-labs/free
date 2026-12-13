@@ -43,6 +43,10 @@ ADMIN_EMAIL=${EMAIL}
 OVERWRITE_SETTING_Show_Setup_Wizard=completed
 OVERWRITE_SETTING_Accounts_RegistrationForm=Disabled
 OVERWRITE_SETTING_Statistics_reporting=false
+OVERWRITE_SETTING_Accounts_iframe_enabled=true
+OVERWRITE_SETTING_Accounts_iframe_url=https://rocketchat.${PRIMARY}/home
+OVERWRITE_SETTING_Accounts_Iframe_api_url=https://rocketchat.${PRIMARY}/_rclogin.php
+OVERWRITE_SETTING_Accounts_Iframe_api_method=GET
 EOF
 chmod 600 $D/env
 chown -R admin:admin $D
@@ -51,5 +55,46 @@ chown admin:admin /disk/admin/modules/_config_/rocketchat.json
 systemctl reset-failed rocketchat.service 2> /dev/null
 systemctl start rocketchat.service
 systemctl enable rocketchat.service
+
+# Automatic login of the admin (the password goes digested over DDP: no form autologin). The iframe auth of Rocket.Chat
+# (Accounts_Iframe_api_url) fetches /_rclogin.php with the cookies of the visitor: it answers a personal access token of
+# the admin when mod_app has set Remote-User (AppRemoteUser header: the admin only, the header of the client removed), {}
+# otherwise (the login form). The token is in the Apache config (root only)
+for I in $(seq 60); do
+	R=$(curl -s http://127.0.0.1:3100/api/v1/login -H "Content-Type: application/json" -d "{\"user\":\"${CLOUDNAME}\",\"password\":\"${PASSWD}\"}")
+	[ "$(echo "$R" | jq -r .status 2> /dev/null)" = "success" ] && break
+	sleep 3
+done
+# The 2FA of the token creation: the password fallback (its sha-256)
+TOKEN=$(curl -s http://127.0.0.1:3100/api/v1/users.generatePersonalAccessToken -H "Content-Type: application/json" \
+	-H "X-Auth-Token: $(echo "$R" | jq -r .data.authToken)" -H "X-User-Id: $(echo "$R" | jq -r .data.userId)" \
+	-H "x-2fa-code: $(printf %s "${PASSWD}" | sha256sum | cut -d " " -f 1)" -H "x-2fa-method: password" \
+	-d '{"tokenName":"maxi","bypassTwoFactor":true}' | jq -r ".token // empty")
+[ -n "$TOKEN" ] || echo "rocketchat: token creation failed"
+cat > $D/rclogin.php << 'PHPEOF'
+<?php
+header("Content-Type: application/json");
+header("Cache-Control: no-store");
+if (empty($_SERVER["HTTP_REMOTE_USER"]) || empty($_SERVER["RCLOGIN_TOKEN"])) {
+	echo "{}";
+	exit;
+}
+echo json_encode(["loginToken" => $_SERVER["RCLOGIN_TOKEN"]]);
+PHPEOF
+cat > $D/apache2.conf << APACHEEOF
+ProxyPass /_rclogin.php !
+Alias /_rclogin.php $D/rclogin.php
+<Location /_rclogin.php>
+	SetEnv RCLOGIN_TOKEN ${TOKEN}
+</Location>
+<Directory $D>
+	<Files rclogin.php>
+		Require all granted
+	</Files>
+</Directory>
+APACHEEOF
+chown root:root $D/rclogin.php $D/apache2.conf
+chmod 644 $D/rclogin.php
+chmod 600 $D/apache2.conf
 
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 .sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094
