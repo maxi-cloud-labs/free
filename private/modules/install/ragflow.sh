@@ -67,6 +67,8 @@ for L in layout.laws.ort layout.manual.ort layout.paper.ort; do
 	[ -e $DIR/internal/rag/res/deepdoc/$L ] || ln -s layout.ort $DIR/internal/rag/res/deepdoc/$L
 done
 [ -s $DIR/deps/cl100k_base.tiktoken ] || exit 1
+# the tiktoken file is downloaded 600: the server (admin) must read it
+chmod -R a+rX $DIR/deps
 
 # dictionaries of the tokenizer
 CLONE infiniflow/resource HEAD ragflow-resource || exit 1

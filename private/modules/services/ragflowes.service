@@ -9,6 +9,8 @@ OnFailure=notify-failure@%n.service
 LimitNOFILE=65535
 LimitMEMLOCK=infinity
 Restart=on-failure
+# 143: the exit on SIGTERM (stop, idle suspend), not a failure
+SuccessExitStatus=143
 RestartMode=direct
 Type=simple
 StandardOutput=inherit
