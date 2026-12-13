@@ -26,6 +26,32 @@
 		"Google Drive"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/",
+					"form": "form[id=form]",
+					"arg1": "input[id=user]",
+					"arg2": "input[id=pass]",
+					"arg3": "button[id=submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/!/login",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/$"
+		],
+		"config": true,
 		"enabled": true,
 		"hibernation": true,
 		"localPort": 9437,
