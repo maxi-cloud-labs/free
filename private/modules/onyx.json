@@ -33,14 +33,43 @@
 			"mAxI",
 			"OpenAI"
 		],
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/auth/login",
+					"form": "form",
+					"arg1": "input[id=email]",
+					"arg2": "input[id=password]",
+					"arg3": "button[type=submit]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/api/auth/login",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/auth/login$"
+		],
+		"config": true,
+		"container": {
+			"id": 18,
+			"ram": 1280,
+			"storage": 1024,
+			"run": "su admin -s /bin/sh -c 'cd /usr/local/modules/onyx/backend; export PYTHONPATH=/usr/local/modules/onyx/backend HF_HOME=/usr/local/modules/onyx/cache/huggingface TIKTOKEN_CACHE_DIR=/usr/local/modules/onyx/cache/tiktoken HF_HUB_OFFLINE=1 LD_PRELOAD=libjemalloc.so.2 PYTHONDONTWRITEBYTECODE=1; [ -f /disk/admin/modules/onyx/env ] && set -a && . /disk/admin/modules/onyx/env && set +a; exec /usr/local/modules/onyx/venv/bin/uvicorn onyx.main:app --host 0.0.0.0 --port 8206' & su admin -s /bin/sh -c 'cd /usr/local/modules/onyx/web; export NODE_ENV=production HOSTNAME=127.0.0.1 PORT=8219 NEXT_TELEMETRY_DISABLED=1 INTERNAL_URL=http://127.0.0.1:8206; [ -f /disk/admin/modules/onyx/env.web ] && set -a && . /disk/admin/modules/onyx/env.web && set +a; exec /usr/local/bin/node server.js'"
+		},
 		"enabled": true,
 		"localPort": 9517,
 		"permissions": [
 			"user"
 		],
-		"separateSquashfs": true,
-		"config": true,
-		"hibernation": true,
 		"reset": true,
 		"reverseProxy": [
 			{
@@ -60,6 +89,7 @@
 				"path": "/"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"onyx",
 			"onyxweb"

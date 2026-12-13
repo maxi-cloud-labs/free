@@ -7,6 +7,7 @@ OnFailure=notify-failure@%n.service
 
 [Service]
 Restart=on-failure
+SuccessExitStatus=143
 RestartMode=direct
 Type=simple
 StandardOutput=inherit
