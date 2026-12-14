@@ -2,7 +2,7 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for firmware [-a -b app -d disk -f -F -h -l nb -r -z]"
+echo "Usage for firmware [-a -b app -d disk -f -F -h -l nb -r -p -z]"
 echo "a:	Clean all downloads"
 echo "b app:	Clean app image in download"
 echo "d disk:	set /dev/disk[1-2] (sda or mmcblk0p)"
@@ -10,6 +10,7 @@ echo "f:	Create modules images"
 echo "F:	Create full image"
 echo "h:	Print this usage and exit"
 echo "l nb:	Set loop number"
+echo "p:	Do production"
 echo "r:	Compress to the maximum"
 echo "z:	Force if disk size is not the usual"
 exit 0
@@ -22,7 +23,8 @@ CLEAN=0
 FORCE=0
 COMPRESSION=3
 FULL=0
-while getopts ab:d:fFhl:rz opt; do
+PRODUCTION=0
+while getopts ab:d:fFhl:prz opt; do
 	case "$opt" in
 		a) CLEAN=1;;
 		b) CLEAN=${OPTARG};;
@@ -31,6 +33,7 @@ while getopts ab:d:fFhl:rz opt; do
 		F) FULL=2;;
 		h) helper;;
 		l) LOSETUP=/dev/loop${OPTARG};;
+		p) PRODUCTION=1;;
 		r) COMPRESSION=22;;
 		z) FORCE=1;;
 	esac
@@ -154,6 +157,14 @@ build() {
 
 create() {
 	grep -v -e '^#' -e '^$' ${PP}/private/squashfs-exclude.txt > /tmp/squashfs-exclude.txt
+	if [ $PRODUCTION = 1 ]; then
+		sed -i -e '/home\/ai/d' /tmp/squashfs-exclude.txt
+		echo "/home/ai" >> /tmp/squashfs-exclude.txt
+#		sed -i -e 's|ai:[^:]*:|ai:*:|' ${ROOTFS}/etc/shadow
+#		sed -i -e 's|ai:[^:]*:|ai:*:|' ${ROOTFS}/etc/shadow-
+	else
+		sed -i -e '/etc\/netplan\//d' /tmp/squashfs-exclude.txt
+	fi
 	LIST=""
 	if [ $FULL != 2 ]; then
 		for MODULEJSON in `ls ${PP}/private/modules | grep .json`; do

@@ -31,20 +31,17 @@ EOF
 
 helper() {
 echo "*******************************************************"
-echo "Usage for install [-c -h -p]"
+echo "Usage for install [-c -h]"
 echo "c:	Clean all build files"
 echo "h:	Print this usage and exit"
-echo "p:	Do production image"
 exit 0
 }
 
-PROD=0
 CLEANBUILD=0
-while getopts chp opt; do
+while getopts ch opt; do
 	case "$opt" in
 		c) CLEANBUILD=1;;
 		h) helper;;
-		p) PROD=1;;
 	esac
 done
 
@@ -392,11 +389,3 @@ date
 DATEFINISH=`date +%s`
 DELTA=$((DATEFINISH - DATESTART))
 echo "Duration: $((DELTA / 3600))h $(((DELTA % 3600) / 60))m $((DELTA % 60))s"
-
-if [ $PROD = 1 ]; then
-	sed -i -e 's|ai:[^:]*:|ai:*:|' /etc/shadow
-	sed -i -e 's|ai:[^:]*:|ai:*:|' /etc/shadow-
-	rm -rf /home/ai
-	mkdir /home/ai
-	chown -R 1000:1000 /home/ai
-fi

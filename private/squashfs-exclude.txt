@@ -17,6 +17,7 @@ home/ai/.npm
 home/ai/.rustup
 home/ai/.yarn
 home/gregoire
+etc/netplan/*.yaml
 root
 usr/local/share/.cache
 # Caches of the admin home copied from /disk/admin (home/admin.default)
