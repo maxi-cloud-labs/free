@@ -47,3 +47,4 @@ var/log/*.[0-9]
 var/log/journal/*
 tmp/*
 var/tmp/*
+swapfile-build
