@@ -269,6 +269,12 @@ export function moduleSetupDone(moduleSt) {
 	});
 }
 
+/*
+Code commented: only for prowlarr
+		// A dependency (sonarr for prowlarr) sleeps only once the module using it is stopped
+		const used = new Set(activeH.flatMap((name) => children(modulesDefault[name]?.setupDependencies)));
+		const hibernating = activeH.filter((name) => !used.has(name));
+*/
 // Every minute: stop the services of the hibernating modules and suspend the containers idle for 5 minutes (no request, no connection)
 export function modulesIdleWatch() {
 	if (process.env.PRODUCTION !== "true")
@@ -277,33 +283,32 @@ export function modulesIdleWatch() {
 		if (idleRunning || inSetup)
 			return;
 		idleRunning = true;
-		const modulesDefault = jsonRead(modulesDefaultPath) ?? {};
-		const modules = jsonRead(modulesPath) ?? {};
-		// noSuspend: a module doing background work (federation, monitoring, consumer, ...) is never stopped or suspended when
-		// idle. Chosen by the user (_modules_.json), default of the json otherwise
-		const suspendable = (fn: (elModule) => boolean) => Object.keys(modulesDefault).filter((name) => {
-			const elModule = modulesDefault[name];
-			const noSuspend = has(modules[name], "noSuspend") ? modules[name].noSuspend : elModule?.noSuspend;
-			return fn(elModule) && noSuspend !== true;
-		});
-		// Only the modules running something: no sudo (3 journal lines each) every minute when all are already stopped
-		const hibernating = await modulesActive(suspendable((m) => m?.hibernation === true), (name) => children(modulesDefault[name]?.services));
-/*
-Code commented: only for prowlarr
-		const active = await modulesActive(suspendable((m) => m?.hibernation === true), (name) => children(modulesDefault[name]?.services));
-		// A dependency (sonarr for prowlarr) sleeps only once the module using it is stopped
-		const used = new Set(active.flatMap((name) => children(modulesDefault[name]?.setupDependencies)));
-		const hibernating = active.filter((name) => !used.has(name));
-*/
-		if (hibernating.length > 0)
-			await run("sudo", [HIBERNATION_PATH, "-S", "300", ...hibernating]);
-		// In the _os_ container of scenario B the VMs (fc-<module>) are units of the host: container.sh asks it
-		const containerized = suspendable((m) => has(m, "container"));
-		const remote = existsSync("/run/maxi-agent.sock") || /\bserver_run\b/.test(readFileSync("/proc/cmdline", "utf8"));
-		const running = remote ? containerized : await modulesActive(containerized, (name) => ["fc-" + name]);
-		if (running.length > 0)
-			await run("sudo", [CONTAINER_PATH, "-S", "300", ...running]);
-		idleRunning = false;
+		try {
+			const modulesDefault = jsonRead(modulesDefaultPath) ?? {};
+			const modules = jsonRead(modulesPath) ?? {};
+			// noSuspend: a module doing background work (federation, monitoring, consumer, ...) is never stopped or suspended when
+			// idle. Chosen by the user (_modules_.json), default of the json otherwise
+			const suspendable = (fn: (elModule) => boolean) => Object.keys(modulesDefault).filter((name) => {
+				const elModule = modulesDefault[name];
+				const noSuspend = has(modules[name], "noSuspend") ? modules[name].noSuspend : elModule?.noSuspend;
+				return fn(elModule) && noSuspend !== true;
+			});
+			// Only the modules running something: no sudo (3 journal lines each) every minute when all are already stopped
+			// Hibernation modules with a service still active, checked for idleness by hibernation.sh
+			const activeH = await modulesActive(suspendable((m) => m?.hibernation === true), (name) => children(modulesDefault[name]?.services));
+			if (activeH.length > 0)
+				await run("sudo", [HIBERNATION_PATH, "-S", "300", ...activeH]);
+			// Container modules. Scenario hardware: only those whose fc-<module> unit runs here
+			// Scenario server, in the _os_ container (server_run on Firecracker, agent socket on gVisor): the units are the host's,
+			// so all of them are passed; container.sh checks idleness here (Apache2 log, connections) and lists/suspends via the host
+			const candidatesC = suspendable((m) => has(m, "container"));
+			const osIsContainerized = existsSync("/run/maxi-agent.sock") || /\bserver_run\b/.test(readFileSync("/proc/cmdline", "utf8"));
+			const activeC = osIsContainerized ? candidatesC : await modulesActive(candidatesC, (name) => ["fc-" + name]);
+			if (activeC.length > 0)
+				await run("sudo", [CONTAINER_PATH, "-S", "300", ...activeC]);
+		} finally {
+			idleRunning = false;
+		}
 	}, 60 * 1000);
 }
 
