@@ -527,7 +527,9 @@ function extraEndpoints(): BetterAuthPlugin {
 				} catch (e) {
 					output = (e as { stdout?: string }).stdout ?? "";
 				}
-				broadcast({ a:"status", module:ctx.body.module, state:ret ? "finish" : "error" });
+				// finish is sent by the reset script itself, a failed script never sends it
+				if (!ret)
+					broadcast({ a:"status", module:ctx.body.module, state:"error" });
 				return Response.json({ status:ret ? "success" : "error", log:output }, { status:200 });
 			}),
 

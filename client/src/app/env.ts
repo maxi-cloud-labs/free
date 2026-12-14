@@ -649,6 +649,11 @@ async setup2Start(start) {
 	this.refreshUI.next("refresh");
 }
 
+// Display names of the modules being reset, for the banner
+resetUINames() {
+	return this.resetUIModules.map(m => this.modulesData[this.modulesDataFindId(m)].name).join(", ");
+}
+
 modulesDataFindId(m) {
 	let ret = 0;
 	this.modulesData.forEach((data, index) => {
@@ -674,14 +679,14 @@ async statusRefresh(data) {
 			this.modulesData[this.modulesDataFindId(data.module)]["notReady"] = 1;
 		} else {
 			// Reset of a single module: 3 so that a click on it doesn't start another reset
-			if (!this.resetUIModules.includes(data.name))
-				this.resetUIModules.push(data.name);
+			if (!this.resetUIModules.includes(data.module))
+				this.resetUIModules.push(data.module);
 			this.modulesData[this.modulesDataFindId(data.module)]["notReady"] = 3;
 		}
 	} else if (data.module && data.state === "error") {
-		this.resetUIModules = this.resetUIModules.filter(m => m !== data.name);
+		this.resetUIModules = this.resetUIModules.filter(m => m !== data.module);
 	} else if (data.module && data.state === "finish") {
-		this.resetUIModules = this.resetUIModules.filter(m => m !== data.name);
+		this.resetUIModules = this.resetUIModules.filter(m => m !== data.module);
 		this.modulesData[this.modulesDataFindId(data.module)]["notReady"] = 0;
 		if (!this.session._core_.info.setup.startsWith("progress"))
 			this.presentToast("The module '" + this.modulesData[this.modulesDataFindId(data.module)].name + "' is now ready.", "success");

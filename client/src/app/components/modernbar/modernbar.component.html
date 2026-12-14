@@ -169,7 +169,7 @@
 	@if (global.setupUIProgress != 0) {
 	<span>{{LG("First-time setup in progress")}} ({{global.setupUIProgress}}%) — {{global.setupUIDesc}}</span>
 	} @else {
-	<span>{{LG("App reset in progress")}}: {{global.resetUIModules.join(", ")}}</span>
+	<span>{{LG("App reset in progress")}}: {{global.resetUINames()}}</span>
 	}
 </div>
 }
