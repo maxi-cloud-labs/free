@@ -1,6 +1,10 @@
+import { execFile } from "child_process";
 import { appSend, broadcast, webSend } from "./websocket";
 import { adminPath, jsonRead } from "./common";
 import { imgToken, modulesInitA2o, moduleSetupDone, moduleWake, modulesSetup1, modulesSetup2, touchClick, wifiAddActivate, wifiScan } from "./modules";
+
+//Define
+const RESET = "/usr/local/modules/_core_/reset.sh";
 
 //Variables
 // Handled by app on the PI5 board (screen, keys, state), ignored without app
@@ -86,6 +90,13 @@ export async function communicationReceive(data: string, orig: string) {
 	} else if (action === "refresh-webserver") {
 		touchClick();
 		modulesInitA2o();
+	} else if (action === "hardreset") {
+		// Only from app, never relayed from BLE
+		if (orig === "app")
+			execFile("sudo", [RESET, "-R"], (error) => {
+				if (error)
+					console.log("communication.ts: hardreset failed: " + error.message);
+			});
 	} else if (action !== "date")
 		console.log("communication.ts: action:" + action + " via " + orig, el);
 }

@@ -2,9 +2,10 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for setup [-d -h -s 0-1 -S -t t -u u] name"
+echo "Usage for setup [-d -h -R -s 0-1 -S -t t -u u] name"
 echo "d:	Do dependency"
 echo "h:	Print this usage and exit"
+echo "R:	Hard reset"
 echo "S:	Called by setup2"
 echo "u u:	Launch as user 0:admin, 1:root, -1:read from json (default)"
 echo "s 0-1:	Enable or disable admin in sudoers"
@@ -22,11 +23,13 @@ SUDOERS=-1
 TIMEZONE=
 DEPENDENCIES=0
 SETUP=0
-while getopts dhs:St:u: opt
+HARDRESET=0
+while getopts dhRs:St:u: opt
 do
 	case "$opt" in
 		d) DEPENDENCIES=1;;
 		h) helper;;
+		R) HARDRESET=1;;
 		s) SUDOERS=$OPTARG;;
 		S) SETUP=1;;
 		t) TIMEZONE=$OPTARG;;
@@ -36,6 +39,13 @@ done
 
 cd `dirname $0`
 PP=`pwd`
+
+if [ $HARDRESET = 1 ]; then
+	touch /disk/reset.overlay /disk/reset.admin || exit 1
+	sync
+	systemctl reboot
+	exit
+fi
 
 if [ -n "$TIMEZONE" ]; then
 	if timedatectl list-timezones | grep -qx "$TIMEZONE"; then
