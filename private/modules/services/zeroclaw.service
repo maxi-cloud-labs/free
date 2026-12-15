@@ -13,6 +13,8 @@ StandardOutput=inherit
 StandardError=inherit
 RestartSec=5s
 User=admin
+# Its config, secret key and data in the folder of the module (default ~/.zeroclaw)
+Environment=ZEROCLAW_CONFIG_DIR=/disk/admin/modules/zeroclaw ZEROCLAW_DATA_DIR=/disk/admin/modules/zeroclaw/data
 ExecStart=/usr/local/bin/zeroclaw daemon
 WorkingDirectory=/disk/admin/modules/zeroclaw
 
