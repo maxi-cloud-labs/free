@@ -71,6 +71,9 @@ export async function initCloud() {
 	if (_core_.ipLocal !== ipLocal) {
 		_core_.ipLocal = ipLocal;
 		needSave = true;
+		// The DNS filter listens on the LAN address: again on the new one
+		if (_core_.dns === "adguardhome" || _core_.dns === "pihole")
+			execFileAsync("sudo", [RESET, "-n", _core_.dns]).catch((e) => console.log("auth.ts: dns.sh failed: " + e.message));
 	}
 	const ipExtern = await getIPExtern();
 	console.log("IP extern: " + ipExtern);
@@ -203,6 +206,7 @@ function extraEndpoints(): BetterAuthPlugin {
 				if (ctx.context.session?.user?.role != "admin")
 					return Response.json({ status:"error" }, { status:200 })
 				let ret = false;
+				let dnsError = false;
 				// sshKeys go to their own file, the other keys are merged into _core_.json security
 				const { sshKeys, ...security } = ctx.body?.security ?? {};
 				try {
@@ -222,6 +226,18 @@ function extraEndpoints(): BetterAuthPlugin {
 						await execFileAsync("sudo", [RESET, "-t", timezone]);
 						cloud.hardware = { ...cloud.hardware, timezone };
 					}
+					// DNS filter on <LAN IP>:53 (dns.sh): saved only once applied
+					const dns = ctx.body?.dns;
+					if (["none", "adguardhome", "pihole"].includes(dns) && dns !== (cloud.dns ?? "none")) {
+						try {
+							await execFileAsync("sudo", [RESET, "-n", dns]);
+							cloud.dns = dns;
+						} catch (e) {
+							// Not answering on port 53 (dns.sh output in the log): the other settings are still saved
+							console.log("auth.ts: dns.sh " + dns + " failed: " + (e as any).stdout);
+							dnsError = true;
+						}
+					}
 					writeFileSync(corePath, JSON.stringify(cloud, null, "\t"), "utf-8");
 					// AppALEnabled lives in the Apache2 configuration: regenerate it and reload Apache2, as refresh.sh does
 					if ((cloud.security.autoLogin === true) != autoLoginOld || (cloud.security.includeTorrent !== false) != torrentOld)
@@ -230,7 +246,7 @@ function extraEndpoints(): BetterAuthPlugin {
 				} catch (error) {}
 				if (typeof sshKeys === "string" && sshKeys !== "")
 					writeFileSync(sshKeysPath, sshKeys, "utf-8");
-				return Response.json({ status:(ret ? "success" : "error") }, { status:200 });
+				return Response.json({ status:(ret ? "success" : "error"), dnsError }, { status:200 });
 			}),
 
 			settingsAIGet: createAuthEndpoint("/settings/ai", {
@@ -642,7 +658,7 @@ export const auth = betterAuth({
 	plugins: [
 		username(),
 		customSession(async ({ user, session }) => {
-			return { _core_:{ hardware:_core_.hardware, info:_core_.info, security:_core_.security, ipLocal:_core_.ipLocal, ipExtern:_core_.ipExtern }, session, user };
+			return { _core_:{ hardware:_core_.hardware, info:_core_.info, security:_core_.security, ipLocal:_core_.ipLocal, ipExtern:_core_.ipExtern, dns:_core_.dns ?? "none" }, session, user };
 		}),
 		emailOTP({
 			async sendVerificationOTP({ email, otp, type }) {

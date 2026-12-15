@@ -23,6 +23,8 @@ dSshKeys = true;
 wifiSsid = "";
 wifiPassword = "";
 vpnEnable = false;
+// DNS filter on port 53 of the LAN address (dns.sh): none, adguardhome or pihole
+dnsModule = "none";
 dSave: boolean = true;
 dWiFi: boolean = true;
 externalIP = "";
@@ -86,17 +88,28 @@ securityLoad() {
 	this.signInNotification = security.signInNotification === true;
 	this.torrentDisable = security.includeTorrent === false;
 	this.selectedTimezone = this.global.session?._core_?.hardware?.timezone || "America/Los_Angeles";
+	this.dnsModule = this.global.session?._core_?.dns ?? "none";
+}
+
+// An enabled module can be the DNS filter (the current one stays selectable)
+dnsAvailable(module: string) {
+	return module == this.dnsModule || this.global.modulesData.some(m => m.module == module && m.enabled !== false);
 }
 
 async save() {
 	const security = { adminSudo:this.adminSudo, autoLogin:this.autoLogin, newUserNeedsApproval:this.newUserNeedsApproval, signInNotification:this.signInNotification, includeTorrent:!this.torrentDisable };
-	const data = { security:{ ...security, sshKeys:this.sshKeys }, timezone:this.selectedTimezone };
+	const data = { security:{ ...security, sshKeys:this.sshKeys }, timezone:this.selectedTimezone, dns:this.dnsModule };
 	const ret = await this.httpClient.post("/_app_/auth/settings/save", JSON.stringify(data), { headers:{ "content-type": "application/json" } }).toPromise();
 	this.global.consolelog(2, "Auth settings/save: ", ret);
 	if (ret?.["status"] !== "success") {
 		this.global.presentToast(this.L("Settings could not be saved."), "error");
 		return;
 	}
+	if (ret?.["dnsError"] === true) {
+		this.global.presentToast(this.L("The DNS filter doesn't answer on port 53: previous choice kept."), "error");
+		this.dnsModule = this.global.session?._core_?.dns ?? "none";
+	} else if (this.global.session?._core_)
+		this.global.session._core_.dns = this.dnsModule;
 	// Keep the session in sync so the page shows the saved values when it is opened again
 	if (this.global.session?._core_)
 		this.global.session._core_.security = { ...this.global.session._core_.security, ...security };

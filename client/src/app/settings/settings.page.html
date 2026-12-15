@@ -148,6 +148,25 @@
 						<span class="text-lg">{{L("Apply")}}</span>
 					</button>
 				</div>
+				<!-- DNS filtering begin -->
+				<div class="rounded-2xl bg-modernsecond border-1 border-white/10 p-4 sm:p-6 mt-6">
+					<h3 class="text-lg font-semibold text-white mb-4">{{L("DNS Filtering")}}</h3>
+					<p class="text-sm text-white/60 mb-4">{{L("The chosen module answers the DNS queries of your devices on port 53 and blocks ads and trackers. Only one at a time.")}}</p>
+					<div class="flex flex-wrap items-center justify-between gap-3">
+						<p class="text-sm font-medium text-white/80">{{L("DNS server")}}</p>
+						<select [(ngModel)]="dnsModule" (change)="dSave = false;" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white border-white/10 rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:grow sm:ml-5 sm:w-auto sm:max-w-[50%]">
+							<option class="bg-modernsecond text-white" value="none">{{L("None")}}</option>
+							<option class="bg-modernsecond text-white" value="adguardhome" [disabled]="!dnsAvailable('adguardhome')">AdGuard Home</option>
+							<option class="bg-modernsecond text-white" value="pihole" [disabled]="!dnsAvailable('pihole')">Pi-hole</option>
+						</select>
+					</div>
+					@if (dnsModule != 'none') {
+					<div class="border-t border-white/10 my-6"></div>
+					<p class="text-sm text-white/60">{{L("Set this DNS server in your router (DHCP settings) for the whole network, or on each device:")}} <span class="font-mono text-white/80">{{global.session?._core_?.ipLocal}}</span></p>
+					<p class="text-sm text-white/60 mt-2">{{L("Give this system a fixed address in your router, turn off the IPv6 DNS of the router or of the devices, and the secure DNS (DNS over HTTPS) of the browsers: otherwise the queries go around the filter.")}}</p>
+					}
+				</div>
+				<!-- DNS filtering end -->
 				}
 				@if (activeTab == 'vpn') {
 				<div class="rounded-2xl bg-modernsecond border-1 border-white/10 p-4 sm:p-6">
