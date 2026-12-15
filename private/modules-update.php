@@ -75,7 +75,7 @@ $modulesReset = array();
 $modulesSeparateSquashfs = array();
 $modulesHibernation = array();
 $modulesContainer = array();
-$modulesStatus = array();
+$modulesInstallMethod = array();
 $errorMsg = array();
 $count = 0;
 foreach ($files as $file) {
@@ -91,18 +91,18 @@ foreach ($files as $file) {
 	$name = $module["module"];
 	printf("%s, ", $name);
 	if (!file_exists($modulesPath . "/icons/" . $name . ".png"))
-		$errorMsg[] = sprintf("Error icon: %s\n", $name);
+		$errorMsg[] = sprintf("ERROR: icon: %s\n", $name);
 	if (!file_exists($modulesPath . "/images/" . $name . ".backdrop.jpg"))
-		$errorMsg[] = sprintf("Error backdrop: %s\n", $name);
+		$errorMsg[] = sprintf("ERROR: backdrop: %s\n", $name);
 	if (!file_exists($modulesPath . "/images/" . $name . ".poster.jpg"))
-		$errorMsg[] = sprintf("Error poster: %s\n", $name);
+		$errorMsg[] = sprintf("ERROR: poster: %s\n", $name);
 	if (isset($module["default"]["setup"]) && !file_exists($modulesPath . "/reset/" . $name . ".sh"))
-		$errorMsg[] = sprintf("Error reset: %s\n", $name);
+		$errorMsg[] = sprintf("ERROR: reset: %s\n", $name);
 	if (isset($module["default"]["setup"]) && !isset($module["default"]["setupDependencies"]))
-		$errorMsg[] = sprintf("Error setup: %s\n", $name);
+		$errorMsg[] = sprintf("ERROR: setup: %s\n", $name);
 	// The version names the image /disk/fs/img/<name>-<version>.img (firmware.sh, img.sh, container.sh, better-auth): file-name safe
 	if (!preg_match("/^[A-Za-z0-9._+-]*$/", $module["version"] ?? ""))
-		$errorMsg[] = sprintf("Error version: %s %s\n", $name, $module["version"]);
+		$errorMsg[] = sprintf("ERROR: version: %s %s\n", $name, $module["version"]);
 	if (file_exists($modulesPath . "/install/" . $name . ".sh"))
 		array_push($modulesInstall, $name);
 	if (isset($module["default"]["setup"]))
@@ -117,10 +117,10 @@ foreach ($files as $file) {
 		array_push($modulesContainer, $name);
 	if (isset($module["default"]["services"]) && !file_exists($modulesPath . "/reset/" . $name . ".sh")) {
 		if ($name != "_core_" && $name != "frp" && $name != "betterauthstudio" && $name != "webssh2")
-		$errorMsg[] = sprintf("Error service/reset: %s\n", $name);
+		$errorMsg[] = sprintf("ERROR: service/reset: %s\n", $name);
 	}
 	if (isset($module["default"]["hibernation"]) && !isset($module["default"]["services"]))
-		$errorMsg[] = sprintf("Error hibernation: %s\n", $name);
+		$errorMsg[] = sprintf("ERROR: hibernation: %s\n", $name);
 	if (isset($module["default"]["separateSquashfs"])) {
 		$ok = 0;
 		if (isset($module["default"]["container"]) || isset($module["default"]["hibernation"]))
@@ -128,11 +128,11 @@ foreach ($files as $file) {
 		else if (isset($module["default"]["services"]) && file_exists($modulesPath . "/reset/" . $name . ".sh"))
 			$ok = 1;
 		if ($ok != 1)
-			$errorMsg[] = sprintf("Error separateSquashfs: %s\n", $name);
+			$errorMsg[] = sprintf("ERROR: separateSquashfs: %s\n", $name);
 	}
-	if (!isset($modulesStatus[$module["installMethod"]]))
-		$modulesStatus[$module["installMethod"]] = array();
-	array_push($modulesStatus[$module["installMethod"]], $name);
+	if (!isset($modulesInstallMethod[$module["installMethod"]]))
+		$modulesInstallMethod[$module["installMethod"]] = array();
+	array_push($modulesInstallMethod[$module["installMethod"]], $name);
 	if ($module["github"] != "")
 		if ($refreshGithub) {
 			$headers = array("Accept: application/json", "Authorization: Bearer " . $githubAPIKey, "X-GitHub-Api-Version: 2022-11-28", "User-Agent: X");
@@ -177,14 +177,17 @@ foreach ($files as $file) {
 }
 if ($refreshGithub)
 	cacheGithubSerialize(__DIR__ . "/../build/github.csv", $cacheGithub);
-printf("\n\nSTATS: Install (%d), Setup (%d), Reset (%d), SeparateSquashfs (%d), Hibernation (%d), Container (%d), Total (%d, %d ⭐)\n", count($modulesInstall), count($modulesSetup), count($modulesReset), count($modulesSeparateSquashfs), count($modulesHibernation), count($modulesContainer), $count, $starsTotal);
-printf("###########################");
-ksort($modulesStatus);
-foreach ($modulesStatus as $k => $v)
-	printf("\n%s (%d): %s\n", $k, count($v), implode(" ", $v));
-printf("###########################\n");
+printf("\nSTATS: Install (%d), Setup (%d), Reset (%d), SeparateSquashfs (%d), Hibernation (%d), Container (%d), Total (%d, %d ⭐)\n", count($modulesInstall), count($modulesSetup), count($modulesReset), count($modulesSeparateSquashfs), count($modulesHibernation), count($modulesContainer), $count, $starsTotal);
+ksort($modulesInstallMethod);
+$showInstallMethod = false;
+if ($showInstallMethod) {
+	printf("###########################");
+	foreach ($modulesInstallMethod as $k => $v)
+		printf("\n%s (%d): %s\n", $k, count($v), implode(" ", $v));
+	printf("###########################\n");
+}
 if ($noContainer)
-	printf("WARNING: \$Container modules hibernate instead (QA/debug only)\n");
+	printf("WARNING: container modules hibernate instead (QA/debug only)\n");
 store(__DIR__ . "/../client/src/assets/modulesmeta.json", $modulesMeta);
 store(__DIR__ . "/../client/src/assets/modulesdefault.json", $modulesDefault);
 ksort($modulesTranslationTitle);
