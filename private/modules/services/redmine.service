@@ -1,0 +1,23 @@
+[Unit]
+Description=Redmine
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/share/redmine
+# As /usr/share/doc/redmine/examples/redmine-puma-default.service, on 127.0.0.1:8246 for Apache2
+Environment=REDMINE_INSTANCE=default RAILS_ENV=production
+ExecStart=/usr/bin/puma -b tcp://127.0.0.1:8246 -e production
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target

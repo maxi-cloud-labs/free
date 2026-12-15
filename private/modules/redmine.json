@@ -6,7 +6,7 @@
 	"version": "6.0.5",
 	"installMethod": "apt",
 	"web": true,
-	"database": "",
+	"database": "SQLite",
 	"github": "redmine/redmine",
 	"description": "A project tracking platform for managing tasks, issues, milestones, and team schedules.",
 	"hero": "a ruby gem locket opening to reveal a miniature Gantt chart. elegant, gem-themed, orderly",
@@ -26,10 +26,52 @@
 		"YouTrack"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/login",
+					"form": "form[method=post]",
+					"arg1": "input[name=username]",
+					"arg2": "input[name=password]",
+					"arg3": "input[id=login-submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/login",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/login$"
+		],
+		"config": true,
 		"enabled": true,
+		"hibernation": true,
+		"homepage": "/login",
 		"localPort": 9559,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8246,
+				"path": "/"
+			}
+		],
+		"services": [
+			"redmine"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
