@@ -1,7 +1,7 @@
 import { execFile } from "child_process";
 import { appSend, broadcast, webSend } from "./websocket";
 import { adminPath, jsonRead } from "./common";
-import { imgToken, modulesInitA2o, moduleSetupDone, moduleWake, modulesSetup1, modulesSetup2, touchClick, wifiAddActivate, wifiScan } from "./modules";
+import { imgToken, modulesIdleCheck, modulesSuspendForce, modulesInitA2o, moduleSetupDone, moduleWake, modulesSetup1, modulesSetup2, touchClick, wifiAddActivate, wifiScan } from "./modules";
 
 //Define
 const RESET = "/usr/local/modules/_core_/reset.sh";
@@ -87,7 +87,11 @@ export async function communicationReceive(data: string, orig: string) {
 		if (orig === "script")
 			imgToken(el.t, el.module);
 		moduleWake(el.module);
-	} else if (action === "refresh-webserver") {
+	} else if (action === "try-suspend")
+		modulesIdleCheck();
+	else if (action === "force-suspend")
+		modulesSuspendForce();
+	else if (action === "refresh-apache") {
 		touchClick();
 		modulesInitA2o();
 	} else if (action === "hardreset") {
