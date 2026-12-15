@@ -26,7 +26,30 @@
 		"Dashlane"
 	],
 	"default": {
+		"addConfigBegin": "# The admin (Blazor) builds its <base href> from X-Forwarded-Prefix, as behind the nginx of the project: / otherwise, its css and js then hit the web client\n\tRequestHeader set X-Forwarded-Prefix \"/admin/\" \"expr=%{REQUEST_URI} =~ m#^/admin#\"",
 		"addLineInDirectory": "RewriteEngine On\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteRule ^ index.html [L]",
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/admin/user/login",
+					"form": "form",
+					"arg1": "input[id=username]",
+					"arg2": "input[id=password]",
+					"arg3": "[type=submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/admin/user/login",
+					"arg1": "adminusername",
+					"arg2": "adminpassword",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
 		"config": true,
 		"enabled": true,
 		"followSymLinks": true,
