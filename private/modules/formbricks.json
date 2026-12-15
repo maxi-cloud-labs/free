@@ -29,6 +29,15 @@
 		"autoLogin": {
 			"inject": [
 				{
+					"url": "/",
+					"form": "form",
+					"arg1": "input[id=email]",
+					"arg2": "input[id=password]",
+					"arg3": "button:not([type=button])",
+					"val1": 1,
+					"val2": 2
+				},
+				{
 					"url": "/auth/login",
 					"form": "form",
 					"arg1": "input[id=email]",
@@ -49,15 +58,16 @@
 			]
 		},
 		"autoLoginNoGzip": [
+			"^/$",
 			"^/auth/login$"
 		],
+		"config": true,
 		"enabled": true,
 		"hibernation": true,
 		"localPort": 9452,
 		"permissions": [
 			"user"
 		],
-		"config": true,
 		"reset": true,
 		"reverseProxy": [
 			{
