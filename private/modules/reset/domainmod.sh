@@ -45,8 +45,9 @@ installStep() {
 	TOKEN=$(curl -sS -b "$COOKIE_JAR" -c "$COOKIE_JAR" "http://localhost:$PORT/install/$STEP/" | sed -n 's/.*name="csrf_token" value="\([^"]*\)".*/\1/p' | head -n 1)
 	curl -sS -L -o /dev/null -b "$COOKIE_JAR" -c "$COOKIE_JAR" "http://localhost:$PORT/install/$STEP/" --data-urlencode "csrf_token=$TOKEN" "$@"
 }
-# Through Apache (the web installer): checked by its tables and retried, Apache may be reloading during a setup
-for I in 1 2 3; do
+# Through Apache (the web installer): checked by its tables and retried, Apache reloads many times during a setup (setup2
+# 2026-12-14: 3 tries 10 s apart weren't enough, the installer was left at its first page)
+for I in 1 2 3 4 5 6 7 8; do
 	installStep language -d new_language=en_US.UTF-8
 	installStep currency -d new_currency=USD
 	installStep timezone -d new_timezone=America/Los_Angeles
@@ -55,8 +56,8 @@ for I in 1 2 3; do
 	installStep ready
 	N=$(mysql --defaults-file=/disk/admin/modules/mysql/conf.txt -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='domainmodDB'")
 	[ "${N:-0}" -gt 0 ] && break
-	[ $I = 3 ] && echo "domainmod: install failed"
-	sleep 10
+	[ $I = 8 ] && echo "domainmod: install failed"
+	sleep 15
 done
 rm -f "$COOKIE_JAR"
 
