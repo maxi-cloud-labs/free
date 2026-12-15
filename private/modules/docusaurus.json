@@ -7,7 +7,7 @@
 	"installMethod": "npm",
 	"web": true,
 	"database": "",
-	"github": "facebook/docusaurus",
+	"github": "meta/docusaurus",
 	"description": "A static website generator for versioned documentation, technical guides, and project sites.",
 	"hero": "a friendly green dinosaur reading a giant glowing documentation book. cute, wise, mascot-driven",
 	"keywords": [
