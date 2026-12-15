@@ -19,10 +19,10 @@ systemctl stop $SERVICES
 # The replica set rs0 of the mongodb module (transactions, change streams), once it is primary
 systemctl start mongodb.service
 for I in $(seq 30); do
-	mongosh --quiet --host 127.0.0.1 -u admin -p "$MONGOPASS" --authenticationDatabase admin --eval "rs.status().myState" 2> /dev/null | grep -q "^1$" && break
+	mongosh --quiet --host 127.0.0.1 -u admin --password="$MONGOPASS" --authenticationDatabase admin --eval "rs.status().myState" 2> /dev/null | grep -q "^1$" && break
 	sleep 1
 done
-mongosh --quiet --host 127.0.0.1 -u admin -p "$MONGOPASS" --authenticationDatabase admin > /dev/null << EOF
+mongosh --quiet --host 127.0.0.1 -u admin --password="$MONGOPASS" --authenticationDatabase admin > /dev/null << EOF
 use appsmith
 // dropDatabase needs dbAdminAnyDatabase (not a role of admin): the collections, one by one
 db.getCollectionNames().forEach(function (c) { db.getCollection(c).drop() })
@@ -81,5 +81,34 @@ grep -q "signup-success" $D/setup.log || echo "appsmith: setup failed, see $D/se
 
 echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"dbname\":\"appsmith\", \"dbuser\":\"appsmithuser\", \"dbpass\":\"${DBPASS}\"}" > /disk/admin/modules/_config_/appsmith.json
 chown admin:admin /disk/admin/modules/_config_/appsmith.json
+
+# The page of the app is static (Apache serves the editor): a hibernated server would only give a blank page (its API calls
+# get the 503 that wakes it, the page doesn't retry). /_wake.php (the homepage) shows the starting page of the wake chain until
+# the server answers, then goes to /
+cat > $D/wake.php << 'PHPEOF'
+<?php
+header("Cache-Control: no-store");
+$ch = curl_init("http://127.0.0.1:8227/api/v1/health");
+curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 3]);
+curl_exec($ch);
+if (curl_getinfo($ch, CURLINFO_RESPONSE_CODE) != 200) {
+	$_GET["m"] = "appsmith";
+	$_SERVER["REDIRECT_STATUS"] = "503";
+	include "/usr/local/modules/apache2/pages/starting.php";
+	exit;
+}
+header("Location: /");
+PHPEOF
+cat > $D/apache2.conf << APACHEEOF
+Alias /_wake.php $D/wake.php
+<Directory $D>
+	<Files wake.php>
+		# The permission of the json (user): not a wake for anyone
+		Require AppModulePermission user
+	</Files>
+</Directory>
+APACHEEOF
+chown root:root $D/wake.php $D/apache2.conf
+chmod 644 $D/wake.php $D/apache2.conf
 
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 .sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094
