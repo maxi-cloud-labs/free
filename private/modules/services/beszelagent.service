@@ -1,0 +1,22 @@
+[Unit]
+Description=Beszel agent
+After=network.target beszel.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+# KEY (public key of the hub), LISTEN, DATA_DIR: written by the reset
+EnvironmentFile=/disk/admin/modules/beszel/agent.env
+ExecStart=/usr/local/bin/beszel-agent
+WorkingDirectory=/disk/admin/modules/beszel
+
+[Install]
+WantedBy=multi-user.target
