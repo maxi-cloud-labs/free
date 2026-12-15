@@ -275,41 +275,125 @@ Code commented: only for prowlarr
 		const used = new Set(activeH.flatMap((name) => children(modulesDefault[name]?.setupDependencies)));
 		const hibernating = activeH.filter((name) => !used.has(name));
 */
-// Every minute: stop the services of the hibernating modules and suspend the containers idle for 5 minutes (no request, no connection)
+const IDLE_SECONDS = 300;
+
+// Established TCP connections, one ss for every module: local address and port, peer ("[::ffff:a.b.c.d]:p" → "a.b.c.d" and p)
+// and the cgroup of the socket ("/system.slice/ragflow.service"), readable without root
+async function tcpEstablished(): Promise<{ local:string, port:number, peer:string, peerPort:number, cgroup:string }[]> {
+	const addr = (st: string) => st.slice(0, st.lastIndexOf(":")).replace(/^\[(::ffff:)?/, "").replace(/\]$/, "");
+	const port = (st: string) => Number(st.slice(st.lastIndexOf(":") + 1));
+	return (await capture("ss", ["-Htn", "--cgroup", "state", "established"])).split("\n").map((l) => l.trim().split(/\s+/)).filter((c) => c.length >= 4).map((c) => ({
+		local:addr(c[2]),
+		port:port(c[2]),
+		peer:addr(c[3]),
+		peerPort:port(c[3]),
+		cgroup:c.find((f) => f.startsWith("cgroup:"))?.slice(7) ?? ""
+	}));
+}
+
+// A connection to the ports of a module from a client other than its own services: ragflow (syncer, ingestor, api) keeps
+// connections open to its admin port, a module would never be idle. The client socket is local (loopback), its cgroup gives its unit
+function moduleConnected(tcp: Awaited<ReturnType<typeof tcpEstablished>>, ports: number[], services: string[]): boolean {
+	const units = services.map((u) => "/" + u.replace(/\.service$/, "") + ".service");
+	return tcp.some((c) => {
+		if (!ports.includes(c.port))
+			return false;
+		const client = tcp.find((d) => d.local === c.peer && d.port === c.peerPort);
+		return !client || !units.some((u) => client.cgroup.endsWith(u));
+	});
+}
+
+// The one idleness rule of hibernation and container modules: its reset isn't running, no request in its Apache2 log
+// for IDLE_SECONDS and no established connection (to the ports of its services, or to its container). Forced: only its reset
+function moduleIdle(name: string, resets: string, connected: boolean, force: boolean): boolean {
+	// Its reset starts and uses the services for minutes (migrations, admin), before any request in its log
+	if (resets.includes("/_core_/reset/" + name + ".sh"))
+		return false;
+	if (force)
+		return true;
+	try {
+		if (Date.now() - statSync("/var/log/apache2/module-" + name + ".log").mtimeMs < IDLE_SECONDS * 1000)
+			return false;
+	} catch (e) {}
+	return !connected;
+}
+
+// Stop the services of the hibernating modules and suspend the containers idle for IDLE_SECONDS: every minute
+// (modulesIdleWatch), or now on demand (try-suspend). Forced (force-suspend): all of them, idle or not, except the ones whose
+// reset runs and the noSuspend ones. One check at a time, none during a setup
+async function modulesSuspend(force: boolean) {
+	if (process.env.PRODUCTION !== "true" || inSetup)
+		return;
+	if (idleRunning) {
+		if (force)
+			console.log("modulesSuspendForce: a check is running, not forced");
+		return;
+	}
+	idleRunning = true;
+	try {
+		const modulesDefault = jsonRead(modulesDefaultPath) ?? {};
+		const modules = jsonRead(modulesPath) ?? {};
+		// noSuspend: a module doing background work (federation, monitoring, consumer, ...) is never stopped or suspended when
+		// idle. Chosen by the user (_modules_.json), default of the json otherwise
+		const suspendable = (fn: (elModule) => boolean) => Object.keys(modulesDefault).filter((name) => {
+			const elModule = modulesDefault[name];
+			const noSuspend = has(modules[name], "noSuspend") ? modules[name].noSuspend : elModule?.noSuspend;
+			return fn(elModule) && noSuspend !== true;
+		});
+		// Hibernation modules with a service still active
+		const activeH = await modulesActive(suspendable((m) => m?.hibernation === true), (name) => children(modulesDefault[name]?.services));
+		// Container modules running. Scenario hardware: their fc-<module> unit runs here
+		// Scenario server, in the _os_ container (server_run on Firecracker, agent socket on gVisor): the units are the host's,
+		// container.sh -l asks it
+		const candidatesC = suspendable((m) => has(m, "container"));
+		const osIsContainerized = existsSync("/run/maxi-agent.sock") || /\bserver_run\b/.test(readFileSync("/proc/cmdline", "utf8"));
+		let activeC: string[] = [];
+		if (candidatesC.length > 0 && osIsContainerized) {
+			const running = (await capture("sudo", [CONTAINER_PATH, "-l"])).split("\n").map((l) => l.trim().split(/\s+/)).filter((c) => c[1] === "running").map((c) => c[0]);
+			activeC = candidatesC.filter((name) => running.includes(name));
+		} else if (candidatesC.length > 0)
+			activeC = await modulesActive(candidatesC, (name) => ["fc-" + name]);
+		// Nothing running: no ss, pgrep nor sudo every minute
+		if (activeH.length == 0 && activeC.length == 0)
+			return;
+
+		const tcp = await tcpEstablished();
+		const resets = await capture("pgrep", ["-af", "/_core_/reset/"]);
+		for (const name of activeH) {
+			const ports = children(modulesDefault[name]?.reverseProxy).map((r) => num(r?.port));
+			const services = children(modulesDefault[name]?.services).filter((u) => typeof u === "string");
+			if (moduleIdle(name, resets, moduleConnected(tcp, ports, services), force)) {
+				console.log((force ? "Stopping " : "Stopping idle ") + name);
+				await run("sudo", [HIBERNATION_PATH, "-s", name]);
+			}
+		}
+		// IP of a container: 10.<cloudID / 256>.<cloudID % 256>.<container.id>
+		// No cloud ID (as cloudNet of container.sh): no IP to check the connections, so nothing is suspended
+		const cloudID = jsonRead(corePath)?.info?.cloudID;
+		for (const name of typeof cloudID === "number" ? activeC : []) {
+			const ip = "10." + Math.floor(cloudID / 256) + "." + (cloudID % 256) + "." + num(modulesDefault[name]?.container?.id);
+			if (moduleIdle(name, resets, tcp.some((c) => c.peer === ip), force)) {
+				console.log((force ? "Suspending " : "Suspending idle ") + name);
+				await run("sudo", [CONTAINER_PATH, "-s", name]);
+			}
+		}
+	} finally {
+		idleRunning = false;
+	}
+}
+
+export function modulesIdleCheck() {
+	return modulesSuspend(false);
+}
+
+export function modulesSuspendForce() {
+	return modulesSuspend(true);
+}
+
 export function modulesIdleWatch() {
 	if (process.env.PRODUCTION !== "true")
 		return;
-	setInterval(async () => {
-		if (idleRunning || inSetup)
-			return;
-		idleRunning = true;
-		try {
-			const modulesDefault = jsonRead(modulesDefaultPath) ?? {};
-			const modules = jsonRead(modulesPath) ?? {};
-			// noSuspend: a module doing background work (federation, monitoring, consumer, ...) is never stopped or suspended when
-			// idle. Chosen by the user (_modules_.json), default of the json otherwise
-			const suspendable = (fn: (elModule) => boolean) => Object.keys(modulesDefault).filter((name) => {
-				const elModule = modulesDefault[name];
-				const noSuspend = has(modules[name], "noSuspend") ? modules[name].noSuspend : elModule?.noSuspend;
-				return fn(elModule) && noSuspend !== true;
-			});
-			// Only the modules running something: no sudo (3 journal lines each) every minute when all are already stopped
-			// Hibernation modules with a service still active, checked for idleness by hibernation.sh
-			const activeH = await modulesActive(suspendable((m) => m?.hibernation === true), (name) => children(modulesDefault[name]?.services));
-			if (activeH.length > 0)
-				await run("sudo", [HIBERNATION_PATH, "-S", "300", ...activeH]);
-			// Container modules. Scenario hardware: only those whose fc-<module> unit runs here
-			// Scenario server, in the _os_ container (server_run on Firecracker, agent socket on gVisor): the units are the host's,
-			// so all of them are passed; container.sh checks idleness here (Apache2 log, connections) and lists/suspends via the host
-			const candidatesC = suspendable((m) => has(m, "container"));
-			const osIsContainerized = existsSync("/run/maxi-agent.sock") || /\bserver_run\b/.test(readFileSync("/proc/cmdline", "utf8"));
-			const activeC = osIsContainerized ? candidatesC : await modulesActive(candidatesC, (name) => ["fc-" + name]);
-			if (activeC.length > 0)
-				await run("sudo", [CONTAINER_PATH, "-S", "300", ...activeC]);
-		} finally {
-			idleRunning = false;
-		}
-	}, 60 * 1000);
+	setInterval(modulesIdleCheck, 60 * 1000);
 }
 
 // Start or resume the container of an enabled module, asked by /_app_/starting.php on every reload

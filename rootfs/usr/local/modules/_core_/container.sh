@@ -7,7 +7,7 @@ GVISOR_OS_MASKED="hardware-app rpi-eeprom-update openipmi smartmontools NetworkM
 
 helper() {
 echo "*******************************************************"
-echo "Usage for container [-c -h -i -l -p -r -s -w] [-u cloudname] module | -S seconds [module...]"
+echo "Usage for container [-c -h -i -l -p -r -s -w] [-u cloudname] module"
 echo "c:	Create"
 echo "h:	Print this usage and exit"
 echo "i:	Init"
@@ -15,7 +15,6 @@ echo "l:	List the containers and their state (running, suspended, stopped)"
 echo "p:	Power off properly: stop the app, sync the disk"
 echo "r:	Resume"
 echo "s:	Suspend"
-echo "S n:	Suspend every running container idle for more than seconds"
 echo "u c:	Use with cloudname"
 echo "w:	Wake: start or resume if not running"
 exit 0
@@ -23,7 +22,7 @@ exit 0
 
 ACTION="nothing"
 CLOUD=""
-while getopts chilprsS:u:w opt; do
+while getopts chilprsu:w opt; do
 	case "$opt" in
 		c) ACTION="create";;
 		h) helper;;
@@ -32,7 +31,6 @@ while getopts chilprsS:u:w opt; do
 		p) ACTION="poweroff";;
 		r) ACTION="resume";;
 		s) ACTION="suspend";;
-		S) ACTION="autosuspend"; IDLE=$OPTARG;;
 		u) CLOUD=$OPTARG;;
 		w) ACTION="wake";;
 	esac
@@ -420,28 +418,7 @@ motor() {
 	$ENGINE "$1"
 }
 
-# Suspend every running container idle for IDLE seconds: no request in the Apache2 log of the module and no open connection to it
-# Runs where Apache2 runs, the list and the suspends exit to the host
-if [ $ACTION = "autosuspend" ]; then
-	case "$IDLE" in ""|*[!0-9]*) echo "Bad seconds"; exit 1;; esac
-	if [ -d /var/virtualization/cloud ]; then
-		echo "No Apache2 here: run it on the Pi5 or in The _os_ container"
-		exit 1
-	fi
-	cloudNet
-	ONLY="$*"
-	"$0" -l | while read -r M STATE; do
-		[ "$STATE" = "running" ] || continue
-		[ -z "$ONLY" ] || case " $ONLY " in *" $M "*) ;; *) continue;; esac
-		LOG="/var/log/apache2/module-$M.log"
-		[ -f "$LOG" ] && [ $(($(date +%s) - $(stat -c %Y "$LOG"))) -lt "$IDLE" ] && continue
-		ID=$(jq -r --arg m "$M" '.[$m].container.id' /usr/local/modules/_core_/web/assets/modulesdefault.json)
-		[ -n "$(ss -Htn state established dst "$NET.$ID")" ] && continue
-		echo "Suspending idle $M"
-		"$0" -s "$M"
-	done
-	exit
-fi
+# Idle containers are found by better-auth (modulesIdleWatch), which runs -l (scenario server) and -s
 
 # Scenario server, inside the cloud VM: module VMs are run by the host, not here. Send "<action> <module>"
 # to the host, where fcagent-<cloud>.socket starts run.sh -a <cloud>, which runs container.sh on the host
