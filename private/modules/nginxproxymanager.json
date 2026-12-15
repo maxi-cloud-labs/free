@@ -26,9 +26,63 @@
 		"NGINX Plus"
 	],
 	"default": {
+		"addConfigBegin": "FallbackResource /index.html",
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/",
+					"form": "form",
+					"arg1": "input[name=email]",
+					"arg2": "input[name=password]",
+					"arg3": "button[type=submit]",
+					"val1": 1,
+					"val2": 2
+				},
+				{
+					"url": "/index.html",
+					"form": "form",
+					"arg1": "input[name=email]",
+					"arg2": "input[name=password]",
+					"arg3": "button[type=submit]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/api/tokens",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/(index\\.html)?$",
+			"^/login$"
+		],
+		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9509,
+		"path": "/usr/local/modules/nginxproxymanager/frontend",
 		"permissions": [],
-		"permissionsPublicForbidden": true
+		"permissionsPublicForbidden": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8238,
+				"path": "/api/"
+			}
+		],
+		"services": [
+			"nginxproxymanager"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"nginx"
+		]
 	}
 }

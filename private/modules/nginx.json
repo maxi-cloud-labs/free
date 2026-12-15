@@ -5,7 +5,7 @@
 	"category": "Server",
 	"version": "1.26.3",
 	"installMethod": "apt",
-	"web": false,
+	"web": true,
 	"database": "",
 	"github": "nginx/nginx",
 	"description": "A high-performance web server and reverse proxy for hosting sites and balancing traffic.",
@@ -26,6 +26,24 @@
 		"Microsoft IIS"
 	],
 	"default": {
-		"cmds": []
+		"enabled": true,
+		"hibernation": true,
+		"localPort": 9612,
+		"permissions": [
+			"public"
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8080,
+				"path": "/"
+			}
+		],
+		"services": [
+			"nginx"
+		],
+		"setup": true,
+		"setupDependencies": []
 	}
 }

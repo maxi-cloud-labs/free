@@ -1,0 +1,22 @@
+[Unit]
+Description=NGINX
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+# Not the config of the package (/etc/nginx, 80/443 of Apache2): 8080/8443, nginxproxymanager reloads it as admin
+ExecStartPre=/usr/sbin/nginx -t -q -c /disk/admin/modules/nginx/nginx.conf -e /disk/admin/modules/nginx/logs/error.log
+ExecStart=/usr/sbin/nginx -c /disk/admin/modules/nginx/nginx.conf -e /disk/admin/modules/nginx/logs/error.log -g "daemon off;"
+ExecReload=/usr/sbin/nginx -c /disk/admin/modules/nginx/nginx.conf -e /disk/admin/modules/nginx/logs/error.log -s reload
+
+[Install]
+WantedBy=multi-user.target
