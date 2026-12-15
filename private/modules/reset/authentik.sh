@@ -91,7 +91,18 @@ if (empty($_SERVER["HTTP_REMOTE_USER"]) || $password === "") {
 	header("Location: /");
 	exit;
 }
-$url = "http://127.0.0.1:8189/api/v3/flows/executor/default-authentication-flow/?query=next%3D%252F";
+// This page isn't proxied: a hibernated authentik gets no 503 wake from Apache. The starting page of the wake chain (as its
+// ErrorDocument) wakes it and reloads this page every 3 s until it is ready
+$ch = curl_init("http://127.0.0.1:8189/-/health/ready/");
+curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 3]);
+curl_exec($ch);
+if (curl_getinfo($ch, CURLINFO_RESPONSE_CODE) != 200) {
+	$_GET["m"] = "authentik";
+	$_SERVER["REDIRECT_STATUS"] = "503";
+	include "/usr/local/modules/apache2/pages/starting.php";
+	exit;
+}
+$url ="http://127.0.0.1:8189/api/v3/flows/executor/default-authentication-flow/?query=next%3D%252F";
 $ch = curl_init();
 curl_setopt_array($ch, [
 	CURLOPT_URL => $url,
