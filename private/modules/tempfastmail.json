@@ -28,7 +28,7 @@
 		"addLineInDirectory": "FallbackResource /index.php",
 		"enabled": true,
 		"followSymLinks": true,
-		"localPort": 9606,
+		"localPort": 9581,
 		"path": "/usr/local/modules/tempfastmail/public",
 		"permissions": [
 			"user"

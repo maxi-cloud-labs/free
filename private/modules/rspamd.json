@@ -28,7 +28,7 @@
 	"default": {
 		"addConfigBegin": "# The web UI of the controller: no password from its secure_ip (127.0.0.1, Apache), but a forwarded client address is checked\n\t# instead (401): none sent, the maxi login guards it\n\tProxyAddHeaders Off\n\tRequestHeader unset X-Forwarded-For\n\tRequestHeader unset X-Real-IP\n\tRequestHeader unset Forwarded",
 		"enabled": true,
-		"localPort": 9563,
+		"localPort": 9564,
 		"permissions": [
 			"admin"
 		],

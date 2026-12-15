@@ -60,7 +60,7 @@
 		},
 		"enabled": true,
 		"homepage": "/login",
-		"localPort": 9582,
+		"localPort": 9583,
 		"permissions": [
 			"user"
 		],

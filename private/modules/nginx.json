@@ -28,7 +28,7 @@
 	"default": {
 		"enabled": true,
 		"hibernation": true,
-		"localPort": 9612,
+		"localPort": 9509,
 		"permissions": [
 			"public"
 		],

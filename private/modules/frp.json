@@ -28,7 +28,7 @@
 	"default": {
 		"bindingPort": 7000,
 		"enabled": true,
-		"localPort": 9454,
+		"localPort": 9455,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
 		"protocols": {

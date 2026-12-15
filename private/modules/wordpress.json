@@ -52,7 +52,7 @@
 		"config": true,
 		"enabled": true,
 		"followSymLinks": true,
-		"localPort": 9600,
+		"localPort": 9602,
 		"path": "/usr/share/wordpress",
 		"permissions": [
 			"user"

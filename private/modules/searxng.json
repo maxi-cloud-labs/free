@@ -31,7 +31,7 @@
 		],
 		"enabled": true,
 		"hibernation": true,
-		"localPort": 9564,
+		"localPort": 9565,
 		"permissions": [
 			"user"
 		],

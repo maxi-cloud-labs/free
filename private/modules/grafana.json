@@ -63,7 +63,7 @@
 		"config": true,
 		"enabled": true,
 		"hibernation": true,
-		"localPort": 9458,
+		"localPort": 9459,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
 		"reset": true,

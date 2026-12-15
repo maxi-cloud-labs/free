@@ -53,7 +53,7 @@
 		},
 		"config": true,
 		"enabled": true,
-		"localPort": 9562,
+		"localPort": 9563,
 		"path": "/usr/share/roundcube",
 		"permissions": [
 			"user"

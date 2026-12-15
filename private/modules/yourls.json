@@ -52,7 +52,7 @@
 		"config": true,
 		"enabled": true,
 		"homepage": "/admin",
-		"localPort": 9602,
+		"localPort": 9604,
 		"permissions": [
 			"hardware",
 			"user"

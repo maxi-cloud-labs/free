@@ -44,7 +44,7 @@
 		},
 		"enabled": true,
 		"homepage": "/_rflogin.php",
-		"localPort": 9556,
+		"localPort": 9557,
 		"path": "/usr/local/modules/ragflow/web/dist",
 		"permissions": [
 			"user"

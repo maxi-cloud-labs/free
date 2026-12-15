@@ -27,7 +27,7 @@
 	"default": {
 		"addConfigBegin": "Alias /access /usr/local/modules/cockpit/access\n\t<Directory /usr/local/modules/cockpit/access>\n\t\tRequire AppModulePermission admin\n\t</Directory>\n\tProxyPass /access !\n\tRewriteRule ^/$ /access/ [R=302,L]",
 		"enabled": true,
-		"localPort": 9422,
+		"localPort": 9423,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
 		"reservedToFirstUser": true,

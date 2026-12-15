@@ -59,7 +59,7 @@
 			"run": "mkdir -p /disk/admin/modules/signoz && chown admin: /disk/admin/modules/signoz; su admin -s /bin/sh -c 'cd /disk/admin/modules/signoz; exec /usr/local/modules/signoz/bin/signoz server --config /disk/admin/modules/signoz/config.yaml'"
 		},
 		"enabled": true,
-		"localPort": 9568,
+		"localPort": 9570,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
 		"reset": true,

@@ -68,7 +68,7 @@
 			"run": "su admin -s /bin/sh -c 'cd /usr/local/modules/umami; export NODE_ENV=production NEXT_TELEMETRY_DISABLED=1; [ -f /disk/admin/modules/umami/env ] && set -a && . /disk/admin/modules/umami/env && set +a; exec /bin/sh -c '\\''pnpm run check:db && exec node_modules/.bin/next start -H 0.0.0.0 -p 8160'\\'''"
 		},
 		"enabled": true,
-		"localPort": 9589,
+		"localPort": 9591,
 		"permissions": [
 			"user"
 		],

@@ -29,7 +29,7 @@
 		"enabled": true,
 		"frameable": true,
 		"hibernation": true,
-		"localPort": 9595,
+		"localPort": 9597,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
 		"reservedToFirstUser": true,

@@ -29,7 +29,7 @@
 		"config": true,
 		"enabled": true,
 		"hibernation": true,
-		"localPort": 9607,
+		"localPort": 9427,
 		"permissions": [
 			"public"
 		],

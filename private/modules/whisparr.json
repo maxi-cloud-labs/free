@@ -25,7 +25,7 @@
 		"config": true,
 		"enabled": true,
 		"hibernation": true,
-		"localPort": 9599,
+		"localPort": 9601,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
 		"reset": true,

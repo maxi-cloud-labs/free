@@ -68,7 +68,7 @@
 		},
 		"enabled": true,
 		"homepage": "/_wake.php",
-		"localPort": 9410,
+		"localPort": 9411,
 		"path": "/usr/local/modules/appsmith/editor",
 		"permissions": [
 			"user"

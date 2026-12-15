@@ -30,7 +30,7 @@
 		"enabled": true,
 		"hibernation": true,
 		"homepage": "/_tflogin.php",
-		"localPort": 9581,
+		"localPort": 9582,
 		"permissions": [
 			"user"
 		],

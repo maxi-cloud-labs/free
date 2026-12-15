@@ -35,7 +35,7 @@
 			"run": "mkdir -p /disk/admin/modules/rocketchat && chown admin: /disk/admin/modules/rocketchat; su admin -s /bin/sh -c 'cd /disk/admin/modules/rocketchat; [ -f /disk/admin/modules/rocketchat/env ] && set -a && . /disk/admin/modules/rocketchat/env && set +a; exec /usr/local/bin/node /usr/local/modules/rocketchat/main.js'"
 		},
 		"enabled": true,
-		"localPort": 9561,
+		"localPort": 9562,
 		"permissions": [
 			"user"
 		],

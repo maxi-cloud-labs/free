@@ -61,7 +61,7 @@
 		"enabled": true,
 		"hibernation": true,
 		"indexes": true,
-		"localPort": 9414,
+		"localPort": 9415,
 		"multiViews": true,
 		"permissions": [
 			"user"

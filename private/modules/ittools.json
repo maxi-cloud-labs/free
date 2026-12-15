@@ -24,7 +24,7 @@
 	"default": {
 		"addLineInDirectory": "RewriteBase /\n\t\tRewriteRule ^index\\.html$ - [L]\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteCond %{REQUEST_FILENAME} !-d\n\t\tRewriteRule . /index.html [L]",
 		"enabled": true,
-		"localPort": 9468,
+		"localPort": 9469,
 		"permissions": [
 			"user"
 		]

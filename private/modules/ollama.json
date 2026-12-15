@@ -35,7 +35,7 @@
 			"run": "OLLAMA_HOST=0.0.0.0:11434 /usr/local/modules/ollama/bin/ollama serve"
 		},
 		"enabled": true,
-		"localPort": 9513,
+		"localPort": 9514,
 		"permissions": [],
 		"reverseProxy": [
 			{

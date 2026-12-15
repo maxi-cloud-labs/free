@@ -26,7 +26,7 @@
 	"default": {
 		"enabled": true,
 		"hibernation": true,
-		"localPort": 9558,
+		"localPort": 9559,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
 		"reverseProxy": [

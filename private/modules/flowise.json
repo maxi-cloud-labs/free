@@ -58,7 +58,7 @@
 			"run": "mkdir -p /disk/admin/modules/flowise && chown admin: /disk/admin/modules/flowise; su admin -s /bin/sh -c 'cd /disk/admin/modules/flowise; export HOST=127.0.0.1 PORT=8137 DATABASE_PATH=/disk/admin/modules/flowise SECRETKEY_PATH=/disk/admin/modules/flowise LOG_PATH=/disk/admin/modules/flowise/logs BLOB_STORAGE_PATH=/disk/admin/modules/flowise/storage DISABLE_FLOWISE_TELEMETRY=true; exec /usr/local/modules/flowise/node_modules/.bin/flowise start'"
 		},
 		"enabled": true,
-		"localPort": 9451,
+		"localPort": 9452,
 		"permissions": [],
 		"reset": true,
 		"reverseProxy": [

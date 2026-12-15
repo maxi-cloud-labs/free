@@ -60,7 +60,7 @@
 		"config": true,
 		"enabled": true,
 		"hibernation": true,
-		"localPort": 9557,
+		"localPort": 9558,
 		"permissions": [
 			"user"
 		],

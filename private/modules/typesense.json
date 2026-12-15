@@ -29,7 +29,7 @@
 		"config": true,
 		"enabled": true,
 		"homepage": "/health",
-		"localPort": 9587,
+		"localPort": 9589,
 		"permissions": [
 			"user"
 		],

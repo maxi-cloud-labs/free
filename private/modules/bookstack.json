@@ -53,7 +53,7 @@
 		"config": true,
 		"enabled": true,
 		"followSymLinks": true,
-		"localPort": 9419,
+		"localPort": 9420,
 		"path": "/usr/local/modules/bookstack/public",
 		"permissions": [
 			"user"

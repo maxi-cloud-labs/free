@@ -54,7 +54,7 @@
 		"enabled": true,
 		"followSymLinks": true,
 		"indexes": true,
-		"localPort": 9586,
+		"localPort": 9588,
 		"multiViews": true,
 		"path": "/usr/local/modules/twofauth/public",
 		"permissions": [

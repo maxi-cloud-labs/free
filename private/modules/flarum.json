@@ -52,7 +52,7 @@
 		"config": true,
 		"enabled": true,
 		"followSymLinks": true,
-		"localPort": 9450,
+		"localPort": 9451,
 		"path": "/usr/local/modules/flarum/public",
 		"permissions": [
 			"user"

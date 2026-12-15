@@ -70,7 +70,7 @@
 		},
 		"enabled": true,
 		"homepage": "/admin",
-		"localPort": 9511,
+		"localPort": 9512,
 		"permissions": [
 			"user"
 		],

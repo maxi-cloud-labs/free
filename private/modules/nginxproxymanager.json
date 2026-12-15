@@ -65,7 +65,7 @@
 		"config": true,
 		"enabled": true,
 		"hibernation": true,
-		"localPort": 9509,
+		"localPort": 9510,
 		"path": "/usr/local/modules/nginxproxymanager/frontend",
 		"permissions": [],
 		"permissionsPublicForbidden": true,
