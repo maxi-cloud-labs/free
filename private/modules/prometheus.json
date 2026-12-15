@@ -29,6 +29,20 @@
 		"enabled": true,
 		"localPort": 9549,
 		"permissions": [],
-		"permissionsPublicForbidden": true
+		"permissionsPublicForbidden": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8232,
+				"path": "/"
+			}
+		],
+		"services": [
+			"prometheus"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
 	}
 }
