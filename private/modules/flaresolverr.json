@@ -1,0 +1,49 @@
+{
+	"module": "flaresolverr",
+	"name": "FlareSolverr",
+	"title": "Captcha Solver",
+	"category": "Torrent",
+	"version": "v3.5.2",
+	"installMethod": "download",
+	"web": true,
+	"database": "",
+	"github": "FlareSolverr/FlareSolverr",
+	"description": "A proxy that passes Cloudflare and DDoS-Guard challenges with a real browser, for the indexers of Prowlarr.",
+	"hero": "a fox in a firefighter helmet walking calmly through a wall of orange flames holding a key. brave, clever, unstoppable",
+	"keywords": [
+		"captcha",
+		"cloudflare",
+		"indexer",
+		"proxy",
+		"prowlarr",
+		"scraping",
+		"selenium",
+		"torrent"
+	],
+	"proprietary": [
+		"2Captcha",
+		"CapSolver"
+	],
+	"default": {
+		"config": true,
+		"enabled": true,
+		"localPort": 9610,
+		"permissions": [],
+		"permissionsPublicForbidden": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8235,
+				"path": "/"
+			}
+		],
+		"services": [
+			"flaresolverr"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"prowlarr"
+		]
+	}
+}
