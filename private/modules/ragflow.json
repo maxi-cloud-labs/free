@@ -26,6 +26,7 @@
 		"Google Vertex AI Search"
 	],
 	"default": {
+		"addConfigBegin": "AppRemoteUser header\n\t# Automatic login (reset/ragflow.sh)\n\tAlias /_rflogin.php /disk/admin/modules/ragflow/rflogin.php\n\t<Directory /disk/admin/modules/ragflow>\n\t\t<Files rflogin.php>\n\t\t\tRequire all granted\n\t\t</Files>\n\t</Directory>",
 		"addLineInDirectory": "RewriteEngine On\n\t\tRewriteBase /\n\t\tRewriteRule ^index\\.html$ - [L]\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteCond %{REQUEST_FILENAME} !-d\n\t\tRewriteRule . /index.html [L]",
 		"aiProxy": [
 			"Anthropic",
@@ -42,6 +43,7 @@
 			"run": "mkdir -p /disk/admin/modules/ragflow && chown admin: /disk/admin/modules/ragflow; su admin -s /bin/sh -c 'cd /disk/admin/modules/ragflow; export ES_PATH_CONF=/disk/admin/modules/ragflow/es/config; exec /usr/local/modules/ragflow/elasticsearch/bin/elasticsearch' & mkdir -p /disk/admin/modules/ragflow && chown admin: /disk/admin/modules/ragflow; su admin -s /bin/sh -c 'cd /disk/admin/modules/ragflow; export GOMAXPROCS=2; exec /usr/sbin/nats-server -a 0.0.0.0 -p 4222 -js -sd /disk/admin/modules/ragflow/nats' & su admin -s /bin/sh -c 'cd /usr/local/modules/ragflow; export MALLOC_ARENA_MAX=2; exec /usr/local/modules/ragflow/bin/ragflow_server --api' & su admin -s /bin/sh -c 'cd /usr/local/modules/ragflow; export MALLOC_ARENA_MAX=2; exec /usr/local/modules/ragflow/bin/ragflow_server --admin' & su admin -s /bin/sh -c 'cd /usr/local/modules/ragflow; export MALLOC_ARENA_MAX=2; exec /usr/local/modules/ragflow/bin/ragflow_server --syncer' & su admin -s /bin/sh -c 'cd /usr/local/modules/ragflow; export MALLOC_ARENA_MAX=2; exec /usr/local/modules/ragflow/bin/ragflow_server --ingestor'"
 		},
 		"enabled": true,
+		"homepage": "/_rflogin.php",
 		"localPort": 9556,
 		"path": "/usr/local/modules/ragflow/web/dist",
 		"permissions": [

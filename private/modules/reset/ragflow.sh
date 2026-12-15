@@ -103,8 +103,8 @@ su -s /bin/sh admin -c "cd $L; bin/ragflow_server --migrate" > $D/logs/migrate.l
 systemctl start $SERVICES
 systemctl enable $SERVICES
 
-# The admin account (sign-up page of a first start), made superuser below; the password travels RSA-encrypted by the
-# public key of conf/public.pem, as the web client does
+# The account (sign-up page of a first start); the password travels RSA-encrypted by the public key of conf/public.pem, as
+# the web client does. Not superuser: a superuser can only log in to the admin panel (/admin), not to the app
 for I in $(seq 60); do
 	curl -sf -o /dev/null http://127.0.0.1:9380/api/v1/system/healthz && break
 	curl -s http://127.0.0.1:9380/api/v1/system/healthz | grep -q '"db":"ok"' && break
@@ -113,10 +113,73 @@ done
 ENC=$(printf "%s" "$(printf "%s" "$PASSWD" | base64 -w 0)" | openssl pkeyutl -encrypt -pubin -inkey $L/conf/public.pem -pkeyopt rsa_padding_mode:pkcs1 | base64 -w 0)
 curl -s -o $D/logs/register.log -w "%{http_code}" -X POST -H "Content-Type: application/json" \
 	-d "{\"nickname\":\"Admin\",\"email\":\"${EMAIL}\",\"password\":\"${ENC}\"}" http://127.0.0.1:9380/api/v1/users | grep -q "^200" || echo "ragflow: register failed, see $D/logs/register.log"
-# Superuser (the admin panel at /admin)
-mysql --defaults-file=/disk/admin/modules/mysql/conf.txt -e "UPDATE ragflowdb.user SET is_superuser = 1 WHERE email = '${EMAIL}';"
 
 echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"dbname\":\"ragflowdb\", \"dbuser\":\"ragflowuser\", \"dbpass\":\"${DBPASS}\", \"s3user\":\"ragflow\", \"s3secret\":\"${S3SECRET}\"}" > /disk/admin/modules/_config_/ragflow.json
 chown admin:admin /disk/admin/modules/_config_/ragflow.json
+
+# Automatic login: the app RSA-encrypts the password in the browser (no placeholder for mod_app to swap) and keeps its
+# session in localStorage. /_rflogin.php (the homepage, Apache config of the json) logs in through the API when mod_app has
+# set Remote-User (the admin only) and answers a page that stores the session as the app does, then opens it
+cat > $D/rflogin.php << 'PHPEOF'
+<?php
+header("Cache-Control: no-store");
+$config = json_decode(@file_get_contents("/disk/admin/modules/_config_/ragflow.json"), true);
+if (empty($_SERVER["HTTP_REMOTE_USER"]) || empty($config["email"]) || empty($config["password"])) {
+	header("Location: /");
+	exit;
+}
+// This page isn't proxied: a hibernated RAGFlow gets no 503 wake from Apache. The starting page of the wake chain (as its
+// ErrorDocument) wakes it and reloads this page every 3 s until it is ready
+$ch = curl_init("http://127.0.0.1:9380/api/v1/system/version");
+curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 3]);
+curl_exec($ch);
+if (curl_getinfo($ch, CURLINFO_RESPONSE_CODE) != 200) {
+	$_GET["m"] = "ragflow";
+	$_SERVER["REDIRECT_STATUS"] = "503";
+	include "/usr/local/modules/apache2/pages/starting.php";
+	exit;
+}
+$encrypted = "";
+openssl_public_encrypt(base64_encode($config["password"]), $encrypted, file_get_contents("/usr/local/modules/ragflow/conf/public.pem"), OPENSSL_PKCS1_PADDING);
+$ch = curl_init("http://127.0.0.1:9380/api/v1/auth/login");
+curl_setopt_array($ch, [
+	CURLOPT_RETURNTRANSFER => true,
+	CURLOPT_HEADER => true,
+	CURLOPT_POST => true,
+	CURLOPT_POSTFIELDS => json_encode(["email" => $config["email"], "password" => base64_encode($encrypted)]),
+	CURLOPT_HTTPHEADER => ["Content-Type: application/json"],
+	CURLOPT_TIMEOUT => 20,
+]);
+$response = curl_exec($ch);
+$size = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
+$authorization = "";
+// The session is the Authorization header of the answer (data.access_token is null with the Go server), plus its cookie
+foreach (explode("\r\n", substr($response, 0, $size)) as $line) {
+	if (stripos($line, "Authorization:") === 0)
+		$authorization = trim(substr($line, 14));
+	else if (stripos($line, "Set-Cookie:") === 0)
+		header($line, false);
+}
+$data = json_decode(substr($response, $size), true)["data"] ?? [];
+if ($authorization === "") {
+	header("Location: /");
+	exit;
+}
+$session = [
+	"Authorization" => $authorization,
+	"token" => $data["access_token"] ?? "",
+	"userInfo" => json_encode(["avatar" => $data["avatar"] ?? null, "name" => $data["nickname"] ?? "", "email" => $data["email"] ?? ""]),
+];
+?>
+<!doctype html>
+<script>
+const session = <?=json_encode($session);?>;
+for (const key in session)
+	localStorage.setItem(key, session[key]);
+location.replace("/");
+</script>
+PHPEOF
+chown root:root $D/rflogin.php
+chmod 644 $D/rflogin.php
 
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 .sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094

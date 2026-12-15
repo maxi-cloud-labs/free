@@ -12,6 +12,9 @@ Type=simple
 StandardOutput=inherit
 StandardError=inherit
 RestartSec=5s
+# Elasticsearch listens a minute after its start (After= only orders the starts): wait for it rather than fail 5 times in 20 s
+ExecStartPre=/bin/sh -c 'for I in $$(seq 180); do curl -s -o /dev/null http://127.0.0.1:9200 && exit 0; sleep 1; done; exit 1'
+TimeoutStartSec=240
 User=admin
 WorkingDirectory=/usr/local/modules/ragflow
 Environment=MALLOC_ARENA_MAX=2
