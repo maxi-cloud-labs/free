@@ -1,0 +1,48 @@
+{
+	"module": "torrserver",
+	"name": "TorrServer",
+	"title": "Torrent Streaming",
+	"category": "Torrent",
+	"version": "MatriX.152",
+	"installMethod": "download",
+	"web": true,
+	"database": "",
+	"github": "YouROK/TorrServer",
+	"description": "Streams a torrent over HTTP while it downloads: play it right away in a browser, VLC, Kodi or a TV.",
+	"hero": "a river of glowing film frames flowing out of a magnet straight into a cinema screen. instant, fluid, mesmerizing",
+	"keywords": [
+		"bittorrent",
+		"dlna",
+		"magnet",
+		"player",
+		"streaming",
+		"torrent",
+		"video",
+		"vlc"
+	],
+	"proprietary": [
+		"Stremio",
+		"Popcorn Time"
+	],
+	"default": {
+		"config": true,
+		"enabled": true,
+		"localPort": 9611,
+		"permissions": [
+			"user"
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8236,
+				"path": "/"
+			}
+		],
+		"services": [
+			"torrserver"
+		],
+		"setup": true,
+		"setupDependencies": []
+	}
+}

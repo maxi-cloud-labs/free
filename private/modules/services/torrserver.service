@@ -1,0 +1,21 @@
+[Unit]
+Description=TorrServer
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+# Web UI and stream URLs on localhost (Apache); the BitTorrent peers on its own random port
+WorkingDirectory=/usr/local/modules/torrserver
+ExecStart=/usr/local/modules/torrserver/TorrServer -i 127.0.0.1 -p 8236 -d /disk/admin/modules/torrserver
+
+[Install]
+WantedBy=multi-user.target
