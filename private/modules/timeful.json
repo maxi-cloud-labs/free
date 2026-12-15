@@ -25,9 +25,11 @@
 		"Doodle"
 	],
 	"default": {
+		"addConfigBegin": "AppRemoteUser header\n\t# Automatic login of the admin (reset/timeful.sh), before the proxy of /\n\tProxyPass /_tflogin.php !\n\tAlias /_tflogin.php /disk/admin/modules/timeful/tflogin.php\n\t<Directory /disk/admin/modules/timeful>\n\t\t<Files tflogin.php>\n\t\t\tRequire all granted\n\t\t</Files>\n\t</Directory>",
 		"config": true,
 		"enabled": true,
 		"hibernation": true,
+		"homepage": "/_tflogin.php",
 		"localPort": 9581,
 		"permissions": [
 			"user"
