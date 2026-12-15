@@ -3,7 +3,7 @@
 	"name": "Firefly III",
 	"title": "Personal Finance",
 	"category": "Personal",
-	"version": "v6.7.9",
+	"version": "v6.4.23",
 	"installMethod": "download",
 	"web": true,
 	"database": "SQLite",
@@ -26,7 +26,31 @@
 		"YNAB"
 	],
 	"default": {
+		"addConfigBegin": "# The autologin script of mod_app is inline: Firefly III's CSP (nonce, strict-dynamic) blocks it. None on the login page only\n\tHeader unset Content-Security-Policy \"expr=%{THE_REQUEST} =~ m#^GET /login[ ?]#\"",
 		"addLineInDirectory": "AllowOverride FileInfo Options=MultiViews,Indexes,FollowSymLinks",
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/index.php",
+					"form": "form",
+					"arg1": "input[name=email]",
+					"arg2": "input[name=password]",
+					"arg3": "[type=submit]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/index.php",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"config": true,
 		"enabled": true,
 		"followSymLinks": true,
 		"localPort": 9449,
