@@ -26,9 +26,11 @@
 		"UserVoice"
 	],
 	"default": {
+		"addConfigBegin": "AppRemoteUser header\n\tIncludeOptional /disk/admin/modules/fider/apache2.conf",
 		"config": true,
 		"enabled": true,
 		"hibernation": true,
+		"homepage": "/_fdlogin.php",
 		"localPort": 9446,
 		"permissions": [
 			"user"
