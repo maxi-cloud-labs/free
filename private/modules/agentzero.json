@@ -26,6 +26,13 @@
 		"Salesforce Agentforce"
 	],
 	"default": {
+		"aiProxy": [
+			"Anthropic",
+			"Claude",
+			"Codex",
+			"mAxI",
+			"OpenAI"
+		],
 		"autoLogin": {
 			"inject": [
 				{
