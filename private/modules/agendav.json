@@ -26,7 +26,31 @@
 		"Microsoft Outlook Calendar"
 	],
 	"default": {
+		"addConfigBegin": "AliasMatch ^/login$ /usr/local/modules/agendav/web/public/index.php",
 		"addLineInDirectory": "RewriteEngine On\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteRule ^ index.php [QSA,L]",
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/login",
+					"form": "form",
+					"arg1": "input[name=user]",
+					"arg2": "input[name=password]",
+					"arg3": "[type=submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/login",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"config": true,
 		"enabled": true,
 		"followSymLinks": true,
 		"localPort": 9406,
@@ -36,7 +60,9 @@
 		],
 		"reset": true,
 		"setup": true,
-		"setupDependencies": [],
+		"setupDependencies": [
+			"radicale"
+		],
 		"setupRoot": true
 	}
 }
