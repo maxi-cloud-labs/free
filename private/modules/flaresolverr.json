@@ -14,8 +14,8 @@
 		"captcha",
 		"cloudflare",
 		"indexer",
-		"proxy",
 		"prowlarr",
+		"proxy",
 		"scraping",
 		"selenium",
 		"torrent"

@@ -21,8 +21,8 @@
 		"vlc"
 	],
 	"proprietary": [
-		"Stremio",
-		"Popcorn Time"
+		"Popcorn Time",
+		"Stremio"
 	],
 	"default": {
 		"config": true,
