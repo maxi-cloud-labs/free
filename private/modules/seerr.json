@@ -1,0 +1,79 @@
+{
+	"module": "seerr",
+	"name": "Seerr",
+	"title": "Media Requests",
+	"category": "Torrent",
+	"version": "v3.5.2",
+	"installMethod": "download",
+	"web": true,
+	"database": "SQLite",
+	"github": "seerr-team/seerr",
+	"description": "A media request manager (formerly Jellyseerr): browse movies and shows, request them, and Radarr/Sonarr bring them to Jellyfin.",
+	"hero": "a glowing crystal ball showing a mosaic of movie posters, a hand reaching to pick one. curious, magical, endless choice",
+	"keywords": [
+		"catalog",
+		"discover",
+		"jellyfin",
+		"jellyseerr",
+		"movies",
+		"overseerr",
+		"requests",
+		"tvshows"
+	],
+	"proprietary": [
+		"Netflix",
+		"Stremio"
+	],
+	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/login",
+					"form": "form",
+					"arg1": "input[name=username]",
+					"arg2": "input[name=password]",
+					"arg3": "button[type=submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/api/v1/auth/jellyfin",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/login$"
+		],
+		"config": true,
+		"enabled": true,
+		"hibernation": true,
+		"homepage": "/login",
+		"localPort": 9609,
+		"permissions": [
+			"user"
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8234,
+				"path": "/"
+			}
+		],
+		"services": [
+			"seerr"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"jellyfin",
+			"radarr",
+			"sonarr"
+		]
+	}
+}
