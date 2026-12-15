@@ -3,7 +3,7 @@
 	"name": "Invidious",
 	"title": "Private YouTube Frontend",
 	"category": "Media",
-	"version": "v2.20261114.0",
+	"version": "1ee5530c",
 	"installMethod": "clone",
 	"web": true,
 	"database": "PostgreSQL",

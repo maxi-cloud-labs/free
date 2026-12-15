@@ -17,7 +17,8 @@ ln -sf /disk/admin/modules/invidious/config.yml $DIR/config/
 mkdir -p /var/log/invidious/
 
 # invidious-companion isn't a module: its clone is cached next to the clone modules
-CLONE iv-org/invidious-companion cb8d9bbb
+# Follows YouTube (YouTube.js): a pin months old gets 403 on the PO token validation ("Companion is starting...")
+CLONE iv-org/invidious-companion 2476628b
 cd /home/ai/build/cache/clone/invidious-companion
 deno task compile
 cp invidious_companion $DIR/invidious-companion/
