@@ -22,6 +22,7 @@ foreach ($files as $file) {
 	$module["separateSquashfs"] = isset($module["default"]["separateSquashfs"]);
 	$module["hibernation"] = isset($module["default"]["hibernation"]);
 	$module["container"] = isset($module["default"]["container"]);
+	$module["aiProxy"] = isset($module["default"]["aiProxy"]);
 	$module["reverseProxy"] = isset($module["default"]["reverseProxy"]) ? "1" : "";
 	$module["services"] = implode(",", $module["default"]["services"] ?? array());
 	$modulesDefault[$module["module"]] = $module["default"];
@@ -59,6 +60,7 @@ for ($i = 1; $i < count($modules); $i++) {
 	unset($out["separateSquashfs"]);
 	unset($out["hibernation"]);
 	unset($out["container"]);
+	unset($out["aiProxy"]);
 	unset($out["reverseProxy"]);
 	unset($out["services"]);
 	$out["keywords"] = explode(",", $out["keywords"]);
