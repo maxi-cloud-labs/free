@@ -26,9 +26,39 @@
 		"Obsidian Sync"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/sign-in",
+					"form": "form",
+					"arg1": "input[name=username]",
+					"arg2": "input[name=password]",
+					"arg3": "[data-testid=continue-login-button],[data-testid=sign-in-button]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/api/auth/preflight",
+					"arg1": "email",
+					"arg2": "email",
+					"val1": 1,
+					"val2": 1
+				},
+				{
+					"url": "/api/auth/sign-in",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
 		"config": true,
 		"enabled": true,
 		"hibernation": true,
+		"homepage": "/sign-in",
 		"localPort": 9404,
 		"permissions": [
 			"user"
