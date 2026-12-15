@@ -3,8 +3,8 @@
 	"name": "Rallly",
 	"title": "Scheduler",
 	"category": "Productivity",
-	"version": "4.1.0",
-	"installMethod": "apt",
+	"version": "v4.17.2",
+	"installMethod": "download",
 	"web": true,
 	"database": "",
 	"github": "lukevella/rallly",
@@ -25,10 +25,60 @@
 		"Doodle"
 	],
 	"default": {
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/login",
+					"form": "form",
+					"arg1": "input[autocomplete=username]",
+					"arg2": "input[type=password]",
+					"arg3": "button[type=submit]",
+					"val1": 1,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/api/trpc/auth.getLoginMethod",
+					"arg1": "email",
+					"arg2": "email",
+					"val1": 1,
+					"val2": 1
+				},
+				{
+					"url": "/api/better-auth/sign-in/email",
+					"arg1": "email",
+					"arg2": "password",
+					"val1": 1,
+					"val2": 2
+				}
+			]
+		},
+		"autoLoginNoGzip": [
+			"^/login$"
+		],
+		"config": true,
 		"enabled": true,
+		"hibernation": true,
 		"localPort": 9557,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8247,
+				"path": "/"
+			}
+		],
+		"services": [
+			"rally"
+		],
+		"setup": true,
+		"setupDependencies": [
+			"postgresql"
+		],
+		"setupRoot": true
 	}
 }
