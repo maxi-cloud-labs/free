@@ -3,8 +3,8 @@
 	"name": "Pandoc",
 	"title": "Document Converter",
 	"category": "Productivity",
-	"version": "3.1.11.1",
-	"installMethod": "apt",
+	"version": "3.14",
+	"installMethod": "deb",
 	"web": true,
 	"database": "",
 	"github": "jgm/pandoc",
@@ -25,6 +25,10 @@
 		"Zamzar"
 	],
 	"default": {
+		"addConfigBegin": "# The conversions of the page (trypandoc): pandoc named pandoc-server.cgi runs pandoc-server in CGI mode\n\tScriptAlias /cgi-bin/pandoc-server.cgi /usr/local/modules/pandoc/cgi-bin/pandoc-server.cgi\n\t<Directory /usr/local/modules/pandoc/cgi-bin>\n\t\tOptions +ExecCGI +FollowSymLinks\n\t</Directory>",
+		"cmds": [
+			"/usr/bin/pandoc"
+		],
 		"enabled": true,
 		"localPort": 9528,
 		"permissions": [
