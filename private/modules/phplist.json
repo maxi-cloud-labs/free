@@ -6,7 +6,7 @@
 	"version": "3.7.0",
 	"installMethod": "download",
 	"web": true,
-	"database": "",
+	"database": "MySQL",
 	"github": "phpList/core",
 	"description": "An email newsletter management platform for subscriber lists, campaigns, and bulk mailing.",
 	"hero": "an old-fashioned mailbox opening with a flood of glowing newsletters flying out like paper doves. joyful, spreading, flutter",
@@ -26,11 +26,48 @@
 		"Mailchimp"
 	],
 	"default": {
+		"addConfigBegin": "SetEnv ConfigFile /disk/admin/modules/phplist/config.php",
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/lists/admin/index.php",
+					"form": "form[id=login-form]",
+					"arg1": "input[name=login]",
+					"arg2": "input[name=password]",
+					"arg3": "input[name=process]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/lists/admin/",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				},
+				{
+					"url": "/lists/admin/index.php",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"config": true,
 		"enabled": true,
+		"homepage": "/lists/admin/",
 		"localPort": 9536,
 		"path": "/usr/local/modules/phplist/public_html",
 		"permissions": [
 			"user"
+		],
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [
+			"mysql"
 		]
 	}
 }
