@@ -29,6 +29,24 @@
 		"autoLogin": {
 			"inject": [
 				{
+					"url": "/",
+					"form": "form",
+					"arg1": "input[name=username]",
+					"arg2": "input[name=password]",
+					"arg3": "button[type=submit]",
+					"val1": 0,
+					"val2": 2
+				},
+				{
+					"url": "/audiobookshelf/",
+					"form": "form",
+					"arg1": "input[name=username]",
+					"arg2": "input[name=password]",
+					"arg3": "button[type=submit]",
+					"val1": 0,
+					"val2": 2
+				},
+				{
 					"url": "/audiobookshelf/login/",
 					"form": "form",
 					"arg1": "input[name=username]",
@@ -49,6 +67,8 @@
 			]
 		},
 		"autoLoginNoGzip": [
+			"^/$",
+			"^/audiobookshelf/$",
 			"^/audiobookshelf/login/$"
 		],
 		"config": true,
@@ -68,7 +88,7 @@
 			{
 				"type": "ws",
 				"port": 8092,
-				"path": "/socket.io"
+				"path": "/audiobookshelf/socket.io"
 			}
 		],
 		"services": [
