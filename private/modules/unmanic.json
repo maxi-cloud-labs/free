@@ -28,6 +28,24 @@
 		"localPort": 9590,
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8233,
+				"path": "/"
+			},
+			{
+				"type": "ws",
+				"port": 8233,
+				"path": "/unmanic/websocket"
+			}
+		],
+		"services": [
+			"unmanic"
+		],
+		"setup": true,
+		"setupDependencies": []
 	}
 }
