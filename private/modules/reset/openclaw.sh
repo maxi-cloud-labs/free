@@ -89,4 +89,30 @@ systemctl enable openclaw.service
 
 echo "{\"token\":\"${TOKEN}\"}" > /disk/admin/modules/_config_/openclaw.json
 
+# Automatic login of the admin: the Control UI sends the gateway token over its WebSocket (no form for mod_app) but takes
+# it from the URL fragment (#token=, kept in its settings, removed from the address bar, never sent to a server).
+# /_oclogin.php (the homepage, Apache config of the json) redirects there when mod_app has set Remote-User (the admin only)
+cat > /disk/admin/modules/openclaw/oclogin.php << 'PHPEOF'
+<?php
+header("Cache-Control: no-store");
+$config = json_decode(@file_get_contents("/disk/admin/modules/_config_/openclaw.json"), true);
+$token = $config["token"] ?? "";
+if (empty($_SERVER["HTTP_REMOTE_USER"]) || $token === "") {
+	header("Location: /");
+	exit;
+}
+// This page isn't proxied: a hibernated OpenClaw gets no 503 wake from Apache. The starting page of the wake chain (as its
+// ErrorDocument) wakes it and reloads this page every 3 s until it is ready
+$ch = curl_init("http://127.0.0.1:18789/healthz");
+curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 3]);
+curl_exec($ch);
+if (curl_getinfo($ch, CURLINFO_RESPONSE_CODE) != 200) {
+	$_GET["m"] = "openclaw";
+	$_SERVER["REDIRECT_STATUS"] = "503";
+	include "/usr/local/modules/apache2/pages/starting.php";
+	exit;
+}
+header("Location: /#token=" . rawurlencode($token));
+PHPEOF
+
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 .sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094
