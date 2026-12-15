@@ -29,7 +29,7 @@
 		"addConfigBegin": "AppRemoteUser header\n\tIncludeOptional /disk/admin/modules/authentik/apache2.conf",
 		"config": true,
 		"container": {
-			"id": 4,
+			"id": 3,
 			"ram": 1280,
 			"storage": 1024,
 			"run": "su admin -s /bin/sh -c 'cd /usr/local/modules/authentik; export PATH=/usr/local/modules/authentik/.venv/bin:/usr/local/modules/authentik/bin:/usr/local/bin:/usr/bin:/bin TMPDIR=/run/authentik PROMETHEUS_MULTIPROC_DIR=/run/authentik/prometheus PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MALLOC_ARENA_MAX=2; [ -f /disk/admin/modules/authentik/env ] && set -a && . /disk/admin/modules/authentik/env && set +a; exec /usr/local/modules/authentik/bin/authentik allinone'"

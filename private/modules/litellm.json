@@ -50,7 +50,7 @@
 		},
 		"config": true,
 		"container": {
-			"id": 13,
+			"id": 12,
 			"ram": 1024,
 			"storage": 1024,
 			"run": "mkdir -p /disk/admin/modules/litellm && chown admin: /disk/admin/modules/litellm; su admin -s /bin/sh -c 'cd /disk/admin/modules/litellm; [ -f /disk/admin/modules/litellm/env ] && set -a && . /disk/admin/modules/litellm/env && set +a; exec /usr/local/modules/litellm/bin/litellm --host 0.0.0.0 --port 4001 --config /disk/admin/modules/litellm/config.yaml'"

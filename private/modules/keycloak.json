@@ -50,7 +50,7 @@
 		},
 		"config": true,
 		"container": {
-			"id": 9,
+			"id": 8,
 			"ram": 768,
 			"storage": 1024,
 			"run": "mkdir -p /disk/admin/modules/keycloak && chown admin: /disk/admin/modules/keycloak; su admin -s /bin/sh -c 'cd /disk/admin/modules/keycloak; [ -f /disk/admin/modules/keycloak/env ] && set -a && . /disk/admin/modules/keycloak/env && set +a; exec /usr/local/modules/keycloak/bin/kc.sh start --optimized'"

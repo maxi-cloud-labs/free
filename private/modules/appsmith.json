@@ -61,7 +61,7 @@
 		},
 		"config": true,
 		"container": {
-			"id": 3,
+			"id": 2,
 			"ram": 768,
 			"storage": 1024,
 			"run": "su admin -s /bin/sh -c 'cd /usr/local/modules/appsmith/server; export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-arm64 MALLOC_ARENA_MAX=2; [ -f /disk/admin/modules/appsmith/env ] && set -a && . /disk/admin/modules/appsmith/env && set +a; exec /usr/lib/jvm/java-25-openjdk-arm64/bin/java -Xms128m -Xmx768m --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.time=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED -Dserver.port=8227 -Dserver.address=0.0.0.0 -XX:+ShowCodeDetailsInExceptionMessages -Djava.security.egd=file:/dev/./urandom -Dlog4j2.formatMsgNoLookups=true -jar server.jar' & su admin -s /bin/sh -c 'cd /usr/local/modules/appsmith/rts; export NODE_ENV=production APPSMITH_RTS_PORT=8228 APPSMITH_API_BASE_URL=http://127.0.0.1:8227/api/v1; [ -f /disk/admin/modules/appsmith/env ] && set -a && . /disk/admin/modules/appsmith/env && set +a; exec /usr/local/bin/node bundle/server.js'"

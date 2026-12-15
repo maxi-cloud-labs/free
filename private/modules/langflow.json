@@ -62,7 +62,7 @@
 		],
 		"config": true,
 		"container": {
-			"id": 11,
+			"id": 10,
 			"ram": 2304,
 			"storage": 1024,
 			"run": "mkdir -p /disk/admin/modules/langflow && chown admin: /disk/admin/modules/langflow; su admin -s /bin/sh -c 'cd /disk/admin/modules/langflow; [ -f /disk/admin/modules/langflow/env ] && set -a && . /disk/admin/modules/langflow/env && set +a; exec /usr/local/modules/langflow/bin/langflow run --host 0.0.0.0 --port 8162 --no-open-browser'"

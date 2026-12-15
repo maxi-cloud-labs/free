@@ -63,7 +63,7 @@
 		],
 		"config": true,
 		"container": {
-			"id": 15,
+			"id": 14,
 			"ram": 1536,
 			"storage": 1024,
 			"run": "mkdir -p /disk/admin/modules/nocodb && chown admin: /disk/admin/modules/nocodb; su admin -s /bin/sh -c 'cd /disk/admin/modules/nocodb; [ -f /disk/admin/modules/nocodb/env ] && set -a && . /disk/admin/modules/nocodb/env && set +a; exec /usr/local/modules/nocodb/nocodb'"
