@@ -13,7 +13,7 @@ HASH=$(htpasswd -nbB -C 10 x "${PASSWD}" | cut -d: -f2)
 systemctl stop adguardhome.service
 rm -rf /disk/admin/modules/adguardhome
 mkdir -p /disk/admin/modules/adguardhome
-# DNS only on 127.0.0.1:5335 for now (port 53 belongs to the system resolver), the rest are AdGuard Home defaults
+# DNS on 127.0.0.1:5335, moved to <LAN IP>:53 by dns.sh when it is the DNS filter (Settings), the rest are AdGuard Home defaults
 cat > /disk/admin/modules/adguardhome/AdGuardHome.yaml << EOF
 http:
   address: 127.0.0.1:8157
@@ -34,5 +34,7 @@ chown admin:admin /disk/admin/modules/_config_/adguardhome.json
 chown -R admin:admin /disk/admin/modules/adguardhome
 systemctl start adguardhome.service
 systemctl enable adguardhome.service
+# Port 53 when it is the chosen filter
+/usr/local/modules/_core_/dns.sh
 
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 .sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094
