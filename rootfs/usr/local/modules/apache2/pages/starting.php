@@ -33,7 +33,7 @@ header("Cache-Control: no-store");
 <meta http-equiv="refresh" content="3">
 <?php } ?>
 </head>
-<body onload="onStart();" style="background-color:#090e1e; color:white">
+<body style="background-color:#090e1e; color:white">
 <div style="font-weight:bold; padding:10px;">m<span style="color:#e60013">A</span>x<span style="color:#e60013">I</span>.<span style="color:#e60013">Cloud</span></div>
 <?php if ($download) { ?>
 <p>The disk of the app <?=htmlspecialchars($module);?> is not present. Downloading now. Please wait...</p>
