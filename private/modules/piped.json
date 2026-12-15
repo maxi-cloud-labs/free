@@ -49,12 +49,19 @@
 				"type": "http",
 				"port": 8103,
 				"path": "/_proxy_/",
-				"path2": "/"
+				"path2": "/ nocanon"
 			},
 			{
 				"type": "http",
 				"port": 8103,
-				"path": "/api/"
+				"path": "/api/",
+				"path2": "/api/ nocanon"
+			},
+			{
+				"type": "http",
+				"port": 8103,
+				"path": "/videoplayback/",
+				"path2": "/videoplayback/ nocanon"
 			}
 		],
 		"services": [
