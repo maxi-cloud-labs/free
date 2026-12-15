@@ -148,4 +148,44 @@ curl -s -o $D/setup.log -w "%{http_code}" -X POST -H "Content-Type: application/
 echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"dbname\":\"difydb\", \"dbuser\":\"difyuser\", \"dbpass\":\"${DBPASS}\"}" > /disk/admin/modules/_config_/dify.json
 chown admin:admin /disk/admin/modules/_config_/dify.json
 
+# Automatic login of the admin: the console sends the password base64-encoded (no placeholder for mod_app to swap).
+# /_dflogin.php (the homepage, Apache config of the json) logs in through the console API when mod_app has set Remote-User
+# (the admin only) and gives its cookies (__Host-access_token, refresh, csrf) to the browser
+cat > $D/dflogin.php << 'PHPEOF'
+<?php
+header("Cache-Control: no-store");
+$config = json_decode(@file_get_contents("/disk/admin/modules/_config_/dify.json"), true);
+if (empty($_SERVER["HTTP_REMOTE_USER"]) || empty($config["email"]) || empty($config["password"])) {
+	header("Location: /");
+	exit;
+}
+// This page isn't proxied: a hibernated Dify gets no 503 wake from Apache. The starting page of the wake chain (as its
+// ErrorDocument) wakes it and reloads this page every 3 s until it is ready
+$ch = curl_init("http://127.0.0.1:8215/console/api/system-features");
+curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 3]);
+curl_exec($ch);
+if (curl_getinfo($ch, CURLINFO_RESPONSE_CODE) != 200) {
+	$_GET["m"] = "dify";
+	$_SERVER["REDIRECT_STATUS"] = "503";
+	include "/usr/local/modules/apache2/pages/starting.php";
+	exit;
+}
+$ch = curl_init("http://127.0.0.1:8215/console/api/login");
+curl_setopt_array($ch, [
+	CURLOPT_RETURNTRANSFER => true,
+	CURLOPT_HEADER => true,
+	CURLOPT_POST => true,
+	CURLOPT_POSTFIELDS => json_encode(["email" => $config["email"], "password" => base64_encode($config["password"]), "remember_me" => true]),
+	CURLOPT_HTTPHEADER => ["Host: " . $_SERVER["HTTP_HOST"], "Content-Type: application/json"],
+	CURLOPT_TIMEOUT => 20,
+]);
+$response = curl_exec($ch);
+foreach (explode("\r\n", substr($response, 0, curl_getinfo($ch, CURLINFO_HEADER_SIZE))) as $line)
+	if (stripos($line, "Set-Cookie:") === 0)
+		header($line, false);
+header("Location: /apps");
+PHPEOF
+chown root:root $D/dflogin.php
+chmod 644 $D/dflogin.php
+
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 .sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094
