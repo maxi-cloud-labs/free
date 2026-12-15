@@ -18,10 +18,10 @@ systemctl stop rocketchat.service
 # The replica set rs0 of the mongodb module (Rocket.Chat needs change streams), once it is primary
 systemctl start mongodb.service
 for I in $(seq 30); do
-	mongosh --quiet --host 127.0.0.1 -u admin -p "$MONGOPASS" --authenticationDatabase admin --eval "rs.status().myState" 2> /dev/null | grep -q "^1$" && break
+	mongosh --quiet --host 127.0.0.1 -u admin --password="$MONGOPASS" --authenticationDatabase admin --eval "rs.status().myState" 2> /dev/null | grep -q "^1$" && break
 	sleep 1
 done
-mongosh --quiet --host 127.0.0.1 -u admin -p "$MONGOPASS" --authenticationDatabase admin > /dev/null << EOF
+mongosh --quiet --host 127.0.0.1 -u admin --password="$MONGOPASS" --authenticationDatabase admin > /dev/null << EOF
 use rocketchat
 // dropDatabase needs dbAdminAnyDatabase (not a role of admin): the collections, one by one
 db.getCollectionNames().forEach(function (c) { db.getCollection(c).drop() })
