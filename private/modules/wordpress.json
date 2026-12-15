@@ -6,7 +6,7 @@
 	"version": "6.8.13",
 	"installMethod": "apt",
 	"web": true,
-	"database": "",
+	"database": "MySQL",
 	"github": "WordPress/WordPress",
 	"description": "A website content management system for publishing blogs, pages, and customizable online sites.",
 	"hero": "a giant glowing W-shaped lighthouse over a sea of websites and blogs. iconic, widely welcoming, warm sunrise",
@@ -26,10 +26,42 @@
 		"Wix"
 	],
 	"default": {
+		"addLineInDirectory": "AllowOverride FileInfo Options=MultiViews,Indexes,FollowSymLinks",
+		"autoLogin": {
+			"inject": [
+				{
+					"url": "/wp-login.php",
+					"form": "form[id=loginform]",
+					"arg1": "input[id=user_login]",
+					"arg2": "input[id=user_pass]",
+					"arg3": "input[id=wp-submit]",
+					"val1": 0,
+					"val2": 2
+				}
+			],
+			"post": [
+				{
+					"url": "/wp-login.php",
+					"arg1": "username",
+					"arg2": "password",
+					"val1": 0,
+					"val2": 2
+				}
+			]
+		},
+		"config": true,
 		"enabled": true,
+		"followSymLinks": true,
 		"localPort": 9600,
+		"path": "/usr/share/wordpress",
 		"permissions": [
 			"user"
-		]
+		],
+		"reset": true,
+		"setup": true,
+		"setupDependencies": [
+			"mysql"
+		],
+		"setupRoot": true
 	}
 }
