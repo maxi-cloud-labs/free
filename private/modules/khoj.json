@@ -26,6 +26,7 @@
 		"Microsoft Copilot"
 	],
 	"default": {
+		"addConfigBegin": "AppRemoteUser header\n\t# Automatic login of the admin (reset/khoj.sh), before the proxy of /\n\tProxyPass /_khlogin.php !\n\tAlias /_khlogin.php /disk/admin/modules/khoj/khlogin.php\n\t<Directory /disk/admin/modules/khoj>\n\t\t<Files khlogin.php>\n\t\t\tRequire all granted\n\t\t</Files>\n\t</Directory>",
 		"aiProxy": [
 			"Anthropic",
 			"Claude",
@@ -41,6 +42,7 @@
 			"run": "mkdir -p /disk/admin/modules/khoj && chown admin: /disk/admin/modules/khoj; su admin -s /bin/sh -c 'cd /disk/admin/modules/khoj; export HOME=/disk/admin/modules/khoj; [ -f /disk/admin/modules/khoj/env ] && set -a && . /disk/admin/modules/khoj/env && set +a; exec /usr/local/modules/khoj/bin/khoj --host 0.0.0.0 --port 8166 --non-interactive'"
 		},
 		"enabled": true,
+		"homepage": "/_khlogin.php",
 		"localPort": 9476,
 		"permissions": [
 			"user"
