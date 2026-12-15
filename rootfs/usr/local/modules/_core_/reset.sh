@@ -2,9 +2,10 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for setup [-d -h -R -s 0-1 -S -t t -u u] name"
+echo "Usage for setup [-d -h -n dns -R -s 0-1 -S -t t -u u] name"
 echo "d:	Do dependency"
 echo "h:	Print this usage and exit"
+echo "n dns:	DNS filter on port 53: none, adguardhome or pihole"
 echo "R:	Hard reset"
 echo "S:	Called by setup2"
 echo "u u:	Launch as user 0:admin, 1:root, -1:read from json (default)"
@@ -21,14 +22,16 @@ fi
 USER=-1
 SUDOERS=-1
 TIMEZONE=
+DNS=
 DEPENDENCIES=0
 SETUP=0
 HARDRESET=0
-while getopts dhRs:St:u: opt
+while getopts dhn:Rs:St:u: opt
 do
 	case "$opt" in
 		d) DEPENDENCIES=1;;
 		h) helper;;
+		n) DNS=$OPTARG;;
 		R) HARDRESET=1;;
 		s) SUDOERS=$OPTARG;;
 		S) SETUP=1;;
@@ -44,6 +47,11 @@ if [ $HARDRESET = 1 ]; then
 	touch /disk/reset.overlay /disk/reset.admin || exit 1
 	sync
 	systemctl reboot
+	exit
+fi
+
+if [ -n "$DNS" ]; then
+	"$PP/dns.sh" "$DNS"
 	exit
 fi
 
