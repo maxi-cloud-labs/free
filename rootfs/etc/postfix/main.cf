@@ -41,3 +41,10 @@ smtp_sasl_security_options = noanonymous
 smtp_sasl_tls_security_options = noanonymous
 
 smtp_tls_loglevel = 2
+
+# Rspamd (rspamd module) checks every mail: its proxy worker is a milter on 11332. Mail flows unchecked when rspamd is down
+smtpd_milters = inet:127.0.0.1:11332
+non_smtpd_milters = inet:127.0.0.1:11332
+milter_protocol = 6
+milter_mail_macros = i {mail_addr} {client_addr} {client_name} {auth_authen}
+milter_default_action = accept
