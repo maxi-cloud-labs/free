@@ -26,6 +26,7 @@
 		"Samsung SmartThings"
 	],
 	"default": {
+		"addConfigEnd": "<If \"-f '/run/zigbee-absent'\">\n\t\tErrorDocument 503 \"This hardware has no Zigbee chip (CC2652R): Zigbee2MQTT is not running.\"\n\t</If>",
 		"enabled": true,
 		"localPort": 9604,
 		"permissions": [],

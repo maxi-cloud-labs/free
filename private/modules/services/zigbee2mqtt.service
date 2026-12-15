@@ -13,6 +13,9 @@ StandardOutput=inherit
 StandardError=inherit
 RestartSec=5s
 User=admin
+# Only with a CC2652R answering on /dev/tty_zigbee (the dongle): skipped, not failed, otherwise. As root ("+": the script
+# needs it, User=admin would make it exit 0 without testing)
+ExecCondition=+/usr/local/modules/_core_/zigbee.sh
 ExecStart=/usr/local/bin/node index.js
 WorkingDirectory=/usr/local/modules/zigbee2mqtt/node_modules/zigbee2mqtt
 Environment=NODE_ENV=production

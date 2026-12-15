@@ -23,33 +23,11 @@ serial:
 advanced:
   log_level: info
   channel: 11
-  network_key:
-    - 29
-    - 88
-    - 181
-    - 61
-    - 73
-    - 73
-    - 141
-    - 233
-    - 254
-    - 26
-    - 63
-    - 71
-    - 231
-    - 22
-    - 42
-    - 66
-  pan_id: 48862
-  ext_pan_id:
-    - 191
-    - 34
-    - 159
-    - 165
-    - 151
-    - 131
-    - 177
-    - 175
+  # Random keys of each board, written here by Zigbee2MQTT at its first start: a key of the image would be the same on every
+  # board, readable in the source, and any neighbour could decrypt the traffic and command the devices
+  network_key: GENERATE
+  pan_id: GENERATE
+  ext_pan_id: GENERATE
 frontend:
   enabled: true
   port: 8095

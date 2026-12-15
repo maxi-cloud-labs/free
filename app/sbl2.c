@@ -1100,54 +1100,76 @@ uint32_t CCeraseFlashAll() {
 uint32_t CCwriteFirmware(char *path, char *path3, int notAll, void (*progresscallback)(int percent)) {
 	PRINTF("Writing firmware %s\n", path3);
 	FILE *fp = fopen(path3, "rb");
-	if (fp) {
-		uint32_t a;
-		if (readDeviceId(&a) != SBL_SUCCESS) return 1;
-		if (readFlashSize(&a) != SBL_SUCCESS) return 1;
-		if (readRamSize(&a) != SBL_SUCCESS) return 1;
-		if (CCeraseFlashAll() != SBL_SUCCESS) return 1;
-		PRINTF("Erase done\n");
-
-		int size = m_flashSize;
-		int todo = m_flashSize;
-		int end = m_flashSize - 1024 * 4;
-		unsigned char *pucData = malloc(size);
-		fread(pucData, size, 1, fp);
-		fclose(fp);
-		if (notAll) {
-			unsigned char *FFs = malloc(252);
-			memset(FFs, 0xFF, 252);
-			int i;
-			for (i = end / 252 - 1; i >= 0; i--)
-				if (memcmp(pucData + i * 252, FFs, 252) != 0) {
-					todo = (i + 1) * 252;
-					PRINTF("Flashing only %d%% (len:%d)\n", todo * 100 / size, todo);
-					break;
-				}
-			if (i == -1) {
-				todo = 0;
-				PRINTF("Flashing nothing\n");
-			}
-		}
-
-		struct timespec tsa;
-		clock_gettime(CLOCK_REALTIME, &tsa);
-		if (writeFlashRange(0, todo, pucData, progresscallback) != SBL_SUCCESS) return 1;
-		struct timespec tsb;
-		clock_gettime(CLOCK_REALTIME, &tsb);
-		PRINTF("Main write done (%ds)\n", (int)(tsb.tv_sec - tsa.tv_sec));
-		if (notAll) {
-			PRINTF("Flashing header\n");
-			todo = end / 252 - 1;
-			todo *= 252;
-			if (writeFlashRange(todo + m_flashSize - size, size - todo, pucData + todo, NULL) != SBL_SUCCESS) return 1;
-		}
-		calculateCrc32(0, m_flashSize, &a);
-		PRINTF("CRC %x==%x\n", a, calcCrcLikeChip(pucData, size));
-		if (a != calcCrcLikeChip(pucData, size) && m_flashSize == size) return 1;
-		free(pucData);
+	if (!fp) {
+		PRINTF("Can't open %s\n", path3);
+		return 1;
 	}
-	return 0;
+	uint32_t a;
+	if (readDeviceId(&a) != SBL_SUCCESS || readFlashSize(&a) != SBL_SUCCESS || readRamSize(&a) != SBL_SUCCESS || m_flashSize == 0) {
+		fclose(fp);
+		return 1;
+	}
+	// The image is the whole flash, its last page the CCFG (boot config): a shorter file (R1 image on a R7 chip) would write
+	// uninitialized memory into it. Checked and read before the erase: on any error, the chip is left untouched
+	int size = m_flashSize;
+	int todo = m_flashSize;
+	int end = m_flashSize - 1024 * 4;
+	fseek(fp, 0, SEEK_END);
+	long fileSize = ftell(fp);
+	fseek(fp, 0, SEEK_SET);
+	unsigned char *pucData = fileSize == size ? malloc(size) : NULL;
+	if (!pucData || fread(pucData, size, 1, fp) != 1) {
+		PRINTF("Firmware size %ld doesn't match the flash size %d: nothing done\n", fileSize, size);
+		free(pucData);
+		fclose(fp);
+		return 1;
+	}
+	fclose(fp);
+	if (CCeraseFlashAll() != SBL_SUCCESS) {
+		free(pucData);
+		return 1;
+	}
+	PRINTF("Erase done\n");
+
+	if (notAll) {
+		unsigned char FFs[252];
+		memset(FFs, 0xFF, 252);
+		int i;
+		for (i = end / 252 - 1; i >= 0; i--)
+			if (memcmp(pucData + i * 252, FFs, 252) != 0) {
+				todo = (i + 1) * 252;
+				PRINTF("Flashing only %d%% (len:%d)\n", todo * 100 / size, todo);
+				break;
+			}
+		if (i == -1) {
+			todo = 0;
+			PRINTF("Flashing nothing\n");
+		}
+	}
+
+	struct timespec tsa;
+	clock_gettime(CLOCK_REALTIME, &tsa);
+	uint32_t ret = 1;
+	if (writeFlashRange(0, todo, pucData, progresscallback) != SBL_SUCCESS)
+		goto end;
+	struct timespec tsb;
+	clock_gettime(CLOCK_REALTIME, &tsb);
+	PRINTF("Main write done (%ds)\n", (int)(tsb.tv_sec - tsa.tv_sec));
+	if (notAll) {
+		PRINTF("Flashing header\n");
+		todo = end / 252 - 1;
+		todo *= 252;
+		if (writeFlashRange(todo, size - todo, pucData + todo, NULL) != SBL_SUCCESS)
+			goto end;
+	}
+	if (calculateCrc32(0, m_flashSize, &a) != SBL_SUCCESS)
+		goto end;
+	PRINTF("CRC %x==%x\n", a, calcCrcLikeChip(pucData, size));
+	if (a == calcCrcLikeChip(pucData, size))
+		ret = 0;
+end:
+	free(pucData);
+	return ret;
 }
 
 char *st[] = { "EXT_LF_CLK", "MODE_CONF_1", "SIZE_AND_DIS_FLAGS", "MODE_CONF", "VOLT_LOAD_0", "VOLT_LOAD_1", "RTC_OFFSET", "FREQ_OFFSET", "IEEE_MAC_0", "IEEE_MAC_1", "IEEE_BLE_0", "IEEE_BLE_1", "BL_CONFIG", "ERASE_CONF", "CCFG_TI_OPTIONS", "CCFG_TAP_DAP_0", "CCFG_TAP_DAP_1", "IMAGE_VALID_CONF", "CCFG_PROT_31_0", "CCFG_PROT_63_32", "CCFG_PROT_95_64", "CCFG_PROT_127_96", ""};

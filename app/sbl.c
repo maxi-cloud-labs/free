@@ -59,7 +59,7 @@ static int set_interface_attribs_(int fd, int speed) {
 
 int openUART(char *sz, int speed) {
 	int fd = open(sz, O_RDWR | O_NOCTTY | O_SYNC);
-	if (fd <= 0) {
+	if (fd < 0) {
 		PRINTF("Error opening UART %s\n", sz);
 	} else {
 		tcgetattr(fd, &ttyOrig);
@@ -159,6 +159,7 @@ void CCuninitCommunication() {
 	if (fdUART > 0) {
 		tcsetattr(fdUART, TCSANOW, &ttyOrig);
 		close(fdUART);
+		fdUART = 0;
 	}
 }
 
@@ -167,9 +168,8 @@ bool CCFlash(char *szUart, char *szFirmware, char *szFirmware3, int resetViaGPIO
 	bool ret = false;
 	if (CCinitCommunication(szUart, resetViaGPIO)) {
 		usleep(1000 * 100);
-		CCwriteFirmware(szFirmware, szFirmware3, 1, NULL);
+		ret = CCwriteFirmware(szFirmware, szFirmware3, 1, NULL) == 0;
 		CCreset();
-		ret = true;
 	}
 	CCuninitCommunication();
 	CCflashInProgress = 0;
@@ -178,7 +178,7 @@ bool CCFlash(char *szUart, char *szFirmware, char *szFirmware3, int resetViaGPIO
 
 uint32_t getCmdResponse(bool *bAck, uint32_t ui32MaxRetries, bool bQuiet) {
 	*bAck = false;
-	unsigned char *a = malloc(2);
+	unsigned char a[2];
 	if (sblRead_(a, 2))
 		return 1;
 	if (a[1] != ACK)
@@ -196,15 +196,19 @@ uint32_t sendCmdResponse(bool bAck) {
 
 uint32_t getResponseData(unsigned char *pcData, uint32_t ui32MaxLen, uint32_t ui32MaxRetries) {
 	unsigned char *res = malloc(2 + ui32MaxLen);
-	if (sblRead_(res, 2 + ui32MaxLen))
+	if (!res || sblRead_(res, 2 + ui32MaxLen)) {
+		free(res);
 		return 1;
+	}
 	unsigned char *s = res;
 	unsigned char *c = res + 1;
 	unsigned char *a = res + 2;
 	memcpy(pcData, a, ui32MaxLen);
-	if (c[0] != sblChecksum(0, a, ui32MaxLen))
-		PRINTF("getResponseData size:%d==%d+2 checksum:0x%x==0x%x\n", s[0], ui32MaxLen, c[0], sblChecksum(0, a, ui32MaxLen));
-	return c[0] != sblChecksum(0, a, ui32MaxLen);
+	uint32_t ret = c[0] != sblChecksum(0, (char *)a, ui32MaxLen);
+	if (ret)
+		PRINTF("getResponseData size:%d==%d+2 checksum:0x%x==0x%x\n", s[0], ui32MaxLen, c[0], sblChecksum(0, (char *)a, ui32MaxLen));
+	free(res);
+	return ret;
 }
 
 uint32_t sendcmd(uint32_t ui32Cmd, unsigned char *pcSendData, uint32_t ui32SendLen) {
