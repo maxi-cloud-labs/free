@@ -220,10 +220,6 @@ static authz_status app_permission_check(request_rec *r, const char *require_lin
 		if (sec_dest && sec_site && sec_mode && (strcmp(sec_dest, "serviceworker") == 0 || strcmp(sec_dest, "worker") == 0) && (strcmp(sec_mode, "same-origin") == 0 || strcmp(sec_mode, "cors") == 0) && strcmp(sec_site, "same-origin") == 0)
 			return AUTHZ_GRANTED;
 	}
-	if (confVH->name && strcmp(confVH->name, "livecodes") == 0) {
-		if (strncmp(current_uri, "/livecodes/", 11) == 0)
-			return AUTHZ_GRANTED;
-	}
 	return authorization2(r, permission, 0);
 }
 

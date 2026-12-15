@@ -26,6 +26,7 @@
 		"StackBlitz"
 	],
 	"default": {
+		"addConfigBegin": "# The sandbox origin of the code (install/livecodes.sh): /sandbox/v9/compiler is compiler.html\n\tServerAlias livecodessandbox.*\n\t<Directory /usr/local/modules/livecodes/sandbox>\n\t\tOptions +MultiViews\n\t</Directory>\n\t# The compiler worker of the sandbox loads its scripts without the cookie (cross-origin worker): the static assets of the\n\t# app (/livecodes/, open source, no user data) need no login\n\t<Directory /usr/local/modules/livecodes/livecodes>\n\t\tRequire all granted\n\t</Directory>",
 		"enabled": true,
 		"localPort": 9487,
 		"permissions": [
