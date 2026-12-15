@@ -1,0 +1,21 @@
+[Unit]
+Description=Radicale
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+UMask=0027
+ExecStart=/usr/bin/radicale --config /disk/admin/modules/radicale/config
+WorkingDirectory=/disk/admin/modules/radicale
+
+[Install]
+WantedBy=multi-user.target

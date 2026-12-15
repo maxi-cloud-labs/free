@@ -1,0 +1,50 @@
+{
+	"module": "radicale",
+	"name": "Radicale",
+	"title": "Calendar Server",
+	"category": "Productivity",
+	"version": "3.5.3",
+	"installMethod": "apt",
+	"web": true,
+	"database": "",
+	"github": "Kozea/Radicale",
+	"description": "A small CalDAV and CardDAV server that stores calendars, tasks and contacts as plain files.",
+	"hero": "a tiny lighthouse keeper filing calendar pages and contact cards into neat wooden drawers. calm, orderly, cozy",
+	"keywords": [
+		"addressbook",
+		"caldav",
+		"calendar",
+		"carddav",
+		"contacts",
+		"server",
+		"sync",
+		"tasks"
+	],
+	"proprietary": [
+		"Apple iCloud Calendar",
+		"Google Calendar",
+		"Microsoft Exchange"
+	],
+	"default": {
+		"config": true,
+		"enabled": true,
+		"localPort": 9608,
+		"permissions": [
+			"user"
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8231,
+				"path": "/"
+			}
+		],
+		"services": [
+			"radicale"
+		],
+		"setup": true,
+		"setupDependencies": [],
+		"setupRoot": true
+	}
+}
