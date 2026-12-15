@@ -65,4 +65,70 @@ jq -n --arg t "$CLOUDNAME" --arg e "$EMAIL" '{teamName:$t, userName:"Admin", use
 echo "{\"email\":\"${EMAIL}\", \"dbname\":\"outlinedb\", \"dbuser\":\"outlineuser\", \"dbpass\":\"${DBPASSP}\"}" > /disk/admin/modules/_config_/outline.json
 chown admin:admin /disk/admin/modules/_config_/outline.json
 
+# Automatic login of the admin: the login is an emailed link or code only. /_ollogin.php (the homepage, Apache config of the
+# json) stores a 6-digit code in Redis as the email sign-in does (no email sent), opens the code callback itself when mod_app
+# has set Remote-User (the admin only) and gives its session cookie to the browser
+cat > $D/ollogin.php << 'PHPEOF'
+<?php
+header("Cache-Control: no-store");
+$config = json_decode(@file_get_contents("/disk/admin/modules/_config_/outline.json"), true);
+if (empty($_SERVER["HTTP_REMOTE_USER"]) || empty($config["email"]) || empty($config["dbpass"])) {
+	header("Location: /");
+	exit;
+}
+// This page isn't proxied: a hibernated Outline gets no 503 wake from Apache. The starting page of the wake chain (as its
+// ErrorDocument) wakes it and reloads this page every 3 s until it is ready
+$ch = curl_init("http://127.0.0.1:8187/_health");
+curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 3]);
+curl_exec($ch);
+if (curl_getinfo($ch, CURLINFO_RESPONSE_CODE) != 200) {
+	$_GET["m"] = "outline";
+	$_SERVER["REDIRECT_STATUS"] = "503";
+	include "/usr/local/modules/apache2/pages/starting.php";
+	exit;
+}
+// One Redis command (RESP), its one-line answer
+function redis($socket, array $args) {
+	$command = "*" . count($args) . "\r\n";
+	foreach ($args as $arg)
+		$command .= "$" . strlen($arg) . "\r\n" . $arg . "\r\n";
+	fwrite($socket, $command);
+	return fgets($socket);
+}
+$email = strtolower(trim($config["email"]));
+$code = sprintf("%06d", random_int(0, 999999));
+try {
+	$db = new PDO("pgsql:host=127.0.0.1;dbname=outlinedb", "outlineuser", $config["dbpass"], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+	$q = $db->prepare("SELECT \"teamId\" FROM users WHERE email = ? LIMIT 1");
+	$q->execute([$email]);
+	$teamId = $q->fetchColumn();
+} catch (Exception $e) {
+	$teamId = false;
+}
+// The Redis database of REDIS_URL in the env of the reset (2)
+$redis = @fsockopen("127.0.0.1", 6379, $errno, $errstr, 3);
+if ($teamId === false || !$redis) {
+	header("Location: /");
+	exit;
+}
+redis($redis, ["SELECT", "2"]);
+redis($redis, ["DEL", "email_verification_attempts:" . $teamId . ":" . $email]);
+redis($redis, ["SET", "email_verification_code:" . $teamId . ":" . $email, $code, "PX", "600000"]);
+fclose($redis);
+$ch = curl_init("http://127.0.0.1:8187/auth/email.callback?" . http_build_query(["code" => $code, "email" => $email, "follow" => "true"]));
+curl_setopt_array($ch, [
+	CURLOPT_RETURNTRANSFER => true,
+	CURLOPT_HEADER => true,
+	CURLOPT_HTTPHEADER => ["Host: " . $_SERVER["HTTP_HOST"], "X-Forwarded-Proto: https"],
+	CURLOPT_TIMEOUT => 20,
+]);
+$response = curl_exec($ch);
+foreach (explode("\r\n", substr($response, 0, curl_getinfo($ch, CURLINFO_HEADER_SIZE))) as $line)
+	if (stripos($line, "Set-Cookie:") === 0)
+		header($line, false);
+header("Location: /home");
+PHPEOF
+chown root:root $D/ollogin.php
+chmod 644 $D/ollogin.php
+
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 .sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094
