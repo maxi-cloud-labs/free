@@ -54,6 +54,7 @@
 		"config": true,
 		"enabled": true,
 		"hibernation": true,
+		"homepage": "/login",
 		"localPort": 9527,
 		"permissions": [
 			"user"
