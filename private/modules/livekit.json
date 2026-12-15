@@ -1,0 +1,72 @@
+{
+	"module": "livekit",
+	"name": "LiveKit",
+	"title": "Video Conferencing",
+	"category": "Collaboration",
+	"version": "v1.14.0",
+	"installMethod": "download",
+	"web": true,
+	"database": "",
+	"github": "livekit/livekit",
+	"description": "A scalable WebRTC media server (SFU) with LiveKit Meet in the browser: rooms, screen sharing, chat, end-to-end encryption.",
+	"hero": "a glowing switchboard of light beams routing hundreds of faces between floating screens. fast, orchestrated, alive",
+	"keywords": [
+		"audio",
+		"conferencing",
+		"jitsi",
+		"meeting",
+		"realtime",
+		"rooms",
+		"screenshare",
+		"sfu",
+		"streaming",
+		"video",
+		"videocall",
+		"webrtc"
+	],
+	"proprietary": [
+		"Agora",
+		"Google Meet",
+		"Microsoft Teams",
+		"Twilio Video",
+		"Zoom"
+	],
+	"default": {
+		"config": true,
+		"enabled": true,
+		"hibernation": true,
+		"localPort": 9613,
+		"permissions": [
+			"user"
+		],
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "ws",
+				"port": 8239,
+				"path": "/rtc"
+			},
+			{
+				"type": "http",
+				"port": 8239,
+				"path": "/rtc"
+			},
+			{
+				"type": "http",
+				"port": 8239,
+				"path": "/twirp/"
+			},
+			{
+				"type": "http",
+				"port": 8245,
+				"path": "/"
+			}
+		],
+		"services": [
+			"livekit",
+			"livekitmeet"
+		],
+		"setup": true,
+		"setupDependencies": []
+	}
+}

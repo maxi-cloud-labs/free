@@ -1,0 +1,21 @@
+[Unit]
+Description=LiveKit server
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+WorkingDirectory=/usr/local/modules/livekit
+# Signaling on 127.0.0.1:8239 (Apache2: /rtc, /twirp/), media on 7881/tcp and 7882/udp (livekit.yaml of the reset)
+ExecStart=/usr/local/modules/livekit/livekit-server --config /disk/admin/modules/livekit/livekit.yaml
+
+[Install]
+WantedBy=multi-user.target
