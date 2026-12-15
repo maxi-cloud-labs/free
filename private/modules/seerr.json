@@ -66,6 +66,7 @@
 				"path": "/"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"seerr"
 		],

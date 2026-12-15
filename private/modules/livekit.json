@@ -62,6 +62,7 @@
 				"path": "/"
 			}
 		],
+		"separateSquashfs": true,
 		"services": [
 			"livekit",
 			"livekitmeet"
