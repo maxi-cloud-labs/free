@@ -66,11 +66,12 @@ sed -i "/^security:/a\\  keyFile: $K" $C
 printf "replication:\n  replSetName: rs0\n" >> $C
 systemctl start mongodb.service
 systemctl enable mongodb.service
+# --password=: the password may begin with - (pwgen -y), which -p takes as an option (no rs.initiate then)
 for I in $(seq 30); do
-	mongosh --quiet --host 127.0.0.1 -u admin -p "$PASSWORD" --authenticationDatabase admin --eval "db.adminCommand('ping').ok" 2> /dev/null | grep -q 1 && break
+	mongosh --quiet --host 127.0.0.1 -u admin --password="$PASSWORD" --authenticationDatabase admin --eval "db.adminCommand('ping').ok" 2> /dev/null | grep -q 1 && break
 	sleep 1
 done
-mongosh --quiet --host 127.0.0.1 -u admin -p "$PASSWORD" --authenticationDatabase admin --eval "rs.initiate({_id: 'rs0', members: [{_id: 0, host: '127.0.0.1:27017'}]}).ok" > /dev/null
+mongosh --quiet --host 127.0.0.1 -u admin --password="$PASSWORD" --authenticationDatabase admin --eval "rs.initiate({_id: 'rs0', members: [{_id: 0, host: '127.0.0.1:27017'}]}).ok" > /dev/null
 echo "{\"username\":\"admin\", \"password\":\"${PASSWORD}\"}" > /disk/admin/modules/_config_/mongodb.json
 chown admin:admin /disk/admin/modules/_config_/mongodb.json
 {
