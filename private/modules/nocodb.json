@@ -29,6 +29,15 @@
 		"autoLogin": {
 			"inject": [
 				{
+					"url": "/admin/",
+					"form": "form",
+					"arg1": "input[id=form_item_email]",
+					"arg2": "input[id=form_item_password]",
+					"arg3": "button[type=submit]",
+					"val1": 1,
+					"val2": 2
+				},
+				{
 					"url": "/signin/",
 					"form": "form",
 					"arg1": "input[id=form_item_email]",
@@ -49,6 +58,7 @@
 			]
 		},
 		"autoLoginNoGzip": [
+			"^/admin/$",
 			"^/signin/$"
 		],
 		"config": true,
