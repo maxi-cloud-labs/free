@@ -6,7 +6,10 @@
 # Apache2 for nginx: appflowy_cloud, appflowy_worker and admin_frontend (rust workspace, toolchain of rust-toolchain.toml)
 # in $DIR/bin, gotrue (AppFlowy fork, go) in $DIR/bin/gotrue with its migrations, AppFlowy-Web (static) in $DIR/web.
 # PostgreSQL + pgvector, Redis, the S3 of the minio module. Version: AppFlowy-Cloud tag
-WEB=0.22.0
+# AppFlowy-Cloud 0.9.64 is the last open-source server (2025-07, then a commercial codebase): AppFlowy-Web from 0.19.12
+# (atomic creation, #626 2026-10-14) posts to /api/workspace/{id}/v2/... routes it lacks ("Update the server to use this
+# creation feature" on a new page or space). 0.19.11 is the last one without
+WEB=0.19.11
 apt-get -y install build-essential protobuf-compiler lld clang pkg-config libssl-dev postgresql-17-pgvector redis-server || exit 1
 [ -x /usr/local/bin/go ] || "$(dirname "$0")/golang.sh" || exit 1
 FILE=appflowy-cloud-${VERSION}.tar.gz
