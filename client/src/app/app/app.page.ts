@@ -97,9 +97,10 @@ async openModuleClick(event, identifier:number|string) {
 	let id = identifier;
 	if (typeof identifier == "string")
 		id = this.global.modulesDataFindId(identifier);
-	if (!this.global.demo && (this.global.modulesData[id].web == false || this.global.modulesData[id].module == "webssh2")) {
+	if (!this.global.demo && (this.global.modulesData[id].web == false || this.global.modulesData[id].module == "webssh2" || this.global.modulesData[id].module == "wetty")) {
 		event.preventDefault();
-		this.iframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl("/m/ssh/access" + (this.global.modulesData[id].web == false ? ("?" + this.global.modulesData[id].cmds[0]) : ""));
+		const url = (this.global.modulesData[id].module == "webssh2" || this.global.modulesData[id].module == "wetty") ? this.global.modulesData[id].module : ("ssh/access?" + this.global.modulesData[id].cmds[0]);
+		this.iframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl("/m/" + url);
 		this.showIFrame = true;
 		window.scrollTo({ top: 0, behavior: "smooth" });
 		return;
