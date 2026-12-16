@@ -189,13 +189,14 @@ function macroModule(name: string, _core_, elModule, elModule2, grantLocal: bool
 		if (has(elModule2, "addConfigEnd"))
 			m += "\t" + elModule2.addConfigEnd + "\n";
 
-		// Module shown in an iframe of the client site: replace the backend's "deny" framing headers
-		// X-Frame-Options can't allow another origin, so only CSP frame-ancestors is kept
+		// Module shown in an iframe of the client site: replace the backend's framing headers
+		// X-Frame-Options can't allow another origin, so only CSP frame-ancestors is kept. Any backend value is replaced
+		// ('none', helmet's 'self' in wetty), 'self' kept for the module's own iframes (wetty's xterm_config)
 		if (elModule?.frameable === true) {
-			const ancestors = fqdn.map((f) => `https://${f}`).join(" ") + " http://" + _core_.ipLocal + " https://" + _core_.ipLocal + " http://" + _core_.ipExtern;
+			const ancestors = "'self' " + fqdn.map((f) => `https://${f}`).join(" ") + " http://" + _core_.ipLocal + " https://" + _core_.ipLocal + " http://" + _core_.ipExtern;
 			m += "\tHeader always unset X-Frame-Options\n\tHeader unset X-Frame-Options\n";
-			m += "\tHeader edit Content-Security-Policy-Report-Only \"frame-ancestors 'none'\" \"frame-ancestors " + ancestors + "\"\n";
-			m += "\tHeader edit Content-Security-Policy \"frame-ancestors 'none'\" \"frame-ancestors " + ancestors + "\"\n";
+			m += "\tHeader edit Content-Security-Policy-Report-Only \"frame-ancestors [^;]*\" \"frame-ancestors " + ancestors + "\"\n";
+			m += "\tHeader edit Content-Security-Policy \"frame-ancestors [^;]*\" \"frame-ancestors " + ancestors + "\"\n";
 			m += "\tHeader setifempty Content-Security-Policy \"frame-ancestors " + ancestors + "\"\n";
 		}
 		if (name === "_core_" || name === "apache2")

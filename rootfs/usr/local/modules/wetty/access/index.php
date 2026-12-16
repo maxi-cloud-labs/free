@@ -17,16 +17,29 @@ async function onStart() {
 		if (hex.length > 0 && hex.length <= 512)
 			command = "&command=" + encodeURIComponent("MAXI_CMD=" + hex + " exec bash -i");
 	} catch (error) {}
+	// Hibernated or just started: this page is served by Apache2, wetty may not listen yet. A 503 goes through
+	// starting.php which wakes it, so wait until /ssh answers before taking the one-time token and redirecting
+	let ready = false;
+	for (let i = 0; i < 120 && !ready; i++) {
+		try {
+			const response = await fetch("/ssh", { cache: "no-store" });
+			ready = response.status !== 502 && response.status !== 503;
+		} catch (error) {}
+		if (!ready) {
+			document.getElementById("status").textContent = "Starting...";
+			await new Promise(resolve => setTimeout(resolve, 1000));
+		}
+	}
+	if (!ready) {
+		document.getElementById("status").textContent = "WeTTY is not starting. Please try again later.";
+		return;
+	}
 	try {
 		const response = await fetch("/_app_/auth/ssh/token", { method: "POST", body: "{}", headers: { "Content-Type":"application/json" } });
 		const data = await response.json();
 		if (response.ok && data["status"] === "success") {
-			// In a full page iframe (wetty runs with --allow-iframe): the address bar keeps /access/, without the token
-			const frame = document.getElementById("frame");
-			frame.onload = () => frame.contentWindow.focus();
-			frame.src = url + encodeURIComponent(data["token"]) + command;
-			frame.style.display = "block";
-			document.getElementById("status").style.display = "none";
+			// replace: /access/ stays out of the history, the back button doesn't take a new token. The token in the URL is one-time
+			location.replace(url + encodeURIComponent(data["token"]) + command);
 			return;
 		}
 	} catch (error) {}
@@ -34,8 +47,7 @@ async function onStart() {
 }
 </script>
 </head>
-<body onload="onStart();" style="background-color:#090e1e; color:#aaaaaa; margin:0">
-<p id="status" style="margin:8px">Connecting...</p>
-<iframe id="frame" title="Terminal" style="display:none; border:0; width:100vw; height:100vh"></iframe>
+<body onload="onStart();" style="background-color:#090e1e; color:#aaaaaa">
+<p id="status">Connecting...</p>
 </body>
 </html>

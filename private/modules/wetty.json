@@ -53,6 +53,7 @@
 		],
 		"setup": true,
 		"setupDependencies": [],
+		"setupPriority": true,
 		"setupRoot": true
 	}
 }
