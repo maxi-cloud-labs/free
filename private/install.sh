@@ -89,7 +89,11 @@ echo "################################"
 sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
 locale-gen
 
+echo "################################"
+echo "Update"
+echo "################################"
 apt-get update
+
 if [ -f "/home/ai/cache.tbz2" ]; then
 	echo "################################"
 	echo "Extraction of cache"
@@ -104,6 +108,7 @@ if [ -f "/home/ai/cache.tbz2" ]; then
 	mv /home/ai/build/cache/npm /home/ai/.npm
 	rm -rf /home/ai/go
 	mv /home/ai/build/cache/go /home/ai
+	chown -R root:root /home/ai/.cache /home/ai/.npm /home/ai/go 2> /dev/null
 	rm -f /home/ai/cache.tbz2
 fi
 
