@@ -41,3 +41,4 @@ var/log/journal/*
 tmp/*
 var/tmp/*
 swapfile-build
+maxi-*.img
