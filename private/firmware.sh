@@ -231,7 +231,6 @@ EOF
 	sync
 	losetup -d ${LOSETUP}
 	sync
-	sync
 	losetup --partscan --show --direct-io=on ${LOSETUP} ${IMGF}
 	if [ $? != 0 ]; then
 		echo "ERROR losetup"
