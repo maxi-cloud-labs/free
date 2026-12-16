@@ -95,7 +95,7 @@ if [ -d $HOMEAI ]; then
 	echo "################################"
 	ls $PP/../build/cache/download > /tmp/a
 	echo "Not needed anymore download:"
-	for F in `grep -Fxvf $HOMEAI/build/cache/download/.wget-used /tmp/a | xargs`; do echo " rm $PP/../build/cache/download/$F"; done
+	for F in `grep -Fxvf $HOMEAI/build/cache/download/.wget-used /tmp/a | xargs`; do echo " rm -f $PP/../build/cache/download/$F"; done
 	rm -f /tmp/a
 	echo "################################"
 	echo "Need copy apt:"
@@ -113,13 +113,9 @@ rm -f $FILE
 echo "Creation of cache.tbz2"
 tar -I lbzip2 -cpf $FILE -C $PP/../build cache
 sync
-echo "\n$FILE created ; cleaning up now. Type No to exit"
-read answer
-if [ "$answer" = "No" -o "$answer" = "no" ]; then
-	exit
-fi
-rm -rf $CACHEDIR
 ls -l $FILE
+echo "\n$FILE created. To clean up:"
+echo " rm -rf $CACHEDIR"
 
 DATEFINISHM=`date +%s`
 DELTAM=$((DATEFINISHM - DATESTARTM))
