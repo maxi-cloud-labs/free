@@ -298,7 +298,7 @@
 									<ion-icon name="wifi-outline" class="text-white/50 w-4 h-4"></ion-icon>
 								</div>
 								<div class="flex items-center gap-2">
-									<input #ssid3E (blur)="handleBlur($event, ssid3)" type="text" formControlName="ssid3" autocomplete="name" required class="min-w-0 bg-white/5 text-white block w-full pl-10 pr-3 py-3 border-1 border-white/15 rounded-xl placeholder-white/40 focus:outline-none focus:border-2 focus:border-white/50 transition-colors duration-200" [placeholder]="L('Enter the SSID of home router')" [class.border-red-400]="ssid3?.invalid && ssid3?.touched" [class.focus:border-red-400]="ssid3?.invalid && ssid3?.touched">
+									<input #ssid3E (blur)="handleBlur($event, ssid3)" type="text" formControlName="ssid3" autocomplete="name" required class="min-w-0 bg-white/5 text-white block w-full pl-10 pr-3 py-3 border-1 border-white/15 rounded-xl placeholder-white/40 focus:outline-none focus:border-2 focus:border-white/50 transition-colors duration-200" [placeholder]="L('SSID of your home router')" [class.border-red-400]="ssid3?.invalid && ssid3?.touched" [class.focus:border-red-400]="ssid3?.invalid && ssid3?.touched">
 									<button type="button" (click)="wifiScan()" class="min-h-10 shrink-0 focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70 flex justify-center items-center py-3 px-2 border border-transparent rounded-xl text-sm font-semibold text-slate-950 bg-white hover:bg-slate-200 focus:outline-none focus:border-2 focus:border-offset-2 focus:border-offset-modernsecond focus:border-white/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200">
 										{{L("Scan")}}
 									</button>
@@ -325,7 +325,7 @@
 									<ion-icon name="lock-closed-outline" class="text-white/50 w-4 h-4"></ion-icon>
 								</div>
 								<div class="flex items-center gap-0">
-									<input formControlName="password3" autocomplete="new-password" class="min-w-0 bg-white/5 text-white block w-full pl-10 pr-3 py-3 border-1 border-white/15 rounded-xl placeholder-white/40 focus:outline-none focus:border-2 focus:border-white/50 transition-colors duration-200" [placeholder]="L('Enter the Wi-Fi password (empty if open)')" [class.border-red-400]="password3?.invalid && password3?.touched" [class.focus:border-red-400]="password3?.invalid && password3?.touched" [type]="password3Show ? 'text' : 'password'">
+									<input formControlName="password3" autocomplete="new-password" class="min-w-0 bg-white/5 text-white block w-full pl-10 pr-3 py-3 border-1 border-white/15 rounded-xl placeholder-white/40 focus:outline-none focus:border-2 focus:border-white/50 transition-colors duration-200" [placeholder]="L('Wi-Fi password (empty if open network)')" [class.border-red-400]="password3?.invalid && password3?.touched" [class.focus:border-red-400]="password3?.invalid && password3?.touched" [type]="password3Show ? 'text' : 'password'">
 									<button (click)="password3Show = !password3Show;" type="button" class="flex h-12 w-11 shrink-0 justify-center items-center bg-white/5 text-white/60 hover:text-white hover:bg-white/10 rounded-xl ml-2 cursor-pointer focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70" ><ion-icon [name]="password3Show ? 'eye-off-outline' : 'eye-outline'" class="text-white"></ion-icon></button>
 								</div>
 							</div>
