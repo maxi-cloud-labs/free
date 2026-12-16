@@ -2,18 +2,19 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for helper [-a -h -l -L -s -S]"
+echo "Usage for helper [-a -h -l -L -s -S] [action]"
 echo "a:	Refresh Apache2"
 echo "h:	Print this usage and exit"
 echo "l:	List web modules with service running"
 echo "L:	List all web modules"
 echo "s:	Suspend any idle module"
 echo "S:	Force suspend all possible modules"
+echo "z:	Start setup2"
 exit 0
 }
 
 ACTION="nothing"
-while getopts ahlLsS opt
+while getopts ahlLsSz opt
 do
 	case "$opt" in
 		a) ACTION="refresh-apache";;
@@ -22,10 +23,16 @@ do
 		L) ACTION="list-all";;
 		s) ACTION="try-suspend";;
 		S) ACTION="force-suspend";;
+		z) ACTION="setup2";;
 	esac
 done
 
-if [ $ACTION = "list" -o $ACTION = "list-all" ]; then
+shift $((OPTIND -1))
+if [ -n "$1" ]; then
+	ACTION="$1"
+fi
+
+if [ "$ACTION" = "list" -o "$ACTION" = "list-all" ]; then
     printf "%-20s %-12s %s\n" "Name" "Type" "State"
 	J=/usr/local/modules/_core_/web/assets/modulesdefault.json
 	for M in $(jq -r 'to_entries[] | select(.value.web == true) | .key' "$J"); do
@@ -38,6 +45,6 @@ if [ $ACTION = "list" -o $ACTION = "list-all" ]; then
 		    printf "%-20s %-12s %s\n" "$M" "$TYPE" "$STATE"
 		fi
 	done
-elif [ $ACTION != "nothing" ]; then
+elif [ "$ACTION" != "nothing" ]; then
 	echo "{\"a\":\"$ACTION\"}" | websocat -1 ws://localhost:8094
 fi
