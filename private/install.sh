@@ -30,6 +30,8 @@ exit 0
 }
 
 CLEANBUILD=0
+#First install based on presence or not of /disk
+FIRSTINSTALL=`([ -d /disk ] && echo 1) || echo 0`
 while getopts ch opt; do
 	case "$opt" in
 		c) CLEANBUILD=1;;
@@ -51,6 +53,9 @@ echo "Start install"
 echo "################################"
 date
 DATESTART=`date +%s`
+
+#Begin first install specific
+if [ $FIRSTINSTALL = 1 ]; then
 
 echo "################################"
 echo "Initial"
@@ -124,6 +129,9 @@ echo "################################"
 apt-get -y install jq rsync
 apt-get -y install evtest qrencode dos2unix lrzsz libpam-oath oathtool cryptsetup-bin lsof hdparm screen figlet toilet composer network-manager bind9 acl telnet netcat-openbsd socat pamtester expect rsyslog ninja-build node-typescript
 apt-get -y install liboath-dev libinput-dev libboost-dev libboost-system-dev libboost-thread-dev libboost-filesystem-dev libcurl4-openssl-dev libssl-dev libbluetooth-dev libturbojpeg0-dev libldap-dev libsasl2-dev apache2-dev libpam0g-dev libnm-dev libjwt-dev libsystemd-dev libdb-dev libprotobuf32 libjpeg62-turbo-dev
+
+#End first install specific
+fi
 
 echo "################################"
 echo "Build swap"
@@ -315,6 +323,9 @@ echo "################################"
 cd /home/ai
 cp -a $PP/modules/services/* /etc/systemd/system/
 
+#Begin first install specific
+if [ $FIRSTINSTALL = 1 ]; then
+
 echo "################################"
 echo "Rootfs"
 echo "################################"
@@ -375,6 +386,9 @@ mkdir -p /etc/systemd/journald.conf.d
 printf '[Journal]\nStorage=persistent\nSystemMaxUse=200M\n' > /etc/systemd/journald.conf.d/50-maxi-persistent.conf
 journalctl --rotate
 journalctl --vacuum-time=1s
+
+#End first install specific
+fi
 
 echo "################################"
 echo "Finish install"
