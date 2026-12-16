@@ -4,81 +4,219 @@ This page documents the ports that are used both in the image/device and on the 
 
 This is the list of all used ports in the image, separated between listening ports and outgoing ports.
 
+### Listening ports
+Important ports:
+|Port|Module|127.0.0.1|0.0.0.0|ReverseProxy|Protocol|Comment|
+|-|-|:-:|:-:|:-:|-|-|
+|22|||X||ssh|Handled by sshd|
+|25|postfix||X||mail||
+|80|apache2||X||http||
+|110|dovecot||X||imap||
+|143|dovecot||X||pop3||
+|443|apache2||X||https||
+|465|postfix||X||smtp||
+|993|dovecot||X||imaps||
+|995|dovecot||X||pop3s||
+|9400-9606|apache2|X||||Local ports of all web modules|
+|&nbsp;<br>&nbsp;||||||
+|Main modules ports that are reverse proxied:|
+|2222|webssh2|X||X|http, ws||
+|2283|immich|X||X|http, ws||
+|3000|invidious|X||X|http||
+|3002|betterauthstudio|X||X|http||
+|3080|librechat|X||X|http||
+|3100|rocketchat|X||X|http, ws||
+|3200|ente|X||X|http||
+|3210|lobechat|X||X|http, ws||
+|4000|pinchflat|X||X|http, ws||
+|4001|litellm|X||X|http||
+|4200|openfang|X||X|http, ws||
+|5080|openobserve|X||X|http||
+|5678|n8n|X||X|http||
+|6969|whisparr|X||X|http||
+|7400|frp|X||X|http||
+|7878|radarr|X||X|http||
+|8080|nginx|X||X|http||
+|8089|metube|X||X|http, ws||
+|8090|triliumnotes|X||X|http||
+|8092|audiobookshelf|X||X|http, ws||
+|8094|_core_|X||X|ws||
+|8095|zigbee2mqtt|X||X|http, ws||
+|8096|jellyfin|X||X|http||
+|8099|llamacpp|X||X|http, ws||
+|8100|tabby|X||X|http, ws||
+|8101|openwebui|X||X|http, ws||
+|8102|piped|X||X|http||
+|8103|piped|X||X|http||
+|8104|shields|X||X|http||
+|8105|stirlingpdf|X||X|http||
+|8106|microbin|X||X|http||
+|8108|typesense|X||X|http||
+|8108|typesensedashboard|X||X|http||
+|8109|qbittorrent|X||X|http||
+|8110|pihole|X||X|http||
+|8111|searxng|X||X|http||
+|8112|mastodon|X||X|http||
+|8113|signoz|X||X|http||
+|8115|portainer|X||X|http, ws||
+|8117|dillinger|X||X|http||
+|8118|newapi|X||X|http||
+|8119|rediscommander|X||X|http||
+|8120|fail2banui|X||X|http||
+|8121|silverbullet|X||X|http||
+|8122|navidrome|X||X|http||
+|8123|homeassistant|X||X|http, ws||
+|8124|grafana|X||X|http, ws||
+|8125|gitea|X||X|http||
+|8126|memos|X||X|http||
+|8127|gotify|X||X|http, ws||
+|8128|writefreely|X||X|http||
+|8129|listmonk|X||X|http||
+|8130|kopia|X||X|http||
+|8131|beszel|X||X|http||
+|8132|hoodik|X||X|http||
+|8133|sqliteweb|X||X|http||
+|8134|changedetection|X||X|http, ws||
+|8135|wetty|X||X|http, ws||
+|8136|droppy|X||X|http, ws||
+|8137|flowise|X||X|http, ws||
+|8138|uptimekuma|X||X|http, ws||
+|8139|authelia|X||X|http||
+|8140|pgadmin4|X||X|http||
+|8141|actualbudget|X||X|http||
+|8142|psitransfer|X||X|http||
+|8143|vaultwarden|X||X|http||
+|8144|photoprism|X||X|http, ws||
+|8145|localai|X||X|http||
+|8146|keycloak|X||X|http||
+|8147|mattermost|X||X|http, ws||
+|8148|paperlessngx|X||X|http, ws||
+|8149|sharry|X||X|http||
+|8150|convertx|X||X|http||
+|8151|metabase|X||X|http||
+|8152|homepage|X||X|http||
+|8153|dockge|X||X|http, ws||
+|8154|photoview|X||X|http, ws||
+|8155|pingvinshare|X||X|http||
+|8156|pingvinshare|X||X|http||
+|8157|adguardhome|X||X|http||
+|8159|nocodb|X||X|http||
+|8160|umami|X||X|http||
+|8161|iopaint|X||X|http, ws||
+|8162|langflow|X||X|http||
+|8163|superset|X||X|http||
+|8164|comfyui|X||X|http, ws||
+|8165|vllm|X||X|http||
+|8166|khoj|X||X|http, ws||
+|8167|transform|X||X|http||
+|8168|outerbasestudio|X||X|http||
+|8169|sunrisecms|X||X|http||
+|8170|anythingllm|X||X|http, ws||
+|8172|karakeep|X||X|http||
+|8173|palmr|X||X|http||
+|8175|nocobase|X||X|http, ws||
+|8176|joplin|X||X|http||
+|8177|automatisch|X||X|http||
+|8178|docuseal|X||X|http, ws||
+|8179|huginn|X||X|http||
+|8180|maybe|X||X|http, ws||
+|8181|erugo|X||X|http||
+|8182|erugo|X||X|http||
+|8183|timeful|X||X|http||
+|8184|discourse|X||X|http||
+|8185|fider|X||X|http||
+|8186|openviking|X||X|http||
+|8187|outline|X||X|http||
+|8188|openproject|X||X|http||
+|8189|authentik|X||X|http, ws||
+|8196|plausible|X||X|http, ws||
+|8197|langfuse|X||X|http||
+|8199|tooljet|X||X|http, ws||
+|8201|affine|X||X|http, ws||
+|8202|aliasvault|X||X|http||
+|8203|aliasvault|X||X|http, ws||
+|8206|onyx|X||X|http||
+|8207|fileflows|X||X|http, ws||
+|8208|formbricks|X||X|http||
+|8209|plane|X||X|http||
+|8210|plane|X||X|http||
+|8211|plane|X||X|http, ws||
+|8212|librephotos|X||X|http||
+|8213|penpot|X||X|http, ws||
+|8215|dify|X||X|http||
+|8216|dify|X||X|http||
+|8217|dify|X||X|http||
+|8219|onyx|X||X|http||
+|8220|oneuptime|X||X|http, ws||
+|8221|voicestudio|X||X|http, ws||
+|8224|appflowy|X||X|http, ws||
+|8225|appflowy|X||X|http||
+|8226|appflowy|X||X|http||
+|8227|appsmith|X||X|http||
+|8228|appsmith|X||X|http, ws||
+|8229|ntfy|X||X|http, ws||
+|8230|agentzero|X||X|http, ws||
+|8231|radicale|X||X|http||
+|8232|prometheus|X||X|http||
+|8233|unmanic|X||X|http, ws||
+|8234|seerr|X||X|http||
+|8235|flaresolverr|X||X|http||
+|8236|torrserver|X||X|http||
+|8238|nginxproxymanager|X||X|http||
+|8239|livekit|X||X|http, ws||
+|8240|cryptpad|X||X|http, ws||
+|8245|livekit|X||X|http||
+|8246|redmine|X||X|http||
+|8247|rally|X||X|http||
+|8384|syncthing|X||X|http||
+|8686|lidarr|X||X|http||
+|8787|portkey|X||X|http||
+|8880|omnivoice|X||X|http||
+|8989|sonarr|X||X|http||
+|9000|minios3|X||X|http||
+|9000|penpot|X||X|http||
+|9000|plane|X||X|http||
+|9001|minio|X||X|http, ws||
+|9090|cockpit|X||X|http, ws||
+|9091|transmission|X||X|http||
+|9380|ragflow|X||X|http||
+|9381|ragflow|X||X|http||
+|9696|prowlarr|X||X|http||
+|10086|wgdashboard|X||X|http||
+|11334|rspamd|X||X|http||
+|11434|ollama|X||X|http||
+|15500|promptfoo|X||X|http||
+|18789|openclaw|X||X|http, ws||
+|19999|netdata|X||X|http||
+|42617|zeroclaw|X||X|http, ws||
+|&nbsp;<br>&nbsp;||||||
+|Main modules ports that are reverse proxied:|
+|-|-|:-:|:-:|:-:|-|-|
+|3003|immich|X|||||
+
+
 ### Listening ports (127.0.0.1)
-- mosquitto: 1883 (zigbee2mqtt)
-- webssh2: 2222 (reverseproxy)
-- immich: 2283 (reverseproxy), 3003
-- invidious: 3000, 8282 (reverseproxy)
+
+To be verified and integrated into above table:
+- immich: 3003
+- invidious: 3000
 - betterauthstudio: 3002
-- librechat: 3080 (reverseproxy)
-- rocketchat: 3100 (reverseproxy)
-- ente: 3200 (reverseproxy)
-- lobechat: 3210 (reverseproxy)
 - mysql: 3306, 33060
-- litellm: 4001 (reverseproxy)
-- openfang: 4200 (reverseproxy)
-- signoz: 4317, 4318, 8113 (reverseproxy)
-- openobserve: 5080 (reverseproxy)
+- signoz: 4317, 4318
 - postgres: 5432
 - n8n: 5678
 - redis: 6379
 - frp: 7400
 - meilisearch: 7700
-- whisparr: 6969 (reverseproxy)
-- radarr: 7878 (reverseproxy)
-- metube: 8089 (reverseproxy)
-- triliumnotes: 8090 (reverseproxy)
-- betterauth: 8091 (reverseproxy)
-- _core_: 8094 (reverseproxy)
-- zigbee2mqtt: 8095 (reverseproxy)
-- jellyfin: 8096 (reverseproxy)
-- tubesync: 8098 (reverseproxy)
-- llamacpp: 8099 (reverseproxy)
-- tabby: 8100 (reverseproxy)
-- openwebui: 8101 (reverseproxy)
-- pipedbackend: 8102 (reverseproxy)
-- pipedproxy: 8103 (reverseproxy)
-- shields: 8104 (reverseproxy)
-- stirlingpdf: 8105 (reverseproxy)
-- microbin: 8106 (reverseproxy)
-- typesense: 8107, 8108 (reverseproxy)
-- qbittorent: 8109 (reverseproxy)
-- pihole: 8110 (reverseproxy)
-- searxng: 8111 (reverseproxy)
-- mastodon: 8112 (reverseproxy)
-- signoz: 8113 (reverseproxy)
-- portainer: 8115 (reverseproxy), 8116
-- dillinger: 8117 (reverseproxy)
-- newapi: 8118 (reverseproxy)
-- rediscommander: 8119 (reverseproxy)
-- fail2banui: 8120 (reverseproxy)
-- silverbullet: 8121 (reverseproxy)
-- syncthing: 8384 (reverseproxy)
-- lidarr: 8686 (reverseproxy)
-- portkey: 8787 (reverseproxy)
-- sonarr: 8989 (reverseproxy)
-- minio: 9000, 9001 (reverseproxy)
-- transmission: 9091 (reverseproxy)
-- prowlarr: 9696 (reverseproxy)
+- portainer: 8116
+- minio: 9000
 - wgdashboard: 10086
 - rspamd: 11332, 11333, 11334
-- stremio: 11470 (reverseproxy)
-- promptfoo: 15500 (reverseproxy)
-- openclaw: 18789 (reverseproxy)
 - mongodb: 27017
-- zeroclaw: 42617 (reverseproxy)
 
 ### Listening ports (0.0.0.0)
-- ssh: 22
-- postfix: 25 (mail), 465 (smtp)
-- apache: 80 (http), 443 (https), 9400-9606 (modules)
-- dovecot imaps: 110 (imaps), 143 (pop3s), 993 (imaps), 995 (pop3s)
-- networkmanager: 546 (dhcpv6)
-- avahi: 5353 (mdns)
-- transmission: 6771, 51413, 60562
-- qbittorent: 8796, 51037
 
-### Listening ports (0.0.0.0 should be 127.0.0.1)
+To be verified and integrated into above table:
 - homeassistant: 1900, 5353, 8123
 - pinchflat: 4000 (reverseproxy)
 - audiobookshelf: 8092 (reverseproxy)
@@ -87,18 +225,34 @@ This is the list of all used ports in the image, separated between listening por
 - ollama: 11434 (reverseproxy)
 
 ### Outgoing ports
-- frp: 7000 (main), xxx22 (ssh), xxx25 (mail), xx465 (smtp), xx993 (imap), xx995 (pop3)
-- postfix: 466
 
+This is the list of outgoing ports on a device:
+
+|Port|Module|Protocol|
+|-|-|-|
+|466|postfix||
+|7000|frp|||
+|xxx22||ssh|
+|xxx25||mail|
+|xx465||smtp|
+|xx993||imap|
+|xx995||pop3|
 
 # Used listening ports on maxi.cloud
 
-This is the list of all listening ports on the Internet server.
+This is the list of all listening ports on maxi.cloud:
 
-- frp: 80 (http), 443 (https), 7000 (client), 7500 (stats)
-- haproxy: 465 (smtp), 993 (imap), 995 (pop3)
-- postfix: 25 (email)
-- bind9: 53 (dns)
+|Port|Exe|Protocol|
+|-|-|-|
+|80|frp|http|
+|443|frp|https|
+|7000|frp|clients|
+|7500|frp|stats|
+|465|haproxy|smtp|
+|993|haproxy|imap|
+|995|haproxy|pop3|
+|25|postfix|mail|
+|53|bind9|dns|
 
 
 # Traffic paths
@@ -119,7 +273,7 @@ These are the interesting traffic paths from and to the Internet:
 
 - 465: postfix  -(hardware)/(server)->  postfix (466)
 
-### Internet -> cloud VM (scenario headless server)
+### Internet -> cloud (scenario headless server)
 
 The DNS records of the cloud point to the cloudip server, except `mail.*` (MX) which stays on server.maxi.cloud. HAProxy of the cloudip server plays the role of frps, and connects directly to the cloud VM.
 
@@ -133,7 +287,7 @@ Addresses of a cloud, in both scenarios: `10.<cloud ID / 256>.<cloud ID % 256>.x
 - 993: haproxy (SNI)  -(cloudip)/(cloud VM)->  dovecot (993)
 - 995: haproxy (SNI)  -(cloudip)/(cloud VM)->  dovecot (995)
 
-### cloud VM -> outside (scenario headless server)
+### cloud -> outside (scenario headless server)
 
 - 465: postfix  -(cloud VM)/(server)->  postfix (466), as in scenario hardware
 
