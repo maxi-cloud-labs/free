@@ -586,15 +586,18 @@ async function wifiCallback() {
 export function wifiAddActivate(ssid, pwd, cb?: () => void): boolean {
 	if (typeof ssid !== "string" || typeof pwd !== "string" || ssid.length == 0)
 		return false;
-	if (pwd.length < 8 || pwd.length > 63) {
+	// Empty password: open network
+	if (pwd.length > 0 && (pwd.length < 8 || pwd.length > 63)) {
 		console.log("Passphrase must be between 8 and 63 characters");
 		return false;
 	}
+	const args = ["connection", "add", "type", "wifi", "con-name", "preconfigured", "ssid", ssid, "802-11-wireless.mode", "infrastructure", "ipv4.method", "auto"];
 	// Pass the WPA PSK rather than the passphrase, as the C version did
-	const psk = pbkdf2Sync(pwd, ssid, 4096, 32, "sha1").toString("hex");
+	if (pwd.length > 0)
+		args.push("wifi-sec.key-mgmt", "wpa-psk", "wifi-sec.psk", pbkdf2Sync(pwd, ssid, 4096, 32, "sha1").toString("hex"));
 	(async () => {
 		await capture("nmcli", ["connection", "delete", "preconfigured"]);
-		let ret = await run("nmcli", ["connection", "add", "type", "wifi", "con-name", "preconfigured", "ssid", ssid, "802-11-wireless.mode", "infrastructure", "ipv4.method", "auto", "wifi-sec.key-mgmt", "wpa-psk", "wifi-sec.psk", psk]);
+		let ret = await run("nmcli", args);
 		if (ret == 0)
 			ret = await run("nmcli", ["connection", "up", "preconfigured"]);
 		console.log("WiFi: " + (ret == 0 ? "Connected" : "Failed to connect"));
@@ -646,7 +649,7 @@ export async function modulesSetup1(elSetup1, doSetup2: boolean) {
 			if (typeof timezone === "string" && timezone.length > 0)
 				await run("sudo", [RESET, "-t", timezone]);
 			const wifi = elCore.hardware.wifi;
-			if (wifi?.ssid && wifi?.password)
+			if (wifi?.ssid && typeof wifi.password === "string")
 				wifiAddActivate(wifi.ssid, wifi.password, wifiCallback);
 			await run("sudo", [RESET, "-s", elCore.security?.adminSudo === true ? "1" : "0"]);
 		}

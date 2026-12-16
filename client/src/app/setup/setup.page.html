@@ -325,14 +325,14 @@
 									<ion-icon name="lock-closed-outline" class="text-white/50 w-4 h-4"></ion-icon>
 								</div>
 								<div class="flex items-center gap-0">
-									<input formControlName="password3" autocomplete="new-password" required class="min-w-0 bg-white/5 text-white block w-full pl-10 pr-3 py-3 border-1 border-white/15 rounded-xl placeholder-white/40 focus:outline-none focus:border-2 focus:border-white/50 transition-colors duration-200" [placeholder]="L('Enter the Wi-Fi password')" [class.border-red-400]="password3?.invalid && password3?.touched" [class.focus:border-red-400]="password3?.invalid && password3?.touched" [type]="password3Show ? 'text' : 'password'">
+									<input formControlName="password3" autocomplete="new-password" class="min-w-0 bg-white/5 text-white block w-full pl-10 pr-3 py-3 border-1 border-white/15 rounded-xl placeholder-white/40 focus:outline-none focus:border-2 focus:border-white/50 transition-colors duration-200" [placeholder]="L('Enter the Wi-Fi password (empty if open)')" [class.border-red-400]="password3?.invalid && password3?.touched" [class.focus:border-red-400]="password3?.invalid && password3?.touched" [type]="password3Show ? 'text' : 'password'">
 									<button (click)="password3Show = !password3Show;" type="button" class="flex h-12 w-11 shrink-0 justify-center items-center bg-white/5 text-white/60 hover:text-white hover:bg-white/10 rounded-xl ml-2 cursor-pointer focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70" ><ion-icon [name]="password3Show ? 'eye-off-outline' : 'eye-outline'" class="text-white"></ion-icon></button>
 								</div>
 							</div>
 							@if (password3?.invalid && password3?.touched) {
 							<div class="flex items-center gap-1 text-red-400 text-sm mt-2">
 								<ion-icon name="alert-circle-outline" class="text-red-400 w-5 h-5"></ion-icon>
-								{{L("Must be at least 8 characters")}}
+								{{L("Must be 8 to 63 characters, or empty for an open network")}}
 							</div>
 							}
 							<div class="flex items-center gap-1 text-emerald-400 text-sm mt-2" *ngIf="server == ''">
