@@ -14,6 +14,23 @@ async function onStart() {
 		if (hex.length > 0 && hex.length <= 512)
 			document.getElementById("idForm").action = "/ssh?env=MAXI_CMD:" + hex;
 	} catch (error) {}
+	// Hibernated or just started: this page is served by Apache2, webssh2 may not listen yet. A 503 goes through
+	// starting.php which wakes it, so wait until /ssh answers before taking the one-time token and posting the form
+	let ready = false;
+	for (let i = 0; i < 120 && !ready; i++) {
+		try {
+			const response = await fetch("/ssh", { cache: "no-store" });
+			ready = response.status !== 502 && response.status !== 503;
+		} catch (error) {}
+		if (!ready) {
+			document.getElementById("status").textContent = "Starting...";
+			await new Promise(resolve => setTimeout(resolve, 1000));
+		}
+	}
+	if (!ready) {
+		document.getElementById("status").textContent = "WebSSH2 is not starting. Please try again later.";
+		return;
+	}
 	try {
 		const response = await fetch("/_app_/auth/ssh/token", { method: "POST", body: "{}", headers: { "Content-Type":"application/json" } });
 		const data = await response.json();
