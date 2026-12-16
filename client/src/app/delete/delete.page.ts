@@ -1,5 +1,5 @@
 import { Component, ViewChildren, ViewChild, QueryList, ElementRef, ChangeDetectorRef, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { FormGroup, Validators, FormBuilder } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Global } from '../env';
@@ -16,12 +16,13 @@ L(st) { return this.global.mytranslate(st); }
 @ViewChild("email1E") email1E: ElementRef;
 ready:boolean = false;
 progress:boolean = false;
-showSuccess: boolean = false;
+showSuccess = 0;
 formDelete: FormGroup;
 hasBlurredOnce: boolean = false;
 errorSt = null;
 
-constructor(public global: Global, private router: Router, private httpClient: HttpClient, private cdr: ChangeDetectorRef, private fb: FormBuilder) {
+constructor(public global: Global, private httpClient: HttpClient, private route: ActivatedRoute, private cdr: ChangeDetectorRef, private fb: FormBuilder) {
+	this.route.queryParams.subscribe(params => this.queryInit(params));
 	this.formDelete = fb.group({
 		"name1": [ "", [ Validators.required, this.checkname1 ] ],
 		"email1": [ "", [ Validators.required, Validators.email ] ]
@@ -35,6 +36,22 @@ handleBlur(event, element) {
 		if (!inputElement.value)
 			element.markAsUntouched();
 		this.hasBlurredOnce = true;
+	}
+}
+
+async queryInit(params) {
+	if (params["token"]) {
+		this.progress = true;
+		let ret = null;
+		try {
+			ret = await this.httpClient.post(this.global.SERVERURL + "/master/delete.json", "token=" + encodeURIComponent(params["token"]), { headers:{ "content-type":"application/x-www-form-urlencoded" } }).toPromise();
+			this.global.consolelog(2, "Master delete: ", ret);
+		} catch(e) { this.errorSt = e.error.message; }
+		this.progress = false;
+		if (ret != null)
+			this.showSuccess = ret["status"] == "success" ? 2 : 1;
+		else
+			alert("An error has occured, nothing has been deleted.");
 	}
 }
 
@@ -62,7 +79,7 @@ async doDelete() {
 	} catch(e) { this.errorSt = e.error.message; }
 	this.progress = false;
 	if (ret != null)
-		this.showSuccess = true;
+		this.showSuccess = ret["status"] == "success" ? 2 : 1;
 	else
 		alert("An error has occured, nothing has been deleted.");
 }
