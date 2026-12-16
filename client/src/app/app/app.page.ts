@@ -97,7 +97,8 @@ async openModuleClick(event, identifier:number|string) {
 	let id = identifier;
 	if (typeof identifier == "string")
 		id = this.global.modulesDataFindId(identifier);
-	if (!this.global.demo && (this.global.modulesData[id].web == false || this.global.modulesData[id].module == "webssh2" || this.global.modulesData[id].module == "wetty")) {
+	const isShiftOrControl = event.shiftKey || event.ctrlKey || event.metaKey;
+	if ( (!this.global.demo && this.global.modulesData[id].web == false) || (!this.global.demo && !isShiftOrControl && (this.global.modulesData[id].module == "webssh2" || this.global.modulesData[id].module == "wetty")) ) {
 		event.preventDefault();
 		const url = (this.global.modulesData[id].module == "webssh2" || this.global.modulesData[id].module == "wetty") ? this.global.modulesData[id].module : ("ssh/access?" + this.global.modulesData[id].cmds[0]);
 		this.iframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl("/m/" + url);
