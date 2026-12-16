@@ -91,7 +91,7 @@ This is the list of all used ports in the image, separated between listening por
 - postfix: 466
 
 
-# Used listening ports on the Internet server
+# Used listening ports on maxi.cloud
 
 This is the list of all listening ports on the Internet server.
 
