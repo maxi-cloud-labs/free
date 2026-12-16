@@ -35,7 +35,7 @@
  maybe_break premount
  [ "$quiet" != "y" ] && log_begin_msg "Running /scripts/init-premount"
  run_scripts /scripts/init-premount
-@@ -251,6 +263,30 @@
+@@ -251,6 +263,32 @@
  mountroot
  log_end_msg
  
@@ -44,9 +44,11 @@
 +mount -o remount,rw /root_
 +if [ -f /root_/fs/img/_os_.new.img ]; then
 +	mv /root_/fs/img/_os_.new.img /root_/fs/img/_os_.img
++	touch /root_/reset.overlay
 +fi
 +if [ -f /root_/fs/img/_osfull_.new.img ]; then
 +	mv /root_/fs/img/_osfull_.new.img /root_/fs/img/_osfull_.img
++	touch /root_/reset.overlay
 +fi
 +mount -t squashfs -o loop /root_/fs/img/_os_.img /root_/fs/lower || mount -t squashfs -o loop /root_/fs/img/_osfull_.img /root_/fs/lower
 +if [ -f /root_/reset.overlay ]; then
