@@ -19,7 +19,6 @@ HELPER=/usr/local/modules/_core_/helper.sh
 CSV=/var/log/_core_/wake.csv
 TIMEOUT=300
 CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
-PASSWORD="gregoire"
 while getopts ht:u: opt; do
 	case "$opt" in
 		h) helper;;
