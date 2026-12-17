@@ -52,7 +52,7 @@ modulesData = [];
 sidebarFilterType = "";
 sidebarSearchTerm = "";
 statsIntervalId;
-statsPeriod;
+statsPeriod = 30;
 statsData;
 setupUIProgress = 0;
 setupUIDesc = "";
@@ -158,7 +158,6 @@ async getSession() {
 		this.settings = JSON.parse(this.session.user.settings);
 		await this.translate.use(this.settings.lang);
 		await this.modulesDataPrepare();
-		this.statsPeriod = this.developer ? 5 : this.session.user.role == "admin" ? 15 : 30;
 		this.statsStartPolling();
 		if ((!this.demo || this.developer) && this.session.user.role == "admin")
 			appConnectToggle(true);
