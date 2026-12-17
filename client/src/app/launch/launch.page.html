@@ -6,55 +6,55 @@
 		<div class="px-4 py-8 sm:px-6 lg:px-8">
 			<div class="mx-auto flex max-w-6xl flex-col gap-8">
 				<div class="text-center">
-					<h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{{L("Try this app and mAxI.Cloud")}}</h1>
-					<p class="mx-auto mt-3 max-w-2xl leading-relaxed text-white/70">{{L("Get your own")}} <b><span class="text-white">m</span><span class="text-red-400">A</span><span class="text-white">x</span><span class="text-red-400 text-[1.04rem] font-[monospace]">I</span><span class="text-white">.cloud</span></b> {{L("to enjoy all the apps, for free or without any hardware.")}}</p>
+					<h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{{L("Try this app and")}} <span class="text-white">m</span><span class="text-red-600">A</span><span class="text-white">x</span><span class="text-red-600 font-[monospace]">I</span><span class="text-white">.<span class="text-red-600">cloud</span></span></h1>
+					<p class="mx-auto mt-3 max-w-2xl leading-relaxed text-white/70">{{L("Get your own")}} <b><span class="text-white">m</span><span class="text-red-600">A</span><span class="text-white">x</span><span class="text-red-600 text-lg font-[monospace]">I</span><span class="text-white">.<span class="text-red-600">cloud</span></span></b> {{L("to enjoy all the apps, for free or without any hardware.")}}</p>
 				</div>
 				<section class="grid gap-5 lg:grid-cols-3">
 					<article class="relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-modernsecond shadow-2xl">
 						<div class="relative aspect-video">
-							<img src="assets/images/offer-pi5.jpg" alt="mAxI Free (Pi5)" loading="lazy" class="h-full w-full object-cover">
+							<img src="assets/images/offer-pi5.jpg" alt="mAxI Free (Pi5)" (click)="download.open()" class="h-full w-full object-cover cursor-pointer">
 						</div>
 						<div class="flex flex-1 flex-col p-6">
 							<h2 class="text-xl font-semibold">m<span class="font-bold text-red-600">A</span>x<span class="font-[monospace] font-bold text-red-600">I</span> {{L("Free")}} (Pi5)</h2>
 							<p class="mt-2 text-sm leading-relaxed text-white/60">{{L("Your Pi5, your cloud, your AI, your sovereignty.")}}</p>
 							<p class="mt-3"><span class="text-4xl font-bold">$0</span><span class="text-white/60">{{L(" / month")}}</span></p>
 							<ul class="mt-5 mb-6 space-y-3 text-sm text-white/75">
-								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("No credit card required")}}</li>
-								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("100 % open source")}}</li>
 								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Your data never leaves your home")}}</li>
-								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Optional free fair-usage AI when you lend your idle Pi5 CPU")}}</li>
+								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("All the apps, unlimited users")}}</li>
+								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Free domain hosting and SSL")}}</li>
+								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Reachable from anywhere with your own address")}}</li>
 							</ul>
-							<a (click)="download.open()" class="cursor-pointer mt-auto block rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-white/10">{{L("Download now!")}}</a>
+							<a (click)="download.open()" class="cursor-pointer mt-6 block rounded-xl bg-white px-4 py-3 text-center text-sm font-semibold text-slate-950 hover:bg-slate-200">{{L("Download now!")}}</a>
 						</div>
 					</article>
 					<article class="relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-modernsecond shadow-2xl">
 						<div class="relative aspect-video">
-							<img src="assets/images/offer-demo.jpg" alt="{{L('2-minute demo')}}" loading="lazy" class="h-full w-full object-cover">
+							<a href="https://demo.maxi.cloud" target="_blank" class="cursor-pointer"><img src="assets/images/offer-demo.jpg" class="h-full w-full object-cover"></a>
 						</div>
 						<div class="flex flex-1 flex-col p-6">
-							<h2 class="text-xl font-semibold">{{L("2-minute demo")}}</h2>
-							<p class="mt-2 text-sm leading-relaxed text-white/60">{{L("Try everything for real, with no restriction, during 2 minutes.")}}</p>
+							<h2 class="text-xl font-semibold">{{L("5-minute demo")}}</h2>
+							<p class="mt-2 text-sm leading-relaxed text-white/60">{{L("Try everything for real, with no restriction, during 5 minutes.")}}</p>
 							<p class="mt-3"><span class="text-4xl font-bold">$0</span></p>
 							<ul class="mt-5 mb-6 space-y-3 text-sm text-white/75">
 								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("All the apps, unlocked")}}</li>
 								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("No credit card, no email needed")}}</li>
 								<li class="flex gap-2"><span class="text-amber-300">!</span>{{L("Once per IP address, no VPN connection")}}</li>
 							</ul>
-							<a href="https://demo.maxi.cloud" class="mt-auto block rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-white/10">{{L("Start the 2-minute demo")}}</a>
+							<a href="https://demo.maxi.cloud" target="_blank" class="mt-auto block rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-white/10">{{L("Start the 5-minute demo")}}</a>
 						</div>
 					</article>
 					<article class="relative flex flex-col overflow-hidden rounded-2xl border border-red-400/50 bg-modernsecond shadow-2xl ring-1 ring-red-400/20">
 						<div class="relative grid aspect-video grid-cols-2">
-							<img src="assets/images/offer-plus.jpg" alt="mAxI Plus" loading="lazy" class="h-full w-full object-cover">
-							<img src="assets/images/offer-boost.jpg" alt="mAxI Boost" loading="lazy" class="h-full w-full object-cover">
+							<a routerLink="/buy" [queryParams]="{ product:'plus', period:'month' }" class="cursor-pointer"><img src="assets/images/offer-plus.jpg" alt="mAxI Plus" class="h-full w-full object-cover"></a>
+							<a routerLink="/buy" [queryParams]="{ product:'boost', period:'month' }" class="cursor-pointer"><img src="assets/images/offer-boost.jpg" alt="mAxI Boost" class="h-full w-full object-cover"></a>
 							<span class="absolute right-4 top-4 rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white shadow-lg">{{L("Best")}}</span>
 						</div>
 						<div class="flex flex-1 flex-col p-6">
 							<h2 class="text-xl font-semibold">m<span class="font-bold text-red-600">A</span>x<span class="font-[monospace] font-bold text-red-600">I</span> {{L("Plus")}} / {{L("Boost")}}</h2>
-							<p class="mt-2 text-sm leading-relaxed text-white/60">{{L("Your private cloud, without any hardware. Online 24/7, nothing to install or maintain.")}}</p>
+							<p class="mt-2 text-sm leading-relaxed text-white/60">{{L("CPU Storage & AI guaranteed. No hardware needed.")}}</p>
 							<p class="mt-3"><span class="text-white/60">{{L("From")}}</span> <span class="text-4xl font-bold">$10</span><span class="text-white/60">{{L(" / month")}}</span></p>
 							<ul class="mt-5 mb-6 space-y-3 text-sm text-white/75">
-								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Reserved CPU and RAM, just for you")}}</li>
+								<li class="flex gap-2"><span class="text-emerald-400">✓</span>{{L("Reserved CPU and RAM")}}</li>
 								<li class="flex gap-2"><span class="text-emerald-400">✓</span><span><b class="text-white">{{L("Plus")}}</b>: {{L("100 GB of storage")}}</span></li>
 								<li class="flex gap-2"><span class="text-emerald-400">✓</span><span><b class="text-white">{{L("Boost")}}</b>: {{L("1 TB of storage and AI included")}}</span></li>
 							</ul>
@@ -65,7 +65,7 @@
 						</div>
 					</article>
 				</section>
-				<div class="flex items-center justify-center text-sm"><ion-icon name="pricetags-outline" class="w-6 h-6 mr-3"></ion-icon><a routerLink="/pricing" class="font-semibold text-white underline hover:text-red-300">{{L("See all options on the pricing page")}}</a></div>
+				<div class="flex items-center justify-center text-sm"><ion-icon name="pricetags-outline" class="w-6 h-6 mr-3"></ion-icon><a routerLink="/pricing" class="font-semibold text-white underline hover:text-red-600">{{L("See all options on the pricing page")}}</a></div>
 			</div>
 		</div>
 		<!-- Demo offers end -->

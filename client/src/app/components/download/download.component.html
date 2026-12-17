@@ -5,7 +5,7 @@
 			<div class="relative h-40 overflow-hidden">
 				<img src="assets/images/offer-pi5.jpg" alt="Raspberry Pi 5" class="h-full w-full object-cover">
 				<div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
-				<button type="button" (click)="isOpen = false" aria-label="Close" class="absolute right-3 top-3 flex rounded-full bg-slate-950/60 p-1 text-white/80 backdrop-blur hover:text-white">
+				<button type="button" (click)="isOpen = false" aria-label="Close" class="absolute right-3 top-3 flex rounded-full bg-slate-950/60 p-1 text-white/80 backdrop-blur hover:text-white cursor-pointer">
 					<ion-icon name="close-outline" class="w-6 h-6"></ion-icon>
 				</button>
 				<div class="absolute left-1/2 -translate-x-1/2 top-3 text-center">
@@ -35,7 +35,7 @@
 						<div class="flex-1 pb-1">
 							<h3 class="flex items-center gap-2 font-semibold">{{LG("Give a star")}}</h3>
 							<a href="https://github.com/maxi-cloud-labs/free" target="_blank" (click)="starred = true" class="mt-3 flex items-center justify-between gap-3 rounded-xl bg-modernthird text-white px-4 py-3 transition hover:bg-green-700">
-								<span class="flex items-center gap-2 text-sm font-semibold"><ion-icon name="star-outline" class="w-5 h-5"></ion-icon>github.com/maxi-cloud-labs/free</span>
+								<span class="flex items-center gap-2 text-sm font-semibold">github.com/maxi-cloud-labs/free ⭐</span>
 							</a>
 						</div>
 					</li>

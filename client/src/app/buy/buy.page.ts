@@ -21,11 +21,10 @@ private stripe: Stripe | null = null;
 private elements: StripeElements | null = null;
 private paymentElement: StripePaymentElement | null = null;
 private clientSecret: string | null = null;
+// Display content lives in buy.page.html; keep totals in sync with the cards there
 products = [
-	{ id:"maxiplus", name:this.L("mAxI Plus"), description:this.L("CPU & Storage guaranteed. Your private cloud, without any hardware."), image:"assets/images/offer-plus.jpg", best:false, monthTotal:10, yearTotal:100,
-		features:["Reserved CPU, RAM and storage, just for you", "100 GB of storage", "Online 24/7, nothing to install or maintain", "Bring your own AI key"] },
-	{ id:"maxiboost", name:this.L("mAxI Boost"), description:this.L("CPU, Storage & AI guaranteed. Everything in Plus, and more."), image:"assets/images/offer-boost.jpg", best:true, monthTotal:25, yearTotal:250,
-		features:["Everything in Plus", "1 TB of storage", "Fair-usage AI tokens included, no key needed"] }
+	{ id:"maxiplus", monthTotal:10, yearTotal:100 },
+	{ id:"maxiboost", monthTotal:25, yearTotal:250 }
 ];
 selectedProduct = this.products[0].id;
 billingPeriod: "month" | "year" = "month";
@@ -72,10 +71,6 @@ get discount() {
 
 formatPrice(price: number) {
 	return "$" + price.toFixed(2);
-}
-
-productPrice(product) {
-	return this.formatPrice(this.billingPeriod == "year" ? product.yearTotal : product.monthTotal);
 }
 
 setBillingPeriod(period: "month" | "year") {
