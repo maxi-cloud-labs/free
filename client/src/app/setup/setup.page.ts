@@ -69,7 +69,7 @@ constructor(public global: Global, private router: Router, private httpClient: H
 		"ssid3": [ "", [ Validators.required, Validators.minLength(1) ] ],
 		"password3": ["", [Validators.minLength(8), Validators.maxLength(63)]]
 	});
-	if (isIP)
+	if (this.isIP)
 		appConnectToggle(true);
 	const params = new URLSearchParams(window.location.search);
 	if (params.has("cert") || params.has("certificate"))
