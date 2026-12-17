@@ -13,6 +13,20 @@ echo "z:	Start setup2"
 exit 0
 }
 
+# RSS in MB of the processes of the units, child cgroups included (pages shared between processes counted in each)
+rss() {
+	KB=0
+	for U in "$@"; do
+		CG=$(systemctl show -P ControlGroup "$U")
+		[ -n "$CG" ] || continue
+		for P in $(find "/sys/fs/cgroup$CG" -name cgroup.procs -exec cat {} + 2> /dev/null); do
+			R=$(awk '/^VmRSS:/ {print $2}' "/proc/$P/status" 2> /dev/null)
+			KB=$((KB + ${R:-0}))
+		done
+	done
+	echo $((KB / 1024))
+}
+
 ACTION="nothing"
 while getopts ahlLsSz opt
 do
@@ -33,7 +47,8 @@ if [ -n "$1" ]; then
 fi
 
 if [ "$ACTION" = "list" -o "$ACTION" = "list-all" ]; then
-    printf "%-20s %-12s %s\n" "Name" "Type" "State"
+	printf "%-20s %-12s %-8s %8s\n" "Name" "Type" "State" "RSS(MB)"
+	TOTAL=0
 	J=/usr/local/modules/_core_/web/assets/modulesdefault.json
 	for M in $(jq -r 'to_entries[] | select(.value.web == true) | .key' "$J"); do
 		TYPE=$(jq -r --arg m "$M" '.[$m] | if .container then "container" elif .hibernation then "hibernation" else "" end' "$J")
@@ -41,10 +56,15 @@ if [ "$ACTION" = "list" -o "$ACTION" = "list-all" ]; then
 		if [ "$TYPE" = "container" ]; then UNITS="fc-$M"; else UNITS=$(jq -r --arg m "$M" '.[$m].services // [] | .[]' "$J"); fi
 		STATE="-"
 		for U in $UNITS; do systemctl -q is-active "$U" && STATE=running || { STATE=stopped; break; }; done
+		# Memory of the running modules (a module partly started shows the RSS of its running units)
+		MB=$(rss $UNITS)
+		TOTAL=$((TOTAL + MB))
+		[ "$MB" = 0 ] && MB="-"
 		if [ $ACTION = "list-all" -o $STATE = "running" ]; then
-		    printf "%-20s %-12s %s\n" "$M" "$TYPE" "$STATE"
+			printf "%-20s %-12s %-8s %8s\n" "$M" "$TYPE" "$STATE" "$MB"
 		fi
 	done
+	printf "%-20s %-12s %-8s %8s\n" "Total" "" "" "$TOTAL"
 elif [ "$ACTION" != "nothing" ]; then
 	echo "{\"a\":\"$ACTION\"}" | websocat -1 ws://localhost:8094
 fi

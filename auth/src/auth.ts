@@ -214,6 +214,42 @@ function aiKeyMask(key: string) {
 	return key.length > 8 ? "********" + key.slice(-4) : "********";
 }
 
+// ControlGroup of each unit (empty when stopped), in one systemctl call
+async function unitsCgroup(units: string[]) {
+	const ret = {};
+	if (units.length == 0)
+		return ret;
+	try {
+		// One block per unit, in the order given (Id would add .service to bare names)
+		const { stdout } = await execFileAsync("systemctl", ["show", "-p", "ControlGroup", "--", ...units]);
+		stdout.trim().split(/\n\n/).forEach((block, i) => {
+			const cg = block.match(/^ControlGroup=(.*)$/m)?.[1];
+			if (cg && units[i])
+				ret[units[i]] = cg;
+		});
+	} catch (e) {
+		console.log("auth.ts: systemctl show failed: " + (e as any).message);
+	}
+	return ret;
+}
+
+// VmRSS in kB of the processes of a cgroup, child cgroups included (pages shared between processes counted in each)
+function cgroupRss(dir: string) {
+	let kb = 0;
+	try {
+		for (const pid of readFileSync(dir + "/cgroup.procs", "utf-8").split("\n").filter(Boolean)) {
+			try {
+				const m = readFileSync("/proc/" + pid + "/status", "utf-8").match(/^VmRSS:\s+(\d+)/m);
+				kb += m ? parseInt(m[1]) : 0;
+			} catch (e) {}
+		}
+		for (const d of readdirSync(dir, { withFileTypes:true }))
+			if (d.isDirectory())
+				kb += cgroupRss(dir + "/" + d.name);
+	} catch (e) {}
+	return kb;
+}
+
 function getIPLocal() {
 	const networkInterfaces_ = networkInterfaces();
 	for (const name of Object.keys(networkInterfaces_)) {
@@ -642,6 +678,28 @@ function extraEndpoints(): BetterAuthPlugin {
 							tx: dataNetwork.tx_sec ?? 0, //B
 						}
 					};
+				return Response.json(ret, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
+			}),
+
+			// RSS in MB of the running web modules, descending (same computation as helper.sh -l)
+			statsRss: createAuthEndpoint("/stats-rss", {
+				method: "GET",
+				use: [sensitiveSessionMiddleware]
+			}, async(ctx) => {
+				const modules = jsonRead(modulesDefaultPath) ?? {};
+				const units = {};
+				// Containers run as unit fc-<module>; otherwise the module's own services
+				for (const [m, d] of Object.entries<any>(modules))
+					if (d.web === true)
+						units[m] = d.container ? [ "fc-" + m ] : (d.services ?? []);
+				const cgroups = await unitsCgroup([...new Set(Object.values<string[]>(units).flat())]);
+				const ret: { module: string, rss: number }[] = [];
+				for (const [m, list] of Object.entries<string[]>(units)) {
+					const kb = list.reduce((sum, u) => sum + (cgroups[u] ? cgroupRss("/sys/fs/cgroup" + cgroups[u]) : 0), 0);
+					if (kb >= 1024)
+						ret.push({ module:m, rss:Math.floor(kb / 1024) });
+				}
+				ret.sort((a, b) => b.rss - a.rss);
 				return Response.json(ret, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
 			}),
 

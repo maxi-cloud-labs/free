@@ -30,6 +30,8 @@ searchTerm: string = "";
 categoriesTitle = "";
 categoriesAppCount = 0;
 categoriesAppStars = 0;
+showRss = false;
+rssList = null;
 
 constructor(public global: Global, private cdr: ChangeDetectorRef, private route: ActivatedRoute, private router: Router) {
 	this.searchCards();
@@ -177,6 +179,20 @@ searchCards(typing = false) {
 	this.searchedGithubStars = Object.values(this.searchedCards).reduce((sum, card) => { return sum + (card["githubStars"] ?? 0); }, 0);
 	if (this.searchTerm != "" && this.searchTermE)
 		this.searchTermE.nativeElement.focus();
+}
+
+// RSS per module, fetched only when the list is opened
+async rssToggle() {
+	this.showRss = !this.showRss;
+	if (!this.showRss)
+		return;
+	this.rssList = null;
+	this.rssList = await this.global.statsRss();
+	this.cdr.markForCheck();
+}
+
+rssName(m) {
+	return this.cards.find(card => card.module == m)?.name ?? m;
 }
 
 searchEnter() {
