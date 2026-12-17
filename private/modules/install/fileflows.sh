@@ -2,13 +2,13 @@
 
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
-# The release archive of fileflows.com (server and node, .NET dlls, no version in the URL: the cache keeps the first one
-# downloaded) with the ASP.NET Core 10 runtime in $DIR/dotnet, as aliasvault. FFmpeg for the video plugin.
+# The release archive of fileflows.com (server and node, .NET dlls, no version in the URL: downloaded each time, not cached
+# by WGET) with the ASP.NET Core 10 runtime in $DIR/dotnet, as aliasvault. FFmpeg for the video plugin.
 # What the server creates next to itself (Data with the config and sqlite, Logs, Plugins, Templates, Temp, ManuallyAdded) goes to
 # /disk/admin/modules/fileflows. It listens on 0.0.0.0:19200 by default
 apt-get -y install ffmpeg
 cd /home/ai/build
-WGET https://fileflows.com/downloads/tarxz FileFlows.tar.xz
+wget -nv -O FileFlows.tar.xz https://fileflows.com/downloads/tarxz
 wget https://dot.net/v1/dotnet-install.sh
 rm -rf $DIR
 mkdir -p $DIR

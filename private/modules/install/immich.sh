@@ -59,9 +59,9 @@ cp -a machine-learning/immich_ml $APP/machine-learning/
 
 mkdir -p $APP/geodata
 cd $APP/geodata
-WGET https://download.geonames.org/export/dump/admin1CodesASCII.txt
-WGET https://download.geonames.org/export/dump/admin2Codes.txt
-WGET https://download.geonames.org/export/dump/cities500.zip
+wget -nv -O admin1CodesASCII.txt https://download.geonames.org/export/dump/admin1CodesASCII.txt
+wget -nv -O admin2Codes.txt https://download.geonames.org/export/dump/admin2Codes.txt
+wget -nv -O cities500.zip https://download.geonames.org/export/dump/cities500.zip
 WGET https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson
 unzip -o cities500.zip
 rm cities500.zip
