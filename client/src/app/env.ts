@@ -303,68 +303,6 @@ async openModuleClick(event, identifier:number|string) {
 	}
 }
 
-openCModuleHref(identifier:number|string) {
-	let id = identifier;
-	if (typeof identifier == "string")
-		id = this.modulesDataFindId(identifier);
-	if (!this.modulesData[id]?.web)
-		return null;
-	const subdomain = this.modulesData[id].alias[0] ?? this.modulesData[id].module;
-	const page_ = this.modulesData[id].homepage ?? "";
-	if (this.demo)
-		return "/launch?name=" + this.modulesData[id].module + "&subdomain=" + subdomain + "&page=" + page_;
-	else
-		return location.protocol + "//" + location.host + "/m/" + subdomain + page_;
-}
-
-openCModuleTarget(identifier:number|string) {
-	let id = identifier;
-	if (typeof identifier == "string")
-		id = this.modulesDataFindId(identifier);
-	if (this.demo || !this.modulesData[id]?.web)
-		return "_self";
-	else
-		return "_blank";		
-}
-
-async openCModuleClick(event, identifier:number|string, t = null) {
-	let id = identifier;
-	if (typeof identifier == "string")
-		id = this.modulesDataFindId(identifier);
-	if (!this.modulesData[id].web) {
-		event.preventDefault();
-		if (t)
-			t.info(this.modulesData[id].module);
-		return;
-	}
-	if (this.demo) {
-		event.preventDefault();
-		const subdomain = this.modulesData[id].alias[0] ?? this.modulesData[id].module;
-		const page_ = this.modulesData[id].homepage ?? "";
-		this.router.navigate(["/launch"], { queryParams: {
-			module: this.modulesData[id].module,
-			subdomain,
-			page: page_
-		} });
-	} else {
-		if (this.modulesData[id].notReady != 0) {
-			event.preventDefault();
-			if (this.session._core_.info.setup.startsWith("progress"))
-				this.presentToast("The setup of this module is under progress. It should be ready shortly...");
-			else if (this.session._core_.info.setup == "done1") {
-				if (this.modulesData[id].notReady == 3)
-					this.presentToast("The module is being set up. Please wait...", "warning");
-				else if (await (this.presentQuestion("First-time setup", "Do you want to setup this module now?", "You will be notified when the module is ready."))) {
-					this.presentToast("The setup for the module '" + this.modulesData[id].name + "' has started. You will be notified of completion.", "info", {}, true);
-					this.modulesData[id].notReady = 3;
-					this.refreshUI.next("refresh");
-					this.moduleReset_(id);
-				}
-			}
-		}
-	}
-}
-
 async moduleReset_(id) {
 	const module = this.modulesData[id].module;
 	const data = { module };

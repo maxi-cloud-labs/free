@@ -203,15 +203,15 @@ moduleHref(card) {
 	return card.web ? card.link : ("/m/ssh/access?" + card.cmds[0]);
 }
 
-// Same as the app page, except that the ssh iframe opens in a popup
-async openModuleClick(event, identifier:number|string, cmd = null) {
+async openModuleClick(event, identifier:number|string) {
 	let id = identifier;
 	if (typeof identifier == "string")
 		id = this.global.modulesDataFindId(identifier);
-	if (!this.global.demo && (this.global.modulesData[id].web == false || this.global.modulesData[id].module == "webssh2")) {
+	const isShiftOrControl = event.shiftKey || event.ctrlKey || event.metaKey;
+	if ( (!this.global.demo && this.global.modulesData[id].web == false) || (!this.global.demo && !isShiftOrControl && (this.global.modulesData[id].module == "webssh2" || this.global.modulesData[id].module == "wetty")) ) {
 		event.preventDefault();
-		this.cardIdCur = id as number;
-		this.iframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl("/m/ssh/access" + (this.global.modulesData[id].web == false ? ("?" + (cmd ?? this.global.modulesData[id].cmds[0])) : ""));
+		const url = (this.global.modulesData[id].module == "webssh2" || this.global.modulesData[id].module == "wetty") ? this.global.modulesData[id].module : ("ssh/access?" + this.global.modulesData[id].cmds[0]);
+		this.iframeUrl = this.sanitizer.bypassSecurityTrustResourceUrl("/m/" + url);
 		await this.modalModuleInfo.dismiss();
 		await this.modalModuleSettings.dismiss();
 		await this.modalTerminal.present();
