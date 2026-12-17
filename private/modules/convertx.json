@@ -70,7 +70,9 @@
 			"convertx"
 		],
 		"setup": true,
-		"setupDependencies": [],
+		"setupDependencies": [
+			"bun"
+		],
 		"setupRoot": true
 	}
 }
