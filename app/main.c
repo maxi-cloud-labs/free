@@ -50,7 +50,7 @@ int main(int argc, char *argv[]) {
 			PRINTF("l:	Force language (code like fr or index)\n");
 			PRINTF("r:	Force rotation\n");
 			PRINTF("s:	Put in slave mode\n");
-			PRINTF("t:	Prepare translation header\n");
+			PRINTF("t:	Prepare translation and asian fonts headers\n");
 			exit(0);
 			break;
 		case 'l':
@@ -68,6 +68,8 @@ int main(int argc, char *argv[]) {
 			unlink("../build/_app/language.o");
 			unlink("../build/_app/language_.o");
 			unlink("../build/_app/language__.o");
+			system("./fonts/fonts.sh");
+			system("make");
 #endif
 			exit(0);
 			break;

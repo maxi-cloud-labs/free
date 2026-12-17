@@ -3,6 +3,19 @@
 # the characters used by i18n/app-ja.json, app-ko.json and app-zh.json.
 # Run again whenever these translations change.
 
+helper() {
+echo "*******************************************************"
+echo "Usage for fonts [-h]"
+echo "h:		Print this usage and exit"
+exit 0
+}
+
+while getopts h opt; do
+	case "$opt" in
+		h) helper;;
+	esac
+done
+
 set -e
 cd "$(dirname "$0")"
 
@@ -13,15 +26,7 @@ CJK=NotoSansCJKsc-Regular.otf
 [ -f "$CJK" ] || curl -fsSL -o "$CJK" https://github.com/notofonts/noto-cjk/raw/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf
 [ -d node_modules/lv_font_conv ] || npm install
 
-SYMBOLS=$(node -e '
-	const fs = require("fs");
-	const set = new Set();
-	for (const la of ["ja", "ko", "zh"])
-		for (const c of fs.readFileSync("../i18n/app-" + la + ".json", "utf8"))
-			if (c.codePointAt(0) > 255)
-				set.add(c);
-	process.stdout.write([...set].sort().join(""));
-')
+SYMBOLS=$(LC_ALL=C.UTF-8 grep -ho '[^[:cntrl:] -~]' ../i18n/app-ja.json ../i18n/app-ko.json ../i18n/app-zh.json | LC_ALL=C sort -u | tr -d '\n')
 echo "$(printf %s "$SYMBOLS" | wc -m) CJK characters"
 
 OPTS="--bpp 8 --no-compress --no-kerning --format lvgl --lv-include lvgl.h"
