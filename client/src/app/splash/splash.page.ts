@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { Global } from '../env';
-import { BleService } from '../ble';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
@@ -13,7 +12,7 @@ import { HttpClient } from '@angular/common/http';
 export class Splash {
 L(st) { return this.global.mytranslate(st); }
 
-constructor(public global: Global, private router: Router, private bleService: BleService, private httpClient: HttpClient) {
+constructor(public global: Global, private router: Router, private httpClient: HttpClient) {
 	this.forwardWhenReady();
 }
 

@@ -3,20 +3,8 @@
 		<app-modernbar #modernbar title="{{L('Hardware:')}} {{global.session?._core_?.hardware?.model}}"></app-modernbar>
 		<div class="m-4 flex min-w-0 flex-col gap-6 rounded-2xl bg-modernsecond p-5 border-1 border-white/10 sm:m-6 sm:p-6 lg:mx-8 lg:flex-row lg:items-start">
 			<!-- Controls begin -->
-			<div class="flex min-w-0 flex-col gap-4 lg:w-80 lg:shrink-0" *ngIf="global.developer || ble.connectedBLE == 2 || ble.connectedWS == 2">
-				<div class="flex flex-col gap-3 rounded-xl border-1 border-white/10 bg-slate-950/40 p-4" *ngIf="global.developer">
-					<p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">{{L("Connection")}}</p>
-					<div class="flex flex-wrap items-center gap-3">
-						<button (click)="connectToggle()" [class]="ble.connectedBLE == 2 || ble.connectedWS == 2 ? 'bg-emerald-700 text-white hover:bg-emerald-600' : 'bg-white text-slate-950 hover:bg-slate-200'" class="inline-flex h-9 w-fit items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
-							<ion-icon [name]="typeBluetooth ? 'bluetooth-outline' : 'globe-outline'" class="h-4 w-4 shrink-0"></ion-icon>
-							<span>{{ble.connectedBLE == 2 || ble.connectedWS == 2 ? L("Connected") : ble.connectedBLE == 1 ? L("Searching") : L("Connect")}}</span>
-						</button>
-						<label class="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-300">
-							<input type="checkbox" [(ngModel)]="typeBluetooth" [disabled]="ble.connectedBLE != 0 || ble.connectedWS != 0" class="form-checkbox h-4 w-4 shrink-0 accent-white">{{L("Via Bluetooth")}}
-						</label>
-					</div>
-				</div>
-				<div class="flex flex-col gap-3 rounded-xl border-1 border-white/10 bg-slate-950/40 p-4" *ngIf="ble.connectedBLE == 2 || ble.connectedWS == 2">
+			<div class="flex min-w-0 flex-col gap-4 lg:w-80 lg:shrink-0" *ngIf="global.connectedWS == 2">
+				<div class="flex flex-col gap-3 rounded-xl border-1 border-white/10 bg-slate-950/40 p-4">
 					<p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">{{L("Actions")}}</p>
 					<div class="flex flex-wrap gap-2">
 						<button (click)="otp()" class="inline-flex h-9 items-center gap-2 rounded-lg bg-white px-3 text-sm font-medium text-slate-950 transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
@@ -27,10 +15,6 @@
 							<ion-icon name="power-outline" class="h-4 w-4 shrink-0"></ion-icon>
 							<span>{{L("Shutdown")}}</span>
 						</button>
-					</div>
-					<div class="flex items-center justify-between border-t border-white/10 pt-3 text-sm" *ngIf="ble.firmwareDeviceVersion">
-						<span class="text-slate-400">{{L("Device version:")}}</span>
-						<span class="font-mono text-slate-200">{{ble.firmwareDeviceVersion}}</span>
 					</div>
 				</div>
 			</div>

@@ -2,18 +2,12 @@ import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { BleClient, textToDataView, numberToUUID, ScanResult, ConnectionPriority } from '@capacitor-community/bluetooth-le';
 import { Global } from './env';
-import { Subject } from 'rxjs';
 
 const BLE_NAME = "mAxI.";
 const UUID_GATT = "0000fff0-a82e-1000-8000-00805f9b34fb";
-const UUID_VERSION = "0000fff1-a82e-1000-8000-00805f9b34fb";
 const UUID_DATA = "0000fff2-a82e-1000-8000-00805f9b34fb";
 
 const BLE_CHUNK = 182;
-
-declare var thisble: any;
-declare var appServerReceiveHtml: any;
-declare var appCommunicationStatus: any;
 
 @Injectable({
   providedIn: 'root'
@@ -21,19 +15,15 @@ declare var appCommunicationStatus: any;
 
 export class BleService {
 connectedBLE: number = 0;
-connectedWS: number = 0;
 deviceID: string;
 deviceName: string;
 pairReceived: boolean;
-firmwareDeviceVersion: string;
 deviceAddr: string;
 lastTouch = null;
 bleClientInitialized: boolean = false;
-communicationEvent:Subject<any> = new Subject();
 
 constructor(private global: Global, private router: Router) {
 	this.bleClientInitialize();
-	thisble = this;
 }
 
 async bleClientInitialize() {
@@ -50,7 +40,7 @@ connectToggle() {
 	else if (this.connectedBLE == 1) {
 		this.connectedBLE = 0;
 		this.global.refreshUI.next(true);
-		this.communicationEvent.next({ msg:"connection" });
+		this.global.communicationEvent.next({ msg:"connection" });
 		this.stopScan();
 	} else
 		this.tryConnect();
@@ -65,7 +55,7 @@ async disconnect() {
 	await BleClient.disconnect(this.deviceID);
 	this.connectedBLE = 0;
 	this.global.refreshUI.next(true);
-	this.communicationEvent.next({ msg:"connection" });
+	this.global.communicationEvent.next({ msg:"connection" });
 	await this.stopScan();
 }
 
@@ -73,7 +63,7 @@ async tryConnect() {
 	this.global.consolelog(1, "tryConnect");
 	this.connectedBLE = 1;
 	this.global.refreshUI.next(true);
-	this.communicationEvent.next({ msg:"connection" });
+	this.global.communicationEvent.next({ msg:"connection" });
 	if (!this.bleClientInitialized)
 		await this.bleClientInitialize();
 	try {
@@ -92,7 +82,7 @@ async tryConnect() {
 		} catch(e) {
 			this.connectedBLE = 0;
 			this.global.refreshUI.next(true);
-			this.communicationEvent.next({ msg:"connection" });
+			this.global.communicationEvent.next({ msg:"connection" });
 		}
 	} else {
 		await BleClient.requestLEScan({ namePrefix:BLE_NAME, services:[UUID_GATT] }, this.onBluetoothDeviceFound.bind(this));
@@ -142,16 +132,6 @@ async writeData(a) {
 		await BleClient.write(this.deviceID, UUID_GATT, UUID_DATA, textToDataView(st));
 }
 
-communicationReceive(st) {
-	const data = JSON.parse(st);
-	if (data.a === "state")
-		appServerReceiveHtml(st, 0);
-	else if (data.a === "status")
-		this.global.statusRefresh(data);
-	else
-		this.communicationEvent.next({ msg:"communication", data:data });
-}
-
 dataChunks;
 data = "";
 bleNotifyDataCb = ((value) => {
@@ -167,14 +147,14 @@ bleNotifyDataCb = ((value) => {
 			this.data += String.fromCharCode(data_[i]);
 		this.dataChunks--;
 		if (this.dataChunks == 0) {
-			this.communicationReceive(this.data);
+			this.global.communicationReceive(this.data);
 			this.data = "";
 		}
 	} else if (data_[0] == '{'.charCodeAt(0)) {
 		this.data = "";
 		for (let i = 0; i < data_.byteLength; i++)
 			this.data += String.fromCharCode(data_[i]);
-		this.communicationReceive(this.data);
+		this.global.communicationReceive(this.data);
 		this.data = "";
 	}
 });
@@ -188,19 +168,17 @@ async connectToBluetoothDevice(devId: string) {
 	if (err == 1) {
 		this.connectedBLE = 0;
 		this.global.refreshUI.next(true);
-		this.communicationEvent.next({ msg:"connection" });
+		this.global.communicationEvent.next({ msg:"connection" });
 		return;
 	}
-	appCommunicationStatus(1);
 	this.global.consolelog(1, "connectToBluetoothDevice device success!");
 	this.connectedBLE = 2;
 	this.global.refreshUI.next(true);
-	this.communicationEvent.next({ msg:"connection" });
+	this.global.communicationEvent.next({ msg:"connection" });
 	this.listServices(devId);
 	BleClient.startNotifications(devId, UUID_GATT, UUID_DATA, this.bleNotifyDataCb).catch(error => {
 		this.global.consolelog(1, "startNotifications UUID_DATA error: ", error)
 	});
-	await this.version();
 	await this.syncDate();
 	if (this.global.plt.is("android")) {
 		this.global.consolelog(1, "Request HIGH ConnectionPriority for interval");
@@ -213,9 +191,8 @@ onDeviceDisconnected(disconnectedDeviceId: string) {
 	this.deviceName = "";
 	this.connectedBLE = 0;
 	this.global.refreshUI.next(true);
-	this.communicationEvent.next({ msg:"connection" });
+	this.global.communicationEvent.next({ msg:"connection" });
 	this.global.consolelog(1, "Disconnected device " + disconnectedDeviceId);
-	appCommunicationStatus(0);
 }
 
 async listServices(deviceId: string) {
@@ -228,31 +205,10 @@ async listServices(deviceId: string) {
 	}
 }
 
-async otp(email) {
-	await this.writeData({ a:"otp", v:-1, e:email });
-}
-
-async language(la) {
-	await this.writeData({ a:"language", l:la });
-}
-
-async shutdown() {
-	await this.writeData({ a:"shutdown" });
-}
-
 async syncDate() {
 	const d = new Date();
 	const localTime = Math.floor(d.getTime() / 1000 - (d.getTimezoneOffset() * 60));
 	await this.writeData({ a:"date", v:localTime });
-}
-
-async version() {
-	await BleClient.read(this.deviceID, UUID_GATT, UUID_VERSION).then(value => {
-		const ar = new Uint8Array(value.buffer);
-		this.firmwareDeviceVersion = new TextDecoder().decode(ar);
-		this.global.consolelog(1, "Device version " + this.firmwareDeviceVersion);
-		this.global.refreshUI.next(true);
-	});
 }
 
 }

@@ -6,7 +6,6 @@ import { HttpClient } from '@angular/common/http';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Global } from '../env';
 import { CategoriesBar } from '../myinterface';
-import { BleService } from '../ble';
 
 @Component({
 	selector: 'app-classic',
@@ -48,7 +47,7 @@ showWeb: boolean = true;
 showTerminal: boolean = false;
 CategoriesBar = CategoriesBar;
 
-constructor(public global: Global, private cdr: ChangeDetectorRef, private httpClient: HttpClient, private joyrideService: JoyrideService, private route: ActivatedRoute, public ble: BleService, private router: Router, private sanitizer: DomSanitizer) {
+constructor(public global: Global, private cdr: ChangeDetectorRef, private httpClient: HttpClient, private joyrideService: JoyrideService, private route: ActivatedRoute, private router: Router, private sanitizer: DomSanitizer) {
 	global.refreshUI.subscribe(event => {
 		if (event === "refresh")
 			this.cdr.detectChanges();

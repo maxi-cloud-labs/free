@@ -1,5 +1,5 @@
 import { Component, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
-import { BleService } from '../ble';
+import { Subscription } from 'rxjs';
 import { Global } from '../env';
 
 declare var appInit: any;
@@ -15,49 +15,48 @@ declare var appOtp: any;
 	standalone: false
 })
 
+// Websocket only: past /setup, it always exists and works remotely (BLE is only for /setup without IP)
 export class Hardware {
 L(st) { return this.global.mytranslate(st); }
-typeBluetooth: boolean = false;
 @ViewChild("canvasE") canvasE: ElementRef;
+eventSub:Subscription;
 
-constructor(public global: Global, private cdr: ChangeDetectorRef, public ble: BleService) {
+constructor(public global: Global, private cdr: ChangeDetectorRef) {
 	global.refreshUI.subscribe(event => {
 		this.cdr.detectChanges();
 	});
-	ble.communicationEvent.subscribe((event) => {
+	this.eventSub = global.communicationEvent.subscribe((event) => {
+		if (event.msg == "connection" && global.connectedWS == 2)
+			appRefreshScreen();
+		this.cdr.detectChanges();
 	});
 }
 
 async ngAfterViewInit() {
 	await appInit("assets/js/app.js", false, true, this.canvasE.nativeElement, this.global.session?._core_, this.global.settings?.lang);
-	setTimeout(appRefreshScreen, 250);
-	this.ble.connectedWS = 2;
+	if (this.global.connectedWS == 2)
+		appRefreshScreen();
+	else
+		appConnectToggle(true);
+}
+
+ngOnDestroy() {
+	this.eventSub.unsubscribe();
+	// Keep the socket while a first-time setup or a module reset still reports its status
+	if (this.global.setupUIProgress == 0 && !this.global.resetUIModules.length)
+		appConnectToggle(false);
 }
 
 button(k, l) {
 	appButton(k, l);
 }
 
-connectToggle() {
-	if (this.typeBluetooth)
-		this.ble.connectToggle();
-	else
-		appConnectToggle();
-}
-
 shutdown() {
-	if (this.typeBluetooth)
-		this.ble.shutdown();
-	else
-		appShutdown();
+	appShutdown();
 }
 
 otp() {
-	const email = this.global.session?.user?.email;
-	if (this.typeBluetooth)
-		this.ble.otp(email);
-	else
-		appOtp(email);
+	appOtp(this.global.session?.user?.email);
 }
 
 }

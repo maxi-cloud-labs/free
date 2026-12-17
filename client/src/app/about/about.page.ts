@@ -1,5 +1,4 @@
 import { Component, ChangeDetectorRef } from '@angular/core';
-import { BleService } from '../ble';
 import { Global } from '../env';
 
 @Component({
@@ -13,7 +12,7 @@ L(st) { return this.global.mytranslate(st); }
 LG(st) { return this.global.mytranslateG(st); }
 isDevCheckbox: boolean;
 
-constructor(public global: Global, private cdr: ChangeDetectorRef, public ble: BleService) {}
+constructor(public global: Global, private cdr: ChangeDetectorRef) {}
 
 async longCopyright() {
 	this.global.developerSet();

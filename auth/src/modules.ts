@@ -699,6 +699,9 @@ export async function modulesSetup1(elSetup1, doSetup2: boolean) {
 			elCore.info.setup = "done1";
 		jsonWrite(elCore, corePath);
 		await modulesInit_(false);
+		// Not enabled yet: restart app so that it reads done1 and doesn't start BLE (frees the adapter for home-assistant)
+		// The restart clears the screen, so the message below would have to be sent again once app reconnects on app.sock
+		//await serviceAction("hardware-app.service", "RestartUnit");
 		logicMessage(1, 1);
 		inSetup = false;
 	}

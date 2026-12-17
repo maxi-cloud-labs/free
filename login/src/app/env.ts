@@ -10,6 +10,9 @@ import { environment } from '../environments/environment';
 import { Settings } from './myinterface';
 import { VERSION } from './version';
 
+declare var appServerReceiveHtml: any;
+declare var thisglobal: any;
+
 @Injectable({
 	providedIn: "root"
 })
@@ -26,9 +29,14 @@ refreshUI:Subject<any> = new Subject();
 session;
 themeSel = "system";
 darkVal = false;
+// Websocket (appWrapper.js) 0:off 1:connecting 2:connected
+connectedWS: number = 0;
+// connection (websocket or BLE) and communication (received messages) events
+communicationEvent:Subject<any> = new Subject();
 
 constructor(public plt: Platform, private router: Router, private navCtrl: NavController, private alertCtrl: AlertController, private translate: TranslateService, private httpClient: HttpClient) {
 	this.developer = window.location.hostname == "localhost" && window.location.port == "8100";
+	thisglobal = this;
 	this.consolelog(0, "%c⛅ mAxI cloud: my Data, my AI, my Sovereignty 🚀", "font-weight:bold; font-size:x-large;");
 	this.consolelog(0, "%cDocs: https://docs.maxi.cloud", "font-weight:bold; font-size:large;");
 	this.consolelog(0, "%cVersion: " + this.VERSION, "background-color:#646464; border-radius:5px; padding:5px;");
@@ -116,6 +124,17 @@ async getSession() {
 async logout() {
 	this.consolelog(1, "logout");
 	document.location.href = "/";
+}
+
+// Messages from the websocket and from BLE (setup page)
+communicationReceive(st) {
+	const data = JSON.parse(st);
+	if (data.a === "state")
+		appServerReceiveHtml(st, 0);
+	else if (data.a === "status")
+		this.statusRefresh(data);
+	else
+		this.communicationEvent.next({ msg:"communication", data:data });
 }
 
 async statusRefresh(data) {

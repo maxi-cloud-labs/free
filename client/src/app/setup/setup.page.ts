@@ -45,12 +45,12 @@ constructor(public global: Global, private router: Router, private httpClient: H
 	global.refreshUI.subscribe(event => {
 		this.cdr.detectChanges();
 	});
-	ble.communicationEvent.subscribe((event) => {
+	global.communicationEvent.subscribe((event) => {
 		if (event.msg == "communication")
 			this.handleBleMessage(event.data);
 		if (event.msg == "connection" && ble.connectedBLE == 2)
 			setTimeout(() => { this.ble.writeData({ a:"cloud" }); }, 2000);
-		if (event.msg == "connection" && ble.connectedWS == 2)
+		if (event.msg == "connection" && global.connectedWS == 2)
 			setTimeout(() => { appSend({ a:"cloud" }); }, 100);
 	});
 	this.formDomain = fb.group({
@@ -153,9 +153,9 @@ passwordStrengthPercentage(password) {
 checkFormDomain = () => {
 	if (this.server != "")
 		return null;
-	if (this.ble.connectedBLE != 2 && this.ble.connectedWS != 2 && this.formDomain?.controls?.terms1?.value)
+	if (this.ble.connectedBLE != 2 && this.global.connectedWS != 2 && this.formDomain?.controls?.terms1?.value)
 		this.errorSt = "You need to connect to your hardware";
-	return (this.ble.connectedBLE == 2 || this.ble.connectedWS == 2) ? null : { "notconnected": true };
+	return (this.ble.connectedBLE == 2 || this.global.connectedWS == 2) ? null : { "notconnected": true };
 }
 
 checkname1(group: FormGroup) {
@@ -194,7 +194,7 @@ async verifyDns(st) {
 
 async wifiScan() {
 	const data = { a:"wifi-scan" }
-	if (this.ble.connectedWS == 2)
+	if (this.global.connectedWS == 2)
 		appSend(data);
 	else if (this.ble.connectedBLE == 2)
 		this.ble.writeData(data);
@@ -399,7 +399,7 @@ async doWiFi() {
 		} catch(e) {}
 		await this.modalWait.dismiss();
 		await this.handleBleMessage({ a:"setup", success:ret3?.status === "success" ? 1 : 0 });
-	} else if (this.ble.connectedWS == 2)
+	} else if (this.global.connectedWS == 2)
 		appSend(data);
 	else if (this.ble.connectedBLE == 2)
 		await this.ble.writeData(data);

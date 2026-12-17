@@ -19,6 +19,8 @@ import { VERSION } from './version';
 declare var appConnectToggle: any;
 declare var appLanguage: any;
 declare var appDeveloper;
+declare var appServerReceiveHtml: any;
+declare var thisglobal: any;
 
 @Injectable({
 	providedIn: "root"
@@ -58,6 +60,10 @@ setupUIProgress = 0;
 setupUIDesc = "";
 resetUIModules: string[] = [];
 showTerminal: boolean = true;
+// Websocket (appWrapper.js) 0:off 1:connecting 2:connected
+connectedWS: number = 0;
+// connection (websocket or BLE) and communication (received messages) events
+communicationEvent:Subject<any> = new Subject();
 
 constructor(public plt: Platform, private toastr: ToastrService, private router: Router, private navCtrl: NavController, private alertCtrl: AlertController, private menu: MenuController, private translate: TranslateService, public popoverController: PopoverController, private httpClient: HttpClient) {
 	if (!this.splashDone) {
@@ -69,6 +75,7 @@ constructor(public plt: Platform, private toastr: ToastrService, private router:
 	this.httpClient.get("/assets/modulesdefault.json").toPromise().then(data => { this.modulesDefault = data; });
 	this.developer = this.developerGet();
 	appDeveloper = this.developer;
+	thisglobal = this;
 	this.consolelog(0, "%c⛅ mAxI.cloud: my Data, my AI, my Sovereignty 🚀", "font-weight:bold; font-size:x-large;");
 	this.consolelog(0, "%cDocs: https://docs.maxi.cloud", "font-weight:bold; font-size:large;");
 	this.consolelog(0, "%cVersion: " + this.VERSION, "background-color:#646464; border-radius:5px; padding:5px;");
@@ -159,8 +166,6 @@ async getSession() {
 		await this.translate.use(this.settings.lang);
 		await this.modulesDataPrepare();
 		this.statsStartPolling();
-		if ((!this.demo || this.developer) && this.session.user.role == "admin")
-			appConnectToggle(true);
 	}
 }
 
@@ -660,6 +665,17 @@ modulesDataFindId(m) {
 			ret = index;
 	});
 	return ret;
+}
+
+// Messages from the websocket and from BLE (setup page only)
+communicationReceive(st) {
+	const data = JSON.parse(st);
+	if (data.a === "state")
+		appServerReceiveHtml(st, 0);
+	else if (data.a === "status")
+		this.statusRefresh(data);
+	else
+		this.communicationEvent.next({ msg:"communication", data:data });
 }
 
 async statusRefresh(data) {

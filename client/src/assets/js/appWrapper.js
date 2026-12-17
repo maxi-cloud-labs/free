@@ -1,5 +1,5 @@
 var Module;
-var thisble;
+var thisglobal;
 var initDone = false;
 var socket = null;
 var socketWanted = false;
@@ -61,10 +61,9 @@ function appServerWriteDataHtml(data, isB64) {
 	else
 		st = data;
 	//Module.print("(JS) appServerWriteDataHtml: data#" + st + "#B64:" + isB64);
+	// Screen of the hardware page, websocket only
 	if (socket != null)
 		socket.send(st);
-	else
-		thisble.writeData(st);
 }
 
 function appServerReceiveHtml(data, doB64) {
@@ -88,7 +87,7 @@ function socketLost(s) {
 	if (socket !== s)
 		return;
 	socket = null;
-	if (thisble) thisble.connectedWS = 0;
+	if (thisglobal) thisglobal.connectedWS = 0;
 	appCommunicationStatus(0);
 	if (socketWanted)
 		setTimeout(() => { if (socketWanted) appConnectToggle(true); }, 5000);
@@ -101,10 +100,10 @@ function appConnectToggle(onoff) {
 	if (!onoff && socket != null) {
 		socket.close();
 		socket = null;
-		if (thisble) thisble.connectedWS = 0;
+		if (thisglobal) thisglobal.connectedWS = 0;
 	}
 	if (onoff && socket == null) {
-		if (thisble) thisble.connectedWS = 1;
+		if (thisglobal) thisglobal.connectedWS = 1;
 		const protocol = "ws" + (window.location.protocol === "https:" ? "s" : "") + "://";
 		let host = window.location.hostname == "" || window.location.hostname == "localhost" ? "localhost:8094" : window.location.host;
 		const ws = protocol + host + "/ws/";
@@ -113,8 +112,8 @@ function appConnectToggle(onoff) {
 		socket.binaryType = "arraybuffer";
 		socket.onopen = () => {
 			console_log(1, "Socket onopen");
-			if (thisble) thisble.connectedWS = 2;
-			if (thisble) thisble.communicationEvent.next({ msg:"connection" });
+			if (thisglobal) thisglobal.connectedWS = 2;
+			if (thisglobal) thisglobal.communicationEvent.next({ msg:"connection" });
 		}
 		const s = socket;
 		socket.onerror = (e) => {
@@ -126,8 +125,8 @@ function appConnectToggle(onoff) {
 			socketLost(s);
 		}
 		socket.onmessage = (msg) => {
-			if (thisble)
-				thisble.communicationReceive(msg.data);
+			if (thisglobal)
+				thisglobal.communicationReceive(msg.data);
 			else
 				appServerReceiveHtml(msg.data, 1);
 		}

@@ -94,8 +94,10 @@ int main(int argc, char *argv[]) {
 #endif
 #if !defined(DESKTOP) && !defined(WEB)
 	writeValueKey(PLATFORM_PATH, "printk", "start app");
-	if (ble)
+	if (ble && state.setupDone == 0)
 		bleStart();
+	else
+		PRINTF("BLE not started (setup %d)\n", state.setupDone);
 	buzzer(1);
 #endif
 #ifndef WEB

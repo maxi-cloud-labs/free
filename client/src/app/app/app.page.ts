@@ -5,7 +5,6 @@ import { HttpClient } from '@angular/common/http';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Global } from '../env';
 import { CategoriesBar, CategoriesOrg } from '../myinterface';
-import { BleService } from '../ble';
 
 @Component({
 	selector: 'app-app',
@@ -33,7 +32,7 @@ CategoriesOrg = CategoriesOrg;
 showIFrame = false;
 iframeUrl: SafeResourceUrl;
 
-constructor(public global: Global, private cdr: ChangeDetectorRef, private httpClient: HttpClient, private route: ActivatedRoute, public ble: BleService, private sanitizer: DomSanitizer) {
+constructor(public global: Global, private cdr: ChangeDetectorRef, private httpClient: HttpClient, private route: ActivatedRoute, private sanitizer: DomSanitizer) {
 	this.route.queryParams.subscribe(params => this.queryInit(params));
 	global.refreshUI.subscribe(event => {
 		if (event === "onlybar")

@@ -4,7 +4,6 @@ import { ActivatedRoute } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Global } from '../env';
 import { Categories, CategoriesOrg } from '../myinterface';
-import { BleService } from '../ble';
 
 @Component({
 	selector: 'app-modern',
@@ -25,7 +24,7 @@ cards = this.global.modulesData;
 CategoriesVisible = {};
 CategoriesVisibleAll = true;
 
-constructor(public global: Global, private cdr: ChangeDetectorRef, private httpClient: HttpClient, private route: ActivatedRoute, public ble: BleService) {
+constructor(public global: Global, private cdr: ChangeDetectorRef, private httpClient: HttpClient, private route: ActivatedRoute) {
 	global.refreshUI.subscribe(event => {
 		if (event === "onlybar")
 			this.modernbar.refresh();
