@@ -190,9 +190,11 @@ Important ports:
 |19999|netdata|X||X|http||
 |42617|zeroclaw|X||X|http, ws||
 |&nbsp;<br>&nbsp;||||||
-|Main modules ports that are reverse proxied:|
+|Main modules ports that are not reverse proxied:|
 |-|-|:-:|:-:|:-:|-|-|
 |3003|immich|X|||||
+|8097|fail2ban|X|||http|feed-back if banned IP|
+|8098|fail2ban|X|||https|feed-back if banned IP|
 
 
 ### Listening ports (127.0.0.1)
