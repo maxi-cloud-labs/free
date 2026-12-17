@@ -27,6 +27,13 @@
 	],
 	"default": {
 		"addConfigEnd": "Header unset Content-Security-Policy",
+		"aiProxy": [
+			"Anthropic",
+			"Claude",
+			"Codex",
+			"mAxI",
+			"OpenAI"
+		],
 		"alias": [
 			"aicode"
 		],
