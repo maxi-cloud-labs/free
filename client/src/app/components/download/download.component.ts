@@ -9,7 +9,7 @@ import { Global } from '../../env';
 })
 
 export class DownloadComponent {
-LG(st) { return this.global.mytranslate(st); }
+LG(st) { return this.global.mytranslateG(st); }
 isOpen: boolean = false;
 starred: boolean = false;
 
