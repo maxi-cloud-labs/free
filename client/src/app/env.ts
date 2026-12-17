@@ -457,29 +457,29 @@ isPlatform(a) {
 getMonth(a) {
 	if (typeof a == "undefined")
 		return "";
-	else if (a.indexOf("01.01") != -1 || a.indexOf("01-01") != -1)
+	else if (a.indexOf("0101") != -1)
 		return "January";
-	else if (a.indexOf("02.02") != -1 || a.indexOf("02-02") != -1)
+	else if (a.indexOf("0202") != -1)
 		return "February";
-	else if (a.indexOf("03.03") != -1 || a.indexOf("03-03") != -1)
+	else if (a.indexOf("0303") != -1)
 		return "March";
-	else if (a.indexOf("04.04") != -1 || a.indexOf("04-04") != -1)
+	else if (a.indexOf("0404") != -1)
 		return "April";
-	else if (a.indexOf("05.05") != -1 || a.indexOf("05-05") != -1)
+	else if (a.indexOf("0505") != -1)
 		return "May";
-	else if (a.indexOf("06.06") != -1 || a.indexOf("06-06") != -1)
+	else if (a.indexOf("0606") != -1)
 		return "June";
-	else if (a.indexOf("07.07") != -1 || a.indexOf("07-07") != -1)
+	else if (a.indexOf("0707") != -1)
 		return "July";
-	else if (a.indexOf("08.08") != -1 || a.indexOf("08-08") != -1)
+	else if (a.indexOf("0808") != -1)
 		return "August";
-	else if (a.indexOf("09.09") != -1 || a.indexOf("09-09") != -1)
+	else if (a.indexOf("0909") != -1)
 		return "September";
-	else if (a.indexOf("10.10") != -1 || a.indexOf("10-10") != -1)
+	else if (a.indexOf("1010") != -1)
 		return "October";
-	else if (a.indexOf("11.11") != -1 || a.indexOf("11-11") != -1)
+	else if (a.indexOf("1111") != -1)
 		return "November";
-	else if (a.indexOf("12.12") != -1 || a.indexOf("12-12") != -1)
+	else if (a.indexOf("1212") != -1)
 		return "December";
 	return "";
 }
