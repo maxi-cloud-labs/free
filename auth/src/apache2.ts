@@ -267,6 +267,7 @@ export function buildApache2ConfBeforeSetup() {
 		"\t<Directory /usr/local/modules/apache2/web>",
 		"\t\tRewriteEngine On",
 		"\t\tRewriteBase /_app_",
+		"\t\tRewriteRule ^assets/ - [L]",
 		"\t\tRewriteCond %{REQUEST_FILENAME} !-f",
 		"\t\tRewriteCond %{REQUEST_FILENAME} !-d",
 		"\t\tRewriteRule . /_app_/index.html [L]",
