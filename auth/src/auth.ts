@@ -1,4 +1,4 @@
-import { existsSync, statSync, readFileSync, readdirSync, writeFileSync, chmodSync } from "fs";
+import { existsSync, statSync, readFileSync, readdirSync, writeFileSync, chmodSync, mkdirSync } from "fs";
 import { execSync, execFile } from "child_process";
 import { promisify } from "util";
 import { randomBytes, X509Certificate } from "crypto";
@@ -11,8 +11,9 @@ import { APIError, createAuthEndpoint, createAuthMiddleware, sensitiveSessionMid
 import { username, customSession, emailOTP, magicLink, twoFactor, haveIBeenPwned, admin, jwt } from "better-auth/plugins";
 import { sendMagicLinkEmail, sendVerificationEmail, sendPasswordResetVerificationEmail, sendSignInNotification, sendSignInOTP, sendVerificationEmailURL } from "./email";
 import { folderAndChildren } from "./tree";
+import { Mmdb } from "./mmdb";
 import { communicationReceive } from "./communication";
-import { modulesInitA2o } from "./modules";
+import { modulesInitA2o, wifiAddActivate, wifiStatus } from "./modules";
 import { broadcast } from "./websocket";
 import { webPath, jsonRead } from "./common";
 import Database from "better-sqlite3";
@@ -29,11 +30,20 @@ const corePath = adminPath + "_config_/_core_.json";
 export let _core_ = JSON.parse(readFileSync(corePath, "utf-8"));
 const aiProvidersPath = (process.env.PRODUCTION === "true" ? "" : "../rootfs") + "/usr/local/modules/_core_/aiproviders.json";
 const aiProviders = JSON.parse(readFileSync(aiProvidersPath, "utf-8"));
-const sshKeysPath = "/disk/admin/.ssh/authorized_keys";
+// Keys of the admin account (sshd StrictModes: .ssh 0700, file 0600)
+const sshPath = (process.env.PRODUCTION === "true" ? "" : "../rootfs") + "/disk/admin/.ssh/";
+const sshKeysPath = sshPath + "authorized_keys";
+// System languages of app (app/language.c)
+const languages = [ "en", "fr", "it", "de", "es", "pt", "ja", "ko", "zh" ];
 const modulesPath = adminPath + "_config_/_modules_.json";
 const modulesDefaultPath = webPath + "assets/modulesdefault.json";
 const aiPath = adminPath + "_config_/_ai_.json";
 const certificatePath = adminPath + "letsencrypt/fullchain.pem";
+// VPN client, applied by vpn.sh (reset.sh -v) as root: { enabled, routing, username, password, conf } (0600: keys of the provider)
+const vpnPath = adminPath + "_config_/vpn.json";
+// GeoLite2 Country (MaxMind, CC BY-SA 4.0), loaded at the first lookup
+const countryPath = (process.env.PRODUCTION === "true" ? "" : "../rootfs") + "/usr/local/modules/_core_/country.mmdb";
+let countryDb: Mmdb | null = null;
 const rootPath = "/var/log/";
 let usersNb = 0;
 let version = "";
@@ -109,7 +119,58 @@ function start() {
 	if (!existsSync(secretPath))
 		writeFileSync(secretPath, randomBytes(32).toString("base64"), "utf-8");
 	initCloud();
+	// The tunnel and its kill switch before the modules start
+	if (jsonRead(vpnPath)?.enabled === true)
+		execFileAsync("sudo", [RESET, "-v"]).catch((e) => console.log("auth.ts: vpn.sh failed: " + e.stdout));
 }
+
+// qBittorrent Web API on localhost (port of its reverse proxy), logged in with the credentials of its reset: SID cookie or ""
+async function qbittorrentLogin() {
+	const qb = jsonRead(adminPath + "_config_/qbittorrent.json");
+	const port = jsonRead(modulesDefaultPath)?.qbittorrent?.reverseProxy?.[0]?.port;
+	if (!qb?.username || !port)
+		return { url:"", cookie:"" };
+	const url = "http://127.0.0.1:" + port + "/api/v2/";
+	try {
+		const response = await fetch(url + "auth/login", { method:"POST", body:new URLSearchParams({ username:qb.username, password:qb.password }) });
+		const cookie = response.headers.getSetCookie().find((c) => c.startsWith("SID="))?.split(";")[0] ?? "";
+		return { url, cookie };
+	} catch (e) {
+		return { url, cookie:"" };
+	}
+}
+
+// ISO code of the country of an IP address ("" if unknown, private or no database)
+function ipCountry(ip: string): string {
+	try {
+		if (countryDb == null)
+			countryDb = new Mmdb(countryPath);
+		const record = countryDb.lookup(ip);
+		return record?.country?.iso_code ?? record?.registered_country?.iso_code ?? "";
+	} catch (e) {
+		return "";
+	}
+}
+
+// What the settings page shows of the VPN client: never the keys or the password
+async function vpnStatus() {
+	const vpn = jsonRead(vpnPath) ?? {};
+	const conf = typeof vpn.conf === "string" ? vpn.conf : "";
+	const type = conf == "" ? "" : /^\s*\[interface\]/im.test(conf) ? "WireGuard" : "OpenVPN";
+	const server = conf.match(type == "WireGuard" ? /^\s*endpoint\s*=\s*(\S+)/im : /^\s*remote\s+(\S+(\s+\d+)?)/im)?.[1] ?? "";
+	const address = networkInterfaces()["vpn0"]?.find((a) => a.family == "IPv4")?.address ?? "";
+	// The address the Internet sees: through vpn0 directly (SO_BINDTODEVICE, allowed without root), whatever the routing
+	let addressExtern = "";
+	if (address != "") {
+		try {
+			const { stdout } = await execFileAsync("curl", ["-s", "-m", "8", "--interface", "vpn0", "https://maxi.cloud/master/ip.json"]);
+			addressExtern = JSON.parse(stdout)?.ip ?? "";
+		} catch (e) {}
+	}
+	// Countries of the system and of the VPN for the map
+	return { enabled:vpn.enabled === true, routing:vpn.routing == "all" ? "all" : "torrent", type, server, username:vpn.username ?? "", address, addressExtern, country:ipCountry(_core_.ipExtern ?? ""), countryVpn:addressExtern ? ipCountry(addressExtern) : "" };
+}
+
 
 // Evaluated per request so changes to cloud (first boot, setup, IP change) apply without restart
 function getTrustedOrigins(): string[] {
@@ -184,6 +245,13 @@ function findDomain(hostname) {
 	return domain;
 }
 
+// authorized_keys: one public key per line (no options like command=), empty lines and comments
+function sshKeysValid(st: string) {
+	if (st.length > 65536)
+		return false;
+	return st.split("\n").every(line => /^\s*(#.*)?$/.test(line) || /^(ssh|ecdsa|sk)-[A-Za-z0-9@.\-]+ [A-Za-z0-9+\/]+=* ?[^\r]*$/.test(line.trim()));
+}
+
 function sendToApp(data) {
 	communicationReceive(JSON.stringify(data), "auth");
 }
@@ -209,12 +277,15 @@ function extraEndpoints(): BetterAuthPlugin {
 				let dnsError = false;
 				// sshKeys go to their own file, the other keys are merged into _core_.json security
 				const { sshKeys, ...security } = ctx.body?.security ?? {};
+				if (typeof sshKeys === "string" && !sshKeysValid(sshKeys))
+					return Response.json({ status:"error", sshKeysError:true }, { status:200 });
 				try {
 					const cloud = JSON.parse(readFileSync(corePath, "utf-8"));
 					// Scenario server: admin never has sudo rights
 					if (typeof cloud.server === "string" && cloud.server != "")
 						delete security.adminSudo;
-					const groups = execSync("id -Gn").toString();
+					// Groups of the account, not of this process: those stay as they were at its start
+					const groups = execSync("id -Gn admin").toString().trim();
 					if (typeof security.adminSudo === "boolean" && groups.split(" ").includes("sudo") != security.adminSudo)
 						await execFileAsync("sudo", [RESET, "-s", security.adminSudo ? "1" : "0"]);
 					const autoLoginOld = cloud.security?.autoLogin === true;
@@ -238,14 +309,30 @@ function extraEndpoints(): BetterAuthPlugin {
 							dnsError = true;
 						}
 					}
+					// System language: screen of app (read from info.language at its start)
+					const language = ctx.body?.language;
+					if (languages.includes(language) && cloud.info && language !== cloud.info.language) {
+						cloud.info.language = language;
+						sendToApp({ a:"language", l:language });
+					}
 					writeFileSync(corePath, JSON.stringify(cloud, null, "\t"), "utf-8");
 					// AppALEnabled lives in the Apache2 configuration: regenerate it and reload Apache2, as refresh.sh does
 					if ((cloud.security.autoLogin === true) != autoLoginOld || (cloud.security.includeTorrent !== false) != torrentOld)
 						modulesInitA2o();
 					ret = true;
 				} catch (error) {}
-				if (typeof sshKeys === "string" && sshKeys !== "")
-					writeFileSync(sshKeysPath, sshKeys, "utf-8");
+				// Only sent once loaded by the page: an empty string removes all the keys
+				if (typeof sshKeys === "string") {
+					try {
+						mkdirSync(sshPath, { recursive:true, mode:0o700 });
+						chmodSync(sshPath, 0o700);
+						const keys = sshKeys.replace(/\r/g, "").trim();
+						writeFileSync(sshKeysPath, keys + (keys == "" ? "" : "\n"), { encoding:"utf-8", mode:0o600 });
+						chmodSync(sshKeysPath, 0o600);
+					} catch (e) {
+						ret = false;
+					}
+				}
 				return Response.json({ status:(ret ? "success" : "error"), dnsError }, { status:200 });
 			}),
 
@@ -302,11 +389,8 @@ function extraEndpoints(): BetterAuthPlugin {
 			}, async(ctx) => {
 				if (ctx.context.session?.user?.role != "admin")
 					return Response.json({ status:"error" }, { status:200 });
-				let device, ssid, pwd;
-				const ret1 = execSync("nmcli -t -f NAME,DEVICE connection show | grep wlan0");
-				[ssid, device] = ret1.toString().trim().split(":");
-				pwd = execSync("nmcli -s -g 802-11-wireless-security.psk connection show \"" + ssid + "\"").toString();
-				return Response.json({ device, ssid, pwd }, { status:200 });
+				// The password never goes back to the browser (nmcli only has the PSK anyway)
+				return Response.json({ status:"success", ...(await wifiStatus()) }, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
 			}),
 
 			settingsWiFiApply: createAuthEndpoint("/settings/wifi-apply", {
@@ -314,9 +398,121 @@ function extraEndpoints(): BetterAuthPlugin {
 				use: [sensitiveSessionMiddleware]
 			}, async(ctx) => {
 				if (ctx.context.session?.user?.role != "admin")
-					return Response.json({ status:"error" }, { status:200 })
-				sendToApp({ a:"wifi", wifi:ctx.body?.wifi });
+					return Response.json({ status:"error" }, { status:200 });
+				const ssid = ctx.body?.ssid, password = ctx.body?.password;
+				// The result comes later on the websocket: the browser may be connected through this Wi-Fi
+				const ok = wifiAddActivate(ssid, password, (connected) => {
+					broadcast({ a:"wifi-status", ssid, ok:connected });
+					if (!connected)
+						return;
+					try {
+						const cloud = JSON.parse(readFileSync(corePath, "utf-8"));
+						cloud.hardware = { ...cloud.hardware, wifi:{ ssid, password } };
+						writeFileSync(corePath, JSON.stringify(cloud, null, "\t"), "utf-8");
+					} catch (e) {}
+				});
+				return Response.json({ status:(ok ? "success" : "error") }, { status:200 });
+			}),
+
+			settingsVpnGet: createAuthEndpoint("/settings/vpn", {
+				method: "GET",
+				use: [sensitiveSessionMiddleware]
+			}, async(ctx) => {
+				if (ctx.context.session?.user?.role != "admin")
+					return Response.json({ status:"error" }, { status:200 });
+				return Response.json({ status:"success", ...(await vpnStatus()) }, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
+			}),
+
+			// conf, username and password only when changed (empty: kept)
+			settingsVpnSave: createAuthEndpoint("/settings/vpn-save", {
+				method: "POST",
+				use: [sensitiveSessionMiddleware]
+			}, async(ctx) => {
+				if (ctx.context.session?.user?.role != "admin")
+					return Response.json({ status:"error" }, { status:200 });
+				const { enabled, routing, conf, username, password } = ctx.body ?? {};
+				const line = (v) => typeof v === "string" && v.length <= 256 && !/[\r\n]/.test(v);
+				if (typeof enabled !== "boolean" || !["torrent", "all"].includes(routing) || (conf !== undefined && (typeof conf !== "string" || conf.length > 65536)) || (username !== undefined && !line(username)) || (password !== undefined && !line(password)))
+					return Response.json({ status:"error" }, { status:200 });
+				try {
+					const vpn = jsonRead(vpnPath) ?? {};
+					vpn.enabled = enabled;
+					vpn.routing = routing;
+					if (typeof username === "string" && username != "" && typeof password === "string" && password != "") {
+						vpn.username = username;
+						vpn.password = password;
+					}
+					if (typeof conf === "string" && conf.trim() != "")
+						vpn.conf = conf.replace(/\r/g, "");
+					if (enabled && typeof vpn.conf !== "string")
+						return Response.json({ status:"error", message:"No configuration file" }, { status:200 });
+					writeFileSync(vpnPath, JSON.stringify(vpn, null, "\t"), { encoding:"utf-8", mode:0o600 });
+					chmodSync(vpnPath, 0o600);
+					await execFileAsync("sudo", [RESET, "-v"]);
+				} catch (e) {
+					// vpn.sh says why on stdout (inline certificates, WireGuard)
+					const message = ((e as any).stdout ?? "").toString().split("\n").filter((l) => l.startsWith("vpn.sh: ")).map((l) => l.slice(8)).join(" ");
+					return Response.json({ status:"error", message }, { status:200 });
+				}
 				return Response.json({ status:"success" }, { status:200 });
+			}),
+
+			// Test of the IP address seen by torrent trackers: a magnet of maxi.cloud/master/iptorrent.html added to qBittorrent
+			settingsVpnTorrentTest: createAuthEndpoint("/settings/vpn-torrent-test", {
+				method: "POST",
+				use: [sensitiveSessionMiddleware]
+			}, async(ctx) => {
+				if (ctx.context.session?.user?.role != "admin")
+					return Response.json({ status:"error" }, { status:200 });
+				try {
+					const initResponse = await fetch("https://maxi.cloud/master/iptorrent.html?init");
+					if (!initResponse.ok)
+						return Response.json({ status:"error", message:"maxi.cloud test not available (HTTP " + initResponse.status + ")" }, { status:200 });
+					const init = await initResponse.json();
+					const hash = init.magnet?.match(/btih:([a-f0-9]{40})/)?.[1];
+					if (!/^[a-f0-9]+$/.test(init.token ?? "") || !hash)
+						return Response.json({ status:"error", message:"maxi.cloud test not available" }, { status:200 });
+					const qb = await qbittorrentLogin();
+					if (qb.cookie == "")
+						return Response.json({ status:"error", message:"qBittorrent is not running or not set up" }, { status:200 });
+					const response = await fetch(qb.url + "torrents/add", { method:"POST", headers:{ cookie:qb.cookie }, body:new URLSearchParams({ urls:init.magnet }) });
+					if (!response.ok)
+						return Response.json({ status:"error", message:"qBittorrent refused the torrent" }, { status:200 });
+					return Response.json({ status:"success", token:init.token, hash }, { status:200 });
+				} catch (e) {
+					return Response.json({ status:"error" }, { status:200 });
+				}
+			}),
+
+			// IP address seen by the tracker once qBittorrent announced, then the test torrent is removed
+			settingsVpnTorrentStatus: createAuthEndpoint("/settings/vpn-torrent-status", {
+				method: "GET",
+				use: [sensitiveSessionMiddleware]
+			}, async(ctx) => {
+				if (ctx.context.session?.user?.role != "admin")
+					return Response.json({ status:"error" }, { status:200 });
+				const token = String(ctx.query?.token ?? ""), hash = String(ctx.query?.hash ?? "");
+				if (!/^[a-f0-9]{1,64}$/.test(token) || !/^[a-f0-9]{40}$/.test(hash))
+					return Response.json({ status:"error" }, { status:200 });
+				try {
+					const ip = (await (await fetch("https://maxi.cloud/master/iptorrent.html?status&token=" + token)).json())?.ip ?? "";
+					if (ip != "") {
+						const qb = await qbittorrentLogin();
+						if (qb.cookie != "")
+							await fetch(qb.url + "torrents/delete", { method:"POST", headers:{ cookie:qb.cookie }, body:new URLSearchParams({ hashes:hash, deleteFiles:"true" }) });
+					}
+					return Response.json({ status:"success", ip }, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
+				} catch (e) {
+					return Response.json({ status:"error" }, { status:200 });
+				}
+			}),
+
+			country: createAuthEndpoint("/country", {
+				method: "GET",
+				use: [sensitiveSessionMiddleware]
+			}, async(ctx) => {
+				const ip = String(ctx.query?.ip ?? "");
+				return Response.json({ status:"success", ip, country:ipCountry(ip) }, { status:200 });
 			}),
 
 			settingsSshKeys: createAuthEndpoint("/settings/sshkeys", {
@@ -325,7 +521,7 @@ function extraEndpoints(): BetterAuthPlugin {
 			}, async(ctx) => {
 				if (ctx.context.session?.user?.role != "admin")
 					return new Response("", { status:500 });
-				return new Response(readFileSync(sshKeysPath, "utf8"), { status:200 });
+				return new Response(existsSync(sshKeysPath) ? readFileSync(sshKeysPath, "utf8") : "", { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
 			}),
 
 			settingsCertificateInfo: createAuthEndpoint("/settings/certificate-info", {
@@ -364,11 +560,11 @@ function extraEndpoints(): BetterAuthPlugin {
 				return Response.json(_core_.hardware, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
 			}),
 
-			refresh: createAuthEndpoint("/refresh", {
+			refresh: createAuthEndpoint("/refresh-apache2", {
 				method: "GET",
 				use: [sensitiveSessionMiddleware]
 			}, async(ctx) => {
-				sendToApp({ a:"refresh-webserver" });
+				sendToApp({ a:"refresh-apache2" });
 				return Response.json({ "status":"success" }, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
 			}),
 
@@ -658,7 +854,9 @@ export const auth = betterAuth({
 	plugins: [
 		username(),
 		customSession(async ({ user, session }) => {
-			return { _core_:{ hardware:_core_.hardware, info:_core_.info, security:_core_.security, ipLocal:_core_.ipLocal, ipExtern:_core_.ipExtern, dns:_core_.dns ?? "none" }, session, user };
+			// The Wi-Fi password stays on the system
+			const { wifi, ...hardware } = _core_.hardware ?? {};
+			return { _core_:{ hardware:{ ...hardware, wifi:{ ssid:wifi?.ssid } }, info:_core_.info, security:_core_.security, ipLocal:_core_.ipLocal, ipExtern:_core_.ipExtern, dns:_core_.dns ?? "none" }, session, user };
 		}),
 		emailOTP({
 			async sendVerificationOTP({ email, otp, type }) {
@@ -762,7 +960,7 @@ export const auth = betterAuth({
 			const headers = ctx?.context?.responseHeaders;
 			const cookies = headers?.getSetCookie() || [];
 			const needsDomain = (c) => c.startsWith("better-auth.") && !c.startsWith("better-auth.two_factor=") && !/;\s*domain=/i.test(c);
-			if (cookies.some(needsDomain)) {
+			if (headers && cookies.some(needsDomain)) {
 				const domain = findDomain(ctx.request?.headers?.get("host") || "");
 				headers.delete("set-cookie");
 				for (const c of cookies)

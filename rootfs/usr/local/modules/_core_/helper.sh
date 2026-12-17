@@ -17,7 +17,7 @@ ACTION="nothing"
 while getopts ahlLsSz opt
 do
 	case "$opt" in
-		a) ACTION="refresh-apache";;
+		a) ACTION="refresh-apache2";;
 		h) helper;;
 		l) ACTION="list";;
 		L) ACTION="list-all";;

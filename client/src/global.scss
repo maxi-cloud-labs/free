@@ -68,6 +68,23 @@ ion-modal {
 	stroke: var(--color-red-400);
 }
 
+// Countries of the system (red) and of the VPN (green, drawn over) in the VPN tab of the settings page
+.country-map polygon {
+	fill: var(--color-slate-700);
+	stroke: var(--color-slate-500);
+	stroke-width: 0.5;
+}
+
+.country-map polygon.system {
+	fill: var(--color-red-600);
+	stroke: var(--color-red-600);
+}
+
+.country-map polygon.vpn {
+	fill: var(--color-green-500);
+	stroke: var(--color-green-500);
+}
+
 // Ionic alerts (presentAlert/presentQuestion in env.ts)
 ion-alert.modern-alert {
 	--background: var(--color-modernsecond);

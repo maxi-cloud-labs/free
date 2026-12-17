@@ -13,6 +13,8 @@ StandardOutput=inherit
 StandardError=inherit
 RestartSec=2s
 User=admin
+# Settings > VPN: never through the VPN client (vpn.sh routing all), the remote access must stay
+Slice=novpn.slice
 ExecStart=/usr/local/modules/frp/frpc -c /disk/admin/modules/frp/frpc.toml
 
 [Install]

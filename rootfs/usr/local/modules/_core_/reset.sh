@@ -2,7 +2,7 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for setup [-d -h -n dns -R -s 0-1 -S -t t -u u] name"
+echo "Usage for setup [-d -h -n dns -R -s 0-1 -S -t t -u u -v] name"
 echo "d:	Do dependency"
 echo "h:	Print this usage and exit"
 echo "n dns:	DNS filter on port 53: none, adguardhome or pihole"
@@ -11,6 +11,7 @@ echo "S:	Called by setup2"
 echo "u u:	Launch as user 0:admin, 1:root, -1:read from json (default)"
 echo "s 0-1:	Enable or disable admin in sudoers"
 echo "t t:	Set time zone"
+echo "v:	Apply the VPN client (vpn.sh)"
 exit 0
 }
 
@@ -26,7 +27,8 @@ DNS=
 DEPENDENCIES=0
 SETUP=0
 HARDRESET=0
-while getopts dhn:Rs:St:u: opt
+VPN=0
+while getopts dhn:Rs:St:u:v opt
 do
 	case "$opt" in
 		d) DEPENDENCIES=1;;
@@ -37,6 +39,7 @@ do
 		S) SETUP=1;;
 		t) TIMEZONE=$OPTARG;;
 		u) USER=$OPTARG;;
+		v) VPN=1;;
 	esac
 done
 
@@ -47,6 +50,11 @@ if [ $HARDRESET = 1 ]; then
 	touch /disk/reset.overlay /disk/reset.admin || exit 1
 	sync
 	systemctl reboot
+	exit
+fi
+
+if [ $VPN = 1 ]; then
+	"$PP/vpn.sh"
 	exit
 fi
 

@@ -583,28 +583,52 @@ async function wifiCallback() {
 }
 
 // Add and activate the Wi-Fi connection, cb called once done (successfully or not)
-export function wifiAddActivate(ssid, pwd, cb?: () => void): boolean {
-	if (typeof ssid !== "string" || typeof pwd !== "string" || ssid.length == 0)
+// The new network is tried as preconfigured-new: on failure, a previous preconfigured comes back (settings page),
+// without one (setup) the new one is kept so that it connects once the network is there
+export function wifiAddActivate(ssid, pwd, cb?: (ok: boolean) => void): boolean {
+	if (typeof ssid !== "string" || typeof pwd !== "string" || ssid.length == 0 || ssid.length > 32)
 		return false;
 	// Empty password: open network
 	if (pwd.length > 0 && (pwd.length < 8 || pwd.length > 63)) {
 		console.log("Passphrase must be between 8 and 63 characters");
 		return false;
 	}
-	const args = ["connection", "add", "type", "wifi", "con-name", "preconfigured", "ssid", ssid, "802-11-wireless.mode", "infrastructure", "ipv4.method", "auto"];
+	const args = ["connection", "add", "type", "wifi", "con-name", "preconfigured-new", "ssid", ssid, "802-11-wireless.mode", "infrastructure", "ipv4.method", "auto"];
 	// Pass the WPA PSK rather than the passphrase, as the C version did
 	if (pwd.length > 0)
 		args.push("wifi-sec.key-mgmt", "wpa-psk", "wifi-sec.psk", pbkdf2Sync(pwd, ssid, 4096, 32, "sha1").toString("hex"));
 	(async () => {
-		await capture("nmcli", ["connection", "delete", "preconfigured"]);
+		await capture("nmcli", ["connection", "delete", "preconfigured-new"]);
+		const old = (await capture("nmcli", ["-t", "-f", "NAME", "connection", "show"])).split("\n").includes("preconfigured");
 		let ret = await run("nmcli", args);
 		if (ret == 0)
-			ret = await run("nmcli", ["connection", "up", "preconfigured"]);
-		console.log("WiFi: " + (ret == 0 ? "Connected" : "Failed to connect"));
+			ret = await run("nmcli", ["connection", "up", "preconfigured-new"]);
+		if (ret == 0 || !old) {
+			await capture("nmcli", ["connection", "delete", "preconfigured"]);
+			await run("nmcli", ["connection", "modify", "preconfigured-new", "connection.id", "preconfigured"]);
+		} else {
+			await capture("nmcli", ["connection", "delete", "preconfigured-new"]);
+			await run("nmcli", ["connection", "up", "preconfigured"]);
+		}
+		console.log("WiFi: " + (ret == 0 ? "Connected" : "Failed to connect" + (old ? ", previous network restored" : "")));
 		if (cb)
-			cb();
+			cb(ret == 0);
 	})();
 	return true;
+}
+
+// Wi-Fi of the settings page: device present, SSID and signal of the current network
+export async function wifiStatus() {
+	const devices = await capture("nmcli", ["-t", "-f", "DEVICE,TYPE", "device"]);
+	if (!devices.split("\n").some(line => line.endsWith(":wifi")))
+		return { device:false, ssid:"", strength:0 };
+	const out = await capture("nmcli", ["-t", "-f", "ACTIVE,SSID,SIGNAL", "device", "wifi", "list", "--rescan", "no"]);
+	for (const line of out.split("\n")) {
+		const match = line.match(/^yes:(.*):(\d+)$/);
+		if (match)
+			return { device:true, ssid:match[1].replace(/\\(.)/g, "$1"), strength:parseInt(match[2]) };
+	}
+	return { device:true, ssid:"", strength:0 };
 }
 
 export async function wifiScan() {
