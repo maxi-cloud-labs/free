@@ -228,7 +228,7 @@
 								<a [href]="card.link" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener" class="text-red-400 hover:underline break-all">{{card.link}}</a>
 							</ng-container>
 							<ng-container *ngIf="!card.web">
-								<a *ngFor="let cmd of card.cmds" [href]="'/m/ssh/access?' + cmd" (click)="openModuleClick($event, card.module, cmd)" target="_blank" rel="noopener" class="text-red-400 hover:underline break-all">{{cmd}}</a>
+								<a *ngFor="let cmd of card.cmds" [href]="'/m/ssh/access?' + cmd" (click)="openModuleClick($event, card.module)" target="_blank" rel="noopener" class="text-red-400 hover:underline break-all">{{cmd}}</a>
 							</ng-container>
 						</dd>
 						<dt class="text-white/50">{{L("Access")}}</dt>
