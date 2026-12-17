@@ -24,8 +24,11 @@ interface AIProvider {
 export class AI {
 L(st) { return this.global.mytranslate(st); }
 LMT(st) { return this.global.mytranslateMT(st); }
-tabs = ["keys", "routing"];
-activeTab = this.tabs[0];
+tabs = [
+	{ id:"keys", label:"Keys", icon:"key-outline" },
+	{ id:"routing", label:"Routing", icon:"trail-sign-outline" }
+];
+activeTab = "keys";
 providers: AIProvider[] = [
 	{ name:"Anthropic (Claude)", apikey:{ id:"Anthropic", label:"Anthropic API", placeholder:"sk-ant-api..." }, subscription:{ id:"Claude", label:"Claude Pro / Max", placeholder:"sk-ant-oat..." } },
 	{ name:"OpenAI (ChatGPT)", apikey:{ id:"OpenAI", label:"OpenAI API", placeholder:"sk-..." }, subscription:{ id:"Codex", label:"ChatGPT Plus / Pro (Codex)", placeholder:"" } },
@@ -47,10 +50,16 @@ constructor(public global: Global, private cdr: ChangeDetectorRef, private httpC
 }
 
 @HostListener("document:keydown", ["$event"]) handleKeyboardEvent(event: KeyboardEvent) {
+	const i = this.tabs.findIndex(tab => tab.id == this.activeTab);
 	if (event.ctrlKey && (event.key == '~' || (event.shiftKey && event.keyCode == 192) || event.keyCode == 37 || event.keyCode == 40))
-		this.activeTab = this.tabs[(this.tabs.indexOf(this.activeTab) - 1 + this.tabs.length) % this.tabs.length];
+		this.tabSet(this.tabs[(i - 1 + this.tabs.length) % this.tabs.length].id);
 	else if (event.ctrlKey && (event.key == '`' || event.keyCode == 192 || event.keyCode == 38 || event.keyCode == 39))
-		this.activeTab = this.tabs[(this.tabs.indexOf(this.activeTab) + 1) % this.tabs.length];
+		this.tabSet(this.tabs[(i + 1) % this.tabs.length].id);
+}
+
+// Data of a tab loaded when it is first shown
+tabSet(id: string) {
+	this.activeTab = id;
 }
 
 // Modules prepared by Global.modulesDataPrepare() that can be routed through the AI proxy
