@@ -238,8 +238,6 @@ async changeLanguage(st) {
 		this.settings.lang = st;
 		await this.translate.use(this.settings.lang);
 		this.settingsSave();
-		// Relayed by better-auth to the app screen if alive
-		appLanguage(this.settings.lang);
 	}
 }
 
