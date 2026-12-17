@@ -743,19 +743,30 @@ export const auth = betterAuth({
 			}
 			console.log("###########################");
 */
-			if (ctx.path == "/two-factor/verify-otp" && ctx.context.returned?.["statusCode"] === undefined)
+			// A failed call returns an APIError, which carries a statusCode
+			const failed = ctx.context.returned?.["statusCode"] !== undefined;
+			// A TOTP sign-in also clears the OTP still shown on the dongle screen
+			if ((ctx.path == "/two-factor/verify-otp" || ctx.path == "/two-factor/verify-totp") && !failed)
 				sendToApp({ a:"otp", v:0 });
-			if (ctx.path == "/sign-in/email" || ctx.path == "/sign-in/username" || ctx.path == "/two-factor/verify-otp" || ctx.path == "/two-factor/verify-totp") {
-				if (statusDemo)
-					console.log("Sign-in for " + ctx.context.returned?.["user"]?.email + ", " + ctx.context.returned?.["user"]?.username);
-				else {
-					if (_core_?.security?.signInNotification === true && ctx.context.returned?.["user"]?.email !== "")
-						sendSignInNotification(ctx.context.returned?.["user"]?.email).catch((e) => console.error("auth.ts: sendSignInNotification " + e.message));
-				}
+			if (!failed && (ctx.path == "/sign-in/email" || ctx.path == "/sign-in/username" || ctx.path == "/two-factor/verify-otp" || ctx.path == "/two-factor/verify-totp")) {
+				// A sign-in waiting for 2FA (twoFactorRedirect) has no user yet: notify after the verify
+				const user = ctx.context.returned?.["user"];
+				if (user && statusDemo)
+					console.log("Sign-in for " + user.email + ", " + user.username);
+				else if (user && _core_?.security?.signInNotification === true && user.email)
+					sendSignInNotification(user.email).catch((e) => console.error("auth.ts: sendSignInNotification " + e.message));
+			}
+			// Every better-auth cookie gets the cloud Domain, on every path (2FA enable/disable, sign-out...):
+			// a host-only copy next to the domain one leaves two session_token cookies and a stale one wins
+			// two_factor stays host-only: the twoFactor plugin sets it after this hook on sign-in
+			const headers = ctx?.context?.responseHeaders;
+			const cookies = headers?.getSetCookie() || [];
+			const needsDomain = (c) => c.startsWith("better-auth.") && !c.startsWith("better-auth.two_factor=") && !/;\s*domain=/i.test(c);
+			if (cookies.some(needsDomain)) {
 				const domain = findDomain(ctx.request?.headers?.get("host") || "");
-				const currentCookie = ctx?.context?.responseHeaders?.get("set-cookie");
-				if (currentCookie)
-					ctx?.context?.responseHeaders?.set("set-cookie", currentCookie + "; Domain=" + domain);
+				headers.delete("set-cookie");
+				for (const c of cookies)
+					headers.append("set-cookie", needsDomain(c) ? c + "; Domain=" + domain : c);
 			}
 			if (ctx.path == "/token" && ctx.context.returned?.["token"]) {
 				const domain = findDomain(ctx.request?.headers?.get("host") || "");
