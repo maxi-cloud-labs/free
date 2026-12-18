@@ -129,14 +129,18 @@ build() {
 	else
 		echo "Nothing to update for auth"
 	fi
-	echo "Updating web"
-	rm -rf ${PP}/client/web
-	cd ${PP}/client
-	echo "export const VERSION = '`cat ../rootfs/usr/local/modules/_core_/version.txt`';" > src/app/version.ts
-	ionic --prod build
-	rm -rf ${ROOTFS}/usr/local/modules/_core_/web
-	cp -a ${PP}/client/web ${ROOTFS}/usr/local/modules/_core_
-	rm -rf ${PP}/client/web
+	if [ ! -d ${ROOTFS}/usr/local/modules/_core_/web -o $(find ${PP}/client/src/ -type f -printf '%T@ %p\n' | sort -n | tail -1 | cut -d " " -f2-) -nt ${ROOTFS}/usr/local/modules/_core_/web ]; then
+		echo "Updating web"
+		rm -rf ${PP}/client/web
+		cd ${PP}/client
+		echo "export const VERSION = '`cat ../rootfs/usr/local/modules/_core_/version.txt`';" > src/app/version.ts
+		ionic --prod build
+		rm -rf ${ROOTFS}/usr/local/modules/_core_/web
+		cp -a ${PP}/client/web ${ROOTFS}/usr/local/modules/_core_
+		rm -rf ${PP}/client/web
+	else
+		echo "Nothing to update for client"
+	fi
 	if [ ! -f ${ROOTFS}/usr/local/modules/apache2/mod_app.so -o $(find ${PP}/moduleApache2 -type f -printf '%T@ %p\n' | sort -n | tail -1 | cut -d " " -f2-) -nt ${ROOTFS}/usr/local/modules/apache2/mod_app.so -o $(find ${PP}/private/modules -name "*.json" -printf '%T@ %p\n' | sort -n | tail -1 | cut -d " " -f2-) -nt ${ROOTFS}/usr/local/modules/apache2/mod_app.so ]; then
 		rm -rf ${ROOTFS}/home/ai/moduleApache2
 		cp -a ${PP}/moduleApache2 ${ROOTFS}/home/ai/
@@ -144,13 +148,17 @@ build() {
 	else
 		echo "Nothing to update for moduleApache2"
 	fi
-	echo "Updating login"
-	rm -rf ${PP}/login/web
-	cd ${PP}/login
-	ionic --prod build
-	rm -rf ${ROOTFS}/usr/local/modules/apache2/web
-	cp -a ${PP}/login/web ${ROOTFS}/usr/local/modules/apache2
-	rm -rf ${PP}/login/web
+	if [ ! -d ${ROOTFS}/usr/local/modules/apache2/web -o $(find ${PP}/login/src/ -type f -printf '%T@ %p\n' | sort -n | tail -1 | cut -d " " -f2-) -nt ${ROOTFS}/usr/local/modules/apache2/web ]; then
+		echo "Updating login"
+		rm -rf ${PP}/login/web
+		cd ${PP}/login
+		ionic --prod build
+		rm -rf ${ROOTFS}/usr/local/modules/apache2/web
+		cp -a ${PP}/login/web ${ROOTFS}/usr/local/modules/apache2
+		rm -rf ${PP}/login/web
+	else
+		echo "Nothing to update for login"
+	fi
 	rm -rf ${ROOTFS}/home/admin.default
 	cp -a ${ROOTFS}/disk/admin ${ROOTFS}/home/admin.default
 }
