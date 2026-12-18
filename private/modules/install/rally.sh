@@ -33,6 +33,9 @@ cp -a apps/web/public $DIR/apps/web/public
 cp -a packages/database/prisma $DIR/prisma
 cp packages/database/prisma.config.ts $DIR/
 cp LICENSE $DIR/
+# The prerender cache of Next is written at run time (EACCES in the read-only image)
+rm -rf $DIR/apps/web/.next/cache
+ln -s /disk/admin/modules/rally/cache $DIR/apps/web/.next/cache
 cd /home/ai/build
 rm -rf /home/ai/build/$MODULE $FILE
 [ -x $DIR/node_modules/.bin/prisma ] || exit 1

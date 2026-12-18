@@ -14,7 +14,9 @@ StandardError=inherit
 RestartSec=5s
 User=admin
 WorkingDirectory=/usr/local/modules/rally
-Environment=NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=127.0.0.1 PORT=8247 LOG_LEVEL=warn HOME=/disk/admin/modules/rally
+# HOSTNAME localhost (::1 here), not 127.0.0.1: its proxy rewrites / to http://localhost:8247/en, which Next only serves itself
+# when the host is its own (else it proxies to itself on ::1: socket hang up, 500)
+Environment=NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=localhost PORT=8247 LOG_LEVEL=warn HOME=/disk/admin/modules/rally
 EnvironmentFile=/disk/admin/modules/rally/env
 # As scripts/docker-start.sh of the project: migrations (169 at the first start), then the standalone server
 TimeoutStartSec=600

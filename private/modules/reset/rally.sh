@@ -29,7 +29,7 @@ CREATE EXTENSION IF NOT EXISTS citext;
 EOF
 
 rm -rf $D
-mkdir -p $D
+mkdir -p $D/cache
 # Mails (login codes, invitations, notifications) through the local postfix. No API_BASE_URL: no update check at api.rallly.co
 cat > $D/env << EOF
 DATABASE_URL=postgres://rallyuser:${DBPASSP}@127.0.0.1:5432/rallydb
@@ -51,7 +51,7 @@ systemctl reset-failed rally.service 2> /dev/null
 systemctl start rally.service
 systemctl enable rally.service
 for I in $(seq 120); do
-	[ "$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:${PORT}/api/status)" = "200" ] && break
+	[ "$(curl -s -o /dev/null -w "%{http_code}" http://localhost:${PORT}/api/status)" = "200" ] && break
 	[ $I -eq 120 ] && echo "rally: no answer on ${PORT}"
 	sleep 2
 done
