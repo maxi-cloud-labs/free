@@ -62,8 +62,12 @@
 			"^/auth/login$"
 		],
 		"config": true,
+		"dependencies": [
+			"postgresql",
+			"redis",
+			"postfix"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9453,
 		"permissions": [
 			"user"
@@ -81,11 +85,6 @@
 			"formbricks"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"postgresql",
-			"redis",
-			"postfix"
-		],
 		"setupRoot": true
 	}
 }

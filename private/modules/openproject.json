@@ -59,6 +59,9 @@
 			"storage": 1024,
 			"run": "su admin -s /bin/sh -c 'cd /usr/local/modules/openproject; export PATH=/usr/local/ruby-3.4/bin:/usr/local/bin:/usr/bin:/bin; [ -f /disk/admin/modules/openproject/env ] && set -a && . /disk/admin/modules/openproject/env && set +a; exec /usr/local/ruby-3.4/bin/bundle exec rails server -u puma -b 0.0.0.0 -p 8188' & su admin -s /bin/sh -c 'cd /usr/local/modules/openproject; export PATH=/usr/local/ruby-3.4/bin:/usr/local/bin:/usr/bin:/bin; [ -f /disk/admin/modules/openproject/env ] && set -a && . /disk/admin/modules/openproject/env && set +a; exec /usr/local/ruby-3.4/bin/bundle exec good_job start'"
 		},
+		"dependencies": [
+			"postgresql"
+		],
 		"enabled": true,
 		"localPort": 9521,
 		"permissions": [
@@ -78,9 +81,6 @@
 			"openprojectworker"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"postgresql"
-		],
 		"setupRoot": true
 	}
 }

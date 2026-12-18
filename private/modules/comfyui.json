@@ -32,6 +32,7 @@
 			"storage": 1024,
 			"run": "su admin -s /bin/sh -c 'cd /usr/local/modules/comfyui; exec /usr/local/modules/comfyui/venv/bin/python main.py --listen 0.0.0.0 --port 8164 --cpu --disable-auto-launch --base-directory /disk/admin/modules/comfyui'"
 		},
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9424,
 		"permissions": [
@@ -55,7 +56,6 @@
 			"comfyui"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

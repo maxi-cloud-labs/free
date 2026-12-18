@@ -27,8 +27,8 @@
 	],
 	"default": {
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9477,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
@@ -44,7 +44,6 @@
 			"kopia"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

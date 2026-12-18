@@ -23,8 +23,11 @@
 	"proprietary": [],
 	"default": {
 		"config": true,
+		"dependencies": [
+			"qbittorrent",
+			"prowlarr"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9601,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
@@ -39,9 +42,6 @@
 		"services": [
 			"whisparr"
 		],
-		"setup": true,
-		"setupDependencies": [
-			"qbittorrent"
-		]
+		"setup": true
 	}
 }

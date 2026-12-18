@@ -27,9 +27,10 @@
 	],
 	"default": {
 		"config": true,
+		"dependencies": [],
 		"reset": true,
 		"setup": true,
-		"setupDependencies": [],
-		"setupRoot": true
+		"setupRoot": true,
+		"suspendNever": true
 	}
 }

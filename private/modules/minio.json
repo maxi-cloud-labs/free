@@ -59,6 +59,7 @@
 			]
 		},
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9502,
 		"permissions": [
@@ -80,7 +81,6 @@
 		"services": [
 			"minio"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

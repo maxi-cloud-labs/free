@@ -25,8 +25,8 @@
 		"LangSmith"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9550,
 		"permissions": [],
 		"reset": true,
@@ -40,7 +40,6 @@
 		"services": [
 			"promptfoo"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

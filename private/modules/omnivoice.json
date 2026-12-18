@@ -31,6 +31,7 @@
 			"storage": 1024,
 			"run": "mkdir -p /disk/admin/modules/omnivoice && chown admin: /disk/admin/modules/omnivoice; su admin -s /bin/sh -c 'cd /disk/admin/modules/omnivoice; export HF_HOME=/disk/admin/modules/omnivoice/hf GRADIO_ANALYTICS_ENABLED=False; exec /usr/local/modules/omnivoice/bin/omnivoice-demo --ip 0.0.0.0 --port 8880 --device cpu --no-asr'"
 		},
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9515,
 		"permissions": [
@@ -48,7 +49,6 @@
 		"services": [
 			"omnivoice"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

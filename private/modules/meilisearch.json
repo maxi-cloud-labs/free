@@ -30,11 +30,11 @@
 			"/usr/local/bin/meilisearch"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
 		"services": [
 			"meilisearch"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

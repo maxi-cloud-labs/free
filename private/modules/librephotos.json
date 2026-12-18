@@ -59,8 +59,8 @@
 		"autoLoginNoGzip": [
 			"^/(login)?$"
 		],
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9481,
 		"permissions": [
 			"user"
@@ -80,7 +80,6 @@
 			"librephotosworkers"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

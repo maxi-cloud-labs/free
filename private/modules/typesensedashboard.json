@@ -25,6 +25,9 @@
 		"Elastic Cloud Console"
 	],
 	"default": {
+		"dependencies": [
+			"typesense"
+		],
 		"enabled": true,
 		"followSymLinks": true,
 		"localPort": 9590,
@@ -38,9 +41,6 @@
 				"path": "/api",
 				"path2": "/"
 			}
-		],
-		"setupDependencies": [
-			"typesense"
 		]
 	}
 }

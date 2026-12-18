@@ -28,7 +28,6 @@
 		"addConfigBegin": "Alias /access /usr/local/modules/webssh2/access\n\t<Directory /usr/local/modules/webssh2/access>\n\t\tRequire AppModulePermission admin\n\t</Directory>\n\tProxyPass /access !\n\tRewriteRule ^/$ /access/ [R=302,L]",
 		"enabled": true,
 		"frameable": true,
-		"hibernation": true,
 		"localPort": 9597,
 		"permissions": [],
 		"permissionsPublicForbidden": true,

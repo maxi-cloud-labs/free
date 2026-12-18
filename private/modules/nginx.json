@@ -26,8 +26,8 @@
 		"Microsoft IIS"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9509,
 		"permissions": [
 			"public"
@@ -43,7 +43,6 @@
 		"services": [
 			"nginx"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

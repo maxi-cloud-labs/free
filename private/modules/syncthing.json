@@ -27,6 +27,7 @@
 	],
 	"default": {
 		"addConfigBegin": "RequestHeader set Host localhost",
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9579,
 		"permissions": [],
@@ -42,7 +43,6 @@
 		"services": [
 			"syncthing"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

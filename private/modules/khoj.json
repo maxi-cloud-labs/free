@@ -41,6 +41,9 @@
 			"storage": 1024,
 			"run": "mkdir -p /disk/admin/modules/khoj && chown admin: /disk/admin/modules/khoj; su admin -s /bin/sh -c 'cd /disk/admin/modules/khoj; export HOME=/disk/admin/modules/khoj; [ -f /disk/admin/modules/khoj/env ] && set -a && . /disk/admin/modules/khoj/env && set +a; exec /usr/local/modules/khoj/bin/khoj --host 0.0.0.0 --port 8166 --non-interactive'"
 		},
+		"dependencies": [
+			"postgresql"
+		],
 		"enabled": true,
 		"homepage": "/_khlogin.php",
 		"localPort": 9476,
@@ -65,9 +68,6 @@
 			"khoj"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"postgresql"
-		],
 		"setupRoot": true
 	}
 }

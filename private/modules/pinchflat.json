@@ -24,8 +24,8 @@
 		"4K Video Downloader Plus"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9539,
 		"permissions": [
 			"user"
@@ -46,7 +46,6 @@
 		"services": [
 			"pinchflat"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

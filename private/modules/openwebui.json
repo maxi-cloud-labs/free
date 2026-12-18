@@ -75,6 +75,7 @@
 			"storage": 1024,
 			"run": "mkdir -p /disk/admin/modules/openwebui && chown admin: /disk/admin/modules/openwebui; su admin -s /bin/sh -c 'cd /disk/admin/modules/openwebui; [ -f /disk/admin/modules/openwebui/.env ] && set -a && . /disk/admin/modules/openwebui/.env && set +a; exec /usr/local/modules/openwebui/bin/open-webui serve --host 0.0.0.0 --port 8101'"
 		},
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9523,
 		"permissions": [
@@ -97,7 +98,6 @@
 		"services": [
 			"openwebui"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

@@ -58,8 +58,8 @@
 			]
 		},
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9533,
 		"permissions": [
 			"user"
@@ -82,7 +82,6 @@
 			"photoprism"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

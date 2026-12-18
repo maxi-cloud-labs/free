@@ -25,8 +25,8 @@
 		"TablePlus"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9574,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
@@ -42,7 +42,6 @@
 			"sqliteweb"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

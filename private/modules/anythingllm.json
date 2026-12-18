@@ -34,8 +34,8 @@
 			"OpenAI"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9409,
 		"permissions": [
 			"user"
@@ -59,7 +59,6 @@
 			"anythingllm"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true,
 		"autoLogin": {
 			"inject": [

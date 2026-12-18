@@ -27,8 +27,8 @@
 	],
 	"default": {
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9594,
 		"permissions": [
 			"user"
@@ -45,7 +45,6 @@
 			"vaultwarden"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

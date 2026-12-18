@@ -52,8 +52,8 @@
 			"^/login$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"homepage": "/login",
 		"localPort": 9560,
 		"permissions": [
@@ -71,7 +71,6 @@
 			"redmine"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

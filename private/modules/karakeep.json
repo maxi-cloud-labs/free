@@ -52,8 +52,10 @@
 			"^/signin"
 		],
 		"config": true,
+		"dependencies": [
+			"meilisearch"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9474,
 		"permissions": [
 			"user"
@@ -72,9 +74,6 @@
 			"karakeep"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"meilisearch"
-		],
 		"setupRoot": true
 	}
 }

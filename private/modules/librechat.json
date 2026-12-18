@@ -69,8 +69,12 @@
 			"^/login"
 		],
 		"config": true,
+		"dependencies": [
+			"meilisearch",
+			"redis",
+			"mongodb"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9480,
 		"permissions": [
 			"user"
@@ -87,11 +91,6 @@
 		"services": [
 			"librechat"
 		],
-		"setup": true,
-		"setupDependencies": [
-			"meilisearch",
-			"redis",
-			"mongodb"
-		]
+		"setup": true
 	}
 }

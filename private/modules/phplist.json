@@ -57,6 +57,9 @@
 			]
 		},
 		"config": true,
+		"dependencies": [
+			"mysql"
+		],
 		"enabled": true,
 		"homepage": "/lists/admin/",
 		"localPort": 9536,
@@ -65,9 +68,6 @@
 			"user"
 		],
 		"reset": true,
-		"setup": true,
-		"setupDependencies": [
-			"mysql"
-		]
+		"setup": true
 	}
 }

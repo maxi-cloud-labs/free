@@ -53,8 +53,10 @@
 			]
 		},
 		"config": true,
+		"dependencies": [
+			"postgresql"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9494,
 		"permissions": [
 			"user"
@@ -73,9 +75,6 @@
 			"mastodon-sidekiq"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"postgresql"
-		],
 		"setupRoot": true
 	}
 }

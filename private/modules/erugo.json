@@ -52,8 +52,8 @@
 			"^/$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9443,
 		"permissions": [
 			"user"
@@ -78,7 +78,6 @@
 			"erugotusd"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

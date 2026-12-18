@@ -27,6 +27,10 @@
 	],
 	"default": {
 		"config": true,
+		"dependencies": [
+			"minio",
+			"postgresql"
+		],
 		"enabled": true,
 		"homepage": "/ping",
 		"localPort": 9438,
@@ -45,10 +49,6 @@
 			"ente"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"minio",
-			"postgresql"
-		],
 		"setupRoot": true
 	}
 }

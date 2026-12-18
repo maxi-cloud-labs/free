@@ -26,6 +26,7 @@
 		"NextDNS"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9538,
 		"permissions": [],
@@ -38,9 +39,10 @@
 				"path": "/"
 			}
 		],
-		"services": [],
+		"services": [
+			"pihole-FTL"
+		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true,
 		"addConfigBegin": "# FTL serves only its webserver.domain (pi.hole) and IP host names: 403 otherwise\n\tProxyPreserveHost Off"
 	}

@@ -27,8 +27,8 @@
 	"default": {
 		"addConfigBegin": "AppRemoteUser header\n\tIncludeOptional /disk/admin/modules/cryptpad/apache2.conf",
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9427,
 		"permissions": [
 			"public"
@@ -51,7 +51,6 @@
 			"cryptpad"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

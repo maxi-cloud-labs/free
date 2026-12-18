@@ -70,8 +70,10 @@
 		},
 		"config": true,
 		"configFile": "/disk/admin/modules/tabby/config.toml",
+		"dependencies": [
+			"llamacpp"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9580,
 		"permissions": [
 			"user"
@@ -92,9 +94,6 @@
 		"services": [
 			"tabby"
 		],
-		"setup": true,
-		"setupDependencies": [
-			"llamacpp"
-		]
+		"setup": true
 	}
 }

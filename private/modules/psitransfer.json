@@ -26,8 +26,8 @@
 	],
 	"default": {
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9552,
 		"permissions": [
 			"user"
@@ -44,7 +44,6 @@
 			"psitransfer"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

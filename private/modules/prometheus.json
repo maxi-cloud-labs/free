@@ -26,6 +26,7 @@
 		"New Relic"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9549,
 		"permissions": [],
@@ -42,7 +43,6 @@
 			"prometheus"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

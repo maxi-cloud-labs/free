@@ -72,8 +72,8 @@
 			"^/login"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9508,
 		"permissions": [
 			"user"
@@ -89,7 +89,6 @@
 		"services": [
 			"newapi"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

@@ -25,8 +25,11 @@
 	],
 	"default": {
 		"config": true,
+		"dependencies": [
+			"qbittorrent",
+			"prowlarr"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9483,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
@@ -41,9 +44,6 @@
 		"services": [
 			"lidarr"
 		],
-		"setup": true,
-		"setupDependencies": [
-			"qbittorrent"
-		]
+		"setup": true
 	}
 }

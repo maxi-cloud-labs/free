@@ -60,6 +60,12 @@
 			"storage": 1024,
 			"run": "su admin -s /bin/sh -c 'cd /usr/local/modules/penpot/backend; export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-arm64 MALLOC_ARENA_MAX=2; [ -f /disk/admin/modules/penpot/env ] && set -a && . /disk/admin/modules/penpot/env && set +a; exec /bin/bash run.sh'"
 		},
+		"dependencies": [
+			"postgresql",
+			"redis",
+			"minio",
+			"postfix"
+		],
 		"enabled": true,
 		"localPort": 9531,
 		"path": "/usr/local/modules/penpot/frontend",
@@ -99,12 +105,6 @@
 			"penpot"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"postgresql",
-			"redis",
-			"minio",
-			"postfix"
-		],
 		"setupRoot": true
 	}
 }

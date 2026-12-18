@@ -25,8 +25,8 @@
 		"iA Writer"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9430,
 		"permissions": [
 			"user"
@@ -43,7 +43,6 @@
 		"services": [
 			"dillinger"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

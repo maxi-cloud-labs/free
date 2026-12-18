@@ -52,8 +52,8 @@
 			"^/login$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9603,
 		"permissions": [
 			"user"
@@ -70,7 +70,6 @@
 			"writefreely"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

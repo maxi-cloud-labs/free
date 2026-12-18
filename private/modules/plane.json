@@ -59,8 +59,13 @@
 			"^/$",
 			"^/index.html$"
 		],
+		"dependencies": [
+			"postgresql",
+			"redis",
+			"minio",
+			"postfix"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9542,
 		"permissions": [
 			"user"
@@ -116,12 +121,6 @@
 			"planelive"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"postgresql",
-			"redis",
-			"minio",
-			"postfix"
-		],
 		"setupRoot": true
 	}
 }

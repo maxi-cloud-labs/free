@@ -32,8 +32,8 @@
 			"mAxI",
 			"OpenAI"
 		],
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9519,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
@@ -53,7 +53,6 @@
 		"services": [
 			"openfang"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

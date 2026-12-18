@@ -51,6 +51,9 @@
 			]
 		},
 		"config": true,
+		"dependencies": [
+			"radicale"
+		],
 		"enabled": true,
 		"followSymLinks": true,
 		"localPort": 9406,
@@ -60,9 +63,6 @@
 		],
 		"reset": true,
 		"setup": true,
-		"setupDependencies": [
-			"radicale"
-		],
 		"setupRoot": true
 	}
 }

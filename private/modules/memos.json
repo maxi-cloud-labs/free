@@ -58,8 +58,8 @@
 			]
 		},
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9497,
 		"permissions": [
 			"user"
@@ -76,7 +76,6 @@
 			"memos"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

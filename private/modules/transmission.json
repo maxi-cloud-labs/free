@@ -25,6 +25,7 @@
 		"µTorrent"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9586,
 		"permissions": [],
@@ -40,7 +41,6 @@
 		"services": [
 			"transmission-daemon"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

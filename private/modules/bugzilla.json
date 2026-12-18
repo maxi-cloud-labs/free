@@ -50,6 +50,7 @@
 			]
 		},
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
 		"followSymLinks": true,
 		"localPort": 9421,
@@ -58,7 +59,6 @@
 		],
 		"reset": true,
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

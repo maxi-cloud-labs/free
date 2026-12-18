@@ -51,8 +51,8 @@
 			"^/web/$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9470,
 		"permissions": [
 			"user"
@@ -69,7 +69,6 @@
 			"jellyfin"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

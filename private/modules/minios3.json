@@ -27,6 +27,9 @@
 	],
 	"default": {
 		"addConfigBegin": "# The status page of the S3 API (reset/minios3.sh), before the proxy of /\n\tProxyPass /_status.php !\n\tAlias /_status.php /disk/admin/modules/minios3/status.php\n\t<Directory /disk/admin/modules/minios3>\n\t\tRequire AppModulePermission user\n\t</Directory>",
+		"dependencies": [
+			"minio"
+		],
 		"enabled": true,
 		"homepage": "/_status.php",
 		"localPort": 9503,
@@ -40,9 +43,6 @@
 				"path": "/"
 			}
 		],
-		"setup": true,
-		"setupDependencies": [
-			"minio"
-		]
+		"setup": true
 	}
 }

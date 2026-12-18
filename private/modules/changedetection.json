@@ -25,6 +25,7 @@
 		"Visualping"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9422,
 		"permissions": [
@@ -47,7 +48,6 @@
 			"changedetection"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

@@ -26,8 +26,8 @@
 		"PRTG"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9507,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
@@ -42,7 +42,6 @@
 			"netdata"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

@@ -22,8 +22,8 @@
 	],
 	"proprietary": [],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9569,
 		"permissions": [
 			"user"
@@ -39,7 +39,6 @@
 		"services": [
 			"shields"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

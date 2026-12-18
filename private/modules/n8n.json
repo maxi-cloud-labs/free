@@ -62,8 +62,8 @@
 			"^/signin"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9505,
 		"permissions": [],
 		"reset": true,
@@ -78,7 +78,6 @@
 		"services": [
 			"n8n"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

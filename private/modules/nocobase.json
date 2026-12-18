@@ -58,8 +58,10 @@
 			]
 		},
 		"config": true,
+		"dependencies": [
+			"postgresql"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9511,
 		"permissions": [
 			"user"
@@ -81,9 +83,6 @@
 			"nocobase"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"postgresql"
-		],
 		"setupRoot": true
 	}
 }

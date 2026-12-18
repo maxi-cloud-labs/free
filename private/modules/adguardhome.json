@@ -27,6 +27,7 @@
 	],
 	"default": {
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9402,
 		"permissions": [],
@@ -43,7 +44,6 @@
 			"adguardhome"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true,
 		"autoLogin": {
 			"inject": [

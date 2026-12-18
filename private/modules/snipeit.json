@@ -50,6 +50,9 @@
 			]
 		},
 		"config": true,
+		"dependencies": [
+			"mysql"
+		],
 		"enabled": true,
 		"followSymLinks": true,
 		"localPort": 9572,
@@ -59,9 +62,6 @@
 		],
 		"reset": true,
 		"setup": true,
-		"setupDependencies": [
-			"mysql"
-		],
 		"setupRoot": true
 	}
 }

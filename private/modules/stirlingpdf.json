@@ -32,6 +32,9 @@
 			"storage": 1024,
 			"run": "mkdir -p /disk/admin/modules/stirlingpdf && chown admin: /disk/admin/modules/stirlingpdf; su admin -s /bin/sh -c 'cd /disk/admin/modules/stirlingpdf; export DISABLE_ADDITIONAL_FEATURES=true ENDPOINTS_GROUPSTOREMOVE=LibreOffice,OCR SYSTEM_STARTUPCLEANUP=false; exec /usr/lib/jvm/java-25-openjdk-arm64/bin/java -jar /usr/local/modules/stirlingpdf/Stirling-PDF.jar'"
 		},
+		"dependencies": [
+			"java"
+		],
 		"enabled": true,
 		"localPort": 9575,
 		"permissions": [
@@ -49,9 +52,6 @@
 		"services": [
 			"stirlingpdf"
 		],
-		"setup": true,
-		"setupDependencies": [
-			"java"
-		]
+		"setup": true
 	}
 }

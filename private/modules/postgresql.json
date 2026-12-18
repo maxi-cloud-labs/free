@@ -30,8 +30,8 @@
 			"/usr/bin/psql \"postgresql://postgres:$(jq -r .password /disk/admin/modules/_config_/postgresql.json)@localhost\""
 		],
 		"config": true,
+		"dependencies": [],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

@@ -66,8 +66,10 @@
 			]
 		},
 		"config": true,
+		"dependencies": [
+			"postgresql"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9568,
 		"permissions": [
 			"user"
@@ -84,9 +86,6 @@
 			"sharry"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"postgresql"
-		],
 		"setupRoot": true
 	}
 }

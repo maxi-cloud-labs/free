@@ -28,8 +28,11 @@
 	"default": {
 		"addConfigBegin": "AppRemoteUser header\n\t# Automatic login of the admin (reset/outline.sh), before the proxy of /\n\tProxyPass /_ollogin.php !\n\tAlias /_ollogin.php /disk/admin/modules/outline/ollogin.php\n\t<Directory /disk/admin/modules/outline>\n\t\t<Files ollogin.php>\n\t\t\tRequire all granted\n\t\t</Files>\n\t</Directory>",
 		"config": true,
+		"dependencies": [
+			"postgresql",
+			"redis"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"homepage": "/_ollogin.php",
 		"localPort": 9526,
 		"permissions": [
@@ -47,10 +50,6 @@
 			"outline"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"postgresql",
-			"redis"
-		],
 		"setupRoot": true
 	}
 }

@@ -23,8 +23,11 @@
 	"proprietary": [],
 	"default": {
 		"config": true,
+		"dependencies": [
+			"qbittorrent",
+			"prowlarr"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9555,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
@@ -39,9 +42,6 @@
 		"services": [
 			"radarr"
 		],
-		"setup": true,
-		"setupDependencies": [
-			"qbittorrent"
-		]
+		"setup": true
 	}
 }

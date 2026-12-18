@@ -26,6 +26,7 @@
 		"Murf AI"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9596,
 		"permissions": [
@@ -34,8 +35,6 @@
 		"reset": true,
 		"separateSquashfs": true,
 		"setup": true,
-		"setupDependencies": [],
-		"hibernation": true,
 		"reverseProxy": [
 			{
 				"type": "http",

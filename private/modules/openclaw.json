@@ -36,6 +36,7 @@
 			"storage": 1024,
 			"run": "mkdir -p /disk/admin/modules/openclaw && chown admin: /disk/admin/modules/openclaw; su admin -s /bin/sh -c 'cd /disk/admin/modules/openclaw; export OPENCLAW_CONFIG_PATH=/disk/admin/modules/openclaw/openclaw.json OPENCLAW_STATE_DIR=/disk/admin/modules/openclaw; exec /usr/local/modules/openclaw/node_modules/.bin/openclaw gateway --port 18789'"
 		},
+		"dependencies": [],
 		"enabled": true,
 		"homepage": "/_oclogin.php",
 		"localPort": 9518,
@@ -58,7 +59,6 @@
 		"services": [
 			"openclaw"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

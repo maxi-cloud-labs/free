@@ -52,8 +52,10 @@
 			"^/login$"
 		],
 		"config": true,
+		"dependencies": [
+			"postgresql"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9495,
 		"permissions": [
 			"user"
@@ -76,9 +78,6 @@
 			"mattermost"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"postgresql"
-		],
 		"setupRoot": true
 	}
 }

@@ -52,8 +52,12 @@
 			"^/sessions/new$"
 		],
 		"config": true,
+		"dependencies": [
+			"ruby",
+			"redis",
+			"postgresql"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9496,
 		"permissions": [
 			"user"
@@ -76,11 +80,6 @@
 			"maybeworker"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"ruby",
-			"redis",
-			"postgresql"
-		],
 		"setupRoot": true
 	}
 }

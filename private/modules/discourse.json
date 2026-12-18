@@ -64,6 +64,10 @@
 			"storage": 1024,
 			"run": "su admin -s /bin/sh -c 'cd /usr/local/modules/discourse; export PATH=/usr/local/modules/discourse/pnpm-shim:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; [ -f /disk/admin/modules/discourse/env ] && set -a && . /disk/admin/modules/discourse/env && set +a; exec /usr/local/bin/bundle exec unicorn -E production -c config/unicorn.conf.rb'"
 		},
+		"dependencies": [
+			"redis",
+			"postgresql"
+		],
 		"enabled": true,
 		"localPort": 9431,
 		"permissions": [
@@ -82,10 +86,6 @@
 			"discourse"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"redis",
-			"postgresql"
-		],
 		"setupRoot": true
 	}
 }

@@ -28,6 +28,10 @@
 	"default": {
 		"addLineInDirectory": "AllowOverride FileInfo Options=MultiViews,Indexes,FollowSymLinks",
 		"config": true,
+		"dependencies": [
+			"mysql",
+			"postfix"
+		],
 		"enabled": true,
 		"followSymLinks": true,
 		"localPort": 9530,
@@ -37,10 +41,6 @@
 		],
 		"reset": true,
 		"setup": true,
-		"setupDependencies": [
-			"mysql",
-			"postfix"
-		],
 		"setupRoot": true
 	}
 }

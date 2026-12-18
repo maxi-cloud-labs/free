@@ -58,6 +58,11 @@
 			"storage": 1024,
 			"run": "su admin -s /bin/sh -c 'cd /usr/src/app; export NODE_ENV=production PRODUCTION=true PORT=8220 NODE_OPTIONS=--max-old-space-size=1024 MALLOC_ARENA_MAX=2; [ -f /disk/admin/modules/oneuptime/env ] && set -a && . /disk/admin/modules/oneuptime/env && set +a; exec /usr/local/bin/node --no-node-snapshot --require ../Common/Server/Utils/TsNode/PrecompiledSourceMaps.js Index.js'"
 		},
+		"dependencies": [
+			"postgresql",
+			"redis",
+			"clickhouse"
+		],
 		"enabled": true,
 		"localPort": 9516,
 		"permissions": [
@@ -93,11 +98,6 @@
 			"oneuptime"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"postgresql",
-			"redis",
-			"clickhouse"
-		],
 		"setupRoot": true
 	}
 }

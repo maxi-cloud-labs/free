@@ -56,6 +56,9 @@
 			]
 		},
 		"config": true,
+		"dependencies": [
+			"docker"
+		],
 		"enabled": true,
 		"localPort": 9407,
 		"permissions": [
@@ -76,9 +79,6 @@
 		],
 		"separateSquashfs": true,
 		"setup": true,
-		"setupDependencies": [
-			"docker"
-		],
 		"setupRoot": true
 	}
 }

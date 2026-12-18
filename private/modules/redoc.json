@@ -26,6 +26,7 @@
 		"SwaggerHub"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
 		"followSymLinks": true,
 		"localPort": 9561,
@@ -34,7 +35,6 @@
 			"public"
 		],
 		"reset": true,
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

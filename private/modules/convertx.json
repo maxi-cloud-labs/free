@@ -52,8 +52,10 @@
 			"^/login$"
 		],
 		"config": true,
+		"dependencies": [
+			"bun"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9425,
 		"permissions": [
 			"user"
@@ -70,9 +72,6 @@
 			"convertx"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"bun"
-		],
 		"setupRoot": true
 	}
 }

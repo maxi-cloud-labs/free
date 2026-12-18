@@ -26,8 +26,8 @@
 		"TablePlus"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9525,
 		"permissions": [
 			"user"
@@ -43,7 +43,6 @@
 			"outerbasestudio"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

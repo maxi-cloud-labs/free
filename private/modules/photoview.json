@@ -56,8 +56,8 @@
 			"^/login$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9534,
 		"permissions": [
 			"user"
@@ -79,7 +79,6 @@
 			"photoview"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

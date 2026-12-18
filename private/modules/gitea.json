@@ -52,8 +52,8 @@
 			"^/user/login"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9456,
 		"permissions": [
 			"user"
@@ -70,7 +70,6 @@
 			"gitea"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

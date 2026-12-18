@@ -58,8 +58,11 @@
 			]
 		},
 		"config": true,
+		"dependencies": [
+			"redis",
+			"postgresql"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"indexes": true,
 		"localPort": 9415,
 		"multiViews": true,
@@ -79,10 +82,6 @@
 			"automatischworker"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"redis",
-			"postgresql"
-		],
 		"setupRoot": true
 	}
 }

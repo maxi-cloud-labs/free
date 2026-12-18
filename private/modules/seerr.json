@@ -51,8 +51,12 @@
 			"^/login$"
 		],
 		"config": true,
+		"dependencies": [
+			"jellyfin",
+			"radarr",
+			"sonarr"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"homepage": "/login",
 		"localPort": 9566,
 		"permissions": [
@@ -70,11 +74,6 @@
 		"services": [
 			"seerr"
 		],
-		"setup": true,
-		"setupDependencies": [
-			"jellyfin",
-			"radarr",
-			"sonarr"
-		]
+		"setup": true
 	}
 }

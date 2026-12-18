@@ -26,8 +26,8 @@
 		"Hazel"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9447,
 		"permissions": [
 			"user"
@@ -49,7 +49,6 @@
 			"fileflows"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

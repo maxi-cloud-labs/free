@@ -49,8 +49,11 @@
 			]
 		},
 		"config": true,
+		"dependencies": [
+			"postgresql",
+			"clickhouse"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9543,
 		"permissions": [
 			"user"
@@ -72,10 +75,6 @@
 			"plausible"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"postgresql",
-			"clickhouse"
-		],
 		"setupRoot": true
 	}
 }

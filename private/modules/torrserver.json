@@ -26,6 +26,7 @@
 	],
 	"default": {
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9584,
 		"permissions": [
@@ -42,7 +43,6 @@
 		"services": [
 			"torrserver"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

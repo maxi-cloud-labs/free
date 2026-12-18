@@ -24,8 +24,8 @@
 		"Redis Insight"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9559,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
@@ -39,7 +39,6 @@
 		"services": [
 			"rediscommander"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

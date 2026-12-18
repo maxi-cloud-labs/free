@@ -52,8 +52,8 @@
 			"^/web/login"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9520,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
@@ -68,7 +68,6 @@
 		"services": [
 			"openobserve"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

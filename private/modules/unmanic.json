@@ -24,6 +24,7 @@
 		"Tdarr"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9592,
 		"permissions": [
@@ -45,7 +46,6 @@
 		"services": [
 			"unmanic"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

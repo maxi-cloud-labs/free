@@ -52,8 +52,8 @@
 			"^/accounts/login/"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9529,
 		"permissions": [
 			"user"
@@ -78,7 +78,6 @@
 			"paperlessngx-worker"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

@@ -31,6 +31,7 @@
 			"rss"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9454,
 		"path": "/usr/local/modules/freshrss/p",
@@ -39,7 +40,6 @@
 		],
 		"reset": true,
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

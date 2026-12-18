@@ -29,9 +29,9 @@
 		"alias": [
 			"ssh"
 		],
+		"dependencies": [],
 		"enabled": true,
 		"frameable": true,
-		"hibernation": true,
 		"localPort": 9599,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
@@ -52,8 +52,8 @@
 			"wetty"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupPriority": true,
-		"setupRoot": true
+		"setupRoot": true,
+		"suspendNever": true
 	}
 }

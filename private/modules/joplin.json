@@ -49,8 +49,8 @@
 			]
 		},
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9472,
 		"permissions": [
 			"user"
@@ -68,7 +68,6 @@
 			"joplin"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

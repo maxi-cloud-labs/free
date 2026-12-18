@@ -72,8 +72,8 @@
 			"^/audiobookshelf/login/$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9412,
 		"permissions": [
 			"user"
@@ -95,7 +95,6 @@
 			"audiobookshelf"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

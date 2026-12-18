@@ -38,6 +38,7 @@
 				"port": 11334,
 				"path": "/"
 			}
-		]
+		],
+		"suspendNever": true
 	}
 }

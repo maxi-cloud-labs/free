@@ -51,8 +51,8 @@
 			"^/login"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9576,
 		"permissions": [
 			"user"
@@ -69,7 +69,6 @@
 			"sunrisecms"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

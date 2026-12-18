@@ -52,6 +52,9 @@
 			"^/index.php"
 		],
 		"config": true,
+		"dependencies": [
+			"mysql"
+		],
 		"enabled": true,
 		"localPort": 9598,
 		"permissions": [
@@ -59,9 +62,6 @@
 		],
 		"reset": true,
 		"setup": true,
-		"setupDependencies": [
-			"mysql"
-		],
 		"setupRoot": true
 	}
 }

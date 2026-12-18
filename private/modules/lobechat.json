@@ -66,8 +66,11 @@
 			"^/signin$"
 		],
 		"config": true,
+		"dependencies": [
+			"redis",
+			"postgresql"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9490,
 		"permissions": [
 			"user"
@@ -90,10 +93,6 @@
 			"lobechat"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"redis",
-			"postgresql"
-		],
 		"setupRoot": true
 	}
 }

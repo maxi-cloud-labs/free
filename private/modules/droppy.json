@@ -52,8 +52,8 @@
 			"^/$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9437,
 		"permissions": [
 			"user"
@@ -75,7 +75,6 @@
 			"droppy"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

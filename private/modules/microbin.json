@@ -24,8 +24,8 @@
 		"Pastebin.com"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9501,
 		"permissions": [
 			"user"
@@ -41,7 +41,6 @@
 		"services": [
 			"microbin"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

@@ -52,6 +52,9 @@
 			]
 		},
 		"config": true,
+		"dependencies": [
+			"postfix"
+		],
 		"enabled": true,
 		"localPort": 9563,
 		"path": "/usr/share/roundcube",
@@ -60,9 +63,7 @@
 		],
 		"reset": true,
 		"setup": true,
-		"setupDependencies": [
-			"postfix"
-		],
-		"setupPriority": true
+		"setupPriority": true,
+		"suspendNever": true
 	}
 }

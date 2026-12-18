@@ -26,8 +26,8 @@
 		"Proton Drive"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9463,
 		"permissions": [
 			"user"
@@ -44,7 +44,6 @@
 			"hoodik"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

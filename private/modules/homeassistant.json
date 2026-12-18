@@ -65,8 +65,10 @@
 			"^/auth/authorize"
 		],
 		"config": true,
+		"dependencies": [
+			"zigbee2mqtt"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9461,
 		"permissions": [
 			"user"
@@ -88,9 +90,6 @@
 		"services": [
 			"homeassistant"
 		],
-		"setup": true,
-		"setupDependencies": [
-			"zigbee2mqtt"
-		]
+		"setup": true
 	}
 }

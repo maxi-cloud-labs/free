@@ -55,6 +55,9 @@
 			"storage": 1024,
 			"run": "mkdir -p /disk/admin/modules/keycloak && chown admin: /disk/admin/modules/keycloak; su admin -s /bin/sh -c 'cd /disk/admin/modules/keycloak; [ -f /disk/admin/modules/keycloak/env ] && set -a && . /disk/admin/modules/keycloak/env && set +a; exec /usr/local/modules/keycloak/bin/kc.sh start --optimized'"
 		},
+		"dependencies": [
+			"mysql"
+		],
 		"enabled": true,
 		"localPort": 9475,
 		"permissions": [
@@ -73,9 +76,6 @@
 			"keycloak"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"mysql"
-		],
 		"setupRoot": true
 	}
 }

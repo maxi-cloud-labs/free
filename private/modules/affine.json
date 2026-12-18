@@ -56,8 +56,11 @@
 			]
 		},
 		"config": true,
+		"dependencies": [
+			"postgresql",
+			"redis"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"homepage": "/sign-in",
 		"localPort": 9404,
 		"permissions": [
@@ -81,10 +84,6 @@
 			"affine"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"postgresql",
-			"redis"
-		],
 		"setupRoot": true
 	}
 }

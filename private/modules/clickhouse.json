@@ -26,12 +26,12 @@
 	],
 	"default": {
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
 		"services": [
 			"clickhouse"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

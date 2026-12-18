@@ -29,8 +29,8 @@
 		"alias": [
 			"search"
 		],
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9565,
 		"permissions": [
 			"user"
@@ -46,7 +46,6 @@
 		"services": [
 			"searxng"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

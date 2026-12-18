@@ -61,8 +61,8 @@
 			"^/(login)?$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9459,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
@@ -83,7 +83,6 @@
 			"grafana"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

@@ -52,8 +52,8 @@
 			"^/login$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"homepage": "/login",
 		"localPort": 9527,
 		"permissions": [
@@ -73,7 +73,6 @@
 			"palmrweb"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

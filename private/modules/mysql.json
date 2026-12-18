@@ -31,12 +31,13 @@
 			"/usr/bin/mysql --defaults-file=/disk/admin/modules/mysql/conf.txt"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
 		"services": [
 			"mysql"
 		],
 		"setup": true,
-		"setupDependencies": [],
-		"setupRoot": true
+		"setupRoot": true,
+		"suspendNever": true
 	}
 }

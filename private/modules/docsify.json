@@ -28,6 +28,7 @@
 		"alias": [
 			"docs"
 		],
+		"dependencies": [],
 		"enabled": true,
 		"followSymLinks": true,
 		"localPort": 9433,
@@ -36,7 +37,6 @@
 			"public"
 		],
 		"reset": true,
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

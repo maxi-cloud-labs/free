@@ -61,8 +61,8 @@
 			"^/app/$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9506,
 		"permissions": [
 			"user"
@@ -79,7 +79,6 @@
 			"navidrome"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

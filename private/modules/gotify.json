@@ -44,8 +44,8 @@
 			"^/$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9458,
 		"permissions": [
 			"user"
@@ -67,7 +67,6 @@
 			"gotify"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

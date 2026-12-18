@@ -31,7 +31,6 @@
 			"identity"
 		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9419,
 		"permissions": [],
 		"permissionsPublicForbidden": true,

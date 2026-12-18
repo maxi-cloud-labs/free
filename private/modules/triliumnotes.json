@@ -62,8 +62,8 @@
 			"^/login"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9587,
 		"permissions": [
 			"user"
@@ -79,7 +79,6 @@
 		"services": [
 			"triliumnotes"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

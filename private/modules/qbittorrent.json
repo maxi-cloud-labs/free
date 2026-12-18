@@ -51,6 +51,7 @@
 			"^/$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9553,
 		"permissions": [],
@@ -66,7 +67,6 @@
 		"services": [
 			"qbittorrent"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

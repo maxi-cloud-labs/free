@@ -50,6 +50,9 @@
 			]
 		},
 		"config": true,
+		"dependencies": [
+			"mysql"
+		],
 		"enabled": true,
 		"homepage": "/admin",
 		"localPort": 9604,
@@ -58,9 +61,6 @@
 			"user"
 		],
 		"reset": true,
-		"setup": true,
-		"setupDependencies": [
-			"mysql"
-		]
+		"setup": true
 	}
 }

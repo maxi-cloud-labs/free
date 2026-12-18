@@ -51,6 +51,7 @@
 			]
 		},
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
 		"followSymLinks": true,
 		"indexes": true,
@@ -61,7 +62,6 @@
 			"user"
 		],
 		"reset": true,
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

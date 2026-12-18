@@ -24,8 +24,8 @@
 		"Altova MapForce"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9585,
 		"permissions": [
 			"user"
@@ -42,7 +42,6 @@
 			"transform"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

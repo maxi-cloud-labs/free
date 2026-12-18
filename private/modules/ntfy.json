@@ -44,6 +44,7 @@
 			"^/login$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
 		"homepage": "/login",
 		"localPort": 9513,
@@ -67,7 +68,7 @@
 			"ntfy"
 		],
 		"setup": true,
-		"setupDependencies": [],
-		"setupRoot": true
+		"setupRoot": true,
+		"suspendNever": true
 	}
 }

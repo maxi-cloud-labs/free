@@ -26,8 +26,8 @@
 		"Vercel AI Gateway"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"homepage": "/public",
 		"localPort": 9545,
 		"permissions": [
@@ -44,7 +44,6 @@
 		"services": [
 			"portkey"
 		],
-		"setup": true,
-		"setupDependencies": []
+		"setup": true
 	}
 }

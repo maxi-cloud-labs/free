@@ -58,6 +58,12 @@
 			"storage": 1024,
 			"run": "su admin -s /bin/sh -c 'cd /usr/local/modules/langfuse; export NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 NEXT_MANUAL_SIG_HANDLE=true MALLOC_ARENA_MAX=2 HOSTNAME=127.0.0.1 PORT=8197; [ -f /disk/admin/modules/langfuse/env ] && set -a && . /disk/admin/modules/langfuse/env && set +a; exec /usr/local/bin/node web/server.js --keepAliveTimeout 110000' & su admin -s /bin/sh -c 'cd /usr/local/modules/langfuse; export NODE_ENV=production MALLOC_ARENA_MAX=2 HOSTNAME=127.0.0.1 PORT=8198; [ -f /disk/admin/modules/langfuse/env ] && set -a && . /disk/admin/modules/langfuse/env && set +a; exec /usr/local/bin/node worker/dist/index.js'"
 		},
+		"dependencies": [
+			"postgresql",
+			"redis",
+			"clickhouse",
+			"minio"
+		],
 		"enabled": true,
 		"localPort": 9479,
 		"permissions": [
@@ -77,12 +83,6 @@
 			"langfuseworker"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"postgresql",
-			"redis",
-			"clickhouse",
-			"minio"
-		],
 		"setupRoot": true
 	}
 }

@@ -53,8 +53,10 @@
 			"^/sign_in$"
 		],
 		"config": true,
+		"dependencies": [
+			"ruby"
+		],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9435,
 		"permissions": [
 			"user"
@@ -77,9 +79,6 @@
 			"docuseal"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"ruby"
-		],
 		"setupRoot": true
 	}
 }

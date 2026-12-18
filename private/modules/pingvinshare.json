@@ -52,8 +52,8 @@
 			"^/auth/signIn$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9540,
 		"permissions": [
 			"user"
@@ -77,7 +77,6 @@
 			"pingvinshare"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

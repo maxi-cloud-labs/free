@@ -26,8 +26,8 @@
 	],
 	"default": {
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9445,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
@@ -43,7 +43,6 @@
 			"fail2banui"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

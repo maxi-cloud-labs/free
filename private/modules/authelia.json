@@ -53,8 +53,8 @@
 			"^/$"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9413,
 		"permissions": [
 			"user"
@@ -71,7 +71,6 @@
 			"authelia"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

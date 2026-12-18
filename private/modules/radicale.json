@@ -27,6 +27,7 @@
 	],
 	"default": {
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
 		"localPort": 9556,
 		"permissions": [
@@ -44,7 +45,7 @@
 			"radicale"
 		],
 		"setup": true,
-		"setupDependencies": [],
-		"setupRoot": true
+		"setupRoot": true,
+		"suspendNever": true
 	}
 }

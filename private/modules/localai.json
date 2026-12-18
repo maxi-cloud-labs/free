@@ -33,8 +33,8 @@
 			"mAxI",
 			"OpenAI"
 		],
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9491,
 		"permissions": [],
 		"permissionsPublicForbidden": true,
@@ -50,7 +50,6 @@
 			"localai"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

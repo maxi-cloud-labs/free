@@ -58,6 +58,9 @@
 			"storage": 1024,
 			"run": "mkdir -p /disk/admin/modules/signoz && chown admin: /disk/admin/modules/signoz; su admin -s /bin/sh -c 'cd /disk/admin/modules/signoz; exec /usr/local/modules/signoz/bin/signoz server --config /disk/admin/modules/signoz/config.yaml'"
 		},
+		"dependencies": [
+			"postgresql"
+		],
 		"enabled": true,
 		"localPort": 9570,
 		"permissions": [],
@@ -73,9 +76,6 @@
 		"services": [
 			"signoz"
 		],
-		"setup": true,
-		"setupDependencies": [
-			"postgresql"
-		]
+		"setup": true
 	}
 }

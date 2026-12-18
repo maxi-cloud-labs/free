@@ -67,15 +67,15 @@
 			]
 		},
 		"config": true,
+		"dependencies": [
+			"mysql"
+		],
 		"enabled": true,
 		"localPort": 9492,
 		"permissions": [
 			"user"
 		],
 		"reset": true,
-		"setup": true,
-		"setupDependencies": [
-			"mysql"
-		]
+		"setup": true
 	}
 }

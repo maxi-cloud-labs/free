@@ -58,6 +58,9 @@
 			"storage": 1024,
 			"run": "mkdir -p /disk/admin/modules/metabase && chown admin: /disk/admin/modules/metabase; su admin -s /bin/sh -c 'cd /disk/admin/modules/metabase; [ -f /disk/admin/modules/metabase/env ] && set -a && . /disk/admin/modules/metabase/env && set +a; exec /usr/bin/java -Xmx768m -jar /usr/local/modules/metabase/metabase.jar'"
 		},
+		"dependencies": [
+			"mysql"
+		],
 		"enabled": true,
 		"localPort": 9499,
 		"permissions": [
@@ -76,9 +79,6 @@
 			"metabase"
 		],
 		"setup": true,
-		"setupDependencies": [
-			"mysql"
-		],
 		"setupRoot": true
 	}
 }

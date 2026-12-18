@@ -53,8 +53,8 @@
 			"^/login/"
 		],
 		"config": true,
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9577,
 		"permissions": [
 			"user"
@@ -72,7 +72,6 @@
 			"superset"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true
 	}
 }

@@ -26,8 +26,8 @@
 		"YNAB"
 	],
 	"default": {
+		"dependencies": [],
 		"enabled": true,
-		"hibernation": true,
 		"localPort": 9401,
 		"permissions": [
 			"user"
@@ -44,7 +44,6 @@
 			"actualbudget"
 		],
 		"setup": true,
-		"setupDependencies": [],
 		"setupRoot": true,
 		"autoLogin": {
 			"inject": [
