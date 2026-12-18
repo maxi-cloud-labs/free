@@ -17,3 +17,9 @@ else
 	printf "[web]\n    bind to = 127.0.0.1:19999\n" >> /etc/netdata/netdata.conf
 fi
 touch /etc/netdata/.opt-out-from-anonymous-statistics
+# The agent has no local accounts: its dashboard opens on a Netdata Cloud sign-in splash, whose "Skip" isn't remembered.
+# isLocal loads the dashboard directly (as the splash's skip link does), tracking off as above
+for F in /usr/share/netdata/web/index.html /usr/share/netdata/web/v3/index.html; do
+	sed -i -e 's/^      isLocal: false,$/      isLocal: true,/' -e 's/^      tracking: true,$/      tracking: false,/' "$F"
+	grep -q "^      isLocal: true,$" "$F" || echo "netdata: isLocal patch failed in $F"
+done
