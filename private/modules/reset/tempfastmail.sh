@@ -8,8 +8,9 @@ fi
 echo "#Reset tempfastmail##################"
 CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 PRIMARY="${CLOUDNAME}.maxi.cloud"
-# The disposable addresses: <random>@tempfastmail.<cloud>.maxi.cloud
-DOMAIN="tempfastmail.${PRIMARY}"
+# The disposable addresses: <name>.<4 digits>@<cloud>.maxi.cloud (TemporaryEmailBoxGenerator), on the domain whose mail already
+# reaches the board (MX, frp/HAProxy of scenario B); the other addresses of the domain stay mailboxes of dovecot
+DOMAIN="${PRIMARY}"
 EMAIL="admin@${PRIMARY}"
 PASSWD=$(pwgen -s 16 1)
 APIKEY=$(pwgen -s 32 1)
@@ -38,15 +39,25 @@ sudo -u www-data sqlite3 $D/sqlite/data.db "INSERT INTO domain (domain, active_u
 sudo -u www-data php bin/console app:make-user "$EMAIL" "$PASSWD" ROLE_ADMIN --no-interaction >> $D/var/reset.log 2>&1
 sudo -u www-data php bin/console cache:warmup --no-interaction >> $D/var/reset.log 2>&1
 
-# Mail of the domain to the app: relay domain of postfix, piped by the transport tempfastmail (bin/receive-email, as www-data)
-# -n: only an explicit value (the default is an unexpanded $compatibility_level expression)
-RELAY=$(postconf -nh relay_domains | tr ',' ' ' | tr -s ' ' '\n' | grep -vx "$DOMAIN" | grep -v "^\$" | xargs)
-postconf -e "relay_domains = $(echo $RELAY $DOMAIN | sed 's/ /, /g')"
+# Mail of the disposable addresses to the app: accepted as virtual mailboxes (regexp map after the real ones), then piped by
+# the transport tempfastmail (bin/receive-email, as www-data; an unknown box bounces)
+RE="/^[^@]+\\.[0-9]{4}@$(echo "$DOMAIN" | sed 's/\./\\./g')\$/"
+echo "$RE OK" > /etc/postfix/tempfastmail_recipients
+echo "$RE tempfastmail:" > /etc/postfix/tempfastmail_transport
+# Older setups: the relay domain tempfastmail.<cloud> and its transport line. -n: only an explicit value (the default is an
+# unexpanded $compatibility_level expression)
+RELAY=$(postconf -nh relay_domains | tr ',' ' ' | tr -s ' ' '\n' | grep -v "^tempfastmail\." | grep -v "^\$" | xargs)
+if [ -n "$RELAY" ]; then
+	postconf -e "relay_domains = $(echo $RELAY | sed 's/ /, /g')"
+else
+	postconf -X relay_domains
+fi
 touch /etc/postfix/transport
 sed -i "/[[:space:]]tempfastmail:$/d" /etc/postfix/transport
-echo "${DOMAIN} tempfastmail:" >> /etc/postfix/transport
 postmap /etc/postfix/transport
-postconf -e "transport_maps = hash:/etc/postfix/transport"
+postconf -e "transport_maps = hash:/etc/postfix/transport, regexp:/etc/postfix/tempfastmail_transport"
+MAPS=$(postconf -h virtual_mailbox_maps | sed 's|,* *regexp:/etc/postfix/tempfastmail_recipients||')
+postconf -e "virtual_mailbox_maps = ${MAPS}, regexp:/etc/postfix/tempfastmail_recipients"
 if ! grep -q "^tempfastmail " /etc/postfix/master.cf; then
 	cat >> /etc/postfix/master.cf << EOF
 tempfastmail unix - n n - - pipe
