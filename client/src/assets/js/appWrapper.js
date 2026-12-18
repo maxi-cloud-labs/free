@@ -1,6 +1,8 @@
 var Module;
 var thisglobal;
 var initDone = false;
+// The wasm instance answers only once appCreate is done: a state received before is lost (canvas stays white)
+var appReady = false;
 var socket = null;
 var socketWanted = false;
 var appDeveloper = false;
@@ -32,22 +34,24 @@ async function appInit(path, log, slave, elCanvas, data = null, lang = null) {
 		argCmdLine.push("-s");
 	if (data)
 		argCmdLine.push("-a", JSON.stringify(data));
+	appReady = false;
 	Module = {
 		print: function(text) { console_log(log ? 0 : 1, text); },
 		canvas: elCanvas,
 		arguments: argCmdLine
 	};
 	await appCreate(Module);
+	appReady = true;
 }
 
 function appButton(b, l) {
-	if (!initDone)
+	if (!appReady)
 		return;
 	Module._button(b, l);
 }
 
 function appCommunicationStatus(s) {
-	if (!initDone)
+	if (!appReady)
 		return;
 	Module._communicationStatus(s);
 }
@@ -67,7 +71,7 @@ function appServerWriteDataHtml(data, isB64) {
 }
 
 function appServerReceiveHtml(data, doB64) {
-	if (!initDone)
+	if (!appReady)
 		return;
 	//Module.print("(JS) appServerReceiveHtml: data#" + data + "#B64:" + doB64);
 	var st;
