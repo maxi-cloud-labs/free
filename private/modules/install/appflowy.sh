@@ -6,10 +6,10 @@
 # Apache2 for nginx: appflowy_cloud, appflowy_worker and admin_frontend (rust workspace, toolchain of rust-toolchain.toml)
 # in $DIR/bin, gotrue (AppFlowy fork, go) in $DIR/bin/gotrue with its migrations, AppFlowy-Web (static) in $DIR/web.
 # PostgreSQL + pgvector, Redis, the S3 of the minio module. Version: AppFlowy-Cloud tag
-# AppFlowy-Cloud 0.9.64 is the last open-source server (2025-07, then a commercial codebase): AppFlowy-Web from 0.19.12
-# (atomic creation, #626 2026-10-14) posts to /api/workspace/{id}/v2/... routes it lacks ("Update the server to use this
-# creation feature" on a new page or space). 0.19.11 is the last one without
-WEB=0.19.11
+# AppFlowy-Cloud 0.9.64 is the last open-source server (2025-07-04, then a commercial codebase): the later AppFlowy-Web call
+# routes it lacks (0.19.11, setup 2026-12-16: 404 on /api/server-info, /view, /spaces, /sharing, notifications; a new space
+# fails). The web of the same day (main 2025-07-04, merge of its first docker build), no tag between v0.1.18 and 0.9.136
+WEB=511731ffe77f863305d224db27bb98a0b34a183d
 apt-get -y install build-essential protobuf-compiler lld clang pkg-config libssl-dev postgresql-17-pgvector redis-server || exit 1
 [ -x /usr/local/bin/go ] || "$(dirname "$0")/golang.sh" || exit 1
 FILE=appflowy-cloud-${VERSION}.tar.gz
@@ -61,6 +61,22 @@ cp -a $B/docker/gotrue/start.sh $DIR/gotrue/start.sh.default
 CLONE AppFlowy-IO/AppFlowy-Web $WEB appflowy-web || exit 1
 cp -a /home/ai/build/cache/clone/appflowy-web $B-web
 cd $B-web
+# The servers are read at build time (AF_BASE_URL..., default test.appflowy.cloud): the origin of the page instead, as the
+# Apache routes /api, /gotrue/ and /ws of the module
+sed -i -e "s#import.meta.env.AF_BASE_URL || 'https://test.appflowy.cloud'#window.location.origin#" \
+	-e "s#import.meta.env.AF_GOTRUE_URL || 'https://test.appflowy.cloud/gotrue'#window.location.origin + '/gotrue'#" \
+	-e "s#import.meta.env.AF_WS_URL || 'wss://test.appflowy.cloud/ws/v1'#window.location.origin.replace(/^http/, 'ws') + '/ws/v1'#" \
+	src/components/main/app.hooks.ts
+grep -q "test.appflowy.cloud" src/components/main/app.hooks.ts && { echo "appflowy: web server URL patch failed"; exit 1; }
+# Autologin (appflowy.json): the email and password steps get the data-testid of the later versions, their buttons onClick
+# instead of onMouseDown (login.js clicks with .click(), which fires no mousedown)
+sed -i -e "s#type={'email'}#type={'email'} data-testid={'login-email-input'}#" \
+	-e "s#<Button variant={'outline'} onMouseDown={handleSubmitPassword}#<Button variant={'outline'} data-testid={'login-password-button'} onClick={handleSubmitPassword}#" \
+	src/components/login/EmailLogin.tsx
+sed -i -e "s#<PasswordInput\$#<PasswordInput data-testid={'password-input'}#" \
+	-e "s#<Button size={'lg'} className={'w-full'} onMouseDown={handleSubmit}>#<Button size={'lg'} className={'w-full'} data-testid={'password-submit-button'} onClick={handleSubmit}>#" \
+	src/components/login/EnterPassword.tsx
+[ "$(cat src/components/login/EmailLogin.tsx src/components/login/EnterPassword.tsx | grep -c "data-testid")" = 4 ] || { echo "appflowy: autologin patch failed"; exit 1; }
 P=/home/ai/build/cache/pnpm-10.9.0
 [ -x $P/node_modules/.bin/pnpm ] || (cd /home/ai/build && npm install --prefix $P --no-save pnpm@10.9.0) || exit 1
 $P/node_modules/.bin/pnpm install --frozen-lockfile || exit 1
