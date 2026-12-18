@@ -1,6 +1,6 @@
 [Unit]
 Description=Onyx web
-After=network.target postgresql.service
+After=network.target postgresql.service onyx.service
 StartLimitBurst=5
 StartLimitIntervalSec=300s
 OnFailure=notify-failure@%n.service
@@ -17,6 +17,10 @@ User=admin
 WorkingDirectory=/usr/local/modules/onyx/web
 EnvironmentFile=/disk/admin/modules/onyx/env.web
 Environment=NODE_ENV=production HOSTNAME=127.0.0.1 PORT=8219 NEXT_TELEMETRY_DISABLED=1 INTERNAL_URL=http://127.0.0.1:8206
+# The web answers only once the API does: woken from hibernation, the starting page reloads when / answers, and an API still
+# starting answered its 503 page to every /api call of the loaded page (backend: ~35 s, minutes at its first start)
+ExecStartPre=/bin/sh -c 'for I in $$(seq 600); do curl -sf -o /dev/null http://127.0.0.1:8206/health && exit 0; sleep 1; done; exit 1'
+TimeoutStartSec=620
 ExecStart=/usr/local/bin/node server.js
 
 [Install]
