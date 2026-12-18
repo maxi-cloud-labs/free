@@ -31,7 +31,7 @@ exit 0
 
 CLEANBUILD=0
 #First install based on presence or not of /disk
-FIRSTINSTALL=`([ -d /disk ] && echo 1) || echo 0`
+FIRSTINSTALL=`([ -d /disk ] && echo 0) || echo 1`
 while getopts ch opt; do
 	case "$opt" in
 		c) CLEANBUILD=1;;
