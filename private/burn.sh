@@ -2,9 +2,8 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for burn [-d disk -e -f -h -i -r -z]"
+echo "Usage for burn [-d disk -f -h -i -r -z]"
 echo "d disk:	set /dev/disk[1-2] (sda or mmcblk0p)"
-echo "e:	Extract image"
 echo "f:	Use full image"
 echo "h:	Print this usage and exit"
 echo "i:	Copy all modules img"
@@ -15,14 +14,12 @@ exit 0
 
 DISK=/dev/sda
 FULL=""
-EXTRACT=0
 COPY_IMG=0
 FORCE=0
 RESIZE=0
-while getopts bd:efhrz opt; do
+while getopts bd:fhrz opt; do
 	case "$opt" in
 		d) DISK="/dev/${OPTARG}";FORCE=1;;
-		e) EXTRACT=1;RESIZE=1;;
 		f) FULL="-full";;
 		h) helper;;
 		i) COPY_IMG=1;;
@@ -79,17 +76,6 @@ if [ $COPY_IMG = 1 ]; then
 			cp ../build/download/$F /tmp/2/fs/img/${F}
 		fi
 	done
-	sync
-	umount ${DISK}* || umount ${DISK}*
-fi
-if [ $EXTRACT = 1 ]; then
-	echo "Extracting"
-	mount ${DISK}2 /tmp/2
-	for F in /tmp/2/fs/img/*.img; do
-		unsquashfs -f -d /tmp/2 "$F"
-	done
-	rm -rf /tmp/2/fs/
-	cp ../build/img/initramfs_2712.orig /tmp/1/initramfs_2712
 	sync
 	umount ${DISK}* || umount ${DISK}*
 fi
