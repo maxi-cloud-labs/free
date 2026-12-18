@@ -120,6 +120,34 @@ cardConfigFlatten(obj, prefix: string) {
 	}
 }
 
+// never (suspendNever), idle (stopped when idle, unless the user's noSuspend), "" with neither services nor container: nothing runs to stop
+cardSuspend(card): string {
+	if (card?.suspendNever === true)
+		return "never";
+	if (card?.container === undefined && !(card?.services?.length > 0))
+		return "";
+	return "idle";
+}
+
+// The DNS filter of Settings: kept running by better-auth
+cardDns(card): boolean {
+	return this.global.session?._core_?.dns === card?.module;
+}
+
+// The user's noSuspend, as the Controls page
+async cardNoSuspend(card, ev) {
+	const noSuspend = ev.target.checked === true;
+	const ret: any = await this.httpClient.post("/_app_/auth/module/controls", JSON.stringify({ [card.module]:{ noSuspend } }), {headers:{"content-type": "application/json"}}).toPromise();
+	if (ret?.status != "success") {
+		ev.target.checked = !noSuspend;
+		return;
+	}
+	card.noSuspend = noSuspend;
+	this.global.session.modules ??= {};
+	this.global.session.modules[card.module] = { ...this.global.session.modules[card.module], noSuspend };
+	this.cdr.markForCheck();
+}
+
 // Top-level username (or email) and password of the module config, used by the copy shortcuts and buttons
 get cardConfigLogin(): any {
 	const c = this.cardConfig;

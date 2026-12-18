@@ -733,6 +733,8 @@ function extraEndpoints(): BetterAuthPlugin {
 				method: "POST",
 				use: [sensitiveSessionMiddleware]
 			}, async(ctx) => {
+				if (ctx.context.session?.user?.role != "admin")
+					return Response.json({ status:"error" }, { status:200 });
 				let ret;
 				try {
 					const modules = JSON.parse(readFileSync(modulesPath, "utf-8"));

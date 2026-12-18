@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from "fs";
-import { adminPath, has, num, children, printArray } from "./common";
+import { adminPath, has, num, children, printArray, suspendable, suspendClosure } from "./common";
 
 //Variables
 const apache2Path = adminPath + "apache2/";
@@ -124,7 +124,7 @@ function header(_core_): string {
 	].join("\n");
 }
 
-function macroModule(name: string, _core_, elModule, elModule2, grantLocal: boolean, elLocalRanges, fqdn: string[]): string {
+function macroModule(name: string, _core_, elModule, elModule2, grantLocal: boolean, elLocalRanges, fqdn: string[], wakeable: boolean): string {
 	const path = has(elModule, "path") ? elModule.path : "/usr/local/modules/" + name;
 	let m = "<Macro Macro_" + name + ">\n\tAppModuleName " + name + "\n\tUse Macro_Redirect " + name + "\n";
 	const elEnabled = has(elModule2, "enabled") ? elModule2.enabled : elModule.enabled;
@@ -138,10 +138,10 @@ function macroModule(name: string, _core_, elModule, elModule2, grantLocal: bool
 		if (has(elModule2, "addConfigBegin"))
 			m += "\t" + elModule2.addConfigBegin + "\n";
 
-		// A stopped container answers 503 quickly (no 60 s connect, no 60 s retry delay), starting.php wakes it up
+		// A stopped module (or a stopped dependency behind its proxy, minio for minios3) answers 503 quickly (no 60 s connect,
+		// no 60 s retry delay), starting.php wakes it up with its dependencies
 		const containerized = has(elModule, "container");
-		const hibernation = elModule.hibernation === true;
-		if (containerized || hibernation)
+		if (wakeable)
 			m += "\tErrorDocument 503 /_app_/starting.php?m=" + name + "\n";
 		let doDirectory = true;
 		if (has(elModule, "reverseProxy")) {
@@ -153,7 +153,7 @@ function macroModule(name: string, _core_, elModule, elModule2, grantLocal: bool
 				//IP: 10.<cloudID / 256>.<cloudID % 256>.<container.id>
 				const localhost = containerized ? "10." + Math.floor(num(_core_.info.cloudID) / 256) + "." + (num(_core_.info.cloudID) % 256) + "." + num(elModule.container.id) : "localhost";
 				if (type_ === "http") {
-					m += "\tProxyPass " + path_ + " http://" + localhost + ":" + reversePort + path2_ + (containerized || hibernation ? " connectiontimeout=2 retry=0 disablereuse=On" : "") + "\n";
+					m += "\tProxyPass " + path_ + " http://" + localhost + ":" + reversePort + path2_ + (wakeable ? " connectiontimeout=2 retry=0 disablereuse=On" : "") + "\n";
 					m += "\tProxyPassReverse " + path_ + " http://" + localhost + ":" + reversePort + path2_ + "\n";
 					if (path_ === "/")
 						doDirectory = false;
@@ -232,7 +232,8 @@ export function buildApache2Conf(_core_, modulesDefault, modules, fqdn: string[]
 		if (!has(elModule, "web"))
 			continue;
 		const elModule2 = modules?.[name];
-		m += macroModule(name, _core_, elModule, elModule2, grantLocal, elLocalRanges, fqdn);
+		const wakeable = suspendable(elModule) || suspendClosure(modulesDefault, name).some((dep) => suspendable(modulesDefault[dep]));
+		m += macroModule(name, _core_, elModule, elModule2, grantLocal, elLocalRanges, fqdn, wakeable);
 
 		const localPort = num(elModule.localPort);
 		p += "Listen " + localPort + "\n";

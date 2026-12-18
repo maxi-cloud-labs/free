@@ -12,7 +12,7 @@ SECRET=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
 rm -rf /disk/admin/modules/agendav
 mkdir -p /disk/admin/modules/agendav/var/cache /disk/admin/modules/agendav/var/log
 # AgenDAV is a CalDAV client without accounts of its own: its login is the account of the CalDAV server, Radicale
-# (setupDependencies), whose credentials are those of the autologin
+# (dependencies), whose credentials are those of the autologin
 RUSER=$(jq -r ".username" /disk/admin/modules/_config_/radicale.json)
 RPASSWD=$(jq -r ".password" /disk/admin/modules/_config_/radicale.json)
 cat > /disk/admin/modules/agendav/settings.php << EOF

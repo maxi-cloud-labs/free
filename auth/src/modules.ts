@@ -6,7 +6,7 @@ import { watch } from "chokidar";
 import { buildApache2Conf, buildApache2ConfBeforeSetup } from "./apache2";
 import { appSend, broadcast } from "./websocket";
 import { auth, initCloud } from "./auth";
-import { adminPath, frpPath, webPath, jsonRead, jsonWrite, has, num, children, printArray, localIPs } from "./common";
+import { adminPath, frpPath, webPath, jsonRead, jsonWrite, has, num, children, printArray, localIPs, suspendable, dependencies, suspendClosure } from "./common";
 
 //Define
 const PERFORMANCE = true;
@@ -32,6 +32,8 @@ const imgTokens = new Map<string, { module:string, exp:number }>();
 type ImgDownload = { child, part:string, size:number, error:string, clients:Set<any>, timer, interval };
 const imgDownloads = new Map<string, ImgDownload>();
 let idleRunning = false;
+// Last start by the check of a module kept running: a unit failing at start isn't retried every minute
+const keepTried = new Map<string, number>();
 
 //Functions
 // Serialize like the modulesMutex of the C version
@@ -269,12 +271,6 @@ export function moduleSetupDone(moduleSt) {
 	});
 }
 
-/*
-Code commented: only for prowlarr
-		// A dependency (sonarr for prowlarr) sleeps only once the module using it is stopped
-		const used = new Set(activeH.flatMap((name) => children(modulesDefault[name]?.setupDependencies)));
-		const hibernating = activeH.filter((name) => !used.has(name));
-*/
 const IDLE_SECONDS = 300;
 
 // Established TCP connections, one ss for every module: local address and port, peer ("[::ffff:a.b.c.d]:p" → "a.b.c.d" and p)
@@ -303,7 +299,7 @@ function moduleConnected(tcp: Awaited<ReturnType<typeof tcpEstablished>>, ports:
 	});
 }
 
-// The one idleness rule of hibernation and container modules: its reset isn't running, no request in its Apache2 log
+// The one idleness rule of the suspendable modules (services or container): its reset isn't running, no request in its Apache2 log
 // for IDLE_SECONDS and no established connection (to the ports of its services, or to its container). Forced: only its reset
 function moduleIdle(name: string, resets: string, connected: boolean, force: boolean): boolean {
 	// Its reset starts and uses the services for minutes (migrations, admin), before any request in its log
@@ -318,9 +314,11 @@ function moduleIdle(name: string, resets: string, connected: boolean, force: boo
 	return !connected;
 }
 
-// Stop the services of the hibernating modules and suspend the containers idle for IDLE_SECONDS: every minute
-// (modulesIdleWatch), or now on demand (try-suspend). Forced (force-suspend): all of them, idle or not, except the ones whose
-// reset runs and the noSuspend ones. One check at a time, none during a setup
+// Stop the services or suspend the container of the idle modules (IDLE_SECONDS): every minute (modulesIdleWatch), or now on
+// demand (try-suspend). Forced (force-suspend): all of them, idle or not. Never stopped: suspendNever, the user's noSuspend
+// and the DNS filter of Settings, the dependencies (closure) of a module kept running or whose reset runs. Started first:
+// those kept by the user or the DNS (services not started at boot) and a dependency stopped under a running module (a
+// systemctl start). One check at a time, none during a setup
 async function modulesSuspend(force: boolean) {
 	if (process.env.PRODUCTION !== "true" || inSetup)
 		return;
@@ -333,49 +331,74 @@ async function modulesSuspend(force: boolean) {
 	try {
 		const modulesDefault = jsonRead(modulesDefaultPath) ?? {};
 		const modules = jsonRead(modulesPath) ?? {};
-		// noSuspend: a module doing background work (federation, monitoring, consumer, ...) is never stopped or suspended when
-		// idle. Chosen by the user (_modules_.json), default of the json otherwise
-		const suspendable = (fn: (elModule) => boolean) => Object.keys(modulesDefault).filter((name) => {
-			const elModule = modulesDefault[name];
-			const noSuspend = has(modules[name], "noSuspend") ? modules[name].noSuspend : elModule?.noSuspend;
-			return fn(elModule) && noSuspend !== true;
-		});
-		// Hibernation modules with a service still active
-		const activeH = await modulesActive(suspendable((m) => m?.hibernation === true), (name) => children(modulesDefault[name]?.services));
-		// Container modules running. Scenario hardware: their fc-<module> unit runs here
+		const containerized = (name: string) => has(modulesDefault[name], "container");
+		// Running modules, suspendNever or not: a suspendNever one keeps its dependencies running
+		const namesS = Object.keys(modulesDefault).filter((name) => !containerized(name) && children(modulesDefault[name]?.services).length > 0);
+		const namesC = Object.keys(modulesDefault).filter(containerized);
+		const runningS = await modulesActive(namesS, (name) => children(modulesDefault[name]?.services));
+		// Scenario hardware: their fc-<module> unit runs here
 		// Scenario server, in the _os_ container (server_run on Firecracker, agent socket on gVisor): the units are the host's,
 		// container.sh -l asks it
-		const candidatesC = suspendable((m) => has(m, "container"));
 		const osIsContainerized = existsSync("/run/maxi-agent.sock") || /\bserver_run\b/.test(readFileSync("/proc/cmdline", "utf8"));
-		let activeC: string[] = [];
-		if (candidatesC.length > 0 && osIsContainerized) {
+		let runningC: string[] = [];
+		if (namesC.length > 0 && osIsContainerized) {
 			const running = (await capture("sudo", [CONTAINER_PATH, "-l"])).split("\n").map((l) => l.trim().split(/\s+/)).filter((c) => c[1] === "running").map((c) => c[0]);
-			activeC = candidatesC.filter((name) => running.includes(name));
-		} else if (candidatesC.length > 0)
-			activeC = await modulesActive(candidatesC, (name) => ["fc-" + name]);
-		// Nothing running: no ss, pgrep nor sudo every minute
-		if (activeH.length == 0 && activeC.length == 0)
+			runningC = namesC.filter((name) => running.includes(name));
+		} else if (namesC.length > 0)
+			runningC = await modulesActive(namesC, (name) => ["fc-" + name]);
+		const running = [...runningS, ...runningC];
+		// IP of a container: 10.<cloudID / 256>.<cloudID % 256>.<container.id>
+		// No cloud ID (as cloudNet of container.sh): no IP to check the connections, so no container is suspended
+		const _core_ = jsonRead(corePath) ?? {};
+		const cloudID = _core_?.info?.cloudID;
+		const userNoSuspend = (name: string) => modules[name]?.noSuspend === true || _core_?.dns === name;
+		const setUp = (name: string) => !has(modulesDefault[name], "setup") || modules[name]?.setupDone === true;
+		const missing = (name: string) => [...suspendClosure(modulesDefault, name), name].some((n) => suspendable(modulesDefault[n]) && setUp(n) && !running.includes(n));
+		const enabled = (name: string) => (has(modules[name], "enabled") ? modules[name].enabled : modulesDefault[name]?.enabled) === true;
+		const keep = Object.keys(modulesDefault).filter((name) => suspendable(modulesDefault[name]) && userNoSuspend(name) && setUp(name) && enabled(name));
+		const start = [...new Set([...keep, ...running])].filter((name) => missing(name) && Date.now() - (keepTried.get(name) ?? 0) > 10 * 60 * 1000);
+		let resets = start.length > 0 ? await capture("pgrep", ["-af", "/_core_/reset/"]) : "";
+		// Not during its reset (it stops and starts its services) nor during the reset of a dependency
+		for (const name of start)
+			if (![...suspendClosure(modulesDefault, name), name].some((n) => resets.includes("/_core_/reset/" + n + ".sh"))) {
+				console.log("Starting kept " + name);
+				keepTried.set(name, Date.now());
+				await moduleWake(name);
+			}
+		const candidates = running.filter((name) => suspendable(modulesDefault[name]) && !userNoSuspend(name) && (!containerized(name) || typeof cloudID === "number"));
+		// Nothing to stop: no ss nor pgrep every minute
+		if (candidates.length == 0)
 			return;
 
 		const tcp = await tcpEstablished();
-		const resets = await capture("pgrep", ["-af", "/_core_/reset/"]);
-		for (const name of activeH) {
+		if (start.length == 0)
+			resets = await capture("pgrep", ["-af", "/_core_/reset/"]);
+		const connected = (name: string) => {
+			if (containerized(name)) {
+				const ip = "10." + Math.floor(cloudID / 256) + "." + (cloudID % 256) + "." + num(modulesDefault[name]?.container?.id);
+				return tcp.some((c) => c.peer === ip);
+			}
 			const ports = children(modulesDefault[name]?.reverseProxy).map((r) => num(r?.port));
 			const services = children(modulesDefault[name]?.services).filter((u) => typeof u === "string");
-			if (moduleIdle(name, resets, moduleConnected(tcp, ports, services), force)) {
-				console.log((force ? "Stopping " : "Stopping idle ") + name);
-				await run("sudo", [HIBERNATION_PATH, "-s", name]);
-			}
+			return moduleConnected(tcp, ports, services);
+		};
+		const stop = new Set(candidates.filter((name) => moduleIdle(name, resets, connected(name), force)));
+		// Kept: the dependencies of the modules still running (seerr keeps jellyfin, langfuse clickhouse) and of a running
+		// reset (it starts them, reset.sh), to a fixpoint: a dependency kept keeps its own
+		const resetting = Object.keys(modulesDefault).filter((name) => resets.includes("/_core_/reset/" + name + ".sh"));
+		for (let changed = true; changed;) {
+			changed = false;
+			const needed = new Set([...running.filter((name) => !stop.has(name)), ...resetting].flatMap((name) => suspendClosure(modulesDefault, name)));
+			for (const name of [...stop])
+				if (needed.has(name)) {
+					stop.delete(name);
+					changed = true;
+				}
 		}
-		// IP of a container: 10.<cloudID / 256>.<cloudID % 256>.<container.id>
-		// No cloud ID (as cloudNet of container.sh): no IP to check the connections, so nothing is suspended
-		const cloudID = jsonRead(corePath)?.info?.cloudID;
-		for (const name of typeof cloudID === "number" ? activeC : []) {
-			const ip = "10." + Math.floor(cloudID / 256) + "." + (cloudID % 256) + "." + num(modulesDefault[name]?.container?.id);
-			if (moduleIdle(name, resets, tcp.some((c) => c.peer === ip), force)) {
-				console.log((force ? "Suspending " : "Suspending idle ") + name);
-				await run("sudo", [CONTAINER_PATH, "-s", name]);
-			}
+		// A module before its dependencies (a longer closure)
+		for (const name of [...stop].sort((a, b) => suspendClosure(modulesDefault, b).length - suspendClosure(modulesDefault, a).length)) {
+			console.log((force ? "Stopping " : "Stopping idle ") + name);
+			await run("sudo", [containerized(name) ? CONTAINER_PATH : HIBERNATION_PATH, "-s", name]);
 		}
 	} finally {
 		idleRunning = false;
@@ -393,10 +416,13 @@ export function modulesSuspendForce() {
 export function modulesIdleWatch() {
 	if (process.env.PRODUCTION !== "true")
 		return;
+	// Soon after the start too (after modulesSetup2Resume): the modules kept running (noSuspend, DNS filter) don't start at boot
+	setTimeout(modulesIdleCheck, 10 * 1000);
 	setInterval(modulesIdleCheck, 60 * 1000);
 }
 
-// Start or resume the container of an enabled module, asked by /_app_/starting.php on every reload
+// Start (services) or resume (container) an enabled module and the stopped modules it needs, its dependencies first, asked
+// by /_app_/starting.php on every reload, or by the idle check (kept running). Starting an active unit does nothing
 export async function moduleWake(name) {
 	if (typeof name !== "string" || !/^[0-9a-z_]+$/.test(name) || modulesWaking.has(name))
 		return;
@@ -404,20 +430,15 @@ export async function moduleWake(name) {
 	const elModule = modulesDefault[name];
 	const elModule2 = jsonRead(modulesPath)?.[name];
 	const elEnabled = has(elModule2, "enabled") ? elModule2.enabled : elModule?.enabled;
-	if ((!has(elModule, "container") && elModule?.hibernation !== true) || elEnabled !== true)
+	const wake = [...suspendClosure(modulesDefault, name), name].filter((n) => suspendable(modulesDefault[n]));
+	if (wake.length == 0 || elEnabled !== true)
 		return;
 	// Two wakes at once would recreate the tap under the VM just started
 	modulesWaking.add(name);
-	if (!imgMissing(name, elModule)) {
-/*
-Code commented: only for prowlarr
-		// Its hibernating dependencies first (sonarr for prowlarr)
-		for (const dep of children(elModule.setupDependencies))
-			if (modulesDefault[dep]?.hibernation === true)
-				await run("sudo", [HIBERNATION_PATH, "-w", dep]);
-*/
-		await run("sudo", [elModule.hibernation === true ? HIBERNATION_PATH : CONTAINER_PATH, "-w", name]);
-	}
+	if (!imgMissing(name, elModule))
+		for (const n of wake)
+			if (!imgMissing(n, modulesDefault[n]))
+				await run("sudo", [has(modulesDefault[n], "container") ? CONTAINER_PATH : HIBERNATION_PATH, "-w", n]);
 	modulesWaking.delete(name);
 }
 
@@ -553,7 +574,7 @@ async function setupLoop(counter: { i:number }, total: number, _core_, modulesDe
 	for (const [name, elModule] of Object.entries<any>(modulesDefault ?? {})) {
 		if (!has(elModule, "setup") || has(elModule, "setupPriority") != priority)
 			continue;
-		for (const dep of children(elModule.setupDependencies)) {
+		for (const dep of dependencies(elModule)) {
 			const elModuleDep = modulesDefault[dep];
 			if (has(elModuleDep, "setup") && !setupDone(modules, dep)) {
 				await setupOne(counter.i++, total, dep, has(elModuleDep, "setupRoot") ? 1 : 0, modules);

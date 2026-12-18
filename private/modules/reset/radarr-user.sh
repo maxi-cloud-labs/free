@@ -40,4 +40,19 @@ DATA="{\"path\":\"/disk/admin/modules/radarr/downloads\"}"
 response=`curl -sS -X POST "$URL/api/v3/rootfolder" -H "X-Api-Key: $APIKEY" -H "Content-Type: application/json" -d "$DATA"`
 #echo $response
 
+# Prowlarr (dependencies): this app in its applications, replaced (a new API key), the indexers synced to it
+PURL="http://localhost:9696"
+PKEY=`jq -r .apikey /disk/admin/modules/_config_/prowlarr.json`
+for I in $(seq 60); do
+	[ "$(curl -s -o /dev/null -w "%{http_code}" -H "X-Api-Key: $PKEY" $PURL/api/v1/system/status)" = "200" ] && break
+	[ $I -eq 60 ] && echo "radarr: no answer of prowlarr"
+	sleep 2
+done
+for ID in $(curl -s -H "X-Api-Key: $PKEY" $PURL/api/v1/applications | jq -r '.[] | select(.implementation == "Radarr") | .id'); do
+	curl -s -o /dev/null -X DELETE -H "X-Api-Key: $PKEY" $PURL/api/v1/applications/$ID
+done
+DATA="{ \"name\":\"Radarr\", \"implementation\":\"Radarr\", \"configContract\":\"RadarrSettings\", \"fields\":[ { \"name\":\"baseUrl\", \"value\":\"http://localhost:7878\" }, { \"name\":\"apiKey\", \"value\":\"$APIKEY\" }, { \"name\":\"syncLevel\", \"value\":\"fullSync\" } ], \"syncLevel\":\"fullSync\", \"enabled\":true }"
+curl -s -o /dev/null -w "%{http_code}" -X POST "$PURL/api/v1/applications" -H "X-Api-Key: $PKEY" -H "Content-Type: application/json" -d "$DATA" | grep -q "^20" \
+	|| echo "radarr: not added to prowlarr"
+
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 -user.sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094

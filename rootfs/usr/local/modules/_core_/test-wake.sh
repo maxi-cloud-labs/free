@@ -64,11 +64,11 @@ fi
 mkdir -p "$(dirname "$CSV")"
 [ -f "$CSV" ] || echo "date;module;type;seconds;http;state" > "$CSV"
 
-# Units of a module: fc-<module> for a container, its services for a hibernating one, none otherwise
+# Units of a module: fc-<module> for a container, its services for a suspendable one, none otherwise
 units() {
 	case "$2" in
 		container) echo "fc-$1";;
-		hibernation) jq -r --arg m "$1" '.[$m].services // [] | .[]' "$J";;
+		service) jq -r --arg m "$1" '.[$m].services // [] | .[]' "$J";;
 	esac
 }
 
@@ -92,7 +92,7 @@ sleep 5
 
 for M in $MODULES; do
 	case "$M" in *[!a-z0-9_]*) echo "Bad module $M"; continue;; esac
-	TYPE=$(jq -r --arg m "$M" '.[$m] | if .container then "container" elif .hibernation then "hibernation" else "always" end' "$J")
+	TYPE=$(jq -r --arg m "$M" '.[$m] | if .suspendNever then "always" elif .container then "container" elif (.services // []) != [] then "service" else "always" end' "$J")
 	WARM=""
 	for U in $(units "$M" "$TYPE"); do systemctl -q is-active "$U" && WARM=1; done
 	[ -n "$WARM" ] && suspend "$M" "$TYPE"

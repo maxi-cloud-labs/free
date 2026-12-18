@@ -191,7 +191,7 @@ installModule() {
 	if [ -z $1 ]; then
 		return
 	fi
-	LIST=`jq -r '.default.setupDependencies | join(" ")' $PP/modules/$1.json 2> /dev/null`
+	LIST=`jq -r '.default.dependencies // [] | join(" ")' $PP/modules/$1.json 2> /dev/null`
 	for MM in $LIST; do
 		installModule $MM
 	done

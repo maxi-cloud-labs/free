@@ -536,6 +536,7 @@ async modulesDataPrepare() {
 		value["enabled"] = modules[key]?.enabled ?? value["enabled"] ?? true;
 		value["notReady"] = modules[key]?.["setupDone"] !== true && value["setup"] === true && !this.demo ? 2 : 0;
 		value["permissions"] = modules[key]?.permissions ?? value["permissions"];
+		value["noSuspend"] = modules[key]?.noSuspend === true;
 		if (this.session.user.role == "user" && !(value["permissions"].includes("public") || value["permissions"].includes("user")))
 			return;
 		if (value["web"] !== true) {

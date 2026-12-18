@@ -61,3 +61,29 @@ export function tab(n: number): string {
 export function printArray(tabN: number, before0: string, before1: string, sub: string, el, after: string): string {
 	return children(el).map((s, i) => tab(tabN) + (i == 0 ? before0 : before1) + sub + (sub.length == 0 ? "" : ".") + s + after).join("");
 }
+
+// Something to stop or suspend when idle: services or a container, without suspendNever (always running)
+export function suspendable(elModule): boolean {
+	return elModule?.suspendNever !== true && (has(elModule, "container") || children(elModule?.services).length > 0);
+}
+
+// The modules set up before it and running while it runs
+export function dependencies(elModule): string[] {
+	return children(elModule?.dependencies).filter((d) => typeof d === "string");
+}
+
+// Its dependencies and theirs, deepest first (the start order), each once; a cycle is cut
+export function suspendClosure(modulesDefault, name: string): string[] {
+	const out: string[] = [];
+	const visit = (n: string, path: string[]) => {
+		for (const dep of dependencies(modulesDefault[n])) {
+			if (path.includes(dep) || !has(modulesDefault, dep))
+				continue;
+			visit(dep, [...path, dep]);
+			if (!out.includes(dep))
+				out.push(dep);
+		}
+	};
+	visit(name, [name]);
+	return out;
+}

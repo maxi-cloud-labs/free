@@ -72,7 +72,8 @@
 							<div class="flex justify-center"><input type="checkbox" [(ngModel)]="card['bUser']" [disabled]="card['dUser']" (change)="updatePerm(card)" class="form-checkbox h-4 w-4 shrink-0 accent-white" [class]="card['dUser'] ? 'invisible' : ''"></div>
 						</td>
 						<td class="px-3 sm:px-6 py-4 whitespace-nowrap">
-							<div class="flex justify-center"><input type="checkbox" [(ngModel)]="card['bNoSuspend']" (change)="updatePerm(card)" class="form-checkbox h-4 w-4 shrink-0 accent-white" [class]="card['suspendable'] ? '' : 'invisible'"></div>
+							<div *ngIf="card['dnsKept']" class="flex justify-center"><input type="checkbox" checked disabled [title]="L('Used as DNS filter (Settings)')" class="form-checkbox h-4 w-4 shrink-0 accent-white" [class]="card['suspendable'] ? '' : 'invisible'"></div>
+							<div *ngIf="!card['dnsKept']" class="flex justify-center"><input type="checkbox" [(ngModel)]="card['bNoSuspend']" (change)="updatePerm(card)" class="form-checkbox h-4 w-4 shrink-0 accent-white" [class]="card['suspendable'] ? '' : 'invisible'"></div>
 						</td>
 					</tr>
 				</tbody>

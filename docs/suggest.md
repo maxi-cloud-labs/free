@@ -71,16 +71,17 @@ Each module is described by an exhaustive json config file. All the top-level pr
 			"storage": "The storage size of the disk of the container",
 			"run": "The run command executed when the container starts",
 		},
+		"dependencies": [
+			"The modules set up before the module (setup, install) and running while it runs: started before it by a wake or a reset, not suspended while it runs (better-auth computes the reverse). A module with neither services, container nor reverseProxy can't wake them: they have to be suspendNever."
+		],
 		"enabled": "A boolean to indicate if the module web interface is enabled or not.",
 		"enabledUnalterable": "A boolean to indicate if the user cannot disable the module.",
 		"frameable": "A boolean if the app can be iframed.",
 		"followSymLinks": "A boolean to indicate if Apache2 FollowSymLinks directive should be added or removed.",
-		"hibernation": "A boolean to indicate if the module is hibernating to save RAM: its services are stopped after 5 minutes without request or connection (checked every minute by better-auth, modulesIdleWatch) and started again by the 503 of Apache2 (starting.php, wake). Never for a critical module (a module listed in the setupDependencies of another one: databases, redis...). Note that hibernation and container are exclusive of each other.",
 		"homepage": "The path appended to the module URL when opening it, for instance '/login'.",
 		"indexes": "A boolean if Apache2 Indexes directive should be added or removed.",
 		"localPort": "The local port of the Apache2 module virtual host, unique among all modules (9400 and above).",
 		"multiViews": "A boolean if Apache2 MultiViews directive should be added or removed.",
-		"noSuspend": "A boolean to indicate if suspension for hibernation and container is denied by user (not recommended).",
 		"path": "The DocumentRoot of the Apache2 module virtual host (default: /usr/local/modules/module).",
 		"permissions": [
 			"The permissions of the module ('user', 'public' or 'hardware')."
@@ -100,12 +101,10 @@ Each module is described by an exhaustive json config file. All the top-level pr
 		"services": [
 			"The systemd service names of the module."
 		],
-		"setup": "A boolean to indicate if the module needs setup. It requires reset/module.sh and setupDependencies.",
-		"setupDependencies": [
-			"The modules that must be set up before the module itself."
-		],
+		"setup": "A boolean to indicate if the module needs setup. It requires reset/module.sh and dependencies.",
 		"setupPriority": "A boolean to set up the module before all the other modules.",
-		"setupRoot": "A boolean if the setup should be run with root privileges."
+		"setupRoot": "A boolean if the setup should be run with root privileges.",
+		"suspendNever": "Optional, true for a module always running (postfix, mysql...). Otherwise its services are stopped (or its container suspended) after 5 minutes without request or connection and no running module depending on it, checked every minute by better-auth, started again by the 503 of Apache2 (starting.php, wake) or with a module depending on it, not started at boot. The user can keep it running (noSuspend, Controls or app page), the DNS filter of Settings is kept running."
 	}
 }
 ```

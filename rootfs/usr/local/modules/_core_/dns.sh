@@ -1,7 +1,8 @@
 #!/bin/sh
 # dns.sh [none|adguardhome|pihole]: the DNS filter answering on <LAN IP>:53 (Settings > Connectivity, reset.sh -n).
 # Without argument, the choice saved in _core_.json (dns), as the resets of both modules call it.
-# One module at a time on port 53; the other one is moved to localhost only (AdGuard Home 127.0.0.1:5335, Pi-hole lo:5336).
+# One module at a time on port 53; the other one is moved to localhost only (AdGuard Home 127.0.0.1:5335, Pi-hole lo:5336)
+# and not started: suspended when idle as any module, the chosen one is kept running by better-auth (as a noSuspend).
 # The board keeps its own resolver (postfix and rspamd lookups don't depend on a filter)
 
 helper() {
@@ -39,10 +40,13 @@ if [ "$DNS" != "none" ] && [ -z "$IP" ]; then
 	exit 1
 fi
 
-# adguard host port: the dns section of AdGuardHome.yaml (rewritten by AdGuard Home at its stop: edited while stopped)
+# adguard host port [start]: the dns section of AdGuardHome.yaml (rewritten by AdGuard Home at its stop: edited while
+# stopped), started again if chosen or running
 adguard() {
 	Y=/disk/admin/modules/adguardhome/AdGuardHome.yaml
 	[ -f $Y ] || return 0
+	ACTIVE=$3
+	systemctl -q is-active adguardhome.service && ACTIVE=1
 	systemctl stop adguardhome.service
 	awk -v host="$1" -v port="$2" '
 		/^[^ ]/ { dns = ($0 ~ /^dns:/) }
@@ -52,26 +56,31 @@ adguard() {
 		dns && /^  port: / { print "  port: " port; next }
 		{ print }' $Y > $Y.new && cat $Y.new > $Y
 	rm -f $Y.new
-	systemctl start adguardhome.service
+	[ -n "$ACTIVE" ] && systemctl start adguardhome.service
 }
 
-# pihole interface port: pihole.toml by its own command, BIND mode (bound to the addresses of this interface only)
+# pihole interface port [start]: pihole.toml by its own command, BIND mode (bound to the addresses of this interface only),
+# restarted if chosen or running
 pihole() {
 	[ -f /etc/pihole/pihole.toml ] || return 0
 	pihole-FTL --config dns.listeningMode BIND > /dev/null
 	pihole-FTL --config dns.interface "$1" > /dev/null
 	pihole-FTL --config dns.port "$2" > /dev/null
-	systemctl restart pihole-FTL.service
+	if [ -n "$3" ]; then
+		systemctl restart pihole-FTL.service
+	else
+		systemctl try-restart pihole-FTL.service
+	fi
 }
 
 # The other one first: port 53 free
 case "$DNS" in
 	adguardhome)
 		pihole lo 5336
-		adguard "$IP" 53;;
+		adguard "$IP" 53 1;;
 	pihole)
 		adguard 127.0.0.1 5335
-		pihole "$DEV" 53;;
+		pihole "$DEV" 53 1;;
 	none)
 		adguard 127.0.0.1 5335
 		pihole lo 5336;;

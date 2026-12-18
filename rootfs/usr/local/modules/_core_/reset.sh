@@ -89,7 +89,7 @@ case "$NAME" in
 	""|*[!a-z0-9_-]*) echo "Invalid name"; exit 1;;
 esac
 if [ $DEPENDENCIES = 1 ]; then
-	LIST2=`jq -r ".\"$NAME\".setupDependencies | join(\" \")" $PP/web/assets/modulesdefault.json 2> /dev/null`
+	LIST2=`jq -r ".\"$NAME\".dependencies // [] | join(\" \")" $PP/web/assets/modulesdefault.json 2> /dev/null`
 	for tt in $LIST2; do
 		ALREADYDONE=`jq -r ".\"$tt\".setupDone" /disk/admin/modules/_config_/_modules_.json 2> /dev/null`
 		if [ "$ALREADYDONE" != "true" ]; then
@@ -111,6 +111,15 @@ resetModule() {
 if [ ! -f "$PP/reset/$NAME.sh" ]; then
 	echo "#Doing nothing for $NAME##################"
 else
+	# The modules it needs (dependencies), stopped since the boot or idle: started first, as by a wake. better-auth keeps
+	# them running while this reset runs
+	for DEP in $("$PP/hibernation.sh" -d "$NAME"); do
+		if jq -e --arg m "$DEP" '.[$m].container' "$PP/web/assets/modulesdefault.json" > /dev/null; then
+			"$PP/container.sh" -w "$DEP"
+		else
+			"$PP/hibernation.sh" -w "$DEP"
+		fi
+	done
 	CSV=/var/log/_core_/reset.csv
 	START=$(date +%s)
 	if [ -f "$CSV" ]; then
@@ -121,9 +130,10 @@ else
 		resetModule
 	fi
 	RET=$?
-	HIBERNATION=$(jq -r --arg m "$NAME" '.[$m].hibernation == true' "$PP/web/assets/modulesdefault.json")
-	# Service(s) of a hibernation module shouldn't start at boot
-	if [ "$HIBERNATION" = "true" ]; then
+	NEVER=$(jq -r --arg m "$NAME" '.[$m].suspendNever // false' "$PP/web/assets/modulesdefault.json")
+	# Service(s) of a module suspended when idle (no suspendNever) don't start at boot: woken by its first request, by a
+	# module that needs it, or started by better-auth (the user's noSuspend, the DNS filter)
+	if [ "$NEVER" != "true" ]; then
 		for SV in $(jq -r --arg m "$NAME" '.[$m].services // [] | .[]' "$PP/web/assets/modulesdefault.json"); do
 			systemctl disable -q "$SV.service"
 		done
@@ -149,9 +159,9 @@ else
 		VERSION=$(jq -r --arg m "$NAME" '.[$m].version // ""' "$PP/web/assets/modulesmeta.json")
 		echo "$(date -Iseconds);$NAME;$VERSION;$DURATION;$RET;$MEM;$ACTIVE/$TOTAL;$ERRORS" >> "$CSV"
 	fi
-	# Only from setup2 (-S) for a hibernation module, once its http ports answer (180 s at most): stopped while starting,
+	# Only from setup2 (-S) for an idle module, once its http ports answer (180 s at most): stopped while starting,
 	# an app exits in error (OnFailure notification), ignores SIGTERM until the 90 s timeout or leaves a half migrated database
-	if [ $SETUP = 1 ] && [ "$HIBERNATION" = "true" ]; then
+	if [ $SETUP = 1 ] && [ "$NEVER" != "true" ]; then
 		PORTS=$(jq -r --arg m "$NAME" '.[$m].reverseProxy // [] | map(select(.type == "http")) | .[].port' "$PP/web/assets/modulesdefault.json" | sort -u)
 		I=0
 		while [ $I -lt 180 ]; do
@@ -172,19 +182,3 @@ else
 	fi
 	exit $RET
 fi
-
-#Two pieces of code left on the side for prowlarr:
-
-# Wake-up dependencies that hibernate
-#HDEPS=$(jq -r --arg m "$NAME" '. as $all | .[$m].setupDependencies // [] | .[] | select($all[.].hibernation == true)' "$PP/web/assets/modulesdefault.json")
-#for DEP in $HDEPS; do
-#	"$PP/hibernation.sh" -w "$DEP"
-#done
-
-#During setup2, hibernates the dependencies that hibernate
-#if [ $SETUP = 1 ]; then
-#	HDEPS=$(jq -r --arg m "$NAME" '. as $all | .[$m].setupDependencies // [] | .[] | select($all[.].hibernation == true)' "$PP/web/assets/modulesdefault.json")
-#	for DEP in $HDEPS; do
-#		"$PP/hibernation.sh" -s "$DEP"
-#	done
-#fi

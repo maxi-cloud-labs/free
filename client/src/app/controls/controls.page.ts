@@ -222,9 +222,11 @@ async getData(force = false) {
 				value["bLocal"] ||= value["permissions"][i] == "local";
 				value["bHardware"] ||= value["permissions"][i] == "hardware";
 			}
-			// Hibernation (stopped) or container (suspended) when idle, unless noSuspend: a module doing background work
-			value["suspendable"] = value["hibernation"] === true || value["container"] !== undefined;
-			value["bNoSuspend"] = this.modules[key]?.noSuspend ?? value["noSuspend"] ?? false;
+			// Services stopped or container suspended when idle (no suspendNever), unless the user's noSuspend (background work)
+			// or the DNS filter of Settings (kept running by better-auth)
+			value["suspendable"] = value["suspendNever"] !== true && (value["container"] !== undefined || (value["services"]?.length ?? 0) > 0);
+			value["bNoSuspend"] = this.modules[key]?.noSuspend ?? false;
+			value["dnsKept"] = this.global.session?._core_?.dns === key;
 			value["hits"] = this.stats?.[key]?.hits ?? 0;
 			this.cards.push(value);
 			this.updatePerm_(value);

@@ -5,8 +5,8 @@ echo "*******************************************************"
 echo "Usage for helper [-a -h -l -L -s -S] [action]"
 echo "a:	Refresh Apache2"
 echo "h:	Print this usage and exit"
-echo "l:	List web modules with service running"
-echo "L:	List all web modules"
+echo "l:	List modules with service running"
+echo "L:	List all modules"
 echo "s:	Suspend any idle module"
 echo "S:	Force suspend all possible modules"
 echo "z:	Start setup2"
@@ -47,11 +47,17 @@ if [ -n "$1" ]; then
 fi
 
 if [ "$ACTION" = "list" -o "$ACTION" = "list-all" ]; then
-	printf "%-20s %-12s %-8s %8s\n" "Name" "Type" "State" "RSS(MB)"
+	printf "%-20s %-4s %-10s %-14s %-8s %8s\n" "Name" "Web" "Type" "Suspend_when" "State" "RSS(MB)"
 	TOTAL=0
 	J=/usr/local/modules/_core_/web/assets/modulesdefault.json
-	for M in $(jq -r 'to_entries[] | select(.value.web == true) | .key' "$J"); do
-		TYPE=$(jq -r --arg m "$M" '.[$m] | if .container then "container" elif .hibernation then "hibernation" else "" end' "$J")
+	# Kept running (never*): the user's noSuspend, the DNS filter of Settings
+	USERMODULES=$(cat /disk/admin/modules/_config_/_modules_.json 2> /dev/null || echo "{}")
+	DNS=$(jq -r '.dns // "none"' /disk/admin/modules/_config_/_core_.json 2> /dev/null)
+	for M in $(jq -r 'keys[]' "$J"); do
+		WEB=$(jq -r --arg m "$M" 'if .[$m].web == true then "web" else "" end' "$J")
+		TYPE=$(jq -r --arg m "$M" '.[$m] | if .container then "container" elif (.services // []) != [] then "service" else "" end' "$J")
+		SUSPEND=$(jq -r --arg m "$M" --argjson u "$USERMODULES" --arg d "$DNS" 'if .[$m].suspendNever then "never" elif $u[$m].noSuspend == true or $m == $d then "never*" else "idle" end' "$J")
+		[ -z "$TYPE" ] && [ "$SUSPEND" != "never" ] && SUSPEND=""
 		# Containers run as unit fc-<module>; otherwise check the module's own services
 		if [ "$TYPE" = "container" ]; then UNITS="fc-$M"; else UNITS=$(jq -r --arg m "$M" '.[$m].services // [] | .[]' "$J"); fi
 		STATE="-"
@@ -61,10 +67,10 @@ if [ "$ACTION" = "list" -o "$ACTION" = "list-all" ]; then
 		TOTAL=$((TOTAL + MB))
 		[ "$MB" = 0 ] && MB="-"
 		if [ $ACTION = "list-all" -o $STATE = "running" ]; then
-			printf "%-20s %-12s %-8s %8s\n" "$M" "$TYPE" "$STATE" "$MB"
+			printf "%-20s %-4s %-10s %-14s %-8s %8s\n" "$M" "$WEB" "$TYPE" "$SUSPEND" "$STATE" "$MB"
 		fi
 	done
-	printf "%-20s %-12s %-8s %8s\n" "Total" "" "" "$TOTAL"
+	printf "%-20s %-4s %-10s %-14s %-8s %8s\n" "Total" "" "" "" "" "$TOTAL"
 elif [ "$ACTION" != "nothing" ]; then
 	echo "{\"a\":\"$ACTION\"}" | websocat -1 ws://localhost:8094
 fi

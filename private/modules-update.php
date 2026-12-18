@@ -73,7 +73,7 @@ $modulesInstall = array();
 $modulesSetup = array();
 $modulesReset = array();
 $modulesSeparateSquashfs = array();
-$modulesHibernation = array();
+$modulesSuspend = array("never" => array(), "idle" => array());
 $modulesContainer = array();
 $modulesInstallMethod = array();
 $errorMsg = array();
@@ -98,7 +98,7 @@ foreach ($files as $file) {
 		$errorMsg[] = sprintf("ERROR: poster: %s\n", $name);
 	if (isset($module["default"]["setup"]) && !file_exists($modulesPath . "/reset/" . $name . ".sh"))
 		$errorMsg[] = sprintf("ERROR: reset: %s\n", $name);
-	if (isset($module["default"]["setup"]) && !isset($module["default"]["setupDependencies"]))
+	if (isset($module["default"]["setup"]) && !isset($module["default"]["dependencies"]))
 		$errorMsg[] = sprintf("ERROR: setup: %s\n", $name);
 	// The version names the image /disk/fs/img/<name>-<version>.img (firmware.sh, img.sh, container.sh, better-auth): file-name safe
 	if (!preg_match("/^[A-Za-z0-9._+-]*$/", $module["version"] ?? ""))
@@ -111,19 +111,23 @@ foreach ($files as $file) {
 		array_push($modulesReset, $name);
 	if (isset($module["default"]["separateSquashfs"]))
 		array_push($modulesSeparateSquashfs, $name);
-	if (isset($module["default"]["hibernation"]))
-		array_push($modulesHibernation, $name);
+	// suspendNever: always running, otherwise stopped (services) or suspended (container) when idle
+	if (isset($module["default"]["suspendNever"]) && $module["default"]["suspendNever"] !== true)
+		$errorMsg[] = sprintf("ERROR: suspendNever (true only): %s\n", $name);
+	else if (isset($module["default"]["services"]) || isset($module["default"]["container"]) || isset($module["default"]["suspendNever"]))
+		array_push($modulesSuspend[isset($module["default"]["suspendNever"]) ? "never" : "idle"], $name);
+	foreach (array("hibernation", "suspend", "setupDependencies") as $k)
+		if (isset($module["default"][$k]))
+			$errorMsg[] = sprintf("ERROR: %s is removed (suspendNever, dependencies): %s\n", $k, $name);
 	if (isset($module["default"]["container"]))
 		array_push($modulesContainer, $name);
 	if (isset($module["default"]["services"]) && !file_exists($modulesPath . "/reset/" . $name . ".sh")) {
 		if ($name != "_core_" && $name != "frp" && $name != "betterauthstudio" && $name != "webssh2")
 		$errorMsg[] = sprintf("ERROR: service/reset: %s\n", $name);
 	}
-	if (isset($module["default"]["hibernation"]) && !isset($module["default"]["services"]))
-		$errorMsg[] = sprintf("ERROR: hibernation: %s\n", $name);
 	if (isset($module["default"]["separateSquashfs"])) {
 		$ok = 0;
-		if (isset($module["default"]["container"]) || isset($module["default"]["hibernation"]))
+		if (isset($module["default"]["container"]))
 			$ok = 1;
 		else if (isset($module["default"]["services"]) && file_exists($modulesPath . "/reset/" . $name . ".sh"))
 			$ok = 1;
@@ -159,10 +163,8 @@ foreach ($files as $file) {
 			$module["githubLanguage"] = $cacheGithub[$name]["githubLanguage"];
 		}
 	$modulesDefault[$name] = $module["default"];
-	if ($noContainer && isset($modulesDefault[$name]["services"]) && isset($modulesDefault[$name]["container"])) {
+	if ($noContainer && isset($modulesDefault[$name]["services"]) && isset($modulesDefault[$name]["container"]))
 		unset($modulesDefault[$name]["container"]);
-		$modulesDefault[$name]["hibernation"] = true;
-	}
 	if ($module["web"] == true)
 		$modulesDefault[$name]["web"] = true;
 	foreach($module["keywords"] as $k)
@@ -175,9 +177,21 @@ foreach ($files as $file) {
 	$modulesMarkdown[$count] = str_replace("0.0k", "", $modulesMarkdown[$count]);
 	$count++;
 }
+// dependencies (set up before it, running while it runs): existing modules. A module with neither services, container nor
+// proxy (PHP served by Apache2, wordpress) gets no 503 so it can't wake what it needs (mysql): its dependencies have to be never
+$suspendable = function($d) {
+	return !isset($d["suspendNever"]) && (isset($d["container"]) || !empty($d["services"]));
+};
+foreach ($modulesDefault as $name => $d) {
+	foreach ($d["dependencies"] ?? array() as $dep)
+		if (!isset($modulesDefault[$dep]))
+			$errorMsg[] = sprintf("ERROR: dependencies: %s %s\n", $name, $dep);
+		else if (empty($d["services"]) && !isset($d["container"]) && !isset($d["reverseProxy"]) && $suspendable($modulesDefault[$dep]))
+			$errorMsg[] = sprintf("ERROR: dependencies: %s can't wake %s (suspendNever)\n", $name, $dep);
+}
 if ($refreshGithub)
 	cacheGithubSerialize(__DIR__ . "/../build/github.csv", $cacheGithub);
-printf("\nSTATS: Install (%d), Setup (%d), Reset (%d), SeparateSquashfs (%d), Hibernation (%d), Container (%d), Total (%d, %d ⭐)\n", count($modulesInstall), count($modulesSetup), count($modulesReset), count($modulesSeparateSquashfs), count($modulesHibernation), count($modulesContainer), $count, $starsTotal);
+printf("\nSTATS: Install (%d), Setup (%d), Reset (%d), SeparateSquashfs (%d), Container (%d), Never (%d), Idle (%d), Total (%d, %d ⭐)\n", count($modulesInstall), count($modulesSetup), count($modulesReset), count($modulesSeparateSquashfs), count($modulesContainer), count($modulesSuspend["never"]), count($modulesSuspend["idle"]), $count, $starsTotal);
 ksort($modulesInstallMethod);
 $showInstallMethod = false;
 if ($showInstallMethod) {
@@ -187,7 +201,7 @@ if ($showInstallMethod) {
 	printf("###########################\n");
 }
 if ($noContainer)
-	printf("WARNING: container modules hibernate instead (QA/debug only)\n");
+	printf("WARNING: container modules run as services instead (QA/debug only)\n");
 store(__DIR__ . "/../client/src/assets/modulesmeta.json", $modulesMeta);
 store(__DIR__ . "/../client/src/assets/modulesdefault.json", $modulesDefault);
 ksort($modulesTranslationTitle);

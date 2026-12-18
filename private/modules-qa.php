@@ -37,7 +37,7 @@ $out[$module] = array();
 $out[$module]["test"] = "test";
 $out[$module]["homepage"] = "homepage";
 $out[$module]["wake (state)"] = "wake (state)";
-$out[$module]["hibernation"] = "hibernation";
+$out[$module]["suspend"] = "suspend";
 $out[$module]["container"] = "container";
 $out[$module]["setup (s)"] = "setup (s)";
 $out[$module]["wake (s)"] = "wake (s)";
@@ -53,7 +53,7 @@ foreach ($files as $file) {
 		$out[$module]["test"] = "";
 		$out[$module]["homepage"] = isset($data["default"]["homepage"]) ? $data["default"]["homepage"] : "";
 		$out[$module]["wake (state)"] = $wake[$module]["state"] ?? "";
-		$out[$module]["hibernation"] = isset($data["default"]["hibernation"]) ? 1 : "";
+		$out[$module]["suspend"] = isset($data["default"]["suspendNever"]) ? "never" : "idle";
 		$out[$module]["container"] = isset($data["default"]["container"]) ? 1 : "";
 		$out[$module]["setup (s)"] = $reset[$module]["duration"] ?? "";
 		$out[$module]["wake (s)"] = $wake[$module]["duration"] ?? "";
