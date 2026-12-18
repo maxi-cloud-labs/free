@@ -1,15 +1,39 @@
 #!/bin/sh
 
 . "$(dirname "$0")/../../modules-install-helper.sh"
+PATCH="$(dirname "$0")/../../firecracker-gicv2.patch"
 
-apt-get install -y flex bison bc
+apt-get install -y flex bison bc git musl-tools libseccomp-dev
 
 cd /home/ai/build
-WGET https://github.com/firecracker-microvm/firecracker/releases/download/v1.18.0/firecracker-v1.18.0-aarch64.tgz
-tar -xpf firecracker-*.tgz
-mkdir /usr/local/modules/firecracker
-mv release-*/firecracker*aarch64 /usr/local/modules/firecracker/firecracker
-mv release-*/jailer*aarch64 /usr/local/modules/firecracker/jailer
+WGET https://github.com/firecracker-microvm/firecracker/releases/download/v1.19.0/firecracker-v1.19.0-aarch64.tgz
+tar -xpf firecracker-v1.19.0-aarch64.tgz
+mkdir -p /usr/local/modules/firecracker
+mv release-v1.19.0-aarch64/jailer-v1.19.0-aarch64 /usr/local/modules/firecracker/jailer
+
+# Firecracker built with the GICv2 fix (Pi5): without it, a restored VM never gets its timer interrupt again (sleeps and
+# timeouts hang). Upstream PR #6300 (open), on top of v1.19.0 (has #6301, the vCPU number shifted twice: 2 vCPUs)
+# Static musl binary as the release. Toolchain in the build folder (rustup), not in the image
+cd /home/ai/build
+export RUSTUP_HOME=/home/ai/build/rustup CARGO_HOME=/home/ai/build/cargo
+WGET https://sh.rustup.rs rustup.sh
+RUSTUP_INIT_SKIP_PATH_CHECK=yes sh rustup.sh -y --no-modify-path --profile minimal --default-toolchain 1.97.0
+"$CARGO_HOME/bin/rustup" target add aarch64-unknown-linux-musl
+"$CARGO_HOME/bin/rustup" component add rustfmt
+# A copy of the cached tree: the patch is applied once to a fresh tree
+CLONE firecracker-microvm/firecracker v1.19.0 firecracker-v1.19.0
+rm -rf firecracker-src
+cp -a "${CLONEDIR:-/home/ai/build/cache/clone}/firecracker-v1.19.0" firecracker-src
+cd firecracker-src
+git apply "$PATCH"
+# musl-gcc has no kernel headers: those of the system
+mkdir -p kernel-headers
+ln -sfn /usr/include/linux kernel-headers/linux
+ln -sfn /usr/include/asm-generic kernel-headers/asm-generic
+ln -sfn /usr/include/aarch64-linux-gnu/asm kernel-headers/asm
+CC_aarch64_unknown_linux_musl=musl-gcc CFLAGS_aarch64_unknown_linux_musl="-I$(pwd)/kernel-headers" \
+	"$CARGO_HOME/bin/cargo" build --release --target aarch64-unknown-linux-musl -p firecracker
+cp build/cargo_target/aarch64-unknown-linux-musl/release/firecracker /usr/local/modules/firecracker/firecracker
 
 cd /home/ai/build
 WGET https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.54.tar.xz
@@ -301,9 +325,11 @@ if [ "$1" = "systemd" ]; then
 elif [ "$#" -gt 0 ]; then
 	CONTAINER_RUN=$(printf '%s' "$1" | base64 -d)
 	# PID 1 of the VM: run the app in background (eval of "cmd &" execs it, so APP is the app itself, not a subshell)
-	# A connection to vsock port 1 (container.sh -p) sends SIGTERM to every process but PID 1
+	# A connection to vsock port 1 (container.sh -p) sends SIGTERM to every process but PID 1, SIGKILL 20 s later to an app
+	# still there (one ignoring SIGTERM), before the 30 s of container.sh that would skip the sync.
+	# The handler survives SIGTERM (trap true: socat parses quotes and colons), the one socat passes to its child as it exits
 	# Once the app has exited: sync the disk, then exit, the kernel panics and reboots, which ends Firecracker
-	exec switch_root /mnt/final /bin/sh -c 'eval "$1 &"; APP=$!; socat VSOCK-LISTEN:1 SYSTEM:"kill -TERM -1" & wait $APP; kill -KILL -1; sync' sh "$CONTAINER_RUN"
+	exec switch_root /mnt/final /bin/sh -c 'eval "$1 &"; APP=$!; socat VSOCK-LISTEN:1 SYSTEM:"trap true TERM; kill -TERM -1; sleep 20; kill -KILL -1" & wait $APP; kill -KILL -1; sync' sh "$CONTAINER_RUN"
 else
 	exec switch_root /mnt/final /sbin/agetty --autologin root --noclear console linux
 fi

@@ -3,7 +3,7 @@
 	"name": "Firecracker",
 	"title": "Micro VM",
 	"category": "Server",
-	"version": "v1.18.0",
+	"version": "v1.19.0",
 	"installMethod": "download",
 	"web": false,
 	"database": "",
