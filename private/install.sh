@@ -49,9 +49,9 @@ echo "Current directory is now `pwd`"
 PP=`pwd`
 
 echo "################################"
-echo "Start install"
+echo "Install: Start"
+echo "Install: `date`"
 echo "################################"
-date
 DATESTART=`date +%s`
 
 #Begin first install specific
@@ -246,7 +246,7 @@ installModule() {
 
 installModulesByType() {
 	echo "################################"
-	echo "Install:Type $1"
+	echo "Install: Type $1"
 	echo "################################"
 	for NAME in $INSTALL_LIST; do
 		TYPE=`jq -r .installMethod $PP/modules/$NAME`
@@ -263,7 +263,7 @@ installModulesList() {
 }
 
 echo "################################"
-echo "Install:Modules Early"
+echo "Install: Modules Early"
 echo "################################"
 # pcpp: needed by the build of _core_
 installModulesList "mysql postfix python node pcpp"
@@ -303,7 +303,7 @@ installModulesByType "pip"
 installModulesByType "clone"
 
 echo "################################"
-echo "Install:Catch all"
+echo "Install: Catch all"
 echo "################################"
 for NAME in $INSTALL_LIST; do
 	TYPE=`jq -r .installMethod $PP/modules/$NAME`
@@ -391,11 +391,12 @@ journalctl --vacuum-time=1s
 fi
 
 echo "################################"
-echo "Finish install"
+echo "Install: Finish"
+echo "Install: `date`"
 echo "################################"
 sync
 sync
 date
 DATEFINISH=`date +%s`
 DELTA=$((DATEFINISH - DATESTART))
-echo "Duration: $((DELTA / 3600))h $(((DELTA % 3600) / 60))m $((DELTA % 60))s"
+echo "Install: Duration $((DELTA / 3600))h $(((DELTA % 3600) / 60))m $((DELTA % 60))s"
