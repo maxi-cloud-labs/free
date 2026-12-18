@@ -38,7 +38,7 @@ hoverDevice = window.matchMedia("(hover: hover)").matches;
 cards = this.global.modulesData;
 filteredCards;
 filteredGithubStars;
-sortProperty: string = "title";
+sortProperty: string = "module";
 sortDirection = { module:"asc", name:"asc", title:"asc", category:"asc" };
 category: string = "All";
 presentation: string = "cards";

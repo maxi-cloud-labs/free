@@ -650,6 +650,14 @@ async statsPolling() {
 	this.refreshUI.next("onlySidebar");
 }
 
+async statsRss() {
+	try {
+		return await this.httpClient.get("/_app_/auth/stats-rss", {headers:{"content-type": "application/json"}}).toPromise();
+	} catch (e) {
+		return [];
+	}
+}
+
 statsPeriodChange(incDir) {
 	if (incDir > 0) {
 		if (this.statsPeriod >= 10)

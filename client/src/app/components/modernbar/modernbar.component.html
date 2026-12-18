@@ -12,7 +12,7 @@
 				</button>
 			</div>
 		</div>
-		<nav class="flex-1 py-6 px-3 space-y-1 min-h-0 overflow-y-auto overscroll-contain">
+		<nav class="flex-1 py-6 px-3 space-y-1 min-h-0 overflow-y-auto overscroll-contain scrollbar-thin scrollbar-track-transparent scrollbar-thumb-white/20 hover:scrollbar-thumb-white/35">
 			<div class="px-3 text-xs font-semibold text-white/60 tracking-wider">{{LG("APP")}}</div>
 			<a routerLink="/" (click)="global.openHome()" title="Home" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/85 group cursor-pointer">
 					<ion-icon name="apps-outline" class="h-5 w-5"></ion-icon>
@@ -28,7 +28,7 @@
 					{{LG("No tagged app")}}
 			</div>
 			<div class="ml-2 flex flex-col rounded-lg border-1 border-white/10" [class]="global.settings.tags.length > 0 ? '' : 'hidden'">
-				<div class="overflow-y-auto max-h-50">
+				<div class="max-h-50 overflow-y-auto overscroll-contain scrollbar-thin scrollbar-track-transparent scrollbar-thumb-white/20 hover:scrollbar-thumb-white/35">
 					<a  *ngFor="let card of cards; let dd = index;" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/85 group" [href]="card.link" (click)="global.openModuleClick($event, card.module)" target="_blank" rel="noopener">
 						<img class="w-5 h-5 shrink-0 object-contain" [src]="'assets/modulesicons/' + card.module + '.png'" alt="">
 						<span>{{card["title"]}}</span>
@@ -128,7 +128,7 @@
 						<div class="h-1 shrink-0 rounded-full" [class]="global.colorPercent(global.statsData?.mem?.used * 100 / global.statsData?.mem?.total)" [style.width.%]="(global.statsData?.mem?.used * 100 / global.statsData?.mem?.total)?.toFixed(0)"></div>
 					</div>
 					<!-- RSS per module begin -->
-					<div *ngIf="showRss" class="mt-2 max-h-48 overflow-y-auto text-xs text-white/60">
+					<div *ngIf="showRss" class="mt-2 text-xs text-white/60">
 						<div *ngIf="rssList === null" class="py-0.5">{{LG("Loading...")}}</div>
 						<div *ngIf="rssList?.length === 0" class="py-0.5">{{LG("No running module")}}</div>
 						<div *ngFor="let r of rssList" class="flex items-center justify-between py-0.5">
@@ -233,7 +233,7 @@
 		</button>
 		<ng-container *ngIf="showMenuCategories">
 			<div class="fixed inset-0 z-40" (click)="showMenuCategories = false"></div>
-			<nav class="absolute top-full z-50 flex max-h-[85dvh] flex-col gap-3 overflow-y-auto rounded-2xl border-1 border-white/50 bg-modernsecond p-3 text-white shadow-2xl sm:left-auto sm:w-96">
+			<nav class="absolute top-full z-50 flex flex-col gap-3 rounded-2xl border-1 border-white/50 bg-modernsecond p-3 text-white shadow-2xl sm:left-auto sm:w-96">
 				<div class="flex flex-col">
 					<a routerLink="/" class="hover:bg-modernthird px-4 py-3" [class]="categoriesTitle == '' ? 'bg-modernthird' : ''">
 						<div class="flex items-center gap-2">
@@ -268,7 +268,7 @@
 		<ion-icon name="search-outline" class="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white"></ion-icon>
 		<ng-container *ngIf="searchTerm">
 			<div class="fixed inset-0 z-40" (click)="searchTerm = ''; searchCards()"></div>
-			<div class="absolute -right-0 top-full mt-2 z-50 w-full max-h-[50dvh] rounded-xl bg-slate-950/95 backdrop-blur-md border-1 border-white/50 shadow-2xl text-white overflow-y-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-white/20 hover:scrollbar-thumb-white/35">
+			<div class="absolute -right-0 top-full mt-2 z-50 w-full max-h-[50dvh] rounded-xl bg-slate-950/95 backdrop-blur-md border-1 border-white/50 shadow-2xl text-white overflow-y-auto overscroll-contain scrollbar-thin scrollbar-track-transparent scrollbar-thumb-white/20 hover:scrollbar-thumb-white/35">
 				<ul class="p-2">
 					<li *ngFor="let card of searchedCards">
 						<a class="group flex items-center gap-3 rounded-xl p-2 hover:bg-white/10 focus-visible:bg-white/10 transition-colors cursor-pointer" routerLink="/app" [queryParams]="{ name:card.module }">
@@ -304,7 +304,7 @@
 			</button>
 			@if (showUserMenu) {
 			<div class="fixed inset-0 z-40" (click)="showUserMenu = false"></div>
-			<div class="absolute bg-modernsecond right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] max-h-[75dvh] overflow-y-auto rounded-2xl shadow-2xl border-1 border-white/50 z-50">
+			<div class="absolute bg-modernsecond right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-2xl shadow-2xl border-1 border-white/50 z-50">
 				<div class="px-4 py-3 border-b border-white/10 flex flex-row gap-4 items-center">
 					<div class="w-8 h-8 bg-modernthird rounded-full flex items-center justify-center cursor-pointer">
 						<span class="text-sm font-medium text-white">{{getInitials()}}</span>
@@ -364,7 +364,7 @@
 			</button>
 			@if (showDemoMenu) {
 			<div class="fixed inset-0 z-40" (click)="showDemoMenu = false"></div>
-			<div class="absolute top-full right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] max-h-[75dvh] overflow-y-auto rounded-2xl bg-modernsecond shadow-2xl border-1 border-white/50 z-50">
+			<div class="absolute top-full right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl bg-modernsecond shadow-2xl border-1 border-white/50 z-50">
 				<div class="p-2 flex flex-col gap-1">
 					<a routerLink="/free" class="flex items-center gap-3 rounded-xl p-3 hover:bg-white/10 transition-colors cursor-pointer">
 						<span class="w-10 h-10 shrink-0 rounded-xl bg-green-700 flex items-center justify-center"><ion-icon name="sparkles-outline" class="h-5 w-5"></ion-icon></span>
