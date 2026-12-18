@@ -1,6 +1,9 @@
 [Unit]
 Description=Seerr
 After=network.target
+# Seerr calls them on 127.0.0.1 (its login is a Jellyfin login), not through Apache: a hibernated one isn't woken by a 503.
+# Kept running while Seerr runs (started with it, started again if suspended), free to hibernate once Seerr is stopped
+Upholds=jellyfin.service radarr.service sonarr.service
 StartLimitBurst=5
 StartLimitIntervalSec=300s
 OnFailure=notify-failure@%n.service

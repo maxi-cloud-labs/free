@@ -23,5 +23,8 @@ rm -rf .next/cache
 rm -rf $DIR
 mkdir -p $DIR
 rsync -a --exclude .git --exclude /src --exclude /server --exclude /cypress --exclude /docs ./ $DIR/
+# The server's version, as the Dockerfile: without it the server says "local", the client (built with COMMIT_TAG) differs and
+# shows "Seerr Updated, reload" on every page
+echo "{\"commitTag\": \"$VERSION\"}" > $DIR/committag.json
 cd /home/ai/build
 rm -rf /home/ai/build/$MODULE $FILE
