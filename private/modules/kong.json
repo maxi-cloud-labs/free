@@ -1,0 +1,61 @@
+{
+	"module": "kong",
+	"name": "Kong",
+	"title": "AI Gateway",
+	"category": "AI Generative",
+	"version": "3.9.5",
+	"installMethod": "deb",
+	"web": true,
+	"database": "PostgreSQL",
+	"github": "Kong/kong",
+	"description": "An API and AI gateway with Kong Manager to route, secure, rate-limit and load-balance requests to services and LLM providers.",
+	"hero": "a monumental stone gate with glowing channels directing streams of light from many doors into orderly lanes. guarded, fast, orchestrated",
+	"keywords": [
+		"api",
+		"gateway",
+		"inference",
+		"loadbalancing",
+		"plugins",
+		"provider",
+		"proxy",
+		"ratelimit",
+		"routing",
+		"token"
+	],
+	"proprietary": [
+		"Apigee",
+		"AWS API Gateway",
+		"Cloudflare AI Gateway",
+		"OpenRouter",
+		"Vercel AI Gateway"
+	],
+	"default": {
+		"config": true,
+		"dependencies": [
+			"postgresql"
+		],
+		"enabled": true,
+		"localPort": 9608,
+		"permissions": [],
+		"permissionsPublicForbidden": true,
+		"reset": true,
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 8250,
+				"path": "/api/",
+				"path2": "/"
+			},
+			{
+				"type": "http",
+				"port": 8251,
+				"path": "/"
+			}
+		],
+		"services": [
+			"kong"
+		],
+		"setup": true,
+		"setupRoot": true
+	}
+}

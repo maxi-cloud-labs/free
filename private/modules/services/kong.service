@@ -1,0 +1,25 @@
+[Unit]
+Description=Kong
+After=network.target postgresql.service
+StartLimitBurst=5
+StartLimitIntervalSec=300s
+OnFailure=notify-failure@%n.service
+
+[Service]
+Restart=on-failure
+RestartMode=direct
+Type=simple
+StandardOutput=inherit
+StandardError=inherit
+RestartSec=5s
+User=admin
+# Proxy on 127.0.0.1:8248, Admin API on 8250, Kong Manager on 8251 (kong.conf of the reset). kong prepare writes nginx.conf in
+# the prefix, nginx runs in the foreground
+Environment=KONG_NGINX_DAEMON=off
+ExecStartPre=/usr/local/bin/kong prepare -p /disk/admin/modules/kong/prefix -c /disk/admin/modules/kong/kong.conf
+ExecStart=/usr/local/openresty/nginx/sbin/nginx -p /disk/admin/modules/kong/prefix -c nginx.conf
+ExecStop=/bin/kill -s QUIT $MAINPID
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
