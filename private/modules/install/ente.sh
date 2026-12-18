@@ -14,46 +14,40 @@ for F in museum keys configurations migrations mail-templates web-templates; do
 done
 ln -sf /disk/admin/modules/ente/museum.yaml $DIR/server/
 cd ../web
-apt-get -y install -t trixie-backports libstd-rust-dev-wasm32
+# The wasm packages (wasm-pack of their package.json) with the toolchains of upstream: the wasm32 std of Debian advertises
+# reference-types, which puts wasm-bindgen in externref mode ("failed to find the __wbindgen_externref_table_dealloc function",
+# setup 2026-12-16: auth, cast, ensu and photos not built). rustup stable + wasm32, and for cast the nightly of its
+# rust-toolchain.toml with rust-src (-Z build-std: the Chromecast browsers need plain wasm)
+export RUSTUP_HOME=/home/ai/build/cache/rustup CARGO_HOME=/home/ai/build/cache/cargo
+if [ ! -x $CARGO_HOME/bin/rustup ]; then
+	curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none --no-modify-path || exit 1
+fi
+export PATH=$CARGO_HOME/bin:/usr/local/bin:/usr/bin:/bin
+rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown || exit 1
+rustup default stable
+NIGHTLY=$(sed -n 's/^channel = "\(.*\)"/\1/p' ../rust/bindings/wasm/cast/rust-toolchain.toml)
+rustup toolchain install "$NIGHTLY" --profile minimal --component rust-src --target wasm32-unknown-unknown || exit 1
 # packageManager is npm (package-lock.json)
-npm ci
-# -Z build-std (smaller wasm) needs a nightly rust: plain stable build for cast
-sed -i 's/ --no-pack -- -Z build-std=panic_abort,std/ --no-pack/' packages/wasm/cast/package.json
-# Without the nightly build-std, rust emits reference types that the wasm-bindgen of the lock can't process
-# ("failed to find the __wbindgen_externref_table_dealloc function"): plain wasm (mvp)
-export RUSTFLAGS="-C target-cpu=mvp"
+npm ci || exit 1
 
-echo "*********************"
-echo auth
-npm run build:auth
-find apps/auth/out -name "*.js" -exec sed -i 's/[a-zA-Z0-9]\+.env.NEXT_PUBLIC_ENTE_ENDPOINT/window.env.NEXT_PUBLIC_ENTE_ENDPOINT/g' {} \;
-find apps/auth/out -name "*.html" -exec sed -i 's@</head>@<script>window.env = { NEXT_PUBLIC_ENTE_ENDPOINT: window.location.protocol + "//" + window.location.hostname.replace("enteauth.", "ente.") };</script></head>@' {} \;
-rm -rf /usr/local/modules/enteauth
-cp -a apps/auth/out /usr/local/modules/enteauth
-
-echo "*********************"
-echo cast
-npm run build:cast
-find apps/cast/out -name "*.js" -exec sed -i 's/[a-zA-Z0-9]\+.env.NEXT_PUBLIC_ENTE_ENDPOINT/window.env.NEXT_PUBLIC_ENTE_ENDPOINT/g' {} \;
-find apps/cast/out -name "*.html" -exec sed -i 's@</head>@<script>window.env = { NEXT_PUBLIC_ENTE_ENDPOINT: window.location.protocol + "//" + window.location.hostname.replace("entecast.", "ente.") };</script></head>@' {} \;
-rm -rf /usr/local/modules/entecast
-cp -a apps/cast/out /usr/local/modules/entecast
-
-echo "*********************"
-echo ensu
-npm run build:ensu
-find apps/ensu/out -name "*.js" -exec sed -i 's/[a-zA-Z0-9]\+.env.NEXT_PUBLIC_ENTE_ENDPOINT/window.env.NEXT_PUBLIC_ENTE_ENDPOINT/g' {} \;
-find apps/ensu/out -name "*.html" -exec sed -i 's@</head>@<script>window.env = { NEXT_PUBLIC_ENTE_ENDPOINT: window.location.protocol + "//" + window.location.hostname.replace("enteensu.", "ente.") };</script></head>@' {} \;
-rm -rf /usr/local/modules/enteensu
-cp -a apps/ensu/out /usr/local/modules/enteensu
-
-echo "*********************"
-echo photos
-npm run build:photos
-find apps/photos/out -name "*.js" -exec sed -i 's/[a-zA-Z0-9]\+.env.NEXT_PUBLIC_ENTE_ENDPOINT/window.env.NEXT_PUBLIC_ENTE_ENDPOINT/g' {} \;
-find apps/photos/out -name "*.html" -exec sed -i 's@</head>@<script>window.env = { NEXT_PUBLIC_ENTE_ENDPOINT: window.location.protocol + "//" + window.location.hostname.replace("entephotos.", "ente.") };</script></head>@' {} \;
-rm -rf /usr/local/modules/entephotos
-cp -a apps/photos/out /usr/local/modules/entephotos
+# The API origin is inlined by Next at build time (window.env of older versions no longer reaches it: setup 2026-12-16 called
+# api.ente.com): a placeholder, replaced by <origin of the page>/api, which each web app proxies to museum (json): same origin,
+# so no CORS preflight and the maxi login cookie applies (ente.<domain> from another origin got 403 without it)
+export NEXT_PUBLIC_ENTE_ENDPOINT=https://ente-endpoint.invalid
+EXPR='(window.location.origin+"/api")'
+for A in auth cast ensu photos; do
+	echo "*********************"
+	echo $A
+	if ! npm run build:$A; then
+		# cast is only the Chromecast receiver
+		[ $A = cast ] && continue
+		exit 1
+	fi
+	find apps/$A/out -name "*.js" -exec sed -i "s|\"https://ente-endpoint.invalid\"|$EXPR|g" {} \;
+	grep -rq "ente-endpoint.invalid" apps/$A/out && { echo "ente: endpoint placeholder left in $A"; exit 1; }
+	rm -rf /usr/local/modules/ente$A
+	cp -a apps/$A/out /usr/local/modules/ente$A
+done
 
 #yarn build:payments
 

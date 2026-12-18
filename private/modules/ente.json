@@ -28,7 +28,6 @@
 	"default": {
 		"config": true,
 		"enabled": true,
-		"hibernation": true,
 		"homepage": "/ping",
 		"localPort": 9438,
 		"permissions": [

@@ -29,6 +29,14 @@
 		"localPort": 9442,
 		"permissions": [
 			"user"
+		],
+		"reverseProxy": [
+			{
+				"type": "http",
+				"port": 3200,
+				"path": "/api/",
+				"path2": "/"
+			}
 		]
 	}
 }
