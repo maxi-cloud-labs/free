@@ -1,0 +1,31 @@
+--- a/systemctl3.py	2026-12-18 04:34:27.481439088 -0800
++++ b/systemctl3.py	2026-12-18 05:28:23.412439573 -0800
+@@ -2599,7 +2599,8 @@
+                 return env[name]
+             logg.log(DEBUG_EXPAND, "can not expand $%s}}", name)
+             return ""  # empty string
+-        cmd3 = re.sub(r"[$](\w+)", lambda m: get_env1(m), cmd2)
++        # systemd: "$$" in an Exec line is a literal "$" (sh -c 'for I in $$(seq 600) ...'), not a variable
++        cmd3 = re.sub(r"[$][$]|[$](\w+)", lambda m: "$" if m.group(0) == "$$" else get_env1(m), cmd2)
+         newcmd: List[str] = []
+         for part in shlex.split(cmd3):
+             part2 = self.expand_special(part, conf)
+@@ -6746,6 +6747,9 @@
+                 logg.log(DEBUG_INITLOOP, "[init] reap zombies - check current processes")
+                 running = self.reap_zombies()
+                 logg.log(DEBUG_INITLOOP, "[init] reap zombies - init-loop found %s running procs", running)
++                # Failed units restarted first (Restart=, RestartSec, start limit), as systemd: exit only once none is left
++                if RESTART_FAILED_UNITS:
++                    self.restart_failed_units(units)
+                 if self.exit_mode & EXIT_NO_SERVICES_LEFT:
+                     active = []
+                     for unit in units:
+@@ -6763,8 +6767,6 @@
+                     if not running:
+                         logg.info("[init] no more procs - exit init-loop")
+                         break
+-                if RESTART_FAILED_UNITS:
+-                    self.restart_failed_units(units)
+                 self.loop_lock.release()
+             except KeyboardInterrupt as e:
+                 if e.args and e.args[0] == "SIGQUIT":
