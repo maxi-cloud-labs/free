@@ -244,7 +244,7 @@ EOF
 	fi
 	mkfs.fat -F 32 ${LOSETUP}p1
 	fatlabel ${LOSETUP}p1 bootfs
-	mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 ${LOSETUP}p2
+	mkfs.ext4 -m 0.5 -E lazy_itable_init=0,lazy_journal_init=0 ${LOSETUP}p2
 	e2label ${LOSETUP}p2 rootfs
 	sync
 	umount ${LOSETUP}*
