@@ -2,11 +2,12 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for helper [-a -h -l -L -s -S] [action]"
+echo "Usage for helper [-a -h -l -L -m list -s -S] [action]"
 echo "a:	Refresh Apache2"
 echo "h:	Print this usage and exit"
 echo "l:	List modules with service running"
 echo "L:	List all modules"
+echo "m m:	List only modules"
 echo "s:	Suspend any idle module"
 echo "S:	Force suspend all possible modules"
 echo "z:	Start setup2"
@@ -28,13 +29,15 @@ rss() {
 }
 
 ACTION="nothing"
-while getopts ahlLsSz opt
+MODULES=
+while getopts ahlLm:sSz opt
 do
 	case "$opt" in
 		a) ACTION="refresh-apache2";;
 		h) helper;;
 		l) ACTION="list";;
 		L) ACTION="list-all";;
+		m) ACTION="list-all";MODULES=$OPTARG;;
 		s) ACTION="try-suspend";;
 		S) ACTION="force-suspend";;
 		z) ACTION="setup2";;
@@ -54,20 +57,30 @@ if [ "$ACTION" = "list" -o "$ACTION" = "list-all" ]; then
 	USERMODULES=$(cat /disk/admin/modules/_config_/_modules_.json 2> /dev/null || echo "{}")
 	DNS=$(jq -r '.dns // "none"' /disk/admin/modules/_config_/_core_.json 2> /dev/null)
 	for M in $(jq -r 'keys[]' "$J"); do
-		WEB=$(jq -r --arg m "$M" 'if .[$m].web == true then "web" else "" end' "$J")
-		TYPE=$(jq -r --arg m "$M" '.[$m] | if .container then "container" elif (.services // []) != [] then "service" else "" end' "$J")
-		SUSPEND=$(jq -r --arg m "$M" --argjson u "$USERMODULES" --arg d "$DNS" 'if .[$m].suspendNever then "never" elif $u[$m].noSuspend == true or $m == $d then "never*" else "idle" end' "$J")
-		[ -z "$TYPE" ] && [ "$SUSPEND" != "never" ] && SUSPEND=""
-		# Containers run as unit fc-<module>; otherwise check the module's own services
-		if [ "$TYPE" = "container" ]; then UNITS="fc-$M"; else UNITS=$(jq -r --arg m "$M" '.[$m].services // [] | .[]' "$J"); fi
-		STATE="-"
-		for U in $UNITS; do systemctl -q is-active "$U" && STATE=running || { STATE=stopped; break; }; done
-		# Memory of the running modules (a module partly started shows the RSS of its running units)
-		MB=$(rss $UNITS)
-		TOTAL=$((TOTAL + MB))
-		[ "$MB" = 0 ] && MB="-"
-		if [ $ACTION = "list-all" -o $STATE = "running" ]; then
-			printf "%-20s %-4s %-10s %-14s %-8s %8s\n" "$M" "$WEB" "$TYPE" "$SUSPEND" "$STATE" "$MB"
+		if [ ! -z "$MODULES" ]; then
+			DOIT=0
+			case " $MODULES " in
+				*" $M "*) DOIT=1;;
+			esac
+		else
+			DOIT=1
+		fi
+		if [ $DOIT = 1 ]; then
+			WEB=$(jq -r --arg m "$M" 'if .[$m].web == true then "web" else "" end' "$J")
+			TYPE=$(jq -r --arg m "$M" '.[$m] | if .container then "container" elif (.services // []) != [] then "service" else "" end' "$J")
+			SUSPEND=$(jq -r --arg m "$M" --argjson u "$USERMODULES" --arg d "$DNS" 'if .[$m].suspendNever then "never" elif $u[$m].noSuspend == true or $m == $d then "never*" else "idle" end' "$J")
+			[ -z "$TYPE" ] && [ "$SUSPEND" != "never" ] && SUSPEND=""
+			# Containers run as unit fc-<module>; otherwise check the module's own services
+			if [ "$TYPE" = "container" ]; then UNITS="fc-$M"; else UNITS=$(jq -r --arg m "$M" '.[$m].services // [] | .[]' "$J"); fi
+			STATE="-"
+			for U in $UNITS; do systemctl -q is-active "$U" && STATE=running || { STATE=stopped; break; }; done
+			# Memory of the running modules (a module partly started shows the RSS of its running units)
+			MB=$(rss $UNITS)
+			TOTAL=$((TOTAL + MB))
+			[ "$MB" = 0 ] && MB="-"
+			if [ $ACTION = "list-all" -o $STATE = "running" ]; then
+				printf "%-20s %-4s %-10s %-14s %-8s %8s\n" "$M" "$WEB" "$TYPE" "$SUSPEND" "$STATE" "$MB"
+			fi
 		fi
 	done
 	printf "%-20s %-4s %-10s %-14s %-8s %8s\n" "Total" "" "" "" "" "$TOTAL"
