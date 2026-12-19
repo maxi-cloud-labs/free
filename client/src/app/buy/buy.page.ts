@@ -130,7 +130,7 @@ async startCheckout() {
 		const stripe = this.stripe || await this.stripePromise;
 		const product = this.products.find(item => item.id == this.selectedProduct);
 		if (!product) throw new Error(this.L("The requested product was not found."));
-		const intent = await this.httpClient.post<{ id: string, client_secret: string }>("https://maxi.cloud/master/buy_prepare.html", {
+		const intent = await this.httpClient.post<{ id: string, client_secret: string }>("https://maxi.cloud/master/buy-prepare.html", {
 			total: this.billingPeriod == "year" ? product.yearTotal : product.monthTotal
 		}, { headers: { "content-type": "application/json" } }).toPromise();
 		if (!intent?.client_secret) throw new Error(this.L("Payment could not be prepared. Please try again."));
