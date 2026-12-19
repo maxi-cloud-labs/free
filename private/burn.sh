@@ -17,7 +17,7 @@ FULL=""
 COPY_IMG=0
 FORCE=0
 RESIZE=0
-while getopts bd:fhrz opt; do
+while getopts d:fhirz opt; do
 	case "$opt" in
 		d) DISK="/dev/${OPTARG}";FORCE=1;;
 		f) FULL="-full";;
