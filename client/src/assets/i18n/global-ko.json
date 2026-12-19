@@ -52,9 +52,9 @@
 		"Your": "나의",
 		"Your concierge:": "나만의 컨시어지:",
 		"apps": "개 앱",
-		"Cloud": "클라우드",
+		"cloud": "클라우드",
 		"configured, secured and fully maintained": "구성, 보안, 유지 관리까지 완벽하게",
-		"Sovereignty": "주권",
+		"sovereignty": "주권",
 		"your": "나의",
 		"All rights reserved.": "All rights reserved.",
 		"Docs": "문서",
@@ -107,12 +107,13 @@
 		"Write the image to your microSD card or your SSD drive, then boot your Pi5 from it.": "이미지를 microSD 카드나 SSD에 기록한 뒤 해당 장치로 Pi5를 부팅하세요.",
 		"Set it up": "설정하기",
 		"Visit in any browser, on a device with Bluetooth:": "Bluetooth가 있는 기기의 브라우저에서 접속하세요:",
-		"The first communication with your Pi5 is done over Bluetooth Low Energy (BLE)": "Pi5와의 첫 통신은 Bluetooth Low Energy(BLE)로 이루어집니다",
+		"The first communication with your Pi5 is done over Bluetooth Low Energy (BLE).": "Pi5와의 첫 통신은 Bluetooth Low Energy(BLE)로 이루어집니다.",
 		"Log in": "로그인",
 		"Get started": "시작하기",
 		"Start with zero commitment": "부담 없이 시작하기",
-		"Get your own private cloud": "나만의 프라이빗 클라우드",
+		"Get back your sovereignty": "",
 		"Compare all options": "모든 옵션 비교",
+		"own hardware": "",
 		"": ""
 	}
 }

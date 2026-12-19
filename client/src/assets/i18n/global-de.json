@@ -52,9 +52,9 @@
 		"Your": "Deine",
 		"Your concierge:": "Dein Concierge:",
 		"apps": "Apps",
-		"Cloud": "Cloud",
+		"cloud": "cloud",
 		"configured, secured and fully maintained": "konfiguriert, gesichert und voll gewartet",
-		"Sovereignty": "Souveränität",
+		"sovereignty": "souveränität",
 		"your": "deine",
 		"All rights reserved.": "Alle Rechte vorbehalten.",
 		"Docs": "Doku",
@@ -107,12 +107,13 @@
 		"Write the image to your microSD card or your SSD drive, then boot your Pi5 from it.": "Schreibe das Image auf deine microSD-Karte oder deine SSD und starte deinen Pi5 davon.",
 		"Set it up": "Richte ihn ein",
 		"Visit in any browser, on a device with Bluetooth:": "Öffne in einem beliebigen Browser, auf einem Gerät mit Bluetooth:",
-		"The first communication with your Pi5 is done over Bluetooth Low Energy (BLE)": "Die erste Verbindung mit deinem Pi5 läuft über Bluetooth Low Energy (BLE)",
+		"The first communication with your Pi5 is done over Bluetooth Low Energy (BLE).": "Die erste Verbindung mit deinem Pi5 läuft über Bluetooth Low Energy (BLE).",
 		"Log in": "Anmelden",
 		"Get started": "Loslegen",
 		"Start with zero commitment": "Ohne jede Verpflichtung starten",
-		"Get your own private cloud": "Ihre eigene private Cloud",
+		"Get back your sovereignty": "",
 		"Compare all options": "Alle Optionen vergleichen",
+		"own hardware": "",
 		"": ""
 	}
 }

@@ -52,9 +52,9 @@
 		"Your": "あなたの",
 		"Your concierge:": "あなたのコンシェルジュ:",
 		"apps": "アプリ",
-		"Cloud": "クラウド",
+		"cloud": "クラウド",
 		"configured, secured and fully maintained": "を設定・保護し、フルメンテナンス",
-		"Sovereignty": "主権",
+		"sovereignty": "主権",
 		"your": "あなたの",
 		"All rights reserved.": "All rights reserved.",
 		"Docs": "ドキュメント",
@@ -107,12 +107,13 @@
 		"Write the image to your microSD card or your SSD drive, then boot your Pi5 from it.": "イメージを microSD カードまたは SSD に書き込み、そこから Pi5 を起動します。",
 		"Set it up": "セットアップする",
 		"Visit in any browser, on a device with Bluetooth:": "Bluetooth 搭載デバイスの任意のブラウザでアクセス:",
-		"The first communication with your Pi5 is done over Bluetooth Low Energy (BLE)": "Pi5 との最初の通信は Bluetooth Low Energy (BLE) で行われます",
+		"The first communication with your Pi5 is done over Bluetooth Low Energy (BLE).": "Pi5 との最初の通信は Bluetooth Low Energy (BLE) で行われます。",
 		"Log in": "ログイン",
 		"Get started": "はじめる",
 		"Start with zero commitment": "縛りなしで始める",
-		"Get your own private cloud": "自分専用のプライベートクラウド",
+		"Get back your sovereignty": "",
 		"Compare all options": "すべてのオプションを比較",
+		"own hardware": "",
 		"": ""
 	}
 }
