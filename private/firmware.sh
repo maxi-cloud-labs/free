@@ -296,10 +296,12 @@ image
 umount ${DISK}* || umount ${DISK}*
 sync
 
-#To access _os*_.img:
+#To access _osfull_.img:
 #mount -o loop,offset=138412032 build/img/maxi-full-arm64.img /tmp/2
-#cp /tmp/2/fs/img/_os*_.img ...
+#cp /tmp/2/fs/img/_osfull_.img destination
 #umount /tmp/2
+#or
+#debugfs -R "dump /fs/img/_osfull_.img destination" 'build/img/maxi-full-arm64.img?offset=138412032'
 
 DATEFINISH=`date +%s`
 DELTA=$((DATEFINISH - DATESTART))
