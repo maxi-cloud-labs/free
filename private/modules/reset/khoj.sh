@@ -11,6 +11,7 @@ EMAIL="admin@${CLOUDNAME}.maxi.cloud"
 PASSWD=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/" 12 1)
 DBPASSP=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/," 12 1)
 SECRET=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 64)
+AITOKEN="khoj.$(pwgen -s 32 1)"
 
 systemctl stop khoj.service
 # The password of postgres (md5 for local connections once the postgresql module is set up)
@@ -27,7 +28,7 @@ EOF
 
 rm -rf /disk/admin/modules/khoj
 mkdir -p /disk/admin/modules/khoj/static
-# The admin user is created at the first start
+# The admin user and the chat models (those of the AI proxy of the cloud) are created at the first start
 cat > /disk/admin/modules/khoj/env << EOF
 POSTGRES_HOST=localhost
 POSTGRES_PORT=5432
@@ -39,9 +40,11 @@ KHOJ_ADMIN_EMAIL=${EMAIL}
 KHOJ_ADMIN_PASSWORD=${PASSWD}
 KHOJ_DOMAIN=khoj.${CLOUDNAME}.maxi.cloud
 KHOJ_TELEMETRY_DISABLE=True
+OPENAI_BASE_URL=http://127.0.0.1:8091/ai/v1/
+OPENAI_API_KEY=${AITOKEN}
 EOF
 chmod 600 /disk/admin/modules/khoj/env
-echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"dbname\":\"khojdb\", \"dbuser\":\"khojuser\", \"dbpass\":\"${DBPASSP}\"}" > /disk/admin/modules/_config_/khoj.json
+echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"dbname\":\"khojdb\", \"dbuser\":\"khojuser\", \"dbpass\":\"${DBPASSP}\", \"aiToken\":\"${AITOKEN}\"}" > /disk/admin/modules/_config_/khoj.json
 chown admin:admin /disk/admin/modules/_config_/khoj.json
 
 # Automatic login of the admin: the web login is Google or an emailed link only. /_khlogin.php (the homepage, Apache config of

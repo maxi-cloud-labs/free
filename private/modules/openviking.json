@@ -27,13 +27,7 @@
 	],
 	"default": {
 		"addConfigBegin": "AppRemoteUser header\n\tIncludeOptional /disk/admin/modules/openviking/apache2.conf",
-		"aiProxy": [
-			"Anthropic",
-			"Claude",
-			"Codex",
-			"mAxI",
-			"OpenAI"
-		],
+		"aiProxy": true,
 		"autoLogin": {
 			"inject": [
 				{

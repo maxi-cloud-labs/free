@@ -11,7 +11,6 @@
 		"AI settings have been saved.": "AI 설정이 저장되었습니다.",
 		"API key": "API 키",
 		"BYOK (Bring Your Own Key)": "BYOK (내 키 사용)",
-		"Choose which AI provider each module uses. A provider can only be selected once its key is set in the Keys tab.": "각 모듈이 사용할 AI 제공업체를 선택하세요. 제공업체는 키 탭에서 키를 설정한 후에만 선택할 수 있습니다.",
 		"Keys": "",
 		"No installed module uses the AI proxy.": "AI 프록시를 사용하는 설치된 모듈이 없습니다.",
 		"Not available": "사용 불가",
@@ -21,7 +20,14 @@
 		"Save": "저장",
 		"Subscription": "구독",
 		"Your keys are stored on the system and are not sent to the maxi.cloud servers. A request made with those keys doesn't transit via the maxi.cloud servers.": "키는 시스템에 저장되며 maxi.cloud 서버로 전송되지 않습니다. 이 키를 사용한 요청도 maxi.cloud 서버를 거치지 않습니다.",
-		"mAxI.cloud Key": "mAxI.cloud 키"
+		"mAxI.cloud Key": "mAxI.cloud 키",
+		"Hide key": "키 숨기기",
+		"Show key": "키 표시",
+		"Choose the AI provider of each module: mAxI.cloud uses the free messages, the other providers use your own keys.": "각 모듈의 AI 제공자를 선택하세요. mAxI.cloud는 무료 메시지를, 다른 제공자는 사용자 키를 사용합니다.",
+		"Add a key in the Keys tab to use your own provider.": "자신의 제공자를 사용하려면 키 탭에서 키를 추가하세요.",
+		"Apply to all modules": "모든 모듈에 적용",
+		"Apply": "적용",
+		"no key": "키 없음"
 	},
 	"app": {
 		"Access": "접근",

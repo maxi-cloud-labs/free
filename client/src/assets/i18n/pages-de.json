@@ -11,7 +11,6 @@
 		"AI settings have been saved.": "KI-Einstellungen wurden gespeichert.",
 		"API key": "API-Schlüssel",
 		"BYOK (Bring Your Own Key)": "BYOK (eigener Schlüssel)",
-		"Choose which AI provider each module uses. A provider can only be selected once its key is set in the Keys tab.": "Wähle, welchen KI-Anbieter jedes Modul nutzt. Ein Anbieter ist erst wählbar, wenn sein Schlüssel im Tab Schlüssel hinterlegt ist.",
 		"Keys": "",
 		"No installed module uses the AI proxy.": "Kein installiertes Modul nutzt den KI-Proxy.",
 		"Not available": "Nicht verfügbar",
@@ -21,7 +20,14 @@
 		"Save": "Speichern",
 		"Subscription": "Abo",
 		"Your keys are stored on the system and are not sent to the maxi.cloud servers. A request made with those keys doesn't transit via the maxi.cloud servers.": "Deine Schlüssel bleiben auf dem System und werden nicht an die maxi.cloud-Server gesendet. Anfragen mit diesen Schlüsseln laufen nicht über die maxi.cloud-Server.",
-		"mAxI.cloud Key": "mAxI.cloud-Schlüssel"
+		"mAxI.cloud Key": "mAxI.cloud-Schlüssel",
+		"Hide key": "Schlüssel ausblenden",
+		"Show key": "Schlüssel anzeigen",
+		"Choose the AI provider of each module: mAxI.cloud uses the free messages, the other providers use your own keys.": "Wähle den KI-Anbieter jedes Moduls: mAxI.cloud nutzt die kostenlosen Nachrichten, die anderen Anbieter deine eigenen Schlüssel.",
+		"Add a key in the Keys tab to use your own provider.": "Füge im Tab „Schlüssel“ einen Schlüssel hinzu, um deinen eigenen Anbieter zu nutzen.",
+		"Apply to all modules": "Auf alle Module anwenden",
+		"Apply": "Anwenden",
+		"no key": "kein Schlüssel"
 	},
 	"app": {
 		"Access": "Zugriff",

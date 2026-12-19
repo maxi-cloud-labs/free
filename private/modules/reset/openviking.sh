@@ -6,7 +6,7 @@ if [ "$(id -u)" != "0" ]; then
 fi
 
 echo "#Reset openviking##################"
-AIKEY=$(jq -r ".ai.keys._server_" /disk/admin/modules/_config_/_core_.json)
+AITOKEN="openviking.$(pwgen -s 32 1)"
 ROOTKEY=$(pwgen -s 32 1)
 D=/disk/admin/modules/openviking
 
@@ -23,7 +23,7 @@ cat > $D/ov.conf << EOF
 	"embedding": {
 		"dense": { "provider": "openai", "model": "nomic-embed-text", "api_key": "ollama", "api_base": "http://127.0.0.1:11434/v1", "dimension": 768, "input": "text" }
 	},
-	"vlm": { "provider": "openai", "model": "default", "api_key": "${AIKEY}", "api_base": "https://aiproxy.maxi.cloud/v1", "temperature": 0.0 }
+	"vlm": { "provider": "openai", "model": "_chat_", "api_key": "${AITOKEN}", "api_base": "http://127.0.0.1:8091/ai/v1", "temperature": 0.0 }
 }
 EOF
 chmod 600 $D/ov.conf
@@ -35,7 +35,7 @@ systemctl enable openviking.service
 echo "RequestHeader set X-API-Key \"${ROOTKEY}\" \"expr=-n req('Remote-User')\"" > $D/apache2.conf
 chown root:root $D/apache2.conf
 chmod 600 $D/apache2.conf
-echo "{\"rootkey\":\"${ROOTKEY}\"}" > /disk/admin/modules/_config_/openviking.json
+echo "{\"rootkey\":\"${ROOTKEY}\", \"aiToken\":\"${AITOKEN}\"}" > /disk/admin/modules/_config_/openviking.json
 chown admin:admin /disk/admin/modules/_config_/openviking.json
 
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 .sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094

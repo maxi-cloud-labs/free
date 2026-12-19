@@ -8,7 +8,7 @@ fi
 echo "#Reset librechat##################"
 CLOUDNAME=$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json)
 EMAIL="admin@${CLOUDNAME}.maxi.cloud"
-AIKEY=$(jq -r ".ai.keys._server_" /disk/admin/modules/_config_/_core_.json)
+AITOKEN="librechat.$(pwgen -s 32 1)"
 DBPASSMO=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/," 12 1)
 MEILISEARCH_KEY=$(jq -r ".key" /disk/admin/modules/_config_/meilisearch.json)
 cd /disk/admin/modules
@@ -48,11 +48,11 @@ interface:
 endpoints:
   custom:
     - name: "Internal System"
-      baseURL: "https://aiproxy.maxi.cloud/v1"
-      apiKey: "${AIKEY}"
+      baseURL: "http://127.0.0.1:8091/ai/v1"
+      apiKey: "${AITOKEN}"
       models:
-        default: ["default"]
-        fetch: true
+        default: ["_chat_", "_codechat_", "_mcp_"]
+        fetch: false
       summarize: false
 EOF
 sed -i -e "s|^MEILI_HOST=.*|MEILI_HOST=http://127.0.0.1:7700|" /disk/admin/modules/librechat/.env
@@ -62,7 +62,7 @@ chown admin:admin /disk/admin/modules/librechat
 
 cd /usr/local/modules/librechat
 NODE_DEBUG=mongoose npm run create-user -- ${EMAIL} ${CLOUDNAME} ${CLOUDNAME} ${PASSWD} --email-verified=false > /dev/null
-echo "{\"email\":\"${EMAIL}\", \"username\":\"${CLOUDNAME}\", \"password\":\"${PASSWD}\", \"dbname\":\"librechatDB\", \"dbuser\":\"librechatUser\", \"dbpass\":\"${DBPASSMO}\"}" > /disk/admin/modules/_config_/librechat.json
+echo "{\"email\":\"${EMAIL}\", \"username\":\"${CLOUDNAME}\", \"password\":\"${PASSWD}\", \"dbname\":\"librechatDB\", \"dbuser\":\"librechatUser\", \"dbpass\":\"${DBPASSMO}\", \"aiToken\":\"${AITOKEN}\"}" > /disk/admin/modules/_config_/librechat.json
 
 systemctl start librechat.service
 systemctl enable librechat.service

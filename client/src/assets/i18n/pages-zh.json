@@ -11,7 +11,6 @@
 		"AI settings have been saved.": "AI 设置已保存。",
 		"API key": "API 密钥",
 		"BYOK (Bring Your Own Key)": "BYOK（使用自己的密钥）",
-		"Choose which AI provider each module uses. A provider can only be selected once its key is set in the Keys tab.": "选择每个模块使用的 AI 提供商。只有在“密钥”标签页中设置密钥后才能选择该提供商。",
 		"Keys": "",
 		"No installed module uses the AI proxy.": "没有已安装的模块使用 AI 代理。",
 		"Not available": "不可用",
@@ -21,7 +20,14 @@
 		"Save": "保存",
 		"Subscription": "订阅",
 		"Your keys are stored on the system and are not sent to the maxi.cloud servers. A request made with those keys doesn't transit via the maxi.cloud servers.": "你的密钥存储在系统中，不会发送到 maxi.cloud 服务器。使用这些密钥发出的请求也不会经过 maxi.cloud 服务器。",
-		"mAxI.cloud Key": "mAxI.cloud 密钥"
+		"mAxI.cloud Key": "mAxI.cloud 密钥",
+		"Hide key": "隐藏密钥",
+		"Show key": "显示密钥",
+		"Choose the AI provider of each module: mAxI.cloud uses the free messages, the other providers use your own keys.": "为每个模块选择 AI 提供商：mAxI.cloud 使用免费消息，其他提供商使用您自己的密钥。",
+		"Add a key in the Keys tab to use your own provider.": "在“密钥”标签页中添加密钥即可使用您自己的提供商。",
+		"Apply to all modules": "应用到所有模块",
+		"Apply": "应用",
+		"no key": "无密钥"
 	},
 	"app": {
 		"Access": "访问",

@@ -26,13 +26,7 @@
 		"Google NotebookLM"
 	],
 	"default": {
-		"aiProxy": [
-			"Anthropic",
-			"Claude",
-			"Codex",
-			"mAxI",
-			"OpenAI"
-		],
+		"aiProxy": true,
 		"config": true,
 		"dependencies": [],
 		"enabled": true,

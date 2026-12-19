@@ -26,13 +26,6 @@
 		"OpenAI API"
 	],
 	"default": {
-		"aiProxy": [
-			"Anthropic",
-			"Claude",
-			"Codex",
-			"mAxI",
-			"OpenAI"
-		],
 		"dependencies": [],
 		"enabled": true,
 		"localPort": 9491,

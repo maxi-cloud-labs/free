@@ -26,13 +26,7 @@
 		"Microsoft 365 Copilot"
 	],
 	"default": {
-		"aiProxy": [
-			"Anthropic",
-			"Claude",
-			"Codex",
-			"mAxI",
-			"OpenAI"
-		],
+		"aiProxy": true,
 		"autoLogin": {
 			"inject": [
 				{

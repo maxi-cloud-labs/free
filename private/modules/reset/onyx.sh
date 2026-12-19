@@ -11,6 +11,7 @@ PRIMARY="${CLOUDNAME}.maxi.cloud"
 EMAIL="admin@${PRIMARY}"
 PASSWD=$(pwgen -s 16 1)
 DBPASS=$(pwgen -s 16 1)
+AITOKEN="onyx.$(pwgen -s 32 1)"
 D=/disk/admin/modules/onyx
 L=/usr/local/modules/onyx
 SERVICES="onyx.service onyxweb.service"
@@ -77,7 +78,15 @@ UPDATE "user" SET role = 'ADMIN' WHERE email = '${EMAIL}';
 EOF
 unset PGPASSWORD
 
-echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"dbname\":\"onyxdb\", \"dbuser\":\"onyxuser\", \"dbpass\":\"${DBPASS}\"}" > /disk/admin/modules/_config_/onyx.json
+# The AI proxy of the cloud as the default LLM provider (admin API, in a session of the admin)
+J=$(mktemp)
+curl -s -c $J -o /dev/null -X POST --data-urlencode "username=${EMAIL}" --data-urlencode "password=${PASSWD}" http://127.0.0.1:8206/auth/login
+ID=$(curl -s -b $J -X PUT -H "Content-Type: application/json" "http://127.0.0.1:8206/admin/llm/provider?is_creation=true" \
+	-d "{\"name\":\"mAxI\", \"provider\":\"openai\", \"api_key\":\"${AITOKEN}\", \"api_base\":\"http://127.0.0.1:8091/ai/v1\", \"is_public\":true, \"api_key_changed\":true, \"model_configurations\":[{\"name\":\"_chat_\", \"is_visible\":true, \"max_input_tokens\":128000}, {\"name\":\"_codechat_\", \"is_visible\":true, \"max_input_tokens\":128000}, {\"name\":\"_mcp_\", \"is_visible\":true, \"max_input_tokens\":128000}]}" | jq -r ".id // empty")
+[ -n "$ID" ] && curl -s -b $J -o /dev/null -X POST -H "Content-Type: application/json" -d "{\"provider_id\":${ID}, \"model_name\":\"_chat_\"}" http://127.0.0.1:8206/admin/llm/default || echo "onyx: AI provider failed"
+rm -f $J
+
+echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"dbname\":\"onyxdb\", \"dbuser\":\"onyxuser\", \"dbpass\":\"${DBPASS}\", \"aiToken\":\"${AITOKEN}\"}" > /disk/admin/modules/_config_/onyx.json
 chown admin:admin /disk/admin/modules/_config_/onyx.json
 
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 .sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094

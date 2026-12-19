@@ -26,6 +26,7 @@
 	],
 	"default": {
 		"addConfigBegin": "AppRemoteUser header\n\t# Automatic login of the admin (reset/openclaw.sh), before the proxy of /\n\tProxyPass /_oclogin.php !\n\tAlias /_oclogin.php /disk/admin/modules/openclaw/oclogin.php\n\t<Directory /disk/admin/modules/openclaw>\n\t\t<Files oclogin.php>\n\t\t\tRequire all granted\n\t\t</Files>\n\t</Directory>\n\tHeader set Content-Security-Policy \"script-src 'self' 'unsafe-inline';\"\n\t# OpenClaw takes a loopback request with forwarded headers for an unattributable proxy (frpc and Apache are local): none sent\n\tProxyAddHeaders Off\n\tRequestHeader unset X-Forwarded-For\n\tRequestHeader unset X-Forwarded-Host\n\tRequestHeader unset X-Forwarded-Proto\n\tRequestHeader unset X-Forwarded-Server\n\tRequestHeader unset X-Real-IP\n\tRequestHeader unset Forwarded",
+		"aiProxy": true,
 		"autoLoginNoGzip": [
 			"^/$"
 		],

@@ -7,7 +7,7 @@ fi
 
 echo "#Create user openwebui##################"
 PORT=8101
-AIKEY=$(jq -r ".ai.keys._server_" /disk/admin/modules/_config_/_core_.json)
+AITOKEN="openwebui.$(pwgen -s 32 1)"
 URL="http://localhost:$PORT"
 TIMEOUT=40
 while [ $TIMEOUT -gt 0 ]; do
@@ -40,10 +40,10 @@ response=`curl -sS -X POST $URL/api/v1/auths/signup -H "Content-Type: applicatio
 token=`echo $response | jq -r ".token"`
 #echo "token: $token"
 
-data="{ \"ENABLE_OPENAI_API\":true, \"OPENAI_API_BASE_URLS\":[\"https://aiproxy.maxi.cloud/v1\"], \"OPENAI_API_KEYS\":[\"${AIKEY}\"], \"OPENAI_API_CONFIGS\":{ \"additionalProp1\": {} } }"
+data="{ \"ENABLE_OPENAI_API\":true, \"OPENAI_API_BASE_URLS\":[\"http://127.0.0.1:8091/ai/v1\"], \"OPENAI_API_KEYS\":[\"${AITOKEN}\"], \"OPENAI_API_CONFIGS\":{ \"additionalProp1\": {} } }"
 response=`curl -sS -X POST $URL/openai/config/update -H "Authorization: Bearer $token" -H "Content-Type: application/json" -d "$data"`
 #echo $response
 
-echo "{\"name\":\"${CLOUDNAME}\", \"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\"}" > /disk/admin/modules/_config_/openwebui.json
+echo "{\"name\":\"${CLOUDNAME}\", \"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"aiToken\":\"${AITOKEN}\"}" > /disk/admin/modules/_config_/openwebui.json
 
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 -user.sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094

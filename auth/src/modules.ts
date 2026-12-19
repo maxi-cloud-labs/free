@@ -18,6 +18,7 @@ const HIBERNATION_PATH = "/usr/local/modules/_core_/hibernation.sh";
 const IMG_PATH = "/usr/local/modules/_core_/img.sh";
 const imgPath = "/disk/fs/img/";
 const corePath = adminPath + "_config_/_core_.json";
+const aiPath = adminPath + "_config_/_ai_.json";
 const modulesPath = adminPath + "_config_/_modules_.json";
 const modulesDefaultPath = webPath + "assets/modulesdefault.json";
 const modulesMetaPath = webPath + "assets/modulesmeta.json";
@@ -702,6 +703,14 @@ export async function modulesSetup1(elSetup1, doSetup2: boolean) {
 		}
 		if (has(elCore, "info"))
 			elCore.info.setup = "progress1";
+		// Token of the cloud on maxi.cloud kept in _ai_.json (0600): _core_.json is sent to the browser in the session
+		if (typeof elCore.aiToken === "string" && elCore.aiToken != "") {
+			const ai = jsonRead(aiPath) ?? {};
+			ai.keys = { ...ai.keys, maxi:elCore.aiToken };
+			writeFileSync(aiPath, JSON.stringify(ai, null, "\t"), { encoding:"utf-8", mode:0o600 });
+			chmodSync(aiPath, 0o600);
+		}
+		delete elCore.aiToken;
 		jsonWrite(elCore, corePath);
 
 		mkdirSync(adminPath + "letsencrypt", { recursive:true, mode:0o775 });

@@ -7,7 +7,7 @@ fi
 
 echo "#Reset openclaw##################"
 PRIMARY="$(jq -r ".info.name" /disk/admin/modules/_config_/_core_.json).maxi.cloud"
-AIKEY=$(jq -r ".ai.keys._server_" /disk/admin/modules/_config_/_core_.json)
+AITOKEN="openclaw.$(pwgen -s 32 1)"
 TOKEN=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
 systemctl stop openclaw.service
 rm -rf /disk/admin/modules/openclaw
@@ -66,8 +66,8 @@ cat > /disk/admin/modules/openclaw/openclaw.json << EOF
     "providers": {
       "server": {
         "api": "openai-completions",
-        "baseUrl": "https://aiproxy.maxi.cloud/v1",
-        "apiKey": "${AIKEY}",
+        "baseUrl": "http://127.0.0.1:8091/ai/v1",
+        "apiKey": "${AITOKEN}",
         "models": [ {
           "id": "_mcp_",
           "name": "ServerMCP",
@@ -87,7 +87,7 @@ EOF
 systemctl start openclaw.service
 systemctl enable openclaw.service
 
-echo "{\"token\":\"${TOKEN}\"}" > /disk/admin/modules/_config_/openclaw.json
+echo "{\"token\":\"${TOKEN}\", \"aiToken\":\"${AITOKEN}\"}" > /disk/admin/modules/_config_/openclaw.json
 
 # Automatic login of the admin: the Control UI sends the gateway token over its WebSocket (no form for mod_app) but takes
 # it from the URL fragment (#token=, kept in its settings, removed from the address bar, never sent to a server).

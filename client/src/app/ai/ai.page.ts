@@ -2,7 +2,7 @@ import { Component, ChangeDetectorRef, HostListener } from '@angular/core';
 import { Global } from '../env';
 import { HttpClient } from '@angular/common/http';
 
-// A credential is identified by the aiProxy name used in modulesdefault.json (e.g. "Anthropic" for the API key, "Claude" for the subscription)
+// A credential is identified by the id used in _ai_.json and auth/src/aiproxy.ts (e.g. "anthropic" for the API key, "claude" for the subscription)
 interface AICredential {
 	id: string;
 	label: string;
@@ -27,15 +27,19 @@ LMT(st) { return this.global.mytranslateMT(st); }
 tabs = ["keys", "routing"];
 activeTab = "keys";
 providers: AIProvider[] = [
-	{ name:"Anthropic (Claude)", apikey:{ id:"Anthropic", label:"Anthropic API", placeholder:"sk-ant-api..." }, subscription:{ id:"Claude", label:"Claude Pro / Max", placeholder:"sk-ant-oat..." } },
-	{ name:"OpenAI (ChatGPT)", apikey:{ id:"OpenAI", label:"OpenAI API", placeholder:"sk-..." }, subscription:{ id:"Codex", label:"ChatGPT Plus / Pro (Codex)", placeholder:"" } },
-	{ name:"Google (Gemini)", apikey:{ id:"Google", label:"Gemini API", placeholder:"AIza..." } },
-	{ name:"Mistral (Le Chat)", apikey:{ id:"Mistral", label:"Mistral API", placeholder:"" } },
-	{ name:"xAI (Grok)", apikey:{ id:"xAI", label:"xAI API", placeholder:"xai-..." } },
-	{ name:"DeepSeek", apikey:{ id:"DeepSeek", label:"DeepSeek API", placeholder:"sk-..." } }
+	{ name:"Anthropic (Claude)", apikey:{ id:"anthropic", label:"Anthropic API", placeholder:"sk-ant-api..." }, subscription:{ id:"claude", label:"Claude Pro / Max", placeholder:"sk-ant-oat..." } },
+	{ name:"OpenAI (ChatGPT)", apikey:{ id:"openai", label:"OpenAI API", placeholder:"sk-proj-..." }, subscription:{ id:"chatgpt", label:"ChatGPT Plus / Pro (Codex)", placeholder:"..." } },
+	{ name:"Google Gemini", apikey:{ id:"gemini", label:"Gemini API", placeholder:"AIza..." } },
+	{ name:"Mistral", apikey:{ id:"mistral", label:"Mistral API", placeholder:"..." } },
+	{ name:"xAI Grok", apikey:{ id:"xai", label:"xAI API", placeholder:"xai-..." } },
+	{ name:"DeepSeek", apikey:{ id:"deepseek", label:"DeepSeek API", placeholder:"sk-..." } }
 ];
 keys: Record<string, string> = {};
+// Credentials shown in clear (eye button)
+show: Record<string, boolean> = {};
 routing: Record<string, string> = {};
+// Provider of "Apply to all modules", only copied into routing
+allRoute = "maxi";
 remaining = "";
 dSave: boolean = true;
 
@@ -61,29 +65,38 @@ tabSet(id: string) {
 
 // Modules prepared by Global.modulesDataPrepare() that can be routed through the AI proxy
 aiModules() {
-	return this.global.modulesData.filter(m => Array.isArray(m.aiProxy) && m.aiProxy.length > 0);
+	return this.global.modulesData.filter(m => m.aiProxy === true);
 }
 
-proxyLabel(id: string) {
-	if (id == "mAxI")
-		return "mAxI.cloud";
-	for (const p of this.providers) {
-		if (p.apikey?.id == id)
-			return p.name + " - " + this.L("API key");
-		if (p.subscription?.id == id)
-			return p.name + " - " + this.L("Subscription");
-	}
-	return id;
+// Routes of a module: mAxI.cloud and the API keys (subscriptions are not routed yet)
+routes() {
+	return ["maxi", ...this.providers.filter(p => p.apikey).map(p => p.apikey.id)];
+}
+
+// Name of a route in the menus, marked when its key is missing
+routeLabel(id: string) {
+	const name = id == "maxi" ? "mAxI.cloud" : this.providers.find(p => p.apikey?.id == id)?.name ?? id;
+	return this.proxyAvailable(id) ? name : name + " (" + this.L("no key") + ")";
 }
 
 // mAxI.cloud needs no key, the others are only selectable once a key is set
 proxyAvailable(id: string) {
-	return id == "mAxI" || (this.keys[id] ?? "") != "";
+	return id == "maxi" || (this.keys[id] ?? "") != "";
+}
+
+// At least one provider of the user's own keys is usable
+hasKeys() {
+	return this.routes().some(id => id != "maxi" && this.proxyAvailable(id));
+}
+
+applyAll() {
+	this.aiModules().forEach(m => this.routing[m.module] = this.allRoute);
+	this.dSave = false;
 }
 
 routeOf(m) {
 	const r = this.routing[m.module];
-	return m.aiProxy.includes(r) && this.proxyAvailable(r) ? r : m.aiProxy.includes("mAxI") ? "mAxI" : m.aiProxy[0];
+	return this.routes().includes(r) && this.proxyAvailable(r) ? r : "maxi";
 }
 
 async load() {

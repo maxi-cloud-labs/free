@@ -27,13 +27,7 @@
 	],
 	"default": {
 		"addConfigBegin": "AppRemoteUser header\n\t# Automatic login of the admin (reset/khoj.sh), before the proxy of /\n\tProxyPass /_khlogin.php !\n\tAlias /_khlogin.php /disk/admin/modules/khoj/khlogin.php\n\t<Directory /disk/admin/modules/khoj>\n\t\t<Files khlogin.php>\n\t\t\tRequire all granted\n\t\t</Files>\n\t</Directory>",
-		"aiProxy": [
-			"Anthropic",
-			"Claude",
-			"Codex",
-			"mAxI",
-			"OpenAI"
-		],
+		"aiProxy": true,
 		"config": true,
 		"container": {
 			"id": 9,

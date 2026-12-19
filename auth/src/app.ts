@@ -4,6 +4,7 @@ import { toNodeHandler } from "better-auth/node";
 import cookieParser from "cookie-parser";
 import { auth, jwkInit, port } from "./auth";
 import { websocketInit } from "./websocket";
+import { aiProxy } from "./aiproxy";
 import { imgDownload, modulesIdleWatch, modulesInit, modulesSetup2Resume, modulesWatch } from "./modules";
 import express from "express";
 import morgan from "morgan";
@@ -28,6 +29,8 @@ function main() {
 			return req.url === '/stats';
 		}
 	}));
+	// AI proxy of the modules, before the 1 MB body limit (long contexts)
+	app.use("/ai", express.json({ limit:"32mb" }), aiProxy);
 	app.use(cors({
 		origin: ["*"],
 		methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],

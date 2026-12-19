@@ -28,13 +28,7 @@
 	"default": {
 		"addConfigBegin": "AppRemoteUser header\n\t# Automatic login (reset/ragflow.sh)\n\tAlias /_rflogin.php /disk/admin/modules/ragflow/rflogin.php\n\t<Directory /disk/admin/modules/ragflow>\n\t\t<Files rflogin.php>\n\t\t\tRequire all granted\n\t\t</Files>\n\t</Directory>",
 		"addLineInDirectory": "RewriteEngine On\n\t\tRewriteBase /\n\t\tRewriteRule ^index\\.html$ - [L]\n\t\tRewriteCond %{REQUEST_FILENAME} !-f\n\t\tRewriteCond %{REQUEST_FILENAME} !-d\n\t\tRewriteRule . /index.html [L]",
-		"aiProxy": [
-			"Anthropic",
-			"Claude",
-			"Codex",
-			"mAxI",
-			"OpenAI"
-		],
+		"aiProxy": true,
 		"config": true,
 		"container": {
 			"id": 25,

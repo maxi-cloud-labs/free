@@ -15,6 +15,7 @@ KEY_VAULTS_SECRET=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
 BETTER_AUTH_SECRET=$(openssl rand -base64 32)
 QSTASH_TOKEN=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
 DBPASSP=$(pwgen -s -B -c -y -n -r "\"\!\'\`\$@~#%^&*()+={[}]|:;<>?/," 12 1)
+AITOKEN="lobechat.$(pwgen -s 32 1)"
 
 export PGPASSWORD=`jq -r .password /disk/admin/modules/_config_/postgresql.json`
 su postgres -c "psql" << EOF
@@ -33,7 +34,8 @@ unset PGPASSWORD
 
 rm -rf /disk/admin/modules/lobechat
 mkdir /disk/admin/modules/lobechat
-# DATABASE_DRIVER node: a local PostgreSQL (neon over TLS otherwise); pg_like: no pg_search extension (ParadeDB)
+# DATABASE_DRIVER node: a local PostgreSQL (neon over TLS otherwise); pg_like: no pg_search extension (ParadeDB).
+# The OpenAI provider is the AI proxy of the cloud, called by the server (env-configured proxy URLs may be local)
 cat > /disk/admin/modules/lobechat/env << EOF
 APP_URL=https://lobechat.${PRIMARY}
 DATABASE_DRIVER=node
@@ -53,6 +55,11 @@ KEY_VAULTS_SECRET=${KEY_VAULTS_SECRET}
 BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
 AUTH_SECRET=${BETTER_AUTH_SECRET}
 QSTASH_TOKEN=${QSTASH_TOKEN}
+
+OPENAI_API_KEY=${AITOKEN}
+OPENAI_PROXY_URL=http://127.0.0.1:8091/ai/v1
+OPENAI_MODEL_LIST=-all,+_chat_,+_codechat_,+_mcp_
+DEFAULT_AGENT_CONFIG="model=_chat_;provider=openai"
 EOF
 
 chown -R admin:admin /disk/admin/modules/lobechat
@@ -71,7 +78,7 @@ for I in $(seq 90); do
 done
 curl -s -X POST http://127.0.0.1:3210/api/auth/sign-up/email -H "Content-Type: application/json" -H "Origin: https://lobechat.${PRIMARY}" \
 	-d "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"name\":\"${CLOUDNAME}\"}" | grep -q '"user"' || echo "lobechat: admin sign-up failed"
-echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"dbname\":\"lobechatdb\", \"dbuser\":\"lobechatuser\", \"dbpass\":\"${DBPASSP}\"}" > /disk/admin/modules/_config_/lobechat.json
+echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"dbname\":\"lobechatdb\", \"dbuser\":\"lobechatuser\", \"dbpass\":\"${DBPASSP}\", \"aiToken\":\"${AITOKEN}\"}" > /disk/admin/modules/_config_/lobechat.json
 chown admin:admin /disk/admin/modules/_config_/lobechat.json
 
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 .sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094

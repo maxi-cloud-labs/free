@@ -313,7 +313,7 @@ async doWiFi() {
 	this.progress = true;
 	this.errorSt = null;
 	let ret1 = { fullChain:"", privateKey:"" };
-	let ret2 = { ai:{ keys: { _server_:"" } }, frp:{}, info:{ cloudID:0 }, postfix:{} };
+	let ret2 = { aiToken:"", frp:{}, info:{ cloudID:0 }, postfix:{} };
 	if (!this.localOnly) {
 		this.modalWaitMsg = "Retrieval of the https certificate:\nThis can take up to 30 seconds.";
 		await this.modalWait.present();
@@ -336,15 +336,7 @@ async doWiFi() {
 			password: this.password2.value
 		},
 		_core_: {
-			ai: {
-				keys: {
-					_server_: ret2.ai.keys._server_
-				},
-				routingModules: {
-					_all_: "_server_"
-				},
-				routingPerModule: false
-			},
+			aiToken: ret2.aiToken,
 			frp: ret2.frp,
 			hardware: {
 				disk: "",

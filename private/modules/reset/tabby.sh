@@ -6,7 +6,7 @@ if [ "$(id -u)" = "0" ]; then
 fi
 
 echo "#Reset tabby##################"
-AIKEY=$(jq -r ".ai.keys._server_" /disk/admin/modules/_config_/_core_.json)
+export AITOKEN="tabby.$(pwgen -s 32 1)"
 TIMEOUT=10
 echo "10 seconds to watch for llam.cpp..."
 while [ $TIMEOUT -gt 0 ]; do
@@ -30,14 +30,14 @@ api_endpoint = "http://localhost:8099"
 
 [model.completion.http]
 kind = "mistral/completion"
-api_endpoint = "https://aiproxy.maxi.cloud"
-api_key = "${AIKEY}"
+api_endpoint = "http://127.0.0.1:8091/ai"
+api_key = "${AITOKEN}"
 model_name = "_codecompletion_"
 
 [model.chat.http]
 kind = "openai/chat"
-api_endpoint = "https://aiproxy.maxi.cloud/v1"
-api_key = "${AIKEY}"
+api_endpoint = "http://127.0.0.1:8091/ai/v1"
+api_key = "${AITOKEN}"
 model_name = "_codechat_"
 
 [anonymousUsageTracking]

@@ -44,7 +44,10 @@
 									<td class="py-3 pr-4">
 										@if (p.apikey) {
 										<label class="block text-xs text-white/60 mb-1" [for]="'key-' + p.apikey.id">{{p.apikey.label}}</label>
-										<input type="password" autocomplete="off" [id]="'key-' + p.apikey.id" [placeholder]="p.apikey.placeholder" [(ngModel)]="keys[p.apikey.id]" (ngModelChange)="dSave = false" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 w-full bg-slate-950/50 text-white rounded-xl border-1 border-white/15 px-3 py-2">
+										<div class="flex items-center">
+											<input [type]="show[p.apikey.id] ? 'text' : 'password'" autocomplete="off" [id]="'key-' + p.apikey.id" [placeholder]="p.apikey.placeholder" [(ngModel)]="keys[p.apikey.id]" (ngModelChange)="dSave = false" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 w-full bg-slate-950/50 text-white rounded-xl border-1 border-white/15 px-3 py-2 placeholder-white/40">
+											<button type="button" (click)="show[p.apikey.id] = !show[p.apikey.id]" class="ml-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 text-white/60 hover:text-white hover:bg-white/10 cursor-pointer focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70" [attr.aria-label]="show[p.apikey.id] ? L('Hide key') : L('Show key')"><ion-icon [name]="show[p.apikey.id] ? 'eye-off-outline' : 'eye-outline'" class="text-white"></ion-icon></button>
+										</div>
 										} @else {
 										<span class="text-white/40">-</span>
 										}
@@ -52,9 +55,10 @@
 									<td class="py-3">
 										@if (p.subscription) {
 										<label class="block text-xs text-white/60 mb-1" [for]="'key-' + p.subscription.id">{{p.subscription.label}}</label>
-										<input type="password" autocomplete="off" [id]="'key-' + p.subscription.id" [placeholder]="p.subscription.placeholder" [(ngModel)]="keys[p.subscription.id]" (ngModelChange)="dSave = false" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 w-full bg-slate-950/50 text-white rounded-xl border-1 border-white/15 px-3 py-2">
-										} @else {
-										<span class="text-white/40">{{L("Not available")}}</span>
+										<div class="flex items-center">
+											<input [type]="show[p.subscription.id] ? 'text' : 'password'" autocomplete="off" [id]="'key-' + p.subscription.id" [placeholder]="p.subscription.placeholder" [(ngModel)]="keys[p.subscription.id]" (ngModelChange)="dSave = false" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 w-full bg-slate-950/50 text-white rounded-xl border-1 border-white/15 px-3 py-2 placeholder-white/40">
+											<button type="button" (click)="show[p.subscription.id] = !show[p.subscription.id]" class="ml-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 text-white/60 hover:text-white hover:bg-white/10 cursor-pointer focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70" [attr.aria-label]="show[p.subscription.id] ? L('Hide key') : L('Show key')"><ion-icon [name]="show[p.subscription.id] ? 'eye-off-outline' : 'eye-outline'" class="text-white"></ion-icon></button>
+										</div>
 										}
 									</td>
 								</tr>
@@ -68,22 +72,46 @@
 				<!-- Routing begin -->
 				@if (activeTab == 'routing') {
 				<div class="rounded-2xl bg-modernsecond border-1 border-white/10 p-4 sm:p-6">
-					<p class="text-sm text-white/60 mb-6">{{L("Choose which AI provider each module uses. A provider can only be selected once its key is set in the Keys tab.")}}</p>
-					@for (m of aiModules(); track m.module; let last = $last) {
-					<div class="flex flex-wrap items-center justify-between gap-3">
-						<label class="text-sm font-medium text-white/80" [for]="'route-' + m.module">{{LMT(m.title)}} ({{m.name}})</label>
-						<select [id]="'route-' + m.module" [ngModel]="routeOf(m)" (ngModelChange)="routing[m.module] = $event; dSave = false" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:grow sm:ml-5 sm:w-auto sm:max-w-[50%]">
-							@for (id of m.aiProxy; track id) {
-							<option class="bg-modernsecond text-white" [value]="id" [disabled]="!proxyAvailable(id)">{{proxyLabel(id)}}</option>
-							}
-						</select>
+					<div>
+						<p class="text-sm text-white/60 mb-6">{{L("Choose the AI provider of each module: mAxI.cloud uses the free messages, the other providers use your own keys.")}}</p>
+						@if (!hasKeys()) {
+						<div class="max-w-3xl flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-950/40 border-1 border-white/10 px-4 py-3 mb-6">
+							<p class="text-sm text-white/80">{{L("Add a key in the Keys tab to use your own provider.")}}</p>
+							<button type="button" (click)="tabSet('keys')" class="min-h-10 shrink-0 focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70 inline-flex items-center gap-2 px-4 py-2 bg-white border-1 border-white/10 rounded-lg text-sm font-medium text-slate-950 hover:bg-slate-200 transition-colors cursor-pointer"><ion-icon name="key-outline" class="w-4 h-4"></ion-icon>{{L("Keys")}}</button>
+						</div>
+						}
+						<!-- Apply to all begin -->
+						<div class="max-w-3xl flex flex-wrap items-center gap-3 rounded-xl bg-slate-950/40 border-1 border-white/10 px-4 py-3 mb-4">
+							<label for="route-all" class="grow text-sm font-medium text-white">{{L("Apply to all modules")}}</label>
+							<select id="route-all" [(ngModel)]="allRoute" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:w-64">
+								@for (id of routes(); track id) {
+								<option class="bg-modernsecond text-white" [value]="id" [disabled]="!proxyAvailable(id)">{{routeLabel(id)}}</option>
+								}
+							</select>
+							<button type="button" (click)="applyAll()" class="min-h-10 shrink-0 focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70 inline-flex items-center gap-2 px-4 py-2 bg-white border-1 border-white/10 rounded-lg text-sm font-medium text-slate-950 hover:bg-slate-200 transition-colors cursor-pointer"><ion-icon name="checkmark-done-outline" class="w-4 h-4"></ion-icon>{{L("Apply")}}</button>
+						</div>
+						<!-- Apply to all end -->
 					</div>
-					@if (!last) {
-					<div class="border-t border-white/10 my-6"></div>
-					}
-					} @empty {
-					<p class="text-sm text-white/60">{{L("No installed module uses the AI proxy.")}}</p>
-					}
+					<!-- Modules begin, 2 columns filled top to bottom on large screens -->
+					<ul class="lg:columns-2 lg:gap-24">
+						@for (m of aiModules(); track m.module) {
+						<li class="flex flex-wrap items-center gap-3 py-3 border-b border-white/10 break-inside-avoid">
+							<img [src]="'assets/modulesimages/' + m.module + '.poster.jpg'" alt="" loading="lazy" class="h-12 w-9 shrink-0 rounded-md object-cover bg-white/5" (error)="$any($event.target).style.visibility = 'hidden'">
+							<div class="min-w-0 grow">
+								<label class="block truncate text-sm font-medium text-white" [for]="'route-' + m.module">{{LMT(m.name)}}</label>
+								<p class="truncate text-xs text-white/50">{{m.title}}</p>
+							</div>
+							<select [id]="'route-' + m.module" [ngModel]="routeOf(m)" (ngModelChange)="routing[m.module] = $event; dSave = false" class="focus:outline-none focus:border-2 focus:border-white/60 min-w-0 bg-slate-950/50 text-white rounded-xl border-1 border-white/15 px-3 py-2 w-full sm:w-64">
+								@for (id of routes(); track id) {
+								<option class="bg-modernsecond text-white" [value]="id" [disabled]="!proxyAvailable(id)">{{routeLabel(id)}}</option>
+								}
+							</select>
+						</li>
+						} @empty {
+						<li class="py-3 text-sm text-white/60">{{L("No installed module uses the AI proxy.")}}</li>
+						}
+					</ul>
+					<!-- Modules end -->
 				</div>
 				}
 				<!-- Routing end -->

@@ -26,13 +26,7 @@
 		"Google Gemini"
 	],
 	"default": {
-		"aiProxy": [
-			"Anthropic",
-			"Claude",
-			"Codex",
-			"mAxI",
-			"OpenAI"
-		],
+		"aiProxy": true,
 		"autoLogin": {
 			"inject": [
 				{

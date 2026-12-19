@@ -46,6 +46,6 @@ data=`echo $data | sed -e 's/NetworkSettingInput/NetworkSettingInput!/'`
 response=`curl -sS -X POST http://localhost:8100/graphql -H "Content-Type: application/json" -H "Authorization: Bearer $token" --data-binary "$data"`
 #echo $response
 
-echo "{\"name\":\"${CLOUDNAME}\", \"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\"}" > /disk/admin/modules/_config_/tabby.json
+echo "{\"name\":\"${CLOUDNAME}\", \"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"aiToken\":\"${AITOKEN}\"}" > /disk/admin/modules/_config_/tabby.json
 
 echo "{ \"a\":\"status\", \"module\":\"$(basename $0 -user.sh)\", \"state\":\"finish\" }" | websocat -1 ws://localhost:8094

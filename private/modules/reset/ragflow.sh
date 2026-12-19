@@ -12,6 +12,7 @@ EMAIL="admin@${PRIMARY}"
 PASSWD=$(pwgen -s 16 1)
 DBPASS=$(pwgen -s 16 1)
 S3SECRET=$(pwgen -s 32 1)
+AITOKEN="ragflow.$(pwgen -s 32 1)"
 BUCKET=ragflow
 D=/disk/admin/modules/ragflow
 L=/usr/local/modules/ragflow
@@ -114,7 +115,19 @@ ENC=$(printf "%s" "$(printf "%s" "$PASSWD" | base64 -w 0)" | openssl pkeyutl -en
 curl -s -o $D/logs/register.log -w "%{http_code}" -X POST -H "Content-Type: application/json" \
 	-d "{\"nickname\":\"Admin\",\"email\":\"${EMAIL}\",\"password\":\"${ENC}\"}" http://127.0.0.1:9380/api/v1/users | grep -q "^200" || echo "ragflow: register failed, see $D/logs/register.log"
 
-echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"dbname\":\"ragflowdb\", \"dbuser\":\"ragflowuser\", \"dbpass\":\"${DBPASS}\", \"s3user\":\"ragflow\", \"s3secret\":\"${S3SECRET}\"}" > /disk/admin/modules/_config_/ragflow.json
+# The AI proxy of the cloud as the default chat model: provider, its instance, the model (session in the Authorization header)
+AUTH=$(curl -s -D - -o /dev/null -X POST -H "Content-Type: application/json" -d "{\"email\":\"${EMAIL}\",\"password\":\"${ENC}\"}" http://127.0.0.1:9380/api/v1/auth/login | grep -i "^authorization:" | cut -d" " -f2- | tr -d "\r")
+U=http://127.0.0.1:9380/api/v1
+P=OpenAI-API-Compatible
+rfapi() {
+	curl -s -X "$1" -H "Authorization: $AUTH" -H "Content-Type: application/json" -d "$3" "$U$2" | grep -q '"code":0' || echo "ragflow: AI provider failed at $1 $2"
+}
+rfapi PUT /providers "{\"provider_name\":\"$P\"}"
+rfapi POST /providers/$P/instances "{\"instance_name\":\"mAxI\",\"api_key\":\"${AITOKEN}\",\"base_url\":\"http://127.0.0.1:8091/ai/v1\",\"region\":\"default\"}"
+rfapi POST /providers/$P/instances/mAxI/models "{\"model_name\":\"_chat_\",\"model_type\":[\"chat\"],\"max_tokens\":128000}"
+rfapi PATCH /models/default "{\"model_name\":\"_chat_\",\"model_instance\":\"mAxI\",\"model_provider\":\"$P\",\"model_type\":\"chat\"}"
+
+echo "{\"email\":\"${EMAIL}\", \"password\":\"${PASSWD}\", \"dbname\":\"ragflowdb\", \"dbuser\":\"ragflowuser\", \"dbpass\":\"${DBPASS}\", \"s3user\":\"ragflow\", \"s3secret\":\"${S3SECRET}\", \"aiToken\":\"${AITOKEN}\"}" > /disk/admin/modules/_config_/ragflow.json
 chown admin:admin /disk/admin/modules/_config_/ragflow.json
 
 # Automatic login: the app RSA-encrypts the password in the browser (no placeholder for mod_app to swap) and keeps its

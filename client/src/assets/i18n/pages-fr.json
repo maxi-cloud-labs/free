@@ -11,7 +11,6 @@
 		"AI settings have been saved.": "Les paramètres IA ont été enregistrés.",
 		"API key": "Clef API",
 		"BYOK (Bring Your Own Key)": "AVPC (Apporter Votre Propre Clef)",
-		"Choose which AI provider each module uses. A provider can only be selected once its key is set in the Keys tab.": "Choisissez le fournisseur IA utilisé par chaque module. Un fournisseur ne peut être sélectionné qu'une fois sa clef définie dans l'onglet Clefs.",
 		"Keys": "",
 		"No installed module uses the AI proxy.": "Aucun module installé n'utilise le proxy IA.",
 		"Not available": "Non disponible",
@@ -21,7 +20,14 @@
 		"Save": "Sauver",
 		"Subscription": "Abonnement",
 		"Your keys are stored on the system and are not sent to the maxi.cloud servers. A request made with those keys doesn't transit via the maxi.cloud servers.": "Vos clés sont stockées sur le système et ne sont pas envoyées aux serveurs de maxi.cloud. Une requête effectuée à l'aide de ces clés ne transite pas par les serveurs de maxi.cloud.",
-		"mAxI.cloud Key": "Clef mAxI.cloud"
+		"mAxI.cloud Key": "Clef mAxI.cloud",
+		"Hide key": "Masquer la clé",
+		"Show key": "Afficher la clé",
+		"Choose the AI provider of each module: mAxI.cloud uses the free messages, the other providers use your own keys.": "Choisissez le fournisseur IA de chaque module : mAxI.cloud utilise les messages gratuits, les autres fournisseurs vos propres clefs.",
+		"Add a key in the Keys tab to use your own provider.": "Ajoutez une clef dans l'onglet Clefs pour utiliser votre propre fournisseur.",
+		"Apply to all modules": "Appliquer à tous les modules",
+		"Apply": "Appliquer",
+		"no key": "pas de clef"
 	},
 	"app": {
 		"Access": "Accès",

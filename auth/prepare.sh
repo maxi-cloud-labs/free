@@ -51,12 +51,12 @@ elif [ $CLEAN = 1 ]; then
 	#On PC only
 	echo "{}" > ../rootfs/disk/admin/modules/_config_/_core_.json
 	echo "{}" > ../rootfs/disk/admin/modules/_config_/_modules_.json
-	rm -rf node_modules betterauth ../rootfs/disk/admin/modules/apache2 ../rootfs/disk/admin/modules/betterauth ../rootfs/disk/admin/modules/frp
+	rm -rf node_modules betterauth ../rootfs/disk/admin/modules/apache2 ../rootfs/disk/admin/modules/betterauth ../rootfs/disk/admin/modules/frp ../rootfs/disk/admin/modules/_config_/_ai_.json
 elif [ $CLEAN = 2 ]; then
 	#On PC only
 	echo "{}" > ../rootfs/disk/admin/modules/_config_/_core_.json
 	echo "{}" > ../rootfs/disk/admin/modules/_config_/_modules_.json
-	rm -rf betterauth ../rootfs/disk/admin/modules/betterauth
+	rm -rf betterauth ../rootfs/disk/admin/modules/betterauth ../rootfs/disk/admin/modules/_config_/_ai_.json
 	./prepare.sh
 else
 	#On PC only
@@ -67,15 +67,6 @@ else
 	if [ ! -d ../rootfs/disk/admin/modules/betterauth/ ]; then
 		DATA=$(cat << EOF
 {
-	"ai": {
-		"keys": {
-			"_server_": "fake_key"
-		},
-		"routingModules": {
-			"_all_": "_server_"
-		},
-		"routingPerModule": false
-	},
 	"hardware": {
 		"disk": "/dev/nvme0n1p2",
 		"dongle": {

@@ -11,7 +11,6 @@
 		"AI settings have been saved.": "AI 設定を保存しました。",
 		"API key": "API キー",
 		"BYOK (Bring Your Own Key)": "BYOK (独自キーの使用)",
-		"Choose which AI provider each module uses. A provider can only be selected once its key is set in the Keys tab.": "各モジュールが使う AI プロバイダーを選択します。プロバイダーは「キー」タブでキーを設定した後に選択できます。",
 		"Keys": "",
 		"No installed module uses the AI proxy.": "AI プロキシを使うインストール済みモジュールはありません。",
 		"Not available": "利用不可",
@@ -21,7 +20,14 @@
 		"Save": "保存",
 		"Subscription": "サブスクリプション",
 		"Your keys are stored on the system and are not sent to the maxi.cloud servers. A request made with those keys doesn't transit via the maxi.cloud servers.": "キーはシステム上に保存され、maxi.cloud のサーバーには送信されません。これらのキーを使ったリクエストも maxi.cloud のサーバーを経由しません。",
-		"mAxI.cloud Key": "mAxI.cloud キー"
+		"mAxI.cloud Key": "mAxI.cloud キー",
+		"Hide key": "キーを隠す",
+		"Show key": "キーを表示",
+		"Choose the AI provider of each module: mAxI.cloud uses the free messages, the other providers use your own keys.": "各モジュールの AI プロバイダーを選択します。mAxI.cloud は無料メッセージを、その他のプロバイダーはご自身のキーを使用します。",
+		"Add a key in the Keys tab to use your own provider.": "ご自身のプロバイダーを使うには「キー」タブでキーを追加してください。",
+		"Apply to all modules": "すべてのモジュールに適用",
+		"Apply": "適用",
+		"no key": "キーなし"
 	},
 	"app": {
 		"Access": "アクセス",

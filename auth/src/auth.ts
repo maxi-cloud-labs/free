@@ -16,6 +16,7 @@ import { communicationReceive } from "./communication";
 import { modulesInitA2o, wifiAddActivate, wifiStatus } from "./modules";
 import { broadcast } from "./websocket";
 import { webPath, jsonRead } from "./common";
+import { aiCredentials, aiRemaining, aiRoutes } from "./aiproxy";
 import Database from "better-sqlite3";
 import "dotenv/config";
 
@@ -28,8 +29,6 @@ const jwkPath = adminPath + "betterauth/jwk-pub.pem";
 const databasePath = adminPath + "betterauth/database.sqlite";
 const corePath = adminPath + "_config_/_core_.json";
 export let _core_ = JSON.parse(readFileSync(corePath, "utf-8"));
-const aiProvidersPath = (process.env.PRODUCTION === "true" ? "" : "../rootfs") + "/usr/local/modules/_core_/aiproviders.json";
-const aiProviders = JSON.parse(readFileSync(aiProvidersPath, "utf-8"));
 // Keys of the admin account (sshd StrictModes: .ssh 0700, file 0600)
 const sshPath = (process.env.PRODUCTION === "true" ? "" : "../rootfs") + "/disk/admin/.ssh/";
 const sshKeysPath = sshPath + "authorized_keys";
@@ -204,8 +203,9 @@ export async function getIPExtern() {
 	return "";
 }
 
-// AI keys and routing live in their own file: _core_.json is sent to the browser in the session
-function aiRead() {
+// AI keys (keys.maxi: token of the cloud on maxi.cloud, written by modulesSetup1) and routing of each module live in their own file:
+// _core_.json is sent to the browser in the session
+export function aiRead() {
 	const ai = jsonRead(aiPath) ?? {};
 	return { keys:ai.keys ?? {}, routing:ai.routing ?? {} };
 }
@@ -382,8 +382,9 @@ function extraEndpoints(): BetterAuthPlugin {
 				// Keys never go back to the browser in clear, only masked
 				const keys = {};
 				for (const [id, key] of Object.entries<string>(ai.keys))
-					keys[id] = aiKeyMask(key);
-				return Response.json({ status:"success", keys, routing:ai.routing }, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
+					if (id != "maxi")
+						keys[id] = aiKeyMask(key);
+				return Response.json({ status:"success", keys, routing:ai.routing, remaining:await aiRemaining() }, { status:200, headers:{ "Cache-Control":"no-store, no-cache, must-revalidate" } });
 			}),
 
 			settingsAISave: createAuthEndpoint("/settings/ai-save", {
@@ -394,11 +395,10 @@ function extraEndpoints(): BetterAuthPlugin {
 					return Response.json({ status:"error" }, { status:200 });
 				const old = aiRead();
 				const modulesDefault = jsonRead(modulesDefaultPath) ?? {};
-				const proxies = new Set(Object.values<any>(modulesDefault).flatMap(m => Array.isArray(m?.aiProxy) ? m.aiProxy : []));
-				const ai = { keys:{}, routing:{} };
+				const ai = { keys:{ maxi:old.keys.maxi }, routing:{} };
 				for (const [id, key] of Object.entries<any>(ctx.body?.keys ?? {})) {
 					// Keys end up in module configs written by shell scripts: no whitespace or quotes
-					if (!proxies.has(id) || id == "mAxI" || typeof key !== "string" || key.length > 4096 || /[\s"'`$\\]/.test(key))
+					if (!aiCredentials.includes(id) || typeof key !== "string" || key.length > 4096 || /[\s"'`$\\]/.test(key))
 						continue;
 					// The browser sends back the mask when the key was not changed
 					const value = old.keys[id] !== undefined && key == aiKeyMask(old.keys[id]) ? old.keys[id] : key;
@@ -406,8 +406,7 @@ function extraEndpoints(): BetterAuthPlugin {
 						ai.keys[id] = value;
 				}
 				for (const [name, id] of Object.entries<any>(ctx.body?.routing ?? {})) {
-					const aiProxy = modulesDefault[name]?.aiProxy;
-					if (Array.isArray(aiProxy) && aiProxy.includes(id) && (id == "mAxI" || ai.keys[id] !== undefined))
+					if (modulesDefault[name]?.aiProxy === true && aiRoutes.includes(id) && (id == "maxi" || ai.keys[id] !== undefined))
 						ai.routing[name] = id;
 				}
 				try {
@@ -609,13 +608,6 @@ function extraEndpoints(): BetterAuthPlugin {
 				use: [sensitiveSessionMiddleware]
 			}, async(ctx) => {
 				ctx?.context.options.database.prepare("UPDATE user SET settings = ? WHERE id = ?").run(JSON.stringify(ctx.body), ctx.context.session.user.id);
-				return Response.json({ "status":"success" }, { status:200 });
-			}),
-
-			settingsAiSave: createAuthEndpoint("/settings-ai/save", {
-				method: "POST",
-				use: [sensitiveSessionMiddleware]
-			}, async(ctx) => {
 				return Response.json({ "status":"success" }, { status:200 });
 			}),
 
