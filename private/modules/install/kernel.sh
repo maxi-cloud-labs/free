@@ -53,3 +53,5 @@ dtparam=spi=on
 dtparam=pciex1=1
 dtparam=nvme
 EOF
+
+$(dirname "$0")/../../kernel-4k-patched.sh

@@ -2,13 +2,14 @@
 
 helper() {
 echo "*******************************************************"
-echo "Usage for firmware [-a -b app -d disk -f -F -h -l nb -r -p -z]"
+echo "Usage for firmware [-a -b app -d disk -f -F -h -k -l nb -r -p -z]"
 echo "a:	Clean all downloads"
 echo "b app:	Clean app image in download"
 echo "d disk:	set /dev/disk[1-2] (sda or mmcblk0p)"
 echo "f:	Create modules images"
 echo "F:	Create full image"
 echo "h:	Print this usage and exit"
+echo "k:	Use 16k-page kernel"
 echo "l nb:	Set loop number"
 echo "p:	Do production"
 echo "r:	Compress to the maximum"
@@ -24,7 +25,8 @@ FORCE=0
 COMPRESSION=3
 FULL=0
 PRODUCTION=0
-while getopts ab:d:fFhl:prz opt; do
+KERNELPAGE=4
+while getopts ab:d:fFhkl:prz opt; do
 	case "$opt" in
 		a) CLEAN=1;;
 		b) CLEAN=${OPTARG};;
@@ -32,6 +34,7 @@ while getopts ab:d:fFhl:prz opt; do
 		f) FULL=1;;
 		F) FULL=2;;
 		h) helper;;
+		k) KERNELPAGE=16;;
 		l) LOSETUP=/dev/loop${OPTARG};;
 		p) PRODUCTION=1;;
 		r) COMPRESSION=22;;
@@ -82,7 +85,7 @@ mkdir -p ${DOWNLOAD}
 rm -f ${IMG}/partition1.zip
 mount ${DISK}1 /tmp/1
 cd /tmp/1
-zip -q -r ${IMG}/partition1.zip ./bcm2712-rpi-5-b.dtb ./bcm2712-rpi-cm5-cm5io.dtb ./cmdline.txt ./config.txt ./kernel_2712.img ./overlays/overlay_map.dtb ./overlays/bcm2712d0.dtbo ./overlays/dwc2.dtbo ./overlays/dongle.dtbo ./overlays/st7735s.dtbo ./overlays/buttons.dtbo ./overlays/leds.dtbo ./overlays/uart0-pi5.dtbo ./overlays/uart2-pi5.dtbo ./Image ./mydonglecd.dtb
+zip -q -r ${IMG}/partition1.zip ./bcm2712-rpi-5-b.dtb ./bcm2712-rpi-cm5-cm5io.dtb ./cmdline.txt ./config.txt ./kernel_2712.img ./kernel8va48.img ./overlays/overlay_map.dtb ./overlays/bcm2712d0.dtbo ./overlays/dwc2.dtbo ./overlays/dongle.dtbo ./overlays/st7735s.dtbo ./overlays/buttons.dtbo ./overlays/leds.dtbo ./overlays/uart0-pi5.dtbo ./overlays/uart2-pi5.dtbo ./Image ./mydonglecd.dtb
 cd ${PP}
 umount /tmp/1
 
@@ -252,6 +255,11 @@ EOF
 	mount ${LOSETUP}p1 /tmp/1
 	unzip -q -d /tmp/1/ ${IMG}/partition1.zip
 	cp ${IMG}/initramfs_2712 /tmp/1
+	cp ${IMG}/initramfs8va48 /tmp/1
+	if [ $KERNELPAGE = 16 ]; then
+	sed -i -e "s/^kernel=/#kernel=/" /tmp/1/config.txt
+	sed -i -e "s/^initramfs /#initramfs/" /tmp/1/config.txt
+	fi
 	mount ${LOSETUP}p2 ${ROOTLOOP}
 	rm -rf ${ROOTLOOP}/lost+found/
 	mkdir -p ${ROOTLOOP}/fs/upper/ ${ROOTLOOP}/fs/lower/ ${ROOTLOOP}/fs/overlay/ ${ROOTLOOP}/fs/work/ ${ROOTLOOP}/fs/img/
