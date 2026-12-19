@@ -48,15 +48,27 @@
 						<p class="mt-2 text-sm text-white/60">{{L("A USB-C port is all it needs:")}}</p>
 					</div>
 					<div class="grid gap-5 md:grid-cols-3">
-						@for (plug of plugs; track plug[0]) {
 						<article class="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-modernsecond shadow-2xl">
-							<img [src]="plug[0]" [alt]="L(plug[1])" class="aspect-square w-full object-cover">
+							<img src="assets/images/dongle-plug-laptop.jpg" [alt]="L('Dongle plugged in a laptop')" class="aspect-square w-full object-cover">
 							<div class="p-6">
-								<h3 class="text-lg font-semibold">{{L(plug[2])}}</h3>
-								<p class="mt-2 text-sm leading-relaxed text-white/60">{{L(plug[3])}}</p>
+								<h3 class="text-lg font-semibold">{{L("In your laptop")}}</h3>
+								<p class="mt-2 text-sm leading-relaxed text-white/60">{{L("Plug it into any computer USB-C port.")}}</p>
 							</div>
 						</article>
-						}
+						<article class="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-modernsecond shadow-2xl">
+							<img src="assets/images/dongle-plug-router.jpg" [alt]="L('Dongle plugged in a router')" class="aspect-square w-full object-cover">
+							<div class="p-6">
+								<h3 class="text-lg font-semibold">{{L("In your router")}}</h3>
+								<p class="mt-2 text-sm leading-relaxed text-white/60">{{L("Powered by the USB port of your Internet box.")}}</p>
+							</div>
+						</article>
+						<article class="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-modernsecond shadow-2xl">
+							<img src="assets/images/dongle-plug-outlet.jpg" [alt]="L('Dongle plugged in an outlet')" class="aspect-square w-full object-cover">
+							<div class="p-6">
+								<h3 class="text-lg font-semibold">{{L("In an outlet")}}</h3>
+								<p class="mt-2 text-sm leading-relaxed text-white/60">{{L("Any USB-C charger will do. Put it anywhere your Wi-Fi reaches.")}}</p>
+							</div>
+						</article>
 					</div>
 				</section>
 				<!-- Plug end -->
@@ -132,12 +144,30 @@
 						<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{{L("There are no stupid questions, just frequently asked ones.")}}</h2>
 					</div>
 					<div class="divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-modernsecond px-5 sm:px-7">
-						@for (faq of faqs; track $index) {
-						<details class="group py-5" [open]="$first">
-							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L(faq[0])}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
-							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L(faq[1])}}</p>
+						<details class="group py-5" open>
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L("What is the mAxI Dongle?")}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L("A tiny smart device, the size of a matchbox, with everything preinstalled: your private cloud with all the best self-hosted apps and all the good AI apps. You plug it in, it's working.")}}</p>
 						</details>
-						}
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L("Do I need to install anything?")}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L("No. The dongle is a turnkey solution with zero setup. Plug it in, scan the QR code on its screen and choose your name. That's it.")}}</p>
+						</details>
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L("What is the difference with mAxI Free (Pi5)?")}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L("Same experience, no assembly: no board to buy, no case, no disk, no image to flash. The dongle comes ready with 1 TB of storage and a screen.")}}</p>
+						</details>
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L("Where is my data?")}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L("On the dongle, at home or in your pocket. Your data never leaves your device.")}}</p>
+						</details>
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L("Is there a subscription?")}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L("Not needed. You pay the dongle once and enjoy all the apps for unlimited users. Use the optional free fair-usage AI when you lend your idle CPU, or bring your own AI key.")}}</p>
+						</details>
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L("When will it be available?")}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L("The dongle is available in an Indiegogo campaign. You can try mAxI.cloud for free with the free community edition.")}}</p>
+						</details>
 					</div>
 				</section>
 				<!-- FAQ end -->

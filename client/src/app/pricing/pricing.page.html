@@ -138,12 +138,38 @@
 						<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{{L("There are no stupid questions, just frequently asked ones.")}}</h2>
 					</div>
 					<div class="divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-modernsecond px-5 sm:px-7">
-						@for (faq of faqs; track $index) {
-						<details class="group py-5" [open]="$first">
-							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L(faq[0])}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
-							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L(faq[1])}}</p>
+						<details class="group py-5" open>
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L("Which option should I choose?")}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L("If you have a Raspberry Pi 5, mAxI Free (Pi5) gives you everything for free, with your data at home. If you don't want any hardware, mAxI Plus gives you the same experience online. Choose mAxI Boost if you want lots of storage and AI without bringing your own key.")}}</p>
 						</details>
-						}
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L("What does lending my Pi5 CPU mean?")}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L("When your Pi5 is idle, a small part of its CPU helps other users of the community. In exchange, you get free fair-usage AI tokens. Your data is never shared. If you prefer, bring your own AI key instead.")}}</p>
+						</details>
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L("What is BYOK?")}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L("Bring Your Own Key: you use your own account and key from the AI provider of your choice, and you pay it directly according to your usage.")}}</p>
+						</details>
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L("What does fair-usage AI mean?")}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L("Generous AI tokens for normal everyday personal use. Fair-usage protects the service against abuse so that everybody enjoys a fast AI.")}}</p>
+						</details>
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L("What happens to my data in the free p2p trial?")}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L("The p2p trial is ephemeral: your data is erased when the trial ends. Use mAxI Free (Pi5), Plus or Boost to keep your data.")}}</p>
+						</details>
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L("Why do I need a real email and no VPN to register to the free p2p trial?")}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L("The free trial is offered by the community. A real email address and a real IP address help us keep it free and fair for everybody, by stopping spam and abuse.")}}</p>
+						</details>
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L("Is my data private?")}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L("Yes. Your apps and data run in your own private space, on your Pi5 at home or on resources reserved for you with Plus and Boost.")}}</p>
+						</details>
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{L("Which payment methods are accepted?")}}<span class="text-xl text-white/50 transition-transform group-open:rotate-45">+</span></summary>
+							<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">{{L("Payments are securely processed by Stripe: credit card, US bank account, Klarna and Cash App. Pay yearly and get 2 months free.")}}</p>
+						</details>
 					</div>
 				</section>
 				<!-- FAQ end -->

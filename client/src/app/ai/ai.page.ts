@@ -24,10 +24,7 @@ interface AIProvider {
 export class AI {
 L(st) { return this.global.mytranslate(st); }
 LMT(st) { return this.global.mytranslateMT(st); }
-tabs = [
-	{ id:"keys", label:"Keys", icon:"key-outline" },
-	{ id:"routing", label:"Routing", icon:"trail-sign-outline" }
-];
+tabs = ["keys", "routing"];
 activeTab = "keys";
 providers: AIProvider[] = [
 	{ name:"Anthropic (Claude)", apikey:{ id:"Anthropic", label:"Anthropic API", placeholder:"sk-ant-api..." }, subscription:{ id:"Claude", label:"Claude Pro / Max", placeholder:"sk-ant-oat..." } },
@@ -50,11 +47,11 @@ constructor(public global: Global, private cdr: ChangeDetectorRef, private httpC
 }
 
 @HostListener("document:keydown", ["$event"]) handleKeyboardEvent(event: KeyboardEvent) {
-	const i = this.tabs.findIndex(tab => tab.id == this.activeTab);
+	const i = this.tabs.indexOf(this.activeTab);
 	if (event.ctrlKey && (event.key == '~' || (event.shiftKey && event.keyCode == 192) || event.keyCode == 37 || event.keyCode == 40))
-		this.tabSet(this.tabs[(i - 1 + this.tabs.length) % this.tabs.length].id);
+		this.tabSet(this.tabs[(i - 1 + this.tabs.length) % this.tabs.length]);
 	else if (event.ctrlKey && (event.key == '`' || event.keyCode == 192 || event.keyCode == 38 || event.keyCode == 39))
-		this.tabSet(this.tabs[(i + 1) % this.tabs.length].id);
+		this.tabSet(this.tabs[(i + 1) % this.tabs.length]);
 }
 
 // Data of a tab loaded when it is first shown

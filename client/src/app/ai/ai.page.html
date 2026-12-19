@@ -12,9 +12,8 @@
 				<!-- Tabs begin -->
 				<div class="border-b border-white/10">
 					<nav class="flex flex-wrap gap-x-5 gap-y-1">
-						@for (tab of tabs; track tab.id) {
-						<button type="button" (click)="tabSet(tab.id)" [class]="activeTab == tab.id ? 'border-red-600 text-red-600' : 'border-transparent text-white/60 hover:text-white/80 hover:border-white/10'" class="inline-flex min-h-10 shrink-0 items-center gap-2 py-2 px-1 border-b-2 font-medium text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70"><ion-icon [name]="tab.icon" class="w-6 h-6"></ion-icon>{{L(tab.label)}}</button>
-						}
+						<button type="button" (click)="tabSet('keys')" [class]="activeTab == 'keys' ? 'border-red-600 text-red-600' : 'border-transparent text-white/60 hover:text-white/80 hover:border-white/10'" class="inline-flex min-h-10 shrink-0 items-center gap-2 py-2 px-1 border-b-2 font-medium text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70"><ion-icon name="key-outline" class="w-6 h-6"></ion-icon>{{L("Keys")}}</button>
+						<button type="button" (click)="tabSet('routing')" [class]="activeTab == 'routing' ? 'border-red-600 text-red-600' : 'border-transparent text-white/60 hover:text-white/80 hover:border-white/10'" class="inline-flex min-h-10 shrink-0 items-center gap-2 py-2 px-1 border-b-2 font-medium text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:border-2 focus-visible:border-white/70"><ion-icon name="trail-sign-outline" class="w-6 h-6"></ion-icon>{{L("Routing")}}</button>
 					</nav>
 				</div>
 				<!-- Tabs end -->

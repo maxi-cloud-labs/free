@@ -15,13 +15,7 @@ declare var appSend: any;
 
 export class Settings {
 L(st) { return this.global.mytranslate(st); }
-tabs = [
-	{ id:"general", label:"General", icon:"options-outline" },
-	{ id:"domains", label:"Domains", icon:"globe-outline" },
-	{ id:"connectivity", label:"Connectivity", icon:"wifi-outline" },
-	{ id:"vpn", label:"VPN", icon:"lock-closed-outline" },
-	{ id:"security", label:"Security", icon:"shield-outline" }
-];
+tabs = ["general", "domains", "connectivity", "vpn", "security"];
 activeTab = "general";
 adminSudo: boolean;
 autoLogin: boolean;
@@ -126,11 +120,11 @@ ngOnDestroy() {
 }
 
 @HostListener("document:keydown", ["$event"]) handleKeyboardEvent(event: KeyboardEvent) {
-	const i = this.tabs.findIndex(tab => tab.id == this.activeTab);
+	const i = this.tabs.indexOf(this.activeTab);
 	if (event.ctrlKey && (event.key == '~' || (event.shiftKey && event.keyCode == 192) || event.keyCode == 37 || event.keyCode == 40))
-		this.tabSet(this.tabs[(i - 1 + this.tabs.length) % this.tabs.length].id);
+		this.tabSet(this.tabs[(i - 1 + this.tabs.length) % this.tabs.length]);
 	else if (event.ctrlKey && (event.key == '`' || event.keyCode == 192 || event.keyCode == 38 || event.keyCode == 39))
-		this.tabSet(this.tabs[(i + 1) % this.tabs.length].id);
+		this.tabSet(this.tabs[(i + 1) % this.tabs.length]);
 }
 
 // Data of a tab loaded when it is first shown
