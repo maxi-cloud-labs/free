@@ -21,7 +21,7 @@ Important ports:
 |**993**|[Dovecot](https://github.com/dovecot/core)||✅||imaps||
 |**995**|[Dovecot](https://github.com/dovecot/core)||✅||pop3s||
 |**8091**|[_Core_](https://github.com/maxi-cloud-labs/free)|✅||✅|http|Better Auth backend (/_app_/auth)|
-|9400-9607|[Apache HTTP Server](https://github.com/apache/httpd)||✅|||Local ports of all web apps (`localPort`, 9607 = cryptpad sandbox), reachable from the LAN|
+|9400-9608|[Apache HTTP Server](https://github.com/apache/httpd)||✅|||Local ports of all web apps (`localPort`, 9607 = cryptpad sandbox), reachable from the LAN|
 
 Main apps ports that are reverse proxied:
 |Port|App|127.0.0.1|0.0.0.0|Reverse proxied|Protocol|Comment|
@@ -174,6 +174,8 @@ Main apps ports that are reverse proxied:
 |**8245**|[LiveKit](https://github.com/livekit/livekit)|✅||✅|http||
 |**8246**|[Redmine](https://github.com/redmine/redmine)|✅||✅|http||
 |**8247**|[Rallly](https://github.com/lukevella/rallly)|✅||✅|http|Binds localhost (::1)|
+|**8250**|[Kong](https://github.com/Kong/kong)|✅||✅|http|Admin API (/api/)|
+|**8251**|[Kong](https://github.com/Kong/kong)|✅||✅|http|Kong Manager|
 |**8384**|[Syncthing](https://github.com/syncthing/syncthing)|✅||✅|http||
 |**8686**|[Lidarr](https://github.com/Lidarr/Lidarr)|✅||✅|http||
 |**8787**|[Portkey](https://github.com/portkey-ai/gateway)|✅||✅|http||
@@ -240,6 +242,7 @@ Other apps ports (not reverse proxied):
 |**8242**|[CryptPad](https://github.com/cryptpad/cryptpad)|✅|||http|Core worker|
 |**8243**|[CryptPad](https://github.com/cryptpad/cryptpad)|✅|||http|Storage worker|
 |**8244**|[CryptPad](https://github.com/cryptpad/cryptpad)|✅|||ws|Storage worker|
+|**8248**|[Kong](https://github.com/Kong/kong)|✅|||http|Gateway (proxy) for the apps of the board|
 |**8249**|[DomainMOD](https://github.com/domainmod/domainmod)|✅|||http|PHP built-in server, only during the reset (installer)|
 |**8282**|[Invidious](https://github.com/iv-org/invidious)|✅|||http|invidious companion|
 |**8796**|[qBittorrent](https://github.com/qbittorrent/qBittorrent)||✅||bittorrent (tcp, udp)|Seen bound to lo on the Pi5, to verify|
