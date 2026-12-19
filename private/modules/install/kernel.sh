@@ -2,30 +2,9 @@
 
 . "$(dirname "$0")/../../modules-install-helper.sh"
 
-lsb_release -a | grep trixie
-if [ $? = 0 ]; then
-	OS="pios"
-fi
-lsb_release -a | grep noble
-if [ $? = 0 ]; then
-	OS="ubuntu"
-fi
-
-if [ $OS = "ubuntu" ]; then
-	echo "apt-get -y install linux-headers-rpi-2712 linux-image-rpi-2712 linux-headers-6.12.34+rpt-common-rpi linux-headers-6.12.34+rpt-rpi-2712 linux-image-6.12.34+rpt-rpi-2712 linux-kbuild-6.12.34+rpt"
-	WGET https://archive.raspberrypi.org/debian/pool/main/l/linux/linux-headers-rpi-2712_6.12.34-1+rpt1_arm64.deb
-	WGET https://archive.raspberrypi.org/debian/pool/main/l/linux/linux-image-rpi-2712_6.12.34-1+rpt1_arm64.deb
-	WGET https://archive.raspberrypi.org/debian/pool/main/l/linux/linux-headers-6.12.34+rpt-common-rpi_6.12.34-1+rpt1_all.deb
-	WGET https://archive.raspberrypi.org/debian/pool/main/l/linux/linux-headers-6.12.34+rpt-rpi-2712_6.12.34-1+rpt1_arm64.deb
-	WGET https://archive.raspberrypi.org/debian/pool/main/l/linux/linux-image-6.12.34+rpt-rpi-2712_6.12.34-1+rpt1_arm64.deb
-	WGET https://archive.raspberrypi.org/debian/pool/main/l/linux/linux-kbuild-6.12.34+rpt_6.12.34-1+rpt1_arm64.deb
-	apt-get -y install cpp-14-aarch64-linux-gnu gcc-14 gcc-14-aarch64-linux-gnu libgcc-14-dev pahole
-	dpkg -i linux-*.deb
-elif [ $OS = "pios" ]; then
-	apt-get -y purge linux-headers*rpi-v8 linux-image*rpi-v8
-	rm -f /boot/cmdline.txt /boot/issue.txt /boot/config.txt
-	rm -f /boot/firmware/LICENCE.broadcom /boot/firmware/issue.txt
-fi
+apt-get -y purge linux-headers*rpi-v8 linux-image*rpi-v8
+rm -f /boot/cmdline.txt /boot/issue.txt /boot/config.txt
+rm -f /boot/firmware/LICENCE.broadcom /boot/firmware/issue.txt
 
 cd /home/ai/kernel
 make

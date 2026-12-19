@@ -118,6 +118,8 @@ rm -rf "$IRD"
 
 cp "$SRC/arch/arm64/boot/Image" "$BOOTMNT/kernel8va48.img"
 cp "$BUILD/initramfs8va48" "$BOOTMNT/initramfs8va48"
+# Boot the 4K kernel by default (firmware.sh -k comments these two lines out for 16K)
+grep -q "^kernel=kernel8va48.img" "$BOOTMNT/config.txt" || sed -i -e "s/^\[all\]$/[all]\nkernel=kernel8va48.img\ninitramfs initramfs8va48 followkernel/" "$BOOTMNT/config.txt"
 sync
 ls -l "$BOOTMNT"
 umount "$BOOTMNT"

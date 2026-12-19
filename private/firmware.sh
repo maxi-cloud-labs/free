@@ -257,8 +257,8 @@ EOF
 	cp ${IMG}/initramfs_2712 /tmp/1
 	cp ${IMG}/initramfs8va48 /tmp/1
 	if [ $KERNELPAGE = 16 ]; then
-	sed -i -e "s/^kernel=/#kernel=/" /tmp/1/config.txt
-	sed -i -e "s/^initramfs /#initramfs/" /tmp/1/config.txt
+		sed -i -e "s/^kernel=/#kernel=/" /tmp/1/config.txt
+		sed -i -e "s/^initramfs /#initramfs/" /tmp/1/config.txt
 	fi
 	mount ${LOSETUP}p2 ${ROOTLOOP}
 	rm -rf ${ROOTLOOP}/lost+found/
