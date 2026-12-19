@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from "fs";
-import { adminPath, has, num, children, printArray, suspendable, suspendClosure } from "./common";
+import { adminPath, has, num, children, printArray, suspendable, suspendClosure, osContainerized } from "./common";
 
 //Variables
 const apache2Path = adminPath + "apache2/";
@@ -140,7 +140,8 @@ function macroModule(name: string, _core_, elModule, elModule2, grantLocal: bool
 
 		// A stopped module (or a stopped dependency behind its proxy, minio for minios3) answers 503 quickly (no 60 s connect,
 		// no 60 s retry delay), starting.php wakes it up with its dependencies
-		const containerized = has(elModule, "container");
+		// Its own IP only for a container of scenario server (osContainerized)
+		const containerized = has(elModule, "container") && osContainerized();
 		if (wakeable)
 			m += "\tErrorDocument 503 /_app_/starting.php?m=" + name + "\n";
 		let doDirectory = true;

@@ -53,6 +53,12 @@ status() {
 	fi
 }
 
+# App container of scenario hardware (no -u), always gVisor: the app runs as natively, only its memory is in the sandbox.
+# Root of the sandbox = root of the host, /disk bound, network of the host (127.0.0.1 = databases, minio, postfix...)
+hostRoot() {
+	[ "$ENGINE" = "gvisor" ] && [ -z "$CLOUD" ] && [ "$MODULE" != "_os_" ]
+}
+
 # IP: 10.<CLOUD_ID / 256>.<CLOUD_ID % 256>.<container.id> (.1 for _os_, 2...254 for modules)
 cloudNet() {
 	if [ -n "$CLOUD" ]; then
@@ -141,7 +147,7 @@ containerState() {
 # One line "name state" per module container found in folder $1, units named $2<module>
 listModules() {
 	for D in "$1"/*/; do
-		[ -f "$D/storage.ext4" ] || continue
+		[ -f "$D/engine" ] || continue
 		M=$(basename "$D")
 		echo "$3$M $(containerState "$2$M" "$D")"
 	done
@@ -218,6 +224,8 @@ EOF
 			chmod 600 "$DIR/firecracker.ram"
 			systemctl stop "$UNIT"
 			rm -f "$SOCKET"
+			# A Full snapshot writes the whole guest memory, mostly pages never touched: their zeros become holes (sparse file)
+			fallocate --dig-holes "$DIR/firecracker.ram"
 			;;
 		stop)
 			# Connection to vsock port 1: the PID 1 of a module container stops the app and syncs the disk, the _os_container runs systemctl poweroff
@@ -267,7 +275,9 @@ gvisorOs() {
 # OCI bundle of runsc: $DIR/config.json, root $DIR/mnt/rootfs. The command of the app is run by sh, as by the initramfs init
 gvisorConfig() {
 	echo "nameserver 1.1.1.1" > "$DIR/resolv.conf"
-	jq -n --arg run "$RUN" --arg host "$MODULE" --arg netns "/run/netns/$UNIT" --arg resolv "$DIR/resolv.conf" '
+	ROOT=mnt/rootfs
+	hostRoot && ROOT=/
+	jq -n --arg run "$RUN" --arg host "$MODULE" --arg netns "/run/netns/$UNIT" --arg resolv "$DIR/resolv.conf" --arg root "$ROOT" '
 		["CAP_AUDIT_WRITE", "CAP_CHOWN", "CAP_DAC_OVERRIDE", "CAP_FOWNER", "CAP_FSETID", "CAP_KILL", "CAP_MKNOD", "CAP_NET_BIND_SERVICE",
 		"CAP_NET_RAW", "CAP_SETFCAP", "CAP_SETGID", "CAP_SETPCAP", "CAP_SETUID", "CAP_SYS_CHROOT"] as $caps | {
 		ociVersion: "1.0.2",
@@ -278,7 +288,7 @@ gvisorConfig() {
 			cwd: "/",
 			capabilities: { bounding: $caps, effective: $caps, permitted: $caps }
 		},
-		root: { path: "mnt/rootfs", readonly: false },
+		root: { path: $root, readonly: false },
 		hostname: $host,
 		mounts: [
 			{ destination: "/proc", type: "proc", source: "proc" },
@@ -292,6 +302,14 @@ gvisorConfig() {
 			namespaces: [ { type: "pid" }, { type: "ipc" }, { type: "uts" }, { type: "mount" }, { type: "network", path: $netns } ]
 		}
 	}' > "$DIR/config.json"
+	# App on the root of the host: its own /tmp and /run, the /disk of the host (data written by its reset, _config_...)
+	if hostRoot; then
+		jq '.linux.namespaces |= map(select(.type != "network")) | .mounts += [
+			{ destination: "/tmp", type: "tmpfs", source: "tmpfs", options: ["nosuid", "nodev"] },
+			{ destination: "/run", type: "tmpfs", source: "tmpfs", options: ["nosuid", "nodev", "mode=755"] },
+			{ destination: "/disk", type: "bind", source: "/disk", options: ["rbind", "rw"] }
+		]' "$DIR/config.json" > "$DIR/config.json.new" && mv "$DIR/config.json.new" "$DIR/config.json"
+	fi
 	[ "$MODULE" = "_os_" ] || return
 	# The _os_ container: root, setuid for sudo, storage on /disk
 	# systemctl.py, and the socket of the agent (fcagent-<cloud>.socket of run.sh) in place of vsock port 5000
@@ -324,7 +342,7 @@ gvisor() {
 	CID="$UNIT.gvisor"
 	case "$1" in
 		boot|restore)
-			gvisorMount
+			hostRoot || gvisorMount
 			[ "$MODULE" = "_os_" ] && gvisorOs
 			gvisorConfig
 			# The _os_ container also needs setuid (sudo) and the host socket of its agent
@@ -338,15 +356,32 @@ gvisor() {
 			# Memory on demand: _os_ container is reclaimed above 6 GB, never OOM-killed. A module container keeps its hard limit
 			LIMIT="MemoryMax=${MEM}M"
 			[ "$MODULE" = "_os_" ] && LIMIT="MemoryHigh=6G"
-			systemd-run --collect --unit="$UNIT" -p "$LIMIT" -p CPUQuota="$((VCPU * 100))%" -p TimeoutStopSec=10 \
-				"$RUNSC" --root /run/runsc $RUNSC_DEBUG --network=sandbox --overlay2=none --ignore-cgroups $OS_OPT $OPT --bundle "$DIR" "$CID"
+			CPU="$((VCPU * 100))%"
+			NETWORK=sandbox
+			# App of scenario hardware: CPUs as natively (a quota of 1 CPU slowed starts, openclaw: "database is locked")
+			if hostRoot; then
+				CPU=""
+				NETWORK=host
+			fi
+			systemd-run --collect --unit="$UNIT" -p "$LIMIT" -p CPUQuota="$CPU" -p TimeoutStopSec=10 \
+				"$RUNSC" --root /run/runsc $RUNSC_DEBUG --network=$NETWORK --overlay2=none --ignore-cgroups $OS_OPT $OPT --bundle "$DIR" "$CID"
 			[ "$1" = "boot" ] && return
 			# Once restored, disk moves on: an old checkpoint loaded later would corrupt it
 			# Memory of a checkpoint is read back first (15 s for 1.1 GB of an _os_ container at 80 MB/s)
 			i=0
 			while [ "$("$RUNSC" --root /run/runsc state "$CID" 2>/dev/null | jq -r .status)" != "running" ]; do
 				i=$((i + 1))
-				[ $i -gt 1200 ] && { echo "gVisor not restored after 120 s"; exit 1; }
+				# runsc refused the checkpoint (config.json or runsc changed since): its memory is lost, the files are
+				# where it left them, so a cold boot as after a crash
+				if ! systemctl -q is-active "$UNIT" || [ $i -gt 1200 ]; then
+					echo "gVisor restore of $MODULE failed, cold boot"
+					systemctl stop "$UNIT" 2>/dev/null
+					rm -rf "$DIR/gvisor.checkpoint"
+					gvisor down
+					hostRoot || tapUp
+					gvisor boot
+					return
+				fi
 				sleep 0.1
 			done
 			rm -rf "$DIR/gvisor.checkpoint"
@@ -399,6 +434,12 @@ motor() {
 		containerValue ram
 		MEM=$V
 		RUN=$(jq -r --arg m "$MODULE" '.[$m].container.run // empty' "$MODULES")
+		# App of scenario hardware: its own systemd units as natively (EnvironmentFile, User...), systemctl.py as PID 1
+		# (logs in /var/log/journal/<unit>.service.log). container.run only for a module without services
+		if hostRoot; then
+			SERVICES=$(jq -r --arg m "$MODULE" '.[$m].services // [] | join(" ")' "$MODULES")
+			[ -n "$SERVICES" ] && RUN="exec /usr/local/modules/gvisor/systemctl3.py init $SERVICES"
+		fi
 		[ -n "$RUN" ] || { echo "No container.run for $MODULE"; exit 1; }
 		I="$IMG/$MODULE-$(jq -r --arg m "$MODULE" '.[$m].version' "$META").img"
 		if [ -f "$IMG/_os_.img" ]; then
@@ -414,7 +455,8 @@ motor() {
 	done
 	# What a crash or a reboot left behind, then network, then engine
 	$ENGINE down
-	tapUp
+	# Network of the host for an app of scenario hardware: no tap, no IP
+	hostRoot || tapUp
 	$ENGINE "$1"
 }
 
@@ -463,7 +505,7 @@ if [ $ACTION = "list" ]; then
 			listModules "/var/virtualization/cloud/$C" "fc-$C-" "$C/"
 		done
 	else
-		listModules /disk/admin/modules "fc-" ""
+		listModules /disk/admin/modules/_container_ "fc-" ""
 	fi
 	exit
 fi
@@ -486,7 +528,16 @@ if [ -n "$CLOUD" ]; then
 	IMG=/var/virtualization/img
 else
 	[ "$MODULE" = "_os_" ] && { echo "_os_ container of scenario server (-u)"; exit 1; }
-	DIR="/disk/admin/modules/$MODULE"
+	# Not /disk/admin/modules/<module>: that folder holds the data written by the reset of the module on the host.
+	# Root only: runsc runs config.json and restores gvisor.checkpoint as root with the host root mounted. Its parent
+	# /disk/admin/modules is admin's (admin could rename it and put its own folder instead): refused unless root's
+	BASE=/disk/admin/modules/_container_
+	mkdir -p "$BASE"
+	if [ -L "$BASE" ] || [ "$(stat -c %u "$BASE")" != 0 ] || [ -n "$(find "$BASE" -maxdepth 0 -perm /022)" ]; then
+		echo "$BASE is not root only (owner root, not writable by group or others)"
+		exit 1
+	fi
+	DIR="$BASE/$MODULE"
 	IMG=/disk/fs/img
 	UNIT="fc-$MODULE"
 fi
@@ -498,6 +549,7 @@ flock 9
 
 # From here, ENGINE is the engine of the existing container, NEW_ENGINE the one of a creation
 NEW_ENGINE=$ENGINE
+[ -z "$CLOUD" ] && NEW_ENGINE=gvisor
 if [ -f "$DIR/engine" ]; then
 	read -r ENGINE < "$DIR/engine"
 elif [ -f "$DIR/vm.json" ]; then
@@ -530,7 +582,7 @@ if [ $ACTION = "wake" ] ; then
 	systemctl -q is-active "$UNIT" && exit
 	if [ -f "$DIR/firecracker.snapshot" ] || [ -d "$DIR/gvisor.checkpoint" ]; then
 		ACTION="resume"
-	elif [ ! -f "$DIR/storage.ext4" ]; then
+	elif [ ! -f "$DIR/engine" ]; then
 		# Never created (fresh setup) so create it, which also starts
 		[ "$MODULE" = "_os_" ] && { echo "No _os_ container for $CLOUD"; exit 1; }
 		ACTION="create"
@@ -578,6 +630,11 @@ else
 fi
 ENGINE=$NEW_ENGINE
 echo "$ENGINE" > "$DIR/engine"
+if hostRoot; then
+	motor boot
+	status finish
+	exit
+fi
 truncate -s "${STORAGE}M" "$DIR/storage.ext4"
 mkfs.ext4 -q "$DIR/storage.ext4"
 motor boot

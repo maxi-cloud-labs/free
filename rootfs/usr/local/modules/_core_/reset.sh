@@ -108,6 +108,26 @@ resetModule() {
 	fi
 }
 
+# Wait until the native http ports of the module answer (180 s at most) or one of its services failed
+portsWait() {
+	PORTS=$(jq -r --arg m "$NAME" '.[$m].reverseProxy // [] | map(select(.type == "http")) | .[].port' "$PP/web/assets/modulesdefault.json" | sort -u)
+	I=0
+	while [ $I -lt 180 ]; do
+		OK=1
+		for P in $PORTS; do
+			C=$(curl -s -o /dev/null -w "%{http_code}" --max-time 3 "http://localhost:$P/")
+			[ "$C" = 000 ] && C=$(curl -sk -o /dev/null -w "%{http_code}" --max-time 3 "https://localhost:$P/")
+			case "$C" in 000|502|503|504) OK=0;; esac
+		done
+		for SV in $(jq -r --arg m "$NAME" '.[$m].services // [] | .[]' "$PP/web/assets/modulesdefault.json"); do
+			systemctl is-failed -q "$SV.service" && OK=1
+		done
+		[ $OK = 1 ] && break
+		sleep 2
+		I=$((I + 2))
+	done
+}
+
 if [ ! -f "$PP/reset/$NAME.sh" ]; then
 	echo "#Doing nothing for $NAME##################"
 else
@@ -130,6 +150,18 @@ else
 		resetModule
 	fi
 	RET=$?
+	# Container module: the reset ran the app natively on the host (first start, account...) in /disk/admin/modules/<module>.
+	# Once it answers (a first start may still be writing its database), native service stopped, then a new container is
+	# created (container.sh -c): in A a gVisor sandbox on the host root running the same services on the same files
+	CONTAINER=0
+	if jq -e --arg m "$NAME" '.[$m].container' "$PP/web/assets/modulesdefault.json" > /dev/null; then
+		CONTAINER=1
+		portsWait
+		for SV in $(jq -r --arg m "$NAME" '.[$m].services // [] | .[]' "$PP/web/assets/modulesdefault.json"); do
+			systemctl stop "$SV.service"
+		done
+		[ $RET = 0 ] && "$PP/container.sh" -c "$NAME"
+	fi
 	NEVER=$(jq -r --arg m "$NAME" '.[$m].suspendNever // false' "$PP/web/assets/modulesdefault.json")
 	# Service(s) of a module suspended when idle (no suspendNever) don't start at boot: woken by its first request, by a
 	# module that needs it, or started by better-auth (the user's noSuspend, the DNS filter)
@@ -161,24 +193,15 @@ else
 	fi
 	# Only from setup2 (-S) for an idle module, once its http ports answer (180 s at most): stopped while starting,
 	# an app exits in error (OnFailure notification), ignores SIGTERM until the 90 s timeout or leaves a half migrated database
+	# A new container the same once it answers (its first checkpoint): better-auth suspends nothing during a setup, all the
+	# containers created would stay running (8 GB and the swap full after 9 of them on the Pi5)
 	if [ $SETUP = 1 ] && [ "$NEVER" != "true" ]; then
-		PORTS=$(jq -r --arg m "$NAME" '.[$m].reverseProxy // [] | map(select(.type == "http")) | .[].port' "$PP/web/assets/modulesdefault.json" | sort -u)
-		I=0
-		while [ $I -lt 180 ]; do
-			OK=1
-			for P in $PORTS; do
-				C=$(curl -s -o /dev/null -w "%{http_code}" --max-time 3 "http://localhost:$P/")
-				[ "$C" = 000 ] && C=$(curl -sk -o /dev/null -w "%{http_code}" --max-time 3 "https://localhost:$P/")
-				case "$C" in 000|502|503|504) OK=0;; esac
-			done
-			for SV in $(jq -r --arg m "$NAME" '.[$m].services // [] | .[]' "$PP/web/assets/modulesdefault.json"); do
-				systemctl is-failed -q "$SV.service" && OK=1
-			done
-			[ $OK = 1 ] && break
-			sleep 2
-			I=$((I + 2))
-		done
-		"$PP/hibernation.sh" -s "$NAME"
+		portsWait
+		if [ $CONTAINER = 1 ] && [ $RET = 0 ]; then
+			"$PP/container.sh" -s "$NAME"
+		else
+			"$PP/hibernation.sh" -s "$NAME"
+		fi
 	fi
 	exit $RET
 fi

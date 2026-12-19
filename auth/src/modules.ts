@@ -6,7 +6,7 @@ import { watch } from "chokidar";
 import { buildApache2Conf, buildApache2ConfBeforeSetup } from "./apache2";
 import { appSend, broadcast } from "./websocket";
 import { auth, initCloud } from "./auth";
-import { adminPath, frpPath, webPath, jsonRead, jsonWrite, has, num, children, printArray, localIPs, suspendable, dependencies, suspendClosure } from "./common";
+import { adminPath, frpPath, webPath, jsonRead, jsonWrite, has, num, children, printArray, localIPs, suspendable, dependencies, suspendClosure, osContainerized } from "./common";
 
 //Define
 const PERFORMANCE = true;
@@ -339,7 +339,7 @@ async function modulesSuspend(force: boolean) {
 		// Scenario hardware: their fc-<module> unit runs here
 		// Scenario server, in the _os_ container (server_run on Firecracker, agent socket on gVisor): the units are the host's,
 		// container.sh -l asks it
-		const osIsContainerized = existsSync("/run/maxi-agent.sock") || /\bserver_run\b/.test(readFileSync("/proc/cmdline", "utf8"));
+		const osIsContainerized = osContainerized();
 		let runningC: string[] = [];
 		if (namesC.length > 0 && osIsContainerized) {
 			const running = (await capture("sudo", [CONTAINER_PATH, "-l"])).split("\n").map((l) => l.trim().split(/\s+/)).filter((c) => c[1] === "running").map((c) => c[0]);
@@ -365,7 +365,7 @@ async function modulesSuspend(force: boolean) {
 				keepTried.set(name, Date.now());
 				await moduleWake(name);
 			}
-		const candidates = running.filter((name) => suspendable(modulesDefault[name]) && !userNoSuspend(name) && (!containerized(name) || typeof cloudID === "number"));
+		const candidates = running.filter((name) => suspendable(modulesDefault[name]) && !userNoSuspend(name) && (!containerized(name) || !osIsContainerized || typeof cloudID === "number"));
 		// Nothing to stop: no ss nor pgrep every minute
 		if (candidates.length == 0)
 			return;
@@ -374,12 +374,14 @@ async function modulesSuspend(force: boolean) {
 		if (start.length == 0)
 			resets = await capture("pgrep", ["-af", "/_core_/reset/"]);
 		const connected = (name: string) => {
-			if (containerized(name)) {
+			// Scenario hardware: the sandbox is on the network of the host, its ports as a native module
+			if (containerized(name) && osIsContainerized) {
 				const ip = "10." + Math.floor(cloudID / 256) + "." + (cloudID % 256) + "." + num(modulesDefault[name]?.container?.id);
 				return tcp.some((c) => c.peer === ip);
 			}
 			const ports = children(modulesDefault[name]?.reverseProxy).map((r) => num(r?.port));
-			const services = children(modulesDefault[name]?.services).filter((u) => typeof u === "string");
+			// A sandbox talking to itself (its processes are in the unit fc-<module>) is not a client
+			const services = containerized(name) ? ["fc-" + name] : children(modulesDefault[name]?.services).filter((u) => typeof u === "string");
 			return moduleConnected(tcp, ports, services);
 		};
 		const stop = new Set(candidates.filter((name) => moduleIdle(name, resets, connected(name), force)));
